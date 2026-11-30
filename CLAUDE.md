@@ -388,8 +388,9 @@ GitHub empfiehlt Repos unter ca. 1–5 GB; bei großen Mengen Nils auf die Grö�
 ### Phase 2 – Schreiben
 1. Erst passende Belege suchen (`grep -ri "begriff" evidence/`), dann formulieren.
 2. Jede Aussage bekommt Zitat + `\ev{}`. Fehlt ein Beleg: `\qf{}`. Nicht ausweichen auf Eigenwissen.
-   Erster Satz jedes Kapitels/Abschnitts: wo es passt, den Inhalt in einem Satz als Aussage zusammenfassen,
-   nie „Im folgenden Kapitel geht es um …“, nie erzwingen (Nils, 24.11.; `Richtlinien-BA.md` §4.2).
+   Erster Satz jedes Kapitels/Abschnitts: ein normaler, guter Satz, der in den Textfluss passt und grob sagt, worum
+   es geht. Nicht länger oder besonders, muss nicht alles zusammenfassen. Nie „Im folgenden Kapitel geht es um …“,
+   nie erzwingen (Nils, 24.11., präzisiert 30.11.; `Richtlinien-BA.md` §4.2).
    Keine Semikolons und keine Gedankenstriche im Fließtext, stattdessen zwei Sätze, Komma oder Doppelpunkt
    (Nils, 24.11.; `Richtlinien-BA.md` §4.3, §12). Bis-Strich in Bereichen (3–5 S.) bleibt.
    Keine schwer lesbaren Schachtelsätze, der erste Satz eines Kapitels/Abschnitts bleibt einfach, lieber weniger

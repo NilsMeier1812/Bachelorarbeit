@@ -268,8 +268,8 @@ def satzbau(raw, p, add):
         if gruende:
             add(pos, "schachtelsatz", ", ".join(gruende) + " | " + anfang)
         elif erster and (w > ERSTER_MAX_WOERTER or (n >= ERSTER_MAX_NEBENSAETZE and w > 20) or ein):
-            add(pos, "erster-satz", f"erster Satz im Abschnitt zu komplex ({w} Wörter, {_ns(n)}"
-                + (", Einschub" if ein else "") + "), lieber weniger Information | " + anfang)
+            add(pos, "erster-satz", f"erster Satz im Abschnitt länger oder voller als nötig ({w} Wörter, {_ns(n)}"
+                + (", Einschub" if ein else "") + "), ein normaler guter Satz reicht | " + anfang)
 
 
 def files_from(only):

@@ -161,7 +161,7 @@ Gliederung seit 2026-10-30 (mit Nils erarbeitet, Muster [BA-K]): Anforderungen A
 ### 4.2 Absätze [CS 1.2, LF 4.3.1, CS 1.8]
 - Ein Absatz = **genau ein Argument** (atomar).
 - **Topic Sentence** zuerst (enthält das Argument), Folgesätze stützen es.
-- **Einstiegssatz (Nils, 2026-11-24):** Der erste Satz eines Kapitels oder Abschnitts (alle Ebenen) fasst nach Möglichkeit in einem Satz zusammen, worum es dort geht, als inhaltliche Aussage, die zum Thema hinführt. Muster (6.2.1): „Weil nach A2 und A7 mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen, ist die Umgebung in funktional getrennte Knoten zerlegt, statt die Logik in der Bedienoberfläche zu bündeln.“ Nie als Ankündigung („Im folgenden Kapitel geht es um …“, „In diesem Abschnitt wird … erläutert“). Nie erzwingen: Wo sich kein natürlicher Zusammenfassungssatz anbietet, normal einsteigen.
+- **Einstiegssatz (Nils, 2026-11-24, präzisiert 2026-11-30):** Der erste Satz eines Kapitels oder Abschnitts (alle Ebenen) ist ein ganz normaler, guter Satz, der in den Textfluss passt und dabei grob sagt, worum es dort geht, als inhaltliche Aussage. Er ist weder zwangsläufig länger noch irgendwie besonders und muss nicht alles zusammenfassen: Ein guter, lesbarer Satz ist wichtiger als Vollständigkeit, Details folgen in den nächsten Sätzen (§4.7). Muster (6.3): „Derselbe Steuerungscode läuft in der Simulation und am realen G1, weil beide dieselbe Herstellerschnittstelle bedienen.“ Nie als Ankündigung („Im folgenden Kapitel geht es um …“, „In diesem Abschnitt wird … erläutert“). Nie erzwingen: Wo sich kein natürlicher Satz dieser Art anbietet, normal einsteigen.
 - Absatz alleinstehend verständlich; jeder Satz baut logisch auf dem vorherigen auf; keine logischen Sprünge zwischen Absätzen.
 - **Mind. 2 Sätze** pro Absatz; kein Ein-Satz-Absatz.
 - Keine „Wall of Text“.
@@ -233,8 +233,9 @@ KTH Stockholm und Google Technical Writing.
   teilen lässt.
 - **Aufzählungen mit eigenem Satzbau** (mehrere Teilsätze nach Doppelpunkt) lieber als eigene Sätze oder Liste schreiben (Google).
 - **Nominalstil maßvoll** (§4.1): keine Ketten aus -ung/-heit/-keit, Genitivketten oder Funktionsverbgefügen (Jena, Mainz, Mannheim).
-- **Erster Satz eines Kapitels oder Abschnitts** (§4.2): besonders einfach. Höchstens etwa 25 Wörter, höchstens ein
-  Nebensatz, kein Einschub. Er nennt den Kern, Details folgen in den nächsten Sätzen.
+- **Erster Satz eines Kapitels oder Abschnitts** (§4.2): ein normaler, gut lesbarer Satz, nicht länger oder voller als
+  die übrigen. Anhaltspunkt: höchstens etwa 25 Wörter, höchstens ein Nebensatz, kein Einschub. Er nennt grob den Kern,
+  Details folgen in den nächsten Sätzen.
 - Beim Teilen eines Satzes wandern `\cite{}\ev{}` mit der Aussage mit. Die Paraphrase darf dabei nicht mehr behaupten als der Beleg.
 - **Mechanisch:** `scripts/stil.py` meldet `schachtelsatz` und `erster-satz` (Schwellen oben). Die Funde sind Hinweise,
   ob und wie umformuliert wird, entscheidet das Modell bzw. Nils.
