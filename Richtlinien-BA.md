@@ -214,6 +214,31 @@ Gliederung seit 2026-10-30 (mit Nils erarbeitet, Muster [BA-K]): Anforderungen A
 - Bedingung: wenn, falls, sofern. Beispiel: z. B., u. a., exemplarisch.
 - Verweis auf Darstellungen (variieren!): „In Abbildung X ist … dargestellt.“, „Tabelle X verdeutlicht/skizziert/bildet … ab/stellt den Zusammenhang zwischen … und … her.“, „Gemäß Abbildung X wird der Wirkzusammenhang von … ersichtlich.“, „Durch Gegenüberstellung von X und Y resultieren folgende Schlussfolgerungen …“.
 
+
+### 4.7 Satzbau und Lesbarkeit (Nils, 30.11.2026)
+Die Arbeit ist komplex, längere Sätze sind deshalb normal. Jeder Satz muss aber beim ersten Lesen verständlich sein.
+Im Zweifel zwei Sätze statt eines Schachtelsatzes, und lieber eine Information weniger als ein unlesbarer Satz.
+Grundlage sind Schreibratgeber von Hochschulen (abgerufen 30.11.2026, nur als Stilhilfe, keine Quellen der Arbeit):
+Schreibzentrum Jena (Braun: „So verbessern Sie Ihren Stil“), Schreibwerkstatt Mainz („Wissenschaftlich formulieren“),
+Schreibberatung VWL Mannheim („Präzise formulieren“), Uni Wien (Brandt, Hamburger Verständlichkeitsmodell),
+KTH Stockholm und Google Technical Writing.
+- **Ein Gedanke pro Satz.** Was ein neues Argument aufmacht, bekommt einen eigenen Satz (Jena, Google).
+- **Die Hauptsache gehört in den Hauptsatz,** nicht in einen Nebensatz (Mainz, Mannheim, Wien).
+- **Höchstens ein Nebensatz vor dem Hauptsatz** (Mainz). ✗ „Weil …, das …, läuft …“
+- **Subjekt und Verb nah beieinander,** keine langen Einschübe mitten im Hauptsatz (Mannheim). ✗ „Der Regler, der …,
+  weil …, sendet …“ → ✓ „Der Regler sendet … Er …, weil …“
+- **Satzlänge variieren:** kurze und mittellange Sätze abwechseln (Mainz). Ab etwa 20 Wörtern gilt ein Satz nicht mehr als
+  leicht verständlich (Jena), ab etwa drei Zeilen ist er meist ein Schachtelsatz (Mannheim). Für diese Arbeit gilt:
+  über 35 Wörter, drei Nebensätze oder zwei Nebensätze in mehr als 28 Wörtern nur, wenn sich der Satz nicht sinnvoll
+  teilen lässt.
+- **Aufzählungen mit eigenem Satzbau** (mehrere Teilsätze nach Doppelpunkt) lieber als eigene Sätze oder Liste schreiben (Google).
+- **Nominalstil maßvoll** (§4.1): keine Ketten aus -ung/-heit/-keit, Genitivketten oder Funktionsverbgefügen (Jena, Mainz, Mannheim).
+- **Erster Satz eines Kapitels oder Abschnitts** (§4.2): besonders einfach. Höchstens etwa 25 Wörter, höchstens ein
+  Nebensatz, kein Einschub. Er nennt den Kern, Details folgen in den nächsten Sätzen.
+- Beim Teilen eines Satzes wandern `\cite{}\ev{}` mit der Aussage mit. Die Paraphrase darf dabei nicht mehr behaupten als der Beleg.
+- **Mechanisch:** `scripts/stil.py` meldet `schachtelsatz` und `erster-satz` (Schwellen oben). Die Funde sind Hinweise,
+  ob und wie umformuliert wird, entscheidet das Modell bzw. Nils.
+
 ---
 
 ## 5. Formalia & Layout [LF 4, CS 1.8, 3, GS 5.1]
@@ -358,6 +383,7 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 - [ ] Topic Sentence vorn, ein Argument, ≥ 2 Sätze, logisch an Vorabsatz angeschlossen
 - [ ] Kein ich/wir/man; kein Konjunktiv (außer Ausblick); Tempus nach K1
 - [ ] Keine Füllwörter, relativen Zeitangaben, vagen Adjektive, Floskeln, rhetorischen Fragen (§4.3)
+- [ ] Keine Schachtelsätze, erster Satz im Abschnitt einfach (§4.7)
 - [ ] Jede fremde Aussage mit `\cite{}` an richtiger Position (§7.2); nur existierende Bib-Einträge (H1)
 - [ ] Begriffe/Schreibweisen konsistent; Abkürzungen via `\ac{}` und im Verzeichnis
 - [ ] Zahlen ≤ 12 ausgeschrieben (außer mit Einheit); `\,` zwischen Wert und Einheit; `z.\,B.` usw.
@@ -387,11 +413,13 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 ---
 
 **Mechanisch geprüft (seit 27.11.2026):** Semikolon, Gedankenstrich, ich/wir, Begriffsliste (z. B. Demo, Gamepad),
-Gleitobjekte ohne `[htbp]`, Abbildung/Tabelle ohne `\ref` davor und „X et al.“ im Satz meldet `scripts/stil.py`
+Gleitobjekte ohne `[htbp]`, Abbildung/Tabelle ohne `\ref` davor, „X et al.“ im Satz sowie seit 30.11.2026 Schachtelsätze und zu
+komplexe erste Sätze (§4.7) meldet `scripts/stil.py`
 (läuft in `check.py` mit). Die übrigen Punkte dieser Liste prüft weiter das Modell. Neue Begriffsregeln von Nils
 kommen als Zeile in `scripts/stil-begriffe.txt`.
 
 ## 12. Projektspezifische Absprachen (von Nils/Betreuer, hier ergänzen)
+- 2026-11-30 Lesbarkeit (Nils): keine schwer lesbaren Schachtelsätze, erster Satz im Kapitel/Abschnitt nie zu komplex, lieber weniger Information als unlesbar. Regeln §4.7, Prüfung in `scripts/stil.py`.
 - 2026-11-16 Umfang: 60–80 Seiten Text, 80 ist Obergrenze. Entwürfe dürfen länger sein, Nils kürzt selbst (siehe §3.2).
 - 2026-11-17 Präzisierung: Entwurf ≈ Endumfang ÷ 0,6, Nils kürzt ca. 40 %; nicht das Mehrfache (§3.2).
 - 2026-11-16 Gemeinsame To-do-Liste für Nils: `review/todo-nils.md` (was Nils nachreichen oder entscheiden muss, aus allen Kapitel-Threads).

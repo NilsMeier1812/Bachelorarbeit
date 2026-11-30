@@ -13,6 +13,10 @@ Regeln (Richtlinien-BA.md §4.3, §12, CLAUDE.md):
   gleitobjekt      figure/table ohne [htbp]
   textbezug        Abbildung/Tabelle ohne \\ref davor im Text
   et-al            „Name et al.“ im Satz (nur Hinweis: an einzelnen Stellen erlaubt, §12)
+  schachtelsatz    Satz mit mehr als 35 Wörtern, ab 3 Nebensätzen, 2 Nebensätzen bei über 28 Wörtern,
+                   2 Nebensätzen vor dem Hauptsatz oder einem Nebensatz mitten im Hauptsatz bei langem Satz (Richtlinien-BA.md §4.7, Nils 30.11.2026)
+  erster-satz      erster Satz eines Kapitels/Abschnitts mit mehr als 25 Wörtern, 2 Nebensätzen bei über 20 Wörtern
+                   oder Einschub
 Geprüft wird Fließtext inkl. Captions und Tabellenzellen. Ausgenommen: Kommentare, Formeln, TikZ,
 \\texttt/\\url/\\href/\\lstinline/verbatim, Labels, Verweise, Zitate. Alles sind Hinweise an das Modell,
 das Umformulieren bleibt Textarbeit. Exit-Code ist immer 0.
@@ -133,6 +137,8 @@ def check_file(f, begriffe):
     for m in re.finditer(r"[A-ZÄÖÜ][\w\-]+(?:\s+(?:und|and|&)\s+[A-ZÄÖÜ][\w\-]+)?\s+et\s+al\.", p):
         add(m.start(), "et-al", f"„{m.group(0)}“ im Satz, wenn möglich als eigene Aussage mit \\cite dahinter")
 
+    satzbau(raw, p, add)
+
     # Gleitobjekte und Textbezug arbeiten auf dem Rohtext ohne Kommentare
     nc = blank_all(raw, r"(?<!\\)%.*")
     refs = [(m.start(), m.group(1)) for m in re.finditer(r"\\(?:ref|autoref|cref|Cref|nameref)\{([^}]+)\}", nc)]
@@ -155,6 +161,115 @@ def check_file(f, begriffe):
                 add(m.start(), "textbezug", f"{lab}: erster \\ref erst nach dem Objekt (Zeile {lineno(raw, after[0][0])})")
     out.sort()
     return raw, out
+
+
+# ---- Satzbau: Schachtelsätze und erster Satz (Nils, 30.11.2026) ----
+# Schwellen nach Schreibratgebern (Richtlinien-BA.md §4.7) und gemessen an den Kapiteln vom 30.11.2026
+# (Median 16-19 Wörter, 90 % bis 28, 95 % bis 32 Wörter).
+SATZ_MAX_WOERTER = 35            # ca. drei Zeilen im 12-pt-Satzspiegel (Mannheim: > 3 Zeilen = Schachtelsatz)
+SATZ_MAX_NEBENSAETZE = 3         # ab drei Nebensätzen in einem Satz
+ERSTER_MAX_WOERTER = 25          # erster Satz eines Kapitels/Abschnitts
+ERSTER_MAX_NEBENSAETZE = 2          # ab 2 Nebensätzen, wenn der Satz zugleich über 20 Wörter hat
+
+ABK = {"z", "b", "d", "h", "u", "a", "bzw", "ca", "vgl", "abb", "kap", "tab", "s", "nr", "bspw", "ggf", "etc", "usw",
+       "al", "sog", "inkl", "max", "min", "evtl", "i", "o", "e", "v", "dr", "prof", "bzgl", "engl", "hrsg", "gem",
+       "zzgl", "mind", "ff", "f", "abs", "bd", "aufl", "jh", "mio", "mrd", "rd", "sek", "std", "allg", "insb"}
+HEAD = r"\\(?:chapter|section|subsection|subsubsection|paragraph)\*?(?:\[[^\]]*\])?\{"
+_PRAEP = r"(?:an|auf|aus|bei|durch|für|gegen|in|mit|nach|über|unter|von|vor|zu|zwischen|um|ohne|neben|hinter|gemäß|wegen)"
+_REL = r"(?:de[mnr]|die|das|deren|dessen|denen|welche[mnrs]?)"
+SUBJ = r"(?:dass|weil|wenn|da|ob|sodass|damit|während|indem|obwohl|nachdem|bevor|sobald|solange|wobei|wodurch|womit|" \
+       r"worauf|wozu|wofür|worin|woraus|wovon|falls|sofern|soweit|wie|was|wo|welche[rsmn]?|ohne\s+dass|so\s+dass)"
+NEBEN = re.compile(r",\s*(?:(?:und|oder|aber|doch|sondern)\s+)?(?:(?i:" + SUBJ + r")|(?i:" + _PRAEP + r")\s+" + _REL + r"|" + _REL + r"(?=\s+[a-zäöüß]))(?=\s)")
+# Satz beginnt mit Nebensatz. „Damit ist …“, „Da …“, „Wie …“ als Adverb zählen nicht: es muss ein Artikel,
+# Pronomen oder Nomen folgen.
+VORSUB = re.compile(r"^(?i:" + SUBJ + r")\s+(?:[A-ZÄÖÜ0-9]|(?:der|die|das|den|dem|des|ein|eine[mnrs]?|sie|er|es|man|"
+                    r"diese[mnrs]?|jede[mnrs]?|alle|kein|keine[mnrs]?|sich|ihr|sein|seine[mnrs]?|ihre[mnrs]?)\b)")
+# Wörter, mit denen nach einem Nebensatz eine Aufzählung oder Apposition weiterläuft (kein Einschub)
+KEIN_VERB = re.compile(r"^(?:der|die|das|den|dem|des|ein|eine[mnrs]?|im|am|zum|zur|beim|vom|ins|" + _PRAEP +
+                       r"|etwa|also|jeweils|sowohl|weder|nicht|nur|auch|noch|spätestens|mindestens|höchstens|"
+                       r"bis|seit|als|je|ohne|statt|um|sondern)\b")
+KONJ = re.compile(r"^(?:und|oder|aber|doch|sondern|sowie|bzw|denn|also|jedoch)\b", re.I)
+
+
+def saetze(raw, p):
+    """Sätze aus dem Fließtext-Maske p -> Liste (pos, text, erster_satz)."""
+    bounds, first = {0, len(p)}, set()
+    for m in re.finditer(HEAD, p):
+        e = balanced_end(p, m.end() - 1)
+        p = blank(p, m.start(), e)
+        bounds.add(e)
+        first.add(e)
+    for m in re.finditer(r"\\item\b|\\caption\*?(?:\[[^\]]*\])?\{|\n[ \t]*\n|&|\\\\|\\(?:begin|end)\b", p):
+        bounds.update((m.start(), m.end()))
+        if m.group(0).startswith("\\caption"):
+            bounds.add(balanced_end(p, m.end() - 1) - 1)
+    p = blank_all(p, r"\\[a-zA-Z@]+\*?")
+    p = re.sub(r"[{}~]", " ", p)
+    for m in re.finditer(r"[.!?](?=\s+[\"„(]?[A-ZÄÖÜ0-9])", p):
+        w = re.search(r"(\w+)\s*$", p[:m.start()])
+        if w and (w.group(1).lower() in ABK or w.group(1).isdigit() or len(w.group(1)) == 1):
+            continue
+        bounds.add(m.end())
+    bounds = sorted(bounds)
+    out, pending = [], set(first)
+    for a, b in zip(bounds, bounds[1:]):
+        seg = p[a:b]
+        t = re.sub(r"\s+", " ", seg).strip()
+        if len(re.findall(r"[A-Za-zÄÖÜäöüß]{2,}", t)) < 4:
+            continue
+        ist_erster = any(f <= a for f in pending)
+        pending = {f for f in pending if f > a}
+        out.append((a + len(seg) - len(seg.lstrip()), t, ist_erster))
+    return out
+
+
+def satzmass(t):
+    """-> (wörter, nebensätze, vorfeld, einschub) für einen Satz."""
+    t = re.sub(r"\(\s*(?:[^()]*?)\)", lambda m: m.group(0) if len(m.group(0).split()) >= 5 else " ", t)
+    woerter = len(re.findall(r"[0-9A-Za-zÄÖÜäöüß][\wÄÖÜäöüß\-/.,]*", t))
+    teile = [x.strip() for x in re.split(r",(?!\d)|\(|\)", t) if x.strip()]
+    sub = [bool(NEBEN.match(", " + x)) for x in teile]
+    if teile:
+        sub[0] = bool(VORSUB.match(teile[0]))
+    neben = sum(sub) + t.count("(")
+    # Nebensätze vor dem Hauptsatz: Satz beginnt mit Nebensatz, der nächste Teil ist wieder einer
+    vorfeld = 0
+    for s in sub:
+        if not s:
+            break
+        vorfeld += 1
+    # Einschub: Nebensatz, nach dem der Hauptsatz mit einem kleingeschriebenen Wort weiterläuft
+    einschub = any(sub[i] and i > 0 and not sub[i - 1] and i + 1 < len(teile) and not sub[i + 1]
+                   and re.match(r"[a-zäöüß]", teile[i + 1]) and not KONJ.match(teile[i + 1])
+                   and not KEIN_VERB.match(teile[i + 1])
+                   for i in range(len(teile)))
+    return woerter, neben, vorfeld, einschub
+
+
+def _ns(n):
+    return f"{n} Nebensatz" if n == 1 else f"{n} Nebensätze"
+
+
+def satzbau(raw, p, add):
+    for pos, t, erster in saetze(raw, p):
+        w, n, vor, ein = satzmass(t)
+        anfang = "„" + " ".join(t.split()[:12]) + " …“"
+        gruende = []
+        if w > SATZ_MAX_WOERTER:
+            gruende.append(f"{w} Wörter")
+        if n >= SATZ_MAX_NEBENSAETZE:
+            gruende.append(f"{_ns(n)}")
+        if vor >= 2:
+            gruende.append(f"{vor} Nebensätze vor dem Hauptsatz")
+        if n == 2 and w > 28:
+            gruende.append(f"2 Nebensätze in {w} Wörtern")
+        if ein and (w > 25 or n >= 2):
+            gruende.append("Nebensatz mitten im Hauptsatz")
+        if gruende:
+            add(pos, "schachtelsatz", ", ".join(gruende) + " | " + anfang)
+        elif erster and (w > ERSTER_MAX_WOERTER or (n >= ERSTER_MAX_NEBENSAETZE and w > 20) or ein):
+            add(pos, "erster-satz", f"erster Satz im Abschnitt zu komplex ({w} Wörter, {_ns(n)}"
+                + (", Einschub" if ein else "") + "), lieber weniger Information | " + anfang)
 
 
 def files_from(only):
@@ -197,7 +312,10 @@ def main():
                 print(f"{rel}: " + ", ".join(f"{r} {n}" for r, n in sorted(c.items())))
             continue
         for z, regel, msg, pos in out:
-            print(f"{rel}:{z}: {regel}: {msg} | …{snippet(raw, pos)}…")
+            if regel in ("schachtelsatz", "erster-satz"):
+                print(f"{rel}:{z}: {regel}: {msg}")
+            else:
+                print(f"{rel}:{z}: {regel}: {msg} | …{snippet(raw, pos)}…")
     print(f"\nSumme: " + (", ".join(f"{r} {n}" for r, n in sorted(total.items())) or "keine Funde"))
 
 

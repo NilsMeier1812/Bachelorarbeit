@@ -113,7 +113,7 @@ und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nil
 |---|---|---|
 | Neue Cloud-Sitzung | `bash scripts/setup.sh` | Pakete, Quellen-Repo, `zot.py bib/text`, G1 BA-Stable einzeln holen |
 | Code-Fundstellen (`% DB:`) prüfen, neuer BA-Stable-Hash | `python3 scripts/codebezug.py [--file …]`, bei neuem Hash `--ziel <hash>`, dann `--ziel <hash> --fix` | alle Fundstellen von Hand nachzählen |
-| Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, Textbezug, „et al.“) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
+| Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, Textbezug, „et al.“, Schachtelsätze, erster Satz) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
 | Bauen, Kapitel-PDF, Seiten gegen Budget, Overfull-Boxen | `python3 scripts/build.py --kapitel N [--ablage kapN]` | latexmk, Seiten zählen, PDF ausschneiden, Log lesen |
 | Abbildungen im 12pt-PDF ansehen | `python3 scripts/abbildungen.py --kapitel N` (nach `build.py`) | Seiten suchen und rendern |
 | Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
@@ -392,6 +392,8 @@ GitHub empfiehlt Repos unter ca. 1–5 GB; bei großen Mengen Nils auf die Grö�
    nie „Im folgenden Kapitel geht es um …“, nie erzwingen (Nils, 24.11.; `Richtlinien-BA.md` §4.2).
    Keine Semikolons und keine Gedankenstriche im Fließtext, stattdessen zwei Sätze, Komma oder Doppelpunkt
    (Nils, 24.11.; `Richtlinien-BA.md` §4.3, §12). Bis-Strich in Bereichen (3–5 S.) bleibt.
+   Keine schwer lesbaren Schachtelsätze, der erste Satz eines Kapitels/Abschnitts bleibt einfach, lieber weniger
+   Information als unlesbar (Nils, 30.11.; `Richtlinien-BA.md` §4.7).
 3. Liste am Ende auf, welche `\qf{}`/`\pruefen{}` du gesetzt hast und welche Literatur fehlen könnte
    (als Suchhinweis für Nils, **nicht** als konkrete Quellenangabe).
 
