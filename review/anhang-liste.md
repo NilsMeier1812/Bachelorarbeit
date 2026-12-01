@@ -12,6 +12,7 @@ Verweis im Text (Label).
 - [ ] Hand-Profil anlegen (Dialog „Neue Hand anlegen“) – Verweis aus sec:hand_profile
 - [ ] Smartphone koppeln (Kopplungscode, QR-Code zur Webseite) – Verweis aus sec:smartphone
 - [ ] Belegung des Controllers (PS4/Xbox) – Verweis aus sec:controller
+- [x] Zeitüberwachung der Bedienwege (bisher Tab. tab:bedienwege_umsetzung), jetzt Kapitel/Anhang_Bedienwege.tex, app:bedienwege (Nils, 01.12., W1) – Verweis aus sec:bedienwege
 
 ## Kapitel Evaluation (chap:evaluation, Datei 08_Evaluation.tex)
 

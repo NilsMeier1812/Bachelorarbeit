@@ -49,7 +49,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/verteilung-container}
-  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal.}
+  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Beschriftung an jeder Linie nennt den Kanal.}
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -131,7 +131,9 @@ Bei größerem Schritt schwingen die leichten Armgelenke auf \pruefen{Beobachtun
 % DB: unitree_mujoco/simulate_python/config.py:61-67 (SIMULATE_DT 0.001, Begründung im Kommentar, VIEWER_DT 0.02); unitree_mujoco/simulate_python/unitree_mujoco.py:111 @c50a8bf
 
 Die eingebundenen Lauf-Policies erwarten einen Regelschritt von 20\,ms.
-Damit eine Policy auf jedem Rechner dieselbe simulierte Zeit je Schritt sieht, läuft die Simulation im Gleichschritt mit dem Ersatzregler: Sie wartet auf jeden Befehl der Fortbewegung, rechnet mit gehaltenem Befehl 20 Physikschritte und sendet dann genau einen neuen Zustand, auf den der Ersatzregler mit genau einem Befehl antwortet.
+Damit eine Policy auf jedem Rechner dieselbe simulierte Zeit je Schritt sieht, laufen Simulation und Ersatzregler im Gleichschritt.
+Die Simulation wartet auf einen Befehl der Fortbewegung und rechnet dann 20\,ms weiter, also 20 Physikschritte zu je 1\,ms, ohne den Befehl zu ändern.
+Danach sendet sie einen neuen Zustand, und der Ersatzregler antwortet mit genau einem neuen Befehl.
 Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur während der Physikschritte.
 % DB: g1pilot/policies/g1_wholebody/deploy.yaml:2, policies/agile_velocity_g1/deploy.yaml:8, policies/agile_velocity_height_g1/deploy.yaml:12 (step_dt 0.02);
 %     unitree_mujoco/simulate_python/config.py:84-108 (decimation = 0.02/0.001 = 20); unitree_mujoco/simulate_python/unitree_mujoco.py:180-242;
@@ -218,8 +220,9 @@ Er rechnet mit 50\,Hz, der Taktrate der eingebundenen Policies, im Gleichschritt
 
 Abbildung~\ref{fig:ersatzregler_zustaende} zeigt die vier Zustände des Ersatzreglers und ihre Übergänge.
 In der Bereitschaft hält die Kopplungsschicht die Basis fest, und die Beine stehen mit erhöhter Dämpfung in der Standpose.
-Den Zustand Stehen mit dem Standregler wählt die Bedienoberfläche, sobald der Modus Greifen aktiv ist, weil die Arme dann auf einem ruhig stehenden Roboter arbeiten sollen.
-Der Modus Gehen schaltet auf die Policy, die den Roboter auch bei der Geschwindigkeit null aufrecht und am Platz hält.
+Stehen bezeichnet hier nicht jeden Stillstand des Roboters, sondern den Zustand mit dem Standregler.
+Ihn wählt die Bedienoberfläche nur im Modus Greifen, weil die Arme dann auf einem ruhig stehenden Roboter arbeiten sollen.
+Im Modus Gehen arbeitet dagegen die Policy, die den Roboter auch bei der Geschwindigkeit null aufrecht und am Platz hält.
 Zwischen beiden wechselt der Ersatzregler nur auf Befehl, eine Geschwindigkeitsvorgabe im Stehen bewegt den Roboter also nicht.
 Selbsttätig geschehen nur das Abfangen und der Wechsel ins Dämpfen nach einem Sturz.
 Das Dämpfen ist zugleich der Zustand des Not-Halts, der in der Simulation damit auch die Beine dämpft (Abbildung~\ref{fig:betriebszustaende}), und schaltet den Armregler ab.
@@ -584,35 +587,13 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Themen (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
 Jeder Bedienweg überwacht, ob seine Eingaben rechtzeitig eintreffen, damit ein Ausfall von Gerät oder Verbindung zum Halt führt.
-Tabelle~\ref{tab:bedienwege_umsetzung} nennt je Bedienweg das Eingabegerät, die Schnittstelle zum System und die Zeitgrenzen dieser Überwachung, den Funktionsumfang nennt Tabelle~\ref{tab:bedienwege}.
+Am Controller stoppt das Gehen nach 0,3\,s und die Hand nach 0,5\,s ohne Daten.
+Das Smartphone verliert die Steuerhoheit nach 2\,s ohne Herzschlag, und ein Ablaufschritt der Bedienoberfläche ohne Antwort bricht nach 4\,s ab.
+Eingabegerät, Schnittstelle und alle Zeitgrenzen je Bedienweg fasst Tabelle~\ref{tab:bedienwege_umsetzung} in Anhang~\ref{app:bedienwege} zusammen, den Funktionsumfang nennt Tabelle~\ref{tab:bedienwege}.
+% DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:230; g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:854; g1pilot/g1pilot/teleoperation/phone/gateway.py:47-52; g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 @c50a8bf
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1143; g1pilot/g1pilot/teleoperation/phone/link.py:96-102,168-172; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:550-556; g1pilot/g1pilot/teleoperation/ps4_walk.py:350-370; g1pilot/g1pilot/manipulation/arm_api.py:3-30 @c50a8bf
 
-\begin{table}[htbp]
-    \tabstil
-    \centering
-    \caption[Umsetzung der Bedienwege mit Zeitüberwachung]{Umsetzung der Bedienwege mit Auslegungswerten der Zeitüberwachung. Alle Zeiten gelten in der Simulation und im Realbetrieb, sofern nichts anderes steht.}
-    \label{tab:bedienwege_umsetzung}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.0cm}|L|}\hline
-        \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Eingabegerät und Transport} & \tabkopf{Schnittstelle zum System} & \tabkopf{Zeitüberwachung}\\\hline
-        Bedienober\-fläche & Bildschirm mit Maus oder Touch & Befehle und Ziele auf Themen & Fahrbefehl mit 30\,Hz, Voll-Notaus 1,5\,s halten, zweiter Tipp innerhalb von 4\,s, Ablaufschritt ohne Antwort nach 4\,s abgebrochen, Auto-Start (nur Simulation) alle 1,5\,s bis 120\,s.\\\hline
-        Controller & PS4- oder Xbox-Controller über USB oder Bluetooth & Thema mit fester Belegung und eigener Gehbefehlsweg & Gehen stoppt nach 0,3\,s, Hand nach 0,5\,s ohne Daten. Totmanntaste ab halbem Trigger, Voll-Notaus 2,0\,s halten, Schnellwahl 1,5\,s und 3\,s. Real zusätzlich Abschnitt~\ref{sec:onboard_anbindung}.\\\hline
-        Smartphone & Browser über \ac{BLE} & Vermittlungs\-schicht ruft Funktionen der Bedienoberfläche auf & Herzschlag 5\,Hz, Steuerhoheit nach 2\,s ohne Herzschlag entzogen, Sitzung nach 4\,s beendet, Anzeige ab 1,5\,s gesperrt, Befehl höchstens 3\,s nach Status.\\\hline
-        RViz-Marker & Maus in RViz & Hand-Ziele auf dem Thema der Bedienoberfläche & Marker folgt nach 30\,s ohne Rückmeldung wieder der Hand.\\\hline
-        Arm-API & Fremdes Programm über HTTP, JSON, nur lokal & Format geprüft, Befehle auf dem Thema der Arme & Antwort innerhalb von 2\,s, Warten höchstens 300\,s.\\\hline
-        Direkter DDS-Zugang & Eigenes Programm mit Herstellerpaket & Hersteller\-schnittstelle, Simulation Domain~1 und \texttt{lo} & Keine.\\\hline
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-% Fundstellen je Zeile (Pfade relativ zur Repo-Wurzel des Code-Repos, @c50a8bf):
-% Bedienoberfläche: g1pilot/g1pilot/teleoperation/demo_gui.py:1122-1124 (cmd_timer 33 ms = 30 Hz), :2087-2097 (außerhalb von Gehen null), :150 (QUIT_CONFIRM_MS 4000), :153 (FULL_ESTOP_HOLD_S 1.5),
-%   g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 (ACK_TIMEOUT_S 4.0), :189-197; g1pilot/g1pilot/teleoperation/sim_autostart.py:43-44 (period_s 1.5, timeout_s 120.0), demo_gui.py:1146-1162 (nur Simulation).
-% Controller: g1pilot/g1pilot/teleoperation/ps4_joystick.py:68 (stall_timeout_s 0.3), :381-398; ps4_walk.py:230 (joy_timeout_s 0.3), :358-366; ps4_arm_teleop.py:854 (joy_timeout_s 0.5), :1583-1600;
-%   ps4_walk.py:47 (DEADMAN_THRESHOLD 0.5); ps4_arm_teleop.py:839 (full_estop_hold_s 2.0), :878 (quick_timeout_s 1.5), :1180-1185 (QUICK_ANSWER_S 3.0); loco_client.py:148, :160 (Überwachung der Fahrbefehle, Werte siehe Abschnitt Anbindung des Onboard-Reglers).
-% Smartphone: g1pilot/g1pilot/teleoperation/phone/web/app.js:11-12 (HB_MS 200, FRESH_MS 1500); phone/gateway.py:47-52 (CONTROL_TIMEOUT_S 2.0, SESSION_TIMEOUT_S 4.0, STATUS_MAX_LAG 15), phone/link.py:41 (STATUS_MS 200).
-% RViz-Marker: g1pilot/g1pilot/manipulation/interactive_marker.py:60 (goal_timeout_s 30.0), :249-277, :377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180.
-% Arm-API: g1pilot/g1pilot/manipulation/arm_api.py:51-53 (ACCEPT_TIMEOUT_S 2.0, MAX_WAIT_S 300.0), :82 (bind_host 127.0.0.1); g1pilot/g1pilot/utils/common.py:15-47 (Domain 1, lo in der Simulation).
-
-Die letzte Zeile der Tabelle~\ref{tab:bedienwege_umsetzung} ist der einzige Bedienweg ohne Zeitüberwachung, weil der direkte Zugang über DDS die Funktionsknoten und damit alle Schutzmechanismen umgeht (Abschnitt~\ref{sec:entwickler_api}), die übrigen Zeilen greifen die folgenden Abschnitte auf.
+Nur der direkte Zugang über DDS hat keine Zeitüberwachung, weil er die Funktionsknoten und damit alle Schutzmechanismen umgeht (Abschnitt~\ref{sec:entwickler_api}).
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @c50a8bf
 
 \subsection{Bedienoberfläche}
@@ -637,12 +618,12 @@ Jedes Feld trägt einen eigenen, stets über jeden gesehenen hinaus erhöhten Ze
 Posen, relative Bewegungen, Abläufe und die Zuordnung der Schnellwahlplätze stehen in einem gemeinsamen Posenspeicher (Abschnitt~\ref{sec:posen_ablaeufe}).
 Eine Pose speichert nur das zuletzt kommandierte Gelenkziel als Endpunkt, weil die Bahn beim Anfahren neu geplant wird (Abschnitt~\ref{sec:bahnplaner}).
 Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der nächste Schritt über den Armregler gesendet wird, in der Simulation am Stück und am realen Roboter jeweils nach einem Weiter von Bedienoberfläche, Smartphone oder Controller.
-Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf (Tabelle~\ref{tab:bedienwege_umsetzung}).
+Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2649-2660; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:176-198,2136-2190 @c50a8bf
 
 Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, die Navigation und den Auto-Start ab.
 Der Voll-Notaus wirkt dagegen auf den ganzen Roboter einschließlich der Beine (Abschnitt~\ref{sec:zustaende}) und ist deshalb ein Haltetaster.
-Schon das Drücken löst den normalen Not-Halt aus, erst das Halten über die Haltezeit (Tabelle~\ref{tab:bedienwege_umsetzung}) löst den Voll-Notaus aus, sodass ein versehentliches Antippen den Roboter nicht fallen lässt.
+Schon das Drücken löst den normalen Not-Halt aus, erst das Halten über 1,5\,s löst den Voll-Notaus aus, sodass ein versehentliches Antippen den Roboter nicht fallen lässt.
 Quittiert wird real über den Startknopf und in der Simulation über die nächste Modusauswahl, und nach einem quittierten Voll-Notaus bleibt der reale Roboter gedämpft.
 Die Bedienschritte beschreibt Anhang~\ref{anh:dokumentation}.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1299-1316,1786-1803,2462-2549 @c50a8bf
@@ -669,7 +650,7 @@ Den Modus der Beine schaltet der Controller am realen Roboter nie selbst um, das
 
 Die Pose-Schnellwahl ordnet 16 Plätzen je eine Pose zu, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest.
 Er fordert die Pose auf demselben Weg wie die Bedienoberfläche an, sodass die Bahn geplant und geprüft wird.
-Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus bricht bei ausbleibenden Daten ab (Tabelle~\ref{tab:bedienwege_umsetzung}).
+Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus von 2\,s bricht bei ausbleibenden Daten ab.
 % DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:537-557,586-640,1177-1215; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @c50a8bf
 
 \subsection{Smartphone}
