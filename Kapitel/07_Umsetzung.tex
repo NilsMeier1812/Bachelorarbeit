@@ -31,6 +31,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
   \caption[Inhalt der drei Container]{Inhalt der drei Container und ihre Zuordnung zu den Profilen der Simulation und des Realbetriebs.}
   \label{fig:container_inhalt}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Der Simulations-Container in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2, die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
@@ -51,6 +52,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal.}
   \label{fig:verteilung}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation verbinden die Herstellerschnittstelle über DDS und ein UDP-Kanal für die Objekte der Szene die Container (Abschnitt~\ref{sec:szenen}).
@@ -110,6 +112,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
   \caption[Signalfluss der Kopplungsschicht]{Signalfluss der Kopplungsschicht in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Gestrichelt sind Größen, die nur die Simulation liefert.}
   \label{fig:bridge}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der IMU.
 Die Normalkräfte beider Füße und die horizontale Geschwindigkeit des Roboters schreibt sie in sonst ungenutzte Reservefelder, die nur der Ersatzregler auswertet (Abschnitt~\ref{sec:ersatzregler}), sodass kein Funktionsknoten des Realbetriebs auf sie angewiesen ist \pruefen{bestätigen, dass außer dem Ersatzregler kein Knoten die Reservefelder liest}.
@@ -140,6 +143,7 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
   \caption[Zeitablauf des Gleichschritt-Betriebs]{Zeitablauf des Gleichschritt-Betriebs über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
   \label{fig:lockstep}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Nach oben ist der Ablauf in Abbildung~\ref{fig:lockstep} auf Echtzeit begrenzt, wobei ein einstellbarer Echtzeitfaktor das Verhältnis aus simulierter und realer Zeit vorgibt \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 Trifft 0,2\,s lang kein Befehl ein, rechnet die Simulation trotzdem weiter, und der Armregler ist an diesen Takt nicht gebunden.
@@ -191,6 +195,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo und dasselbe Weltmo
   \caption[Beispielszene in Simulation und 3D-Anzeige]{Beispielszene mit Tisch und Kisten in der Simulation und als gemeinsames Weltmodell in der 3D-Anzeige. Feste Hindernisse und Greifobjekte stammen aus derselben Szene.}
   \label{fig:szene}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Abbildung~\ref{fig:szene} zeigt links den Arbeitsplatz, wie ihn die Physik rechnet, und rechts dieselben Objekte als Marker der 3D-Anzeige \pruefen{Beschreibung an das Bild anpassen}.
 Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
@@ -227,6 +232,7 @@ Das Dämpfen ist zugleich der Zustand des Not-Halts, der in der Simulation damit
   \caption[Zustände des Ersatzreglers]{Zustände des Ersatzreglers und ihre Übergänge, nur in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft, der Befehl Gehen starten gilt auch aus Bereitschaft und Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Den selbsttätigen Übergang ins Dämpfen in Abbildung~\ref{fig:ersatzregler_zustaende} löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60 Grad liegt.
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:144-147,569-577,733-737,769-775 @c50a8bf
@@ -298,6 +304,7 @@ In beiden Betriebsarten schreibt der Armregler über den Befehlsweg der Arme (Ab
   \caption[Regelkette des Armreglers]{Regelkette des Armreglers. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
   \label{fig:regelkette}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Für ein Handziel rechnet die inverse Kinematik (Abschnitt~\ref{sec:ik}) die passenden Gelenkwinkel in einem eigenen Prozess, damit eine lange Rechnung den Regeltakt nicht aufhält \qf{Beleg, dass rechenintensiver Python-Code andere Threads desselben Prozesses blockiert (Global Interpreter Lock)}.
 Ein neues Handziel ersetzt dort ein noch wartendes, und der Armregler übernimmt in jedem Takt das zuletzt gelieferte Ergebnis.
@@ -334,6 +341,7 @@ Tabelle~\ref{tab:arm_auslegung} stellt die Auslegungswerte für Simulation und R
     \bottomrule
   \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:165,171,221,310-311,319-324,1116-1151,1461-1532 @c50a8bf, g1pilot/launch/bringup_sim.launch.py:103-122 @c50a8bf, g1pilot/launch/bringup_real.launch.py:103-132 @c50a8bf, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @c50a8bf
 
 Die Zeilen der Tabelle~\ref{tab:arm_auslegung} zeigen, dass der Realbetrieb in der Geschwindigkeit von Hand und Ellbogen und in der Steifigkeit vorsichtiger ausgelegt ist als die Simulation.
@@ -374,6 +382,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
   \caption[Kugelmodell der Hand]{Kugelsatz der linken Inspire-Hand für die Prüfung gegen Objekte der Szene. Die Kugeln umschließen die Kollisionsgeometrie der Hand und ragen deshalb über ihre Oberfläche hinaus.}
   \label{fig:kugelmodell}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:kugelmodell} stehen die Kugeln über die Handfläche hinaus.
 Dieser Überstand bestimmt beim reaktiven Nachführen den kleinsten Abstand der Hand zu einer Fläche (Abschnitt~\ref{sec:laufzeitueberwachung}).
@@ -411,6 +420,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
   \caption[Trichter des Bahnplaners]{Verlangter Abstand des Bahnplaners mit $C = 5$\,cm Abstand in der Bahnmitte und $R = 15$\,cm Trichterradius. a) Schematische Bahn einer Handkugel (grün), das Band zeigt Kugelradius plus verlangten Abstand. b) Berechneter verlangter Abstand für zwei Werte am Endpunkt, keine Messwerte.}
   \label{fig:trichter}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:trichter} steigt der verlangte Abstand von Start weg ohne Knick bis zum vollen Wert und sinkt vor dem Ziel ebenso, sodass von selbst ein weicher Abhebe- und Anfahrbogen über das Hindernis entsteht.
 Die Bahn selbst besteht aus 24 Stützpunkten im Gelenkraum zwischen fester Start- und Zielstellung.
@@ -432,6 +442,7 @@ Alle Stufen teilen sich 2,5\,s Rechenzeit.
   \caption[Rückfallkette des Bahnplaners]{Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand.}
   \label{fig:rueckfallkette}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Abschlussprüfung, Zeitparametrierung, Einbindung.
 Die Abschlussprüfung in Abbildung~\ref{fig:rueckfallkette} tastet jede Bahn dicht ab und prüft den verlangten Abstand, die Gelenkgrenzen und die exakte Selbstkollision.
@@ -495,6 +506,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
   \caption[Handausführungen am G1]{Handausführungen am G1: a) Inspire-Hand, b) Haken als eigenes Hand-Profil.}
   \label{fig:haende}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 \pruefen{Bild von Nils: Bilder/kap7/hand-inspire.jpg}
 
 \pruefen{Bild von Nils: Bilder/kap7/hand-haken.jpg}
@@ -567,6 +579,7 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
   \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Der direkte DDS-Zugang umgeht die Zielprogramme.}
   \label{fig:bedienwege_signal}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Themen (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
@@ -589,6 +602,7 @@ Tabelle~\ref{tab:bedienwege_umsetzung} nennt je Bedienweg das Eingabegerät, die
         Direkter DDS-Zugang & Eigenes Programm mit Herstellerpaket & Hersteller\-schnittstelle, Simulation Domain~1 und \texttt{lo} & Keine.\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Fundstellen je Zeile (Pfade relativ zur Repo-Wurzel des Code-Repos, @c50a8bf):
 % Bedienoberfläche: g1pilot/g1pilot/teleoperation/demo_gui.py:1122-1124 (cmd_timer 33 ms = 30 Hz), :2087-2097 (außerhalb von Gehen null), :150 (QUIT_CONFIRM_MS 4000), :153 (FULL_ESTOP_HOLD_S 1.5),
 %   g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 (ACK_TIMEOUT_S 4.0), :189-197; g1pilot/g1pilot/teleoperation/sim_autostart.py:43-44 (period_s 1.5, timeout_s 120.0), demo_gui.py:1146-1162 (nur Simulation).
@@ -614,6 +628,7 @@ Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste wählt
   \caption[Bedienoberfläche]{Bedienoberfläche im Modus Greifen mit den vier Bereichen.}
   \label{fig:bedienoberflaeche}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Wahl aus der Kopfleiste in Abbildung~\ref{fig:bedienoberflaeche}, also Modus, Handauswahl und Tempostufen, teilen sich Bedienoberfläche und Controller über eine gehaltene Zustandsmeldung, die auch später startenden Teilnehmern zugestellt wird \cite{Macenski2022}\ev{Macenski2022.15}.
 Jedes Feld trägt einen eigenen, stets über jeden gesehenen hinaus erhöhten Zeitstempel, sodass der neueste Stand gilt und Uhrabweichungen zwischen Prozessen keine Wahl verdrängen.
@@ -684,6 +699,7 @@ Abbildung~\ref{fig:api_ebenen} ordnet sie nach Tabelle~\ref{tab:andockpunkte} vo
   \caption[Ebenen des Zugangs zu den Armen]{Ebenen des Zugangs zu den Armen. Je tiefer ein Programm ansetzt, desto weniger Schutzmechanismen liegen zwischen ihm und dem Roboter.}
   \label{fig:api_ebenen}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Auf der obersten Ebene in Abbildung~\ref{fig:api_ebenen} setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
 \qf{Quelle zu RViz und interaktiven Markern}
