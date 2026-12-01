@@ -11,6 +11,7 @@ Regeln (Richtlinien-BA.md §4.3, §12, CLAUDE.md):
   ich-wir          ich, wir, uns, unser…, mein…
   begriff          Begriffsliste scripts/stil-begriffe.txt (z. B. Demo, Gamepad)
   gleitobjekt      figure/table ohne [htbp]
+  floatbarrier     figure/table ohne \\FloatBarrier direkt nach \\end{…} (Nils, 01.12.2026)
   textbezug        Abbildung/Tabelle ohne \\ref davor im Text
   et-al            „Name et al.“ im Satz (nur Hinweis: an einzelnen Stellen erlaubt, §12)
   schachtelsatz    Satz mit mehr als 35 Wörtern, ab 3 Nebensätzen, 2 Nebensätzen bei über 28 Wörtern,
@@ -149,6 +150,10 @@ def check_file(f, begriffe):
             if sorted(o.replace("!", "")) != sorted("htbp"):
                 add(m.start(), "gleitobjekt", f"\\begin{{{env}}}{opt or ''} statt [htbp]")
         end = nc.find(f"\\end{{{env}", m.end())
+        if env in ("figure", "table") and end > 0:
+            rest = nc[nc.find("}", end) + 1:]
+            if not re.match(r"\s*\\FloatBarrier\b", rest):
+                add(end, "floatbarrier", f"\\end{{{env}}} ohne \\FloatBarrier direkt danach (Objekt kann hinter den erläuternden Text rutschen)")
         body = nc[m.start():end if end > 0 else len(nc)]
         for lab in re.findall(r"\\label\{([^}]+)\}", body):
             if not re.match(r"(fig|tab|abb)", lab):

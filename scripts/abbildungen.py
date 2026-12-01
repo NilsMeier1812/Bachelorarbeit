@@ -4,6 +4,7 @@
   python3 scripts/abbildungen.py --kapitel 7          alle Abbildungen von Kap. 7
   python3 scripts/abbildungen.py --label fig:bridge   nur diese Abbildung(en)
   python3 scripts/abbildungen.py --kapitel 7 --seite  ganze Seiten statt Ausschnitt
+  python3 scripts/abbildungen.py --reihenfolge        steht jedes Objekt nach seinem ersten Textverweis?
 
 Braucht einen aktuellen Build (python3 scripts/build.py). Schreibt PNGs nach ../ba-build/abbildungen/ und
 listet je Abbildung Seite, Datei der Grafik und Overfull-Meldungen aus dem Log. Der Ausschnitt reicht von
@@ -98,14 +99,62 @@ def overfull_fuer(dateien):
     return out
 
 
+def reihenfolge():
+    """Prüft im PDF, dass jede Abbildung und Tabelle nach ihrem ersten Textverweis steht, höchstens eine Seite später."""
+    from pypdf import PdfReader
+    labels = PdfReader(str(PDF)).page_labels
+    idx = seiten_index()
+    aux = (BUILD / "main.aux").read_text(encoding="utf-8", errors="replace")
+    objs = re.findall(r"\\newlabel\{((?:fig|tab):[^}]+)\}\{\{([^}]*)\}\{([^}]*)\}", aux)
+    seiten = {i: zeilen(i)[2] for i in sorted(idx.values())}
+    probleme = 0
+    for lab, nr, _ in objs:
+        art = "Abbildung" if lab.startswith("fig") else "Tabelle"
+        rx_cap = re.compile(rf"^{art}\s+{re.escape(nr)}[:.]")
+        rx_ref = re.compile(rf"(?:{art}(?:en)?|Abb\.|Tab\.)\s+(?:\S+\s+(?:und|bis)\s+)?{re.escape(nr)}(?!\d)")
+        cap = ref = None
+        for i, lines in seiten.items():
+            txt, pos = "", []
+            for l in sorted(lines, key=lambda l: l[1]):
+                if cap is None and rx_cap.match(l[4]):
+                    cap = (i, l[1])
+                pos.append((len(txt), l[1]))
+                txt += l[4] + " "
+            if ref is None:
+                for m in rx_ref.finditer(txt):
+                    if txt[m.end():m.end() + 1] == ":":
+                        continue
+                    ref = (i, max(y for o, y in pos if o <= m.start()))
+                    break
+        if cap is None or ref is None:
+            print(f"{art} {nr} ({lab}): " + ("Bildunterschrift" if cap is None else "Textverweis") + " im PDF nicht gefunden")
+            probleme += 1
+            continue
+        d = cap[0] - ref[0]
+        if d < 0 or (d == 0 and cap[1] < ref[1]):
+            msg = "steht VOR dem ersten Verweis"
+        elif d > 1:
+            msg = f"steht {d} Seiten nach dem ersten Verweis"
+        else:
+            continue
+        probleme += 1
+        print(f"{art} {nr} ({lab}): {msg} (Verweis S. {labels[ref[0]]}, Objekt S. {labels[cap[0]]})")
+    print(f"Reihenfolge: {len(objs)} Abbildungen/Tabellen geprüft, {probleme} auffällig")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--kapitel")
     ap.add_argument("--label", action="append")
     ap.add_argument("--seite", action="store_true", help="ganze Seite statt Ausschnitt")
+    ap.add_argument("--reihenfolge", action="store_true",
+                    help="nur prüfen, ob jedes Objekt nach seinem ersten Textverweis steht (ganze Arbeit)")
     a = ap.parse_args()
     if not PDF.exists():
         sys.exit("Kein Build vorhanden: python3 scripts/build.py")
+    if a.reihenfolge:
+        reihenfolge()
+        return
     idx = seiten_index()
     figs = figuren()
     if a.label:

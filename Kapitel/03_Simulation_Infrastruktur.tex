@@ -162,6 +162,7 @@ Tabelle~\ref{tab:simulatoren} stellt die Simulatoren gegenüber, zu denen belegt
         MuJoCo & generalisierte Koordinaten \cite{Todorov2012}\ev{Todorov2012.01}; konvexes, weiches Kontaktmodell \cite{Acosta2022}\ev{Acosta2022.04} & Open Source seit 2022 \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}; GPU-Variante MJX \cite{Ha2025}\ev{Ha2025.02} & RL-Forschung \cite{LeLidec2024}\ev{LeLidec2024.03}; Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Gazebo in der ersten Zeile verdankt seine Verbreitung laut Collins et al.\ auch der Schnittstelle zum Robot Operating System (ROS) \cite{Collins2021}\ev{Collins2021.05}.
 In der DARPA Virtual Robotics Challenge griffen die Teams über Gazebo auf eine Echtzeitsimulation des Roboters Atlas in ODE zu \cite{Erez2015}\ev{Erez2015.07}, die laut den MuJoCo-Entwicklern Erez et al.\ mindestens sechs der neun Monate nur grenzwertig nutzbar war \cite{Erez2015}\ev{Erez2015.08}.
@@ -231,6 +232,7 @@ Abbildung~\ref{fig:dds_domains} stellt beide Zuordnungen dar.
   \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}; Domain~1 mit Loopback-Schnittstelle für die Simulation und Domain~0 am realen Roboter nach \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Der Steuerungsprozess dieser Arbeit wird je nach Umschalter genau einer Domain zugeordnet, schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
   \label{fig:dds_domains}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:dds_domains} hat der Steuerungsprozess in beiden Domains dieselben Endpunkte: einen DataWriter für die Befehle und einen DataReader für die Zustände.
 Gegenüber stehen in Domain~1 die MuJoCo-Simulation und in Domain~0 der reale G1 mit den jeweils passenden Endpunkten.
@@ -293,6 +295,7 @@ Tabelle~\ref{tab:normen} fasst die Regelwerke und ihren Bezug zu Humanoiden zusa
         ISO/AWI 25785-1 (Entwurf) & mobile Industrieroboter mit aktiv geregelter Stabilität \cite{Prather2025}\ev{Prather2025.07} & schließt Humanoide ausdrücklich ein \cite{Prather2025}\ev{Prather2025.07}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen.
 Die Maschinenverordnung verlangt darin, dass Steuerungen mit selbstentwickelndem Verhalten nicht zu Handlungen über die festgelegte Aufgabe und den festgelegten Bewegungsbereich hinaus führen \cite{MVO2023}\ev{MVO2023.07}.

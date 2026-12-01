@@ -278,6 +278,7 @@ Gesondertes Blatt **ohne Seitennummer nach dem Deckblatt**, eigenhändig untersc
 
 ### 6.1 Allgemein [LF 4.4, CS 2.1]
 - Jedes Objekt **im Text referenziert**; nach der ersten Erwähnung und möglichst nah am Bezugstext platzieren (LaTeX: `[htbp]`, Referenz vor dem Float).
+- **Objekt vor dem erläuternden Text (Nils, 01.12.2026):** Im PDF darf keine Abbildung oder Tabelle hinter den Text rutschen, der sie erklärt. Deshalb steht direkt nach jedem `\end{figure}` bzw. `\end{table}` ein `\FloatBarrier` (Paket placeins, in main.tex geladen). Das Objekt erscheint so an seiner Stelle oder oben auf der nächsten Seite. Dafür entsteht manchmal Weißraum am Seitenende, den Nils in Kauf nimmt. `scripts/stil.py` meldet fehlende `\FloatBarrier` (Regel `floatbarrier`), `python3 scripts/abbildungen.py --reihenfolge` prüft nach dem Bauen im PDF, dass jedes Objekt nach seinem ersten Verweis und höchstens eine Seite später steht.
 - Objekt + Unter-/Überschrift **alleinstehend verständlich**.
 - Schrift in Objekten = Fließtext (Arial/Helvetica, Deutsch); Größe ~10 pt ok, aber **einheitlich** über alle Objekte.
 - Objekte **zentriert**, Beschriftung **linksbündig** [LF]. [REPO: caption raggedright, small, italic]
@@ -414,12 +415,13 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 ---
 
 **Mechanisch geprüft (seit 27.11.2026):** Semikolon, Gedankenstrich, ich/wir, Begriffsliste (z. B. Demo, Gamepad),
-Gleitobjekte ohne `[htbp]`, Abbildung/Tabelle ohne `\ref` davor, „X et al.“ im Satz sowie seit 30.11.2026 Schachtelsätze und zu
+Gleitobjekte ohne `[htbp]` oder ohne folgendes `\FloatBarrier`, Abbildung/Tabelle ohne `\ref` davor, „X et al.“ im Satz sowie seit 30.11.2026 Schachtelsätze und zu
 komplexe erste Sätze (§4.7) meldet `scripts/stil.py`
 (läuft in `check.py` mit). Die übrigen Punkte dieser Liste prüft weiter das Modell. Neue Begriffsregeln von Nils
 kommen als Zeile in `scripts/stil-begriffe.txt`.
 
 ## 12. Projektspezifische Absprachen (von Nils/Betreuer, hier ergänzen)
+- 2026-12-01 Platzierung (Nils): Abbildungen und Tabellen stehen im PDF vor dem Text, der sie erläutert, nie dahinter. Umsetzung `\FloatBarrier` nach jedem Gleitobjekt (§6.1).
 - 2026-11-30 Lesbarkeit (Nils): keine schwer lesbaren Schachtelsätze, erster Satz im Kapitel/Abschnitt nie zu komplex, lieber weniger Information als unlesbar. Regeln §4.7, Prüfung in `scripts/stil.py`.
 - 2026-11-16 Umfang: 60–80 Seiten Text, 80 ist Obergrenze. Entwürfe dürfen länger sein, Nils kürzt selbst (siehe §3.2).
 - 2026-11-17 Präzisierung: Entwurf ≈ Endumfang ÷ 0,6, Nils kürzt ca. 40 %; nicht das Mehrfache (§3.2).

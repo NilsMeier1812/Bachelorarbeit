@@ -113,9 +113,9 @@ und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nil
 |---|---|---|
 | Neue Cloud-Sitzung | `bash scripts/setup.sh` | Pakete, Quellen-Repo, `zot.py bib/text`, G1 BA-Stable einzeln holen |
 | Code-Fundstellen (`% DB:`) prüfen, neuer BA-Stable-Hash | `python3 scripts/codebezug.py [--file …]`, bei neuem Hash `--ziel <hash>`, dann `--ziel <hash> --fix` | alle Fundstellen von Hand nachzählen |
-| Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, Textbezug, „et al.“, Schachtelsätze, erster Satz) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
+| Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, `\FloatBarrier`, Textbezug, „et al.“, Schachtelsätze, erster Satz) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
 | Bauen, Kapitel-PDF, Seiten gegen Budget, Overfull-Boxen | `python3 scripts/build.py --kapitel N [--ablage kapN]` | latexmk, Seiten zählen, PDF ausschneiden, Log lesen |
-| Abbildungen im 12pt-PDF ansehen | `python3 scripts/abbildungen.py --kapitel N` (nach `build.py`) | Seiten suchen und rendern |
+| Abbildungen im 12pt-PDF ansehen, Reihenfolge prüfen | `python3 scripts/abbildungen.py --kapitel N` bzw. `--reihenfolge` (nach `build.py`) | Seiten suchen und rendern |
 | Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
 | Nils' Korrekturen im Dokument zurückholen | Tab als Markdown exportieren, `python3 scripts/lesefassung.py Kapitel/<datei>.tex --diff <export>.md` | ganzes Dokument neu lesen |
 
@@ -478,6 +478,9 @@ eine Grafik oder Tabelle sie ausdrücklich nutzt – nie `\captionsetup`, Abstä
 - **Nie ohne Textbezug (Nils, 09.11.2026):** Jede Tabelle und Abbildung wird im Fließtext vor ihr mit `\ref{}` eingeführt und
   danach im Text erläutert (z. B. Zeilen einer Tabelle beim Besprechen ansprechen). Die `table`/`figure`-Umgebung
   steht direkt nach dem Absatz mit dem ersten Verweis.
+- **Nie hinter den erläuternden Text (Nils, 01.12.2026):** Direkt nach jedem `\end{figure}`/`\end{table}` steht
+  `\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)`. Nach dem Bauen
+  `python3 scripts/abbildungen.py --reihenfolge` (jedes Objekt nach seinem ersten Verweis, höchstens eine Seite später).
 - **Teilbilder** mit „a) …“, „b) …“ unter dem jeweiligen Teil (`ba teiltitel`), getrennt durch `ba trenner`.
 - Vor „fertig“: kompilieren und die Grafik im PDF ansehen (überlappende Beschriftungen, Overfull-Boxen):
   `python3 scripts/build.py`, dann `python3 scripts/abbildungen.py --kapitel N` und die Bilder ansehen.

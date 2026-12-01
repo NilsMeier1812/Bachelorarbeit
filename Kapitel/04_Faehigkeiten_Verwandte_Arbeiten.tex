@@ -23,6 +23,7 @@ Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel ide
   \caption[Druckpunkt und Stützpolygon am Fuß]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß eines als ebenes inverses Pendel idealisierten Roboters, in Anlehnung an \cite{Westervelt2018}\ev{*}. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft; gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
   \label{fig:zmp}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 Der Stand-Regler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
@@ -50,6 +51,7 @@ Tabelle~\ref{tab:policies} stellt die für diese Arbeit relevanten nach Training
         OpenWBT (Galbot) & \pruefen{R2S2-Paper Zhang 2025 liegt in \_Vorschläge} & Joystick für den Unterkörper, VR und IK für den Oberkörper \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.02} & real und in Simulation \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die erste Zeile der Tabelle~\ref{tab:policies}, unitree\_rl\_mjlab, ist ein RL-Projekt mit MuJoCo als Physik-Backend, das unter anderem den G1 unterstützt \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01}.
 Es baut auf mjlab auf, das die modulare Programmierschnittstelle von Isaac Lab mit MuJoCo Warp kombiniert \cite{Zakka2026}\ev{Zakka2026.02}; ein vergleichbares Framework auf Basis von NVIDIA Isaac Sim ist ORBIT \cite{Mittal2023}\ev{Mittal2023.01}.
@@ -79,6 +81,7 @@ Abbildung~\ref{fig:ik} stellt beide Richtungen gegenüber.
   \caption[Vorwärts- und inverse Kinematik eines ebenen Arms]{Vorwärts- und inverse Kinematik eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Kucuk2006}\ev{*}. Die Vorwärtskinematik berechnet aus den Gelenkwinkeln $\theta_1$ bis $\theta_3$ die Lage $\vec{r}_\mathrm{E}$ des Endeffektors, die inverse Kinematik umgekehrt die Gelenkwinkel zu einer vorgegebenen Lage. Gesuchte Größen sind orange markiert.}
   \label{fig:ik}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die IK bestimmt die Gelenkparameter eines Manipulators so, dass der Endeffektor eine gewünschte Position erreicht \cite{Aristidou2018}\ev{Aristidou2018.01}.
 Ist ein Ziel erreichbar, kann es für Ketten ab zwei Gliedern mehrere bis unendlich viele Lösungen geben; das Problem ist dann redundant \cite{Aristidou2018}\ev{Aristidou2018.03}.
@@ -91,6 +94,7 @@ Analytische Lösungen sind zuverlässig und liefern eine globale Lösung \cite{A
   \caption[Mehrdeutigkeit der inversen Kinematik]{Zwei Gelenkkonfigurationen eines ebenen Arms mit drei Drehgelenken, die dieselbe Zielposition $\vec{r}_\mathrm{E}$ erreichen, in Anlehnung an \cite{Aristidou2009}\ev{*}. Meist hat das IK-Problem mehr als eine Lösung \cite{Aristidou2009}\ev{Aristidou2009.12}.}
   \label{fig:ik-mehrdeutig}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Der verbreitetste numerische Ansatz nähert das IK-Problem mit der Jacobi-Matrix linear an \cite{Aristidou2009}\ev{Aristidou2009.02}.
 Diese ist oft nicht quadratisch oder nicht invertierbar und kann nahezu singulär werden \cite{Aristidou2009}\ev{Aristidou2009.03}.
@@ -116,6 +120,7 @@ Hubbard nähert Polyeder durch Kugelhierarchien an, mit denen ein zeitkritischer
   \caption[Arten von Hüllkörpern]{Vier Arten von Hüllkörpern (blau) um denselben Körper (grün), in Anlehnung an \cite{LaValle2006}\ev{*}. Jede Art liegt meist enger an als die vorige, ist aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.}
   \label{fig:huellkoerper}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Für allgemeine Geometrien vereint die Bibliothek FCL Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
 In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
@@ -137,6 +142,7 @@ Ursprünglich wurde das Verfahren für einen als 7-DoF-Kette modellierten mensch
   \caption[Prinzip von RRT-Connect]{Prinzip von RRT-Connect, in Anlehnung an \cite{Kuffner2000}\ev{*}: Je ein Zufallsbaum an Start- und Zielkonfiguration \cite{Kuffner2000}\ev{Kuffner2000.01} wächst auf den anderen zu \cite{Kuffner2000}\ev{Kuffner2000.04}. Grau: Hindernisbereiche; Verbindung der Bäume orange.}
   \label{fig:rrtconnect}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Optimierungsbasierte Planer formulieren die Bahn als Optimierungsproblem.
 CHOMP verbessert eine Anfangstrajektorie iterativ über einen funktionalen Gradienten, wobei das Funktional Glattheit gegen Hindernisvermeidung abwägt \cite{Zucker2013}\ev{Zucker2013.01}; es konvergiert auch aus unzulässigen Startlösungen zu kostengünstigen Trajektorien \cite{Zucker2013}\ev{Zucker2013.02}.

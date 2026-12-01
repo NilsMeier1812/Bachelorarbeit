@@ -22,6 +22,7 @@ Alle Versuche beziehen sich auf den Code-Stand und den Referenz-PC aus Abschnitt
   \caption[Versuche nach Forschungsfrage und Prüfebene]{Versuche nach Forschungsfrage und Prüfebene. Hervorgehoben sind die Schlüsselversuche am Roboter, gestrichelt die Ergänzungen am Roboter. Der modulare Aufbau (A7) wird nur am Aufbau analysiert.}
   \label{fig:eval_ueberblick}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Zur Abbildung: V1–V11 ohne V6 und V10 (Kap.-5-Vorschläge P3, P5). V6 (Planer, IK, Tippbetrieb) ist Teil von V7.
 Die Versuche in der Simulation und an der Attrappe sind wiederholbar und gefahrlos, die Versuche am Roboter zeigen die Übertragbarkeit, aber mit wenigen Wiederholungen.
@@ -61,6 +62,7 @@ Abbildung~\ref{fig:betriebsart} zeigt die Verteilung der Stellen auf die sieben 
   \caption[Abfragen der Betriebsart im Programmcode nach Zweck]{Abfragen der Betriebsart im Programmcode nach Zweck, 60 Stellen in zehn Dateien am Code-Stand der Arbeit. Gezählt sind Auswertungen des Schalters, nicht Kommentare oder Importe.}
   \label{fig:betriebsart}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % DB (Zuordnung je Zeile im Skript, Gruppe G):
 %   Anzeige 22: demo_gui.py Fenstertitel, Kennzeichen SIM/REAL, Sichtbarkeit Temperatur, Onboard-Info, Startleiste, Sim-Knöpfe (Reset, Stoß, Szene), Beschriftung Beenden, Statustexte;
@@ -121,6 +123,7 @@ Tabelle~\ref{tab:v2_protokoll} fasst die Durchläufe zusammen.
         Voll-Notaus & ganzer Roboter gedämpft & \pruefen{x/3} & \pruefen{x/3}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zeilen nach Protokoll von Nils anpassen. Voll-Notaus am Roboter nur, wenn am Kran gesichert (Roboter sackt ab).
 % Kap. 6, tab:sim_real: Not-Halt (Beine) in der Sim gedämpft, der Roboter fällt -> Kriterium „bleibt stehen“ gilt nur real.
 
@@ -175,6 +178,7 @@ Tabelle~\ref{tab:echtzeit} fasst die zehn Läufe zusammen.
         \bottomrule
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zeilen = Regelkreise aus Kap. 7 (sec:zeitschritt, sec:armregelung, sec:ersatzregler); Sollraten dort, nicht hier. Zielwerte K3.1/K3.2 [V].
 
 \pruefen{Ergebnisse V4 in zwei Sätzen: Echtzeitfaktor im Mittel und kleinster Wert, Regelkreis mit der geringsten Takttreue}
@@ -212,6 +216,7 @@ Tabelle~\ref{tab:fortbewegung} stellt Simulation und Roboter nebeneinander.
         \bottomrule
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Policies: tab:policies (Kap. 4). Stöße am Roboter nicht geprüft (Risiko), daher „--“.
 
 \pruefen{Ergebnisse V5 in zwei bis drei Sätzen}
@@ -234,6 +239,7 @@ Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Pos
   \caption[Ablauf des Vergleichs der Armbewegung]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (V7). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
   \label{fig:v7_ablauf}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Literatur vergleicht Simulation und Realität, indem sie dieselbe Trajektorie in beiden Umgebungen abspielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}, oder über den euklidischen Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
 V7 übernimmt beide Ideen mit einer Einschränkung: Als Referenz dienen die Gelenkwinkelgeber des Roboters, weil kein Motion-Capture-System zur Verfügung steht \pruefen{bestätigen: kein Motion-Capture am Lehrstuhl verfügbar}.
@@ -267,6 +273,7 @@ Tabelle~\ref{tab:v7} nennt die Abweichungen je Pose.
         \bottomrule
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zielwert K4.2 ≤ 2 cm [V] (Setzung Kap. 5, nicht nachträglich an das Ergebnis anpassen). Verlauf über der Zeit als Diagramm ergänzen, sobald Daten da sind
 % (pgfplots, ba plot, Gelenkwinkel Sim und Real eines Gelenks über der Zeit). Vollständige Reihen in Anhang B (Frage M8).
 
@@ -326,6 +333,7 @@ Tabelle~\ref{tab:sicherheit} stellt die Ergebnisse den Zielwerten aus Kapitel~\r
         \bottomrule
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zielwerte: K5.1 250 mm/s (Villani2018.09, DGUV2015.04, Kap. 5); K5.3 ≤ 100 ms [V]; K5.4 ≤ 1 s [V]; Auslegungswerte der Zeitüberwachungen stehen in Kap. 7, nicht hier.
 
 \pruefen{Ergebnisse V8 in zwei bis drei Sätzen, inkl. Anzahl Testfunktionen am Mess-Stand}
@@ -368,6 +376,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt Schritte und Zeiten.
         \bottomrule
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zielwerte K6.1/K6.2 [V] (Kap. 5). K6.4 (Nutzerstudie) entfällt.
 
 \pruefen{Ergebnisse V9 in zwei Sätzen, größter Zeitanteil vermutlich Bau der Container, prüfen}
@@ -421,6 +430,7 @@ Tabelle~\ref{tab:modular} fasst den Aufbau am Code-Stand zusammen.
         Andockpunkt Herstellerschnittstelle & eigenes Programm mit dem SDK & unterste Ebene\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % DB: docker-compose.yml Dienste mujoco-sim (:25, profiles ["sim"]), g1pilot-sim (:67, ["sim"]), g1pilot-real (:159, ["real"]);
 %     docker/Dockerfile.real Kopf („Basis = Dockerfile.sim MINUS onnxruntime (loco_sim laeuft nur in der Sim)“).
 %     Andockpunkte: Kap. 6 tab:andockpunkte (Stand 6a40e47). Zusatz-Compose-Dateien gpu/nvidia/ps4 als Überlagerungen nicht als eigene Einheit gezählt.
@@ -466,6 +476,7 @@ Eine verfehlte Anforderung wird als solche benannt und in Abschnitt~\ref{sec:lim
         A7 Modularität & alle Funktionen in einzeln startbaren Einheiten (K7.1), Schnittstellen dokumentiert (K7.2) & 19 von 19 Funktionsknoten einzeln startbar, alle dokumentiert & \ref{sec:eval_modular} & erfüllt\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Wortlaut der Kriterien nach plan-kap5.md Abschnitt 6 und Kap.-5-Vorschlag P3 (A7 neu); an die Endfassung von tab:anforderungen angleichen.
 
 \pruefen{Zusammenfassender Absatz nach Vorliegen aller Ergebnisse: welche Forschungsfragen F1 bis F4 voll, welche teilweise beantwortet}

@@ -61,6 +61,7 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse zusammen, die die Literatur für
         Technische Reife & Aktorik, Feinmotorik, Hardwareschäden bei Realversuchen & Riskante Bewegungen zuerst in der Simulation, Aktorik und Feinmotorik nicht adressiert\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Am grundlegendsten ist der unklare Nutzen.
 Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Amortisationszeit \cite{Prather2025}\ev{Prather2025.11}.
@@ -100,6 +101,7 @@ Bei gesperrter Taille sind die Taillenindizes für Roll- und Nickachse ungültig
   \caption[Gelenke des Unitree G1 in der Ausführung mit 29 Freiheitsgraden]{Gelenke des Unitree G1 in der Ausführung mit 29 Freiheitsgraden, Vorderansicht. Links und rechts aus Sicht des Roboters, Zahl hinter dem Gelenknamen = Freiheitsgrade, rechts die Indizes der Herstellerschnittstelle. Eigene Darstellung nach \qf{Freigabe UnitreeSDK2PyG1}.}
   \label{fig:g1_kinematik}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:g1_kinematik} tragen Beine und Taille zusammen 15 Gelenke, die beim Gehen der Laufregler führt (Abschnitt~\ref{sec:g1_onboard}).
 Die 14 Armgelenke mit je drei Freiheitsgraden in Schulter und Handgelenk bilden zwei redundante Ketten mit sieben Freiheitsgraden, die die Plattform selbst regelt (Abschnitt~\ref{sec:armuebergabe}).
@@ -129,6 +131,7 @@ Das Kniegelenk hat den stärksten Motor und erreicht beim G1 EDU 120\,N\,m, die 
         Hände & keine & optional Dreifingerhand & Inspire RH56DFTP \pruefen{F2}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Zur Wahrnehmung besitzen beide Ausführungen eine Tiefenkamera und ein 3D-LiDAR, zur Berechnung eine Achtkern-CPU \qf{Freigabe Unitree2026.07}.
 Nur der G1 EDU lässt sich um ein Hochleistungs-Rechenmodul wie Orin ergänzen \qf{Freigabe Unitree2026.08}, und nur er unterstützt eigene Software \qf{Freigabe Unitree2026.09}.
@@ -153,6 +156,7 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander, die folge
   \caption[Zugriffsebenen der Herstellerschnittstelle des G1]{Zugriffsebenen der Herstellerschnittstelle des G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Laufregler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \qf{Freigabe UnitreeSDK2PyG1} und \cite{Hu2026}\ev{Hu2026.02}.}
   \label{fig:g1_schnittstellen}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 \subsection{Unitree SDK2 und DDS-Kommunikation}
 \label{sec:g1_sdk}
@@ -195,6 +199,7 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
         501 & Walk mit Taille & Gehen mit aktiver Taille, Voreinstellung der Plattform\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Eigenleistung, Datenbasis: G1@6a40e47 g1pilot/docs/30-T-Stehen-und-Gehen.md und 51-T-Notaus.md (loco_client: damp -> 1, preparation -> 4 aus Damp/Zero Torque, walk -> 501, Voll-Notaus -> Damp)
 Die Zustände in Tabelle~\ref{tab:g1_fsm} bilden zugleich die Stufen, über die die Plattform den Roboter anhält: Der Voll-Notaus wählt den Zustand 1, der Wiederanlauf führt über den Zustand 4 zurück zum Gehen (Abschnitt~\ref{sec:zustaende}).
