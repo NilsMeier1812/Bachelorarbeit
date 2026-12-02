@@ -23,7 +23,7 @@
     ein/.style={font=\footnotesize, align=center, text=baGrau, text width=48mm},
   }
   % ---------------- Prozesse oberhalb des Regeltakts (symmetrisch um die Mittelachse x = 7,8) ----------------
-  \node[proz] (IK) at (3.9,3.8) {Inverse Kinematik\\je neuem Handziel};
+  \node[proz] (IK) at (3.9,3.8) {Inverse Kinematik für\\das neueste Handziel};
   \node[proz] (PL) at (11.7,3.8) {Bahnplaner\\(Abschnitt~\ref{sec:bahnplaner})};
   \draw[ba gruppe] (1.4,3.15) rectangle (6.4,5.05);
   \node[gtitel] at (1.45,5.03) {IK-Prozess};
@@ -32,12 +32,12 @@
   % Eingänge
   \node[ein] (EIK) at (3.9,6.0) {Handziele aus Zielmarker, Controller, Bedienoberfläche};
   \node[ein] (EPL) at (11.7,6.0) {Gelenkziele aus Posen, Abläufen, Arm-API, Rückgabe};
-  \draw[ba pfeil] (EIK.south) -- (3.9,4.35);
-  \draw[ba pfeil] (EPL.south) -- (11.7,4.35);
+  \draw[ba pfeil] (EIK.south) -- (IK.north);
+  \draw[ba pfeil] (EPL.south) -- (PL.north);
   % ---------------- Regeltakt: alle acht Glieder in einer Gruppe ----------------
   % Box im Stil des Host-PCs aus fig:verteilung (Nils, 02.12.); Eingänge enden mit Pfeil an der Oberkante, Ausgang verlässt sie unten.
   \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0.0,-4.1) rectangle (15.6,2.2);
-  \node[gtitel, anchor=south east] at (15.55,-4.08) {Regeltakt des Armreglers, 250\,Hz};
+  \node[gtitel, anchor=south east] at (15.55,-4.08) {Armregler};
   % Reihe 1 (links nach rechts)
   \node[kette] (B1) at (1.85,0.0) {Zielkonfiguration\\nach Betriebsart};
   \node[kette] (B2) at (5.8,0.0) {Geschwindigkeit der Gelenke begrenzen};
@@ -57,18 +57,19 @@
   \draw[ba pfeil] (B6) -- (B7);
   \draw[ba pfeil] (B7) -- (B8);
   % Prozesse -> Zielkonfiguration (zwei getrennte Eintrittspunkte oben an Glied 1)
+  % Box als Blackbox (Nils, 02.12.): Pfeile enden an der Oberkante, innen keine Verbindungslinien.
   \draw[ba pfeil] (3.9,3.15) -- (3.9,2.2);
-  \draw[ba pfeil] (3.9,2.2) -- (3.9,1.6) -- (1.2,1.6) -- (1.2,0.95);
   \node[pl] at (4.0,2.65) {letztes Gelenkziel};
   \draw[ba pfeil] (11.7,3.15) -- (11.7,2.2);
-  \draw[ba pfeil] (11.7,2.2) -- (11.7,1.3) -- (2.5,1.3) -- (2.5,0.95);
   \node[pl] at (11.8,2.65) {zeitparametrierte Bahn};
-  % Ausgang mittig unter der Gruppe
-  \node[ba block, text width=80mm, minimum height=11mm, anchor=north] (OUT) at (7.8,-4.65)
-    {Befehlsweg der Arme mit Überblendgewicht,\\im Realbetrieb zusätzlich die Taille};
-  \draw (B8.south) -- (1.85,-3.7) -- (7.8,-3.7) -- (7.8,-4.1);
-  \draw[ba pfeil] (7.8,-4.1) -- (OUT.north);
+  % Zwei Ausgänge verlassen die Box unten, symmetrisch zur Mittelachse x = 7,8 (wie die Eingänge oben).
+  \node[ba block, text width=48mm, minimum height=11mm, anchor=north] (OUT) at (3.9,-4.65)
+    {Befehlsweg der Arme\\mit Überblendgewicht};
+  \node[real, text width=48mm, minimum height=11mm, anchor=north] (OUTT) at (11.7,-4.65)
+    {Befehl an die Taille};
+  \draw[ba pfeil] (3.9,-4.1) -- (OUT.north);
+  \draw[ba pfeil] (11.7,-4.1) -- (OUTT.north);
   % Legende
-  \node[ba block, dash pattern=on 3pt off 2pt, minimum width=6mm, minimum height=4mm, inner sep=0pt] (LG) at (12.4,-6.35) {};
-  \node[font=\footnotesize, anchor=west] at (12.8,-6.35) {nur im Realbetrieb};
+  \node[ba block, dash pattern=on 3pt off 2pt, minimum width=6mm, minimum height=4mm, inner sep=0pt] (LG) at (12.4,-6.6) {};
+  \node[font=\footnotesize, anchor=west] at (12.8,-6.6) {nur im Realbetrieb};
 \end{tikzpicture}

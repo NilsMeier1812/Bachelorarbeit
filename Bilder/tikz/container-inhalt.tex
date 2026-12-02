@@ -8,7 +8,7 @@
 %   Steuerung (Realbetrieb): g1pilot/docker/Dockerfile.real:1-7 (Kopfkommentar: Basis = Dockerfile.sim ohne onnxruntime), :15-50 (wie Sim, pin>=2.6, evdev).
 %   Profile: g1pilot/docker-compose.yml:27 (sim), :69 (sim), :163 (real).
 %   Nicht aus den Dockerfiles belegt: "Kopplungsschicht" (Annahme: unitree_mujoco/simulate_python/unitree_mujoco.py) und
-%     "Funktionsknoten" (Code aus dem eingebundenen Repo, nicht im Image); "Zugriff auf Eingabegeräte" steht in beiden Steuerungs-Images (evdev), siehe Bericht.
+%     "Funktionsknoten" (Code aus dem eingebundenen Repo, nicht im Image); Controller: /dev/input real immer (docker-compose.yml:169-170,245), Sim nur mit G1_PS4_ARMS=1 (docker-compose.ps4.yml:1-30, start.sh:451-458); Korrektur 02.12. nach Code-Prüfung.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/container-inhalt} in einer figure-Umgebung. Nicht skalieren.
 \begin{tikzpicture}[ba]
   \tikzset{
@@ -20,7 +20,7 @@
   }
   % Kästen: x0 = 0 | 5,3 | 10,6, Breite 4,9, y von 0 bis -6,95; Blöcke Mitte x0+2,45, y = -1,55 - 1,45 i
   \foreach \x/\titel in {0/Physiksimulation, 5.3/{Steuerung (Simulation)}, 10.6/{Steuerung (Realbetrieb)}} {
-    \draw[behaelter] (\x,0) rectangle (\x+4.9,-6.95);
+    \draw[behaelter] (\x,0) rectangle (\x+4.9,-8.4);
     \node[ctitel] at (\x+2.45,-0.5) {\titel};
   }
   % Physiksimulation
@@ -32,18 +32,19 @@
   \node[cblock] at (7.75,-1.55) {ROS~2 Humble};
   \node[cblock] at (7.75,-3.0) {Funktionsknoten};
   \node[cblock] at (7.75,-4.45) {Bedienoberfläche und 3D-Anzeige};
-  \node[chervor] at (7.75,-5.9) {ONNX-Laufzeit für Lauf-Policies};
+  \node[cblock] at (7.75,-5.9) {Controller-Zugriff\\(bei Auswahl)};
+  \node[chervor] at (7.75,-7.35) {ONNX-Laufzeit für Lauf-Policies};
   % Steuerung Realbetrieb
   \node[cblock] at (13.05,-1.55) {ROS~2 Humble};
   \node[cblock] at (13.05,-3.0) {Funktionsknoten};
   \node[cblock] at (13.05,-4.45) {Bedienoberfläche und 3D-Anzeige};
-  \node[chervor] at (13.05,-5.9) {Zugriff auf\\Eingabegeräte};
+  \node[cblock] at (13.05,-5.9) {Controller-Zugriff};
   % Profile
-  \draw[klammer] (0.0,-7.25) -- (0.0,-7.45) -- (10.2,-7.45) -- (10.2,-7.25);
-  \node[font=\small, anchor=north] at (5.1,-7.5) {Profil sim};
-  \draw[klammer] (10.6,-7.25) -- (10.6,-7.45) -- (15.5,-7.45) -- (15.5,-7.25);
-  \node[font=\small, anchor=north] at (13.05,-7.5) {Profil real};
+  \draw[klammer] (0.0,-8.7) -- (0.0,-8.9) -- (10.2,-8.9) -- (10.2,-8.7);
+  \node[font=\small, anchor=north] at (5.1,-8.95) {Profil sim};
+  \draw[klammer] (10.6,-8.7) -- (10.6,-8.9) -- (15.5,-8.9) -- (15.5,-8.7);
+  \node[font=\small, anchor=north] at (13.05,-8.95) {Profil real};
   % Legende
-  \node[ba block hervor, minimum width=6mm, minimum height=4mm, inner sep=0pt] at (1.2,-8.7) {};
-  \node[font=\footnotesize, anchor=mid west] at (1.6,-8.7) {nur in einem der beiden Steuerungs-Container};
+  \node[ba block hervor, minimum width=6mm, minimum height=4mm, inner sep=0pt] at (1.2,-10.15) {};
+  \node[font=\footnotesize, anchor=mid west] at (1.6,-10.15) {nur in einem der beiden Steuerungs-Container};
 \end{tikzpicture}

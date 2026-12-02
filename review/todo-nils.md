@@ -181,7 +181,7 @@ Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
 - [ ] **D6 Kürzen:** Entwurf 23 S. statt Ziel 15 (Langfassung 29 S. und Kürzungsliste in `review/kap7-entwurf/`). Weitere Kandidaten: 7.7 in 7.2.2 aufgehen lassen, Tabelle Auslegungswerte Armregler, Startmenü knapper.
 - [ ] **D7 Not-Halt in der Simulation:** Text und Abb. Zustände Ersatzregler beschreiben schon den Zielstand (normaler Not-Halt dämpft nur den Oberkörper, Dämpfen = Voll-Notaus). Bescheid geben, wenn der Code umgebaut ist (Nils, 02.12.).
 - [ ] **D8 Standardhand am realen Roboter:** im Text schon genannt, Code noch nicht gepusht (Nils, 02.12.). Bescheid geben, dann DB-Angabe nachziehen.
-- [ ] **D9 Herkunft des Simulators:** Wer hat unitree-mujoco für den G1 angepasst? Falls ein fremdes Projekt, als GitHub-Quelle mit Commit-Hash in Zotero aufnehmen.
+- [x] **D9 Herkunft des Simulators:** Wer hat unitree-mujoco für den G1 angepasst? → Nils 02.12.: unitree_mujoco bringt mehrere Roboter mit, G1 wird ausgewählt und Kleinigkeiten umgestellt. UnitreeMujoco reicht als Quelle, Satz lautet jetzt „eingestellt auf den G1“.
 
 ## Kapitel 8 – Evaluation
 
