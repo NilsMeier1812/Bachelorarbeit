@@ -1,5 +1,40 @@
-% Aus Kap. Umsetzung (sec:bedienwege) in den Anhang verschoben (Nils, 01.12.2026, W1).
-\chapter{Zeitüberwachung der Bedienwege}
+% Auslegungswerte aus Kap. Umsetzung, in den Anhang verschoben (Nils, 01.12.2026 W1 und 02.12.2026 Tab. Armregler).
+\chapter{Auslegungswerte der Umsetzung}
+\label{app:auslegung}
+Die folgenden Tabellen sammeln Auslegungswerte aus Kapitel~\ref{chap:umsetzung}, die dort nur auszugsweise genannt sind.
+
+\section{Armregler}
+\label{app:armregler}
+Tabelle~\ref{tab:arm_auslegung} ergänzt Abschnitt~\ref{sec:regelkette} um die Auslegungswerte des Armreglers in Simulation und Realbetrieb.
+
+\begin{table}[htbp]
+  \tabstil
+  \centering
+  \caption[Auslegungswerte des Armreglers]{Auslegungswerte des Armreglers in Simulation und Realbetrieb. Die Obergrenze erzwingt der Regler im Realbetrieb auch gegen eine abweichende Einstellung. Steifigkeit in Nm/rad, Dämpfung in Nm\,s/rad.}
+  \label{tab:arm_auslegung}
+  \begin{tabularx}{\textwidth}{L>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}}
+    \toprule
+    \tabkopf{Größe} & \tabkopf{Simulation} & \tabkopf{Realbetrieb} & \tabkopf{Obergrenze real}\\
+    \midrule
+    Gelenkgeschwindigkeit & 1,5\,rad/s & 1,5\,rad/s & höchstens 1,5\,rad/s\\
+    Geschwindigkeit von Hand und Ellbogen & 0,5\,m/s & 0,25\,m/s & höchstens 0,25\,m/s\\
+    Anfahrrampe & aus & 3,0\,rad/s\textsuperscript{2} & \\
+    Schleppfehler & aus & 0,3\,rad & \\
+    Steifigkeit/Dämpfung Arm & 150/12 & 60/1,5 & 80/3\\
+    Steifigkeit/Dämpfung Handgelenk & 40/4 & 40/1,5 & 50/3\\
+    Steifigkeit/Dämpfung Taille & Ersatzregler & 150/4 & 250/6\\
+    Gewichtsrampe & 0\,s & 2,0\,s & unter 1,0\,s auf 2,0\,s\\
+    Rückgabe an den Onboard-Regler & entfällt & Toleranz 0,05\,rad, Zeitlimit 12\,s & \\
+    Rückkehr bei Programmende & entfällt & höchstens 2,5\,s mit höchstens 0,8\,rad/s & \\
+    Dämpfung im Not-Halt & 3,0 & 3,0 & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:165,171,221,310-311,319-324,1116-1151,1461-1532 @c50a8bf, g1pilot/launch/bringup_sim.launch.py:103-122 @c50a8bf, g1pilot/launch/bringup_real.launch.py:103-132 @c50a8bf, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @c50a8bf
+
+
+\section{Zeitüberwachung der Bedienwege}
 \label{app:bedienwege}
 Tabelle~\ref{tab:bedienwege_umsetzung} ergänzt Abschnitt~\ref{sec:bedienwege} um Eingabegerät, Schnittstelle und Zeitgrenzen jedes Bedienwegs.
 

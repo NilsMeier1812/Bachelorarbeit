@@ -23,13 +23,13 @@
   \node[bl, minimum height=44mm, align=center] (MJ) at (14.1,2.6) {MuJoCo\\(Drehmoment-\\Aktoren)};
   \node[bl, align=center] (ZN) at (9.3,-0.5) {Zustandsnachricht};
   % Befehle (zwei Befehlswege)
-  \draw[ba pfeil] (ER.east |- PD1) -- node[klein, above] {Gelenke 0--14} (PD1.west);
-  \draw[ba pfeil] (ER.east |- PD2) -- node[klein, above] {Gelenke 15--28} (PD2.west);
-  \draw[ba pfeil] (AR.east) -- node[klein, above] {Gelenke 15--28} node[klein, below] {Gewicht $w$} (PD3.west);
+  \draw[ba pfeil] (ER.east |- PD1) -- node[klein, above] {Beine, Taille} (PD1.west);
+  \draw[ba pfeil] (ER.east |- PD2) -- node[klein, above] {Arme} (PD2.west);
+  \draw[ba pfeil] (AR.east) -- node[klein, above] {Arme} node[klein, below] {Gewicht $w$} (PD3.west);
   \draw[ba pfeil] (PD2.east) -| node[klein, above, pos=0.3] {$1-w$} (UB.north);
   \draw[ba pfeil] (PD3.east) -| node[klein, below, pos=0.3] {$w$} (UB.south);
-  \draw[ba pfeil] (PD1.east) -- node[klein, above] {Momente 0--14} (PD1.east -| MJ.west);
-  \draw[ba pfeil] (UB.east) -- node[klein, above] {Momente 15--28} (UB.east -| MJ.west);
+  \draw[ba pfeil] (PD1.east) -- node[klein, above] {Momente Beine, Taille} (PD1.east -| MJ.west);
+  \draw[ba pfeil] (UB.east) -- node[klein, above] {Momente Arme} (UB.east -| MJ.west);
   % Rückweg
   \draw[ba pfeil] (MJ.south) |- node[klein, above, pos=0.75] {Sensorwerte} (ZN.east);
   \draw[ba pfeil] (ZN.west |- 0,-0.35) -- (-0.3,-0.35) |- (AR.west);

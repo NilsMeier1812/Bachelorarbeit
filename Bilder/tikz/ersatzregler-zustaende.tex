@@ -26,9 +26,11 @@
   \draw[hand] ([yshift=-2mm]G.west) -- node[lab, below, yshift=-1mm] {Stehen starten,\\nach Beruhigung} ([yshift=-2mm]S.east);
   \draw[hand] ([xshift=-6mm]D.north) -- node[lab, left] {Stehen\\starten} ([xshift=-6mm]S.south);
   \draw[hand] (D.west) to[out=180, in=-90] node[lab, pos=0.55, below left] {Start} (B.south);
-  \draw[hand] ([yshift=-12mm]D.south) -- node[lab, right] {Not-Halt aus\\jedem Zustand} (D.south);
+  \draw[hand] ([yshift=-12mm]D.south) -- node[lab, right] {Voll-Notaus aus\\jedem Zustand} (D.south);
   % Selbsttätige Übergänge
-  \draw[auto] ([xshift=-7mm]S.north) to[out=90, in=90, looseness=2.4] node[lab, above] {Abfangen} ([xshift=7mm]S.north);
+  % Abfangen: Stehen -> Gehen (cmd = 0) und nach Beruhigung zurück (loco_sim.py:129-139, :417-429)
+  \draw[auto] ([xshift=4mm]S.north) to[out=75, in=105, looseness=1.1] node[lab, above] {Abfangen} ([xshift=-4mm]G.north);
+  \draw[auto] ([xshift=-12mm]G.north) to[out=105, in=75, looseness=0.9] node[lab, above] {nach Beruhigung} ([xshift=12mm]S.north);
   \draw[auto] ([xshift=6mm]S.south) -- node[lab, right] {Sturz\\erkannt} ([xshift=6mm]D.north);
   \draw[auto] (G.south) to[out=-90, in=0] node[lab, pos=0.3, right=1mm] {Sturz\\erkannt} (D.east);
   % Legende

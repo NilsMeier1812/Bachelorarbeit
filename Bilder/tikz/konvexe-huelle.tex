@@ -1,0 +1,44 @@
+% Konvexe Hülle und Zerlegung am Schnitt durch einen KLT (fig:konvexe_huelle, Abschnitt sec:szenen), schematisch.
+% Eigene Darstellung (Wunsch Nils, 02.12.2026). Sachgrundlage: MuJoCo ersetzt Netze durch ihre konvexe Hülle
+% (MujocoDoku2026.17), nicht konvexe Objekte als Vereinigung konvexer Teile (MujocoDoku2026.18);
+% KLT-Kollision aus Quadern eines Gitters: G1@c50a8bf unitree_mujoco/scene_editor/build_env_scene.py:486-534, :727-828.
+% Raster: drei Teilbilder, Ursprung x = 0 / 5,6 / 11,2; KLT-Schnitt 3,6 breit, 2,0 hoch, Wand 0,3; Objekt 0,9 x 0,9.
+% Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/konvexe-huelle} in einer figure-Umgebung. Nicht skalieren.
+\begin{tikzpicture}[ba]
+  \tikzset{
+    wand/.style={draw=baGruen, ba normal, fill=baGruen!15},
+    huelle/.style={draw=baGruen, ba normal, fill=baGruen!15},
+    teil/.style={draw=baGruen, ba duenn, fill=baGruen!15},
+    objekt/.style={draw=baBlau, ba normal, fill=baHellblau!40},
+    stecken/.style={draw=baAkzent, ba normal, dash pattern=on 3pt off 2pt},
+    lab/.style={font=\footnotesize, align=center},
+  }
+  % a) Netz: U-förmiger Schnitt, Objekt liegt auf dem Boden
+  \begin{scope}[shift={(0,0)}]
+    \draw[wand] (0,0) -- (3.6,0) -- (3.6,2.0) -- (3.3,2.0) -- (3.3,0.3) -- (0.3,0.3) -- (0.3,2.0) -- (0,2.0) -- cycle;
+    \draw[objekt] (1.35,0.3) rectangle (2.25,1.2);
+    \node[ba teiltitel] at (1.8,-0.6) {a) Netz für die Darstellung};
+  \end{scope}
+  % b) konvexe Hülle: voller Block, Objekt steckt darin
+  \begin{scope}[shift={(5.6,0)}]
+    \draw[huelle] (0,0) rectangle (3.6,2.0);
+    \draw[stecken] (1.35,0.3) rectangle (2.25,1.2);
+    \node[lab, text=baAkzent] at (1.8,1.55) {Objekt steckt\\im Block};
+    \node[ba teiltitel] at (1.8,-0.6) {b) konvexe Hülle};
+  \end{scope}
+  % c) Zerlegung in Quader aus einem Gitter (Wände und Boden je Kantenlänge 0,3)
+  \begin{scope}[shift={(11.2,0)}]
+    \foreach \y in {0.3,0.6,...,1.71} {
+      \draw[teil] (0,\y) rectangle ++(0.3,0.3);
+      \draw[teil] (3.3,\y) rectangle ++(0.3,0.3);
+    }
+    \foreach \x in {0,0.3,...,3.31} {
+      \draw[teil] (\x,0) rectangle ++(0.3,0.3);
+    }
+    \draw[objekt] (1.35,0.3) rectangle (2.25,1.2);
+    \node[ba teiltitel] at (1.8,-0.6) {c) Zerlegung in Quader};
+  \end{scope}
+  % Trenner
+  \draw[ba trenner] (4.6,-0.9) -- (4.6,2.2);
+  \draw[ba trenner] (10.2,-0.9) -- (10.2,2.2);
+\end{tikzpicture}
