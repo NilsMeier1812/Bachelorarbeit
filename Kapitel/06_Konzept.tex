@@ -6,7 +6,9 @@
 \label{chap:konzept}
 % Basis: Plan review/plan-kap6.md Abschnitt 5 „Kapiteleinleitung“; Grundsätze abgeleitet aus G1@6a40e47
 % g1pilot/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
-Die Umgebung ist entlang der Anforderungen A1 bis A7 aus Tabelle~\ref{tab:anforderungen} nach drei Grundsätzen angelegt, die sich durch alle Bausteine ziehen \pruefen{Wortlaut der Entwurfsgrundsätze von Nils bestätigen (N2)}: Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die niemand umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
+Die Umgebung ist nach drei Grundsätzen angelegt, die sich durch alle Bausteine ziehen \pruefen{Wortlaut der Entwurfsgrundsätze von Nils bestätigen (N2)}.
+Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die niemand umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
+Jeder Baustein wird an den Anforderungen A1 bis A7 aus Tabelle~\ref{tab:anforderungen} begründet.
 
 % Code-Stand 6.1: G1@6a40e47; übernommener Stand = G1@6c0f331 ohne die Simulationsdateien
 % (docker-compose.sim.yaml, docker/Dockerfile.sim, docker/Dockerfile.mujoco, launch/bringup_sim.launch.py,
@@ -128,7 +130,8 @@ Eine Ausnahme bildet die Fortbewegung.
 \subsection{Komponenten und Datenflüsse}
 \label{sec:komponenten}
 % Basis: G1@6a40e47 docs/02-T-Architektur.md, „Gesamtbild“ und „Projektstruktur — Node-Übersicht“; docs/10-T-Demo-GUI.md, „Grundsatz“
-Weil nach A2 und A7 mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen, ist die Umgebung in funktional getrennte Knoten zerlegt, statt die Logik in der Bedienoberfläche zu bündeln.
+Die Umgebung ist in funktional getrennte Knoten zerlegt, statt die Logik in der Bedienoberfläche zu bündeln.
+Grund sind A2 und A7, nach denen mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen.
 Sie folgt dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu trennen \cite{Macenski2022}\ev{Macenski2022.04}.
 \pruefen{Logik in der Bedienoberfläche als gedankliche Alternative bestätigen (Plan 6.2.1)}
 Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und die Herstellerschnittstelle.
@@ -398,8 +401,10 @@ Der Not-Halt allein genügt für A5 nicht, weil er erst wirkt, nachdem eine Pers
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
 Die Mechanismen orientieren sich an Vorgaben für Industrieroboter und Maschinen.
 Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
-Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die nur bei ständiger Betätigung eine Maschinenfunktion erlaubt \cite{DGUV2015}\ev{DGUV2015.06}, gibt anders als dreistufige Zustimmungsschalter \cite{DGUV2015}\ev{DGUV2015.07} aber auch voll durchgedrückt frei.
-Der Not-Halt auf jedem Bedienweg folgt der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}, ist anders als die Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} aber eine Nachricht in der Software.
+Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
+Anders als dreistufige Zustimmungsschalter \cite{DGUV2015}\ev{DGUV2015.07} gibt sie aber auch voll durchgedrückt frei.
+Mit dem Not-Halt auf jedem Bedienweg folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
+Anders als die Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber eine Nachricht in der Software.
 
 % Art G (Ding2026.05, Prather2025.06) + Art E: Einordnung, unabhängige Ebene (N9: keine Aussage zu einer Gefährdungsbeurteilung)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitte „A · Vor dem Einschalten“ (zweite Person mit Fernbedienung, Kran/Traggurt) und „Notaus-Reflex“
@@ -555,7 +560,8 @@ Die Grenze sind feste Folgen ohne Verzweigungen oder Sensorbedingungen, deren Po
 \label{sec:erweiterungskonzept}
 % Umstrukturiert nach Betreuergespräch (Nils, 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen,
 % sondern als Frage „Wie wird die Umgebung modular?“ gestellt; Antwort sind Container-Profile und Andockpunkte.
-Die Umgebung ist auf zwei Wegen modular: Sie bietet externen Projekten Andockpunkte auf mehreren Ebenen, und sie gliedert sich selbst in Container, die sich zu Profilen zusammenstellen lassen.
+Die Umgebung ist auf zwei Wegen modular.
+Sie bietet externen Projekten Andockpunkte auf mehreren Ebenen und gliedert sich selbst in Container, die sich zu Profilen zusammenstellen lassen.
 Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne den Rest anzupassen, denn nach A7 soll die Umgebung als Grundlage weiterer Projekte dienen.
 
 \subsection{Andockpunkte für externe Projekte}
@@ -566,7 +572,7 @@ Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, daher g
 Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abbildung~\ref{fig:andockpunkte}, Tabelle~\ref{tab:andockpunkte}).
 
 % Rein konzeptionell, bisher ist kein externes Projekt angebunden (N10).
-\begin{figure}[!ht]
+\begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/andockpunkte-ebenen}
   \caption[Ebenenmodell der Andockpunkte]{Ebenenmodell der Andockpunkte für externe Projekte. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen der Umgebung wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
@@ -578,7 +584,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 % Tabelle 6: Andockpunkte für externe Projekte (Abschnitt 6.5.1)
 % Rein konzeptionell; bisher ist kein externes Projekt angebunden (Nils 16.11., N10).
 % ----------------------------------------------------------------------
-\begin{table}[!ht]
+\begin{table}[htbp]
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
@@ -624,7 +630,8 @@ Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in unitree
 \subsection{Modularisierung über Container-Profile}
 \label{sec:container_profile}
 % Basis: G1@6a40e47 docker-compose.yml (Dienste, Profile, gemeinsame Basis-Konfiguration); docs/40-T-Simulation.md „Container“
-Die Umgebung läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen, weil sie nach A6 und A7 auf neuen PCs laufen soll.
+Die Umgebung läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
+Damit soll sie nach A6 und A7 auch auf neuen PCs laufen.
 Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Black Box \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
 % Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + g1pilot-sim, Profil real = g1pilot-real.
 Im Simulationsprofil laufen ein Container mit der Simulation und einer mit der Umgebung.
