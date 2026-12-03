@@ -1,4 +1,4 @@
-% Verteilung der Prozesse auf Host und Container, a) Simulation, b) Realbetrieb (Kap. Umsetzung, fig:verteilung).
+% Verteilung der Prozesse auf Host und Container, links Simulation, rechts Realbetrieb (Titel über den Teilbildern, Nils 03.12.) (Kap. Umsetzung, fig:verteilung).
 % Eigene Darstellung, keine Quelle in der Caption.
 % Basis: G1@6a40e47 g1pilot/docker-compose.yml:10-17 (network_mode host, Code eingebunden), :25-66 (Container Physiksimulation),
 %   :67-153 (Steuerung Simulation, ROS_DOMAIN_ID=0, Bluetooth über System-D-Bus), :159-261 (Steuerung Realbetrieb,
@@ -46,7 +46,7 @@
   \draw[kDDS] (SIM.east |- 0,4.5) -- (FKa.west |- 0,4.5);
   \draw[kUDP] (SIM.east |- 0,3.8) -- (FKa.west |- 0,3.8);
   \draw[kROS] (FKa) -- (BOa);
-  \node[ba teiltitel] at (3.85,0.9) {a) Simulation};
+  \node[ba teiltitel, anchor=south] at (3.85,7.95) {Simulation};
   % ---------------- b) Realbetrieb ----------------
   \draw[host] (8.3,7.8) -- (16.0,7.8) -- (16.0,1.3) -- (12.5,1.3) -- (12.5,3.45) -- (8.3,3.45) -- cycle;
   \node[klein, anchor=north west, inner sep=0pt] at (8.5,7.68) {Host-PC};
@@ -65,9 +65,9 @@
   \draw[kMB] (11.25,0 |- NIC.south) -- (HA.north);
   \draw[kROS] (FKb) -- (BOb);
   \draw[kStart] (10.1,6.2) -- node[klein, right, pos=0.45] {richtet ein} (10.1,0 |- NIC.north);
-  \node[ba teiltitel] at (14.25,0.9) {b) Realbetrieb};
+  \node[ba teiltitel, anchor=south] at (12.15,7.95) {Realbetrieb};
   % Trenner zwischen den Teilbildern
-  \draw[ba trenner] (8.15,0.6) -- (8.15,7.8);
+  \draw[ba trenner] (8.15,0.6) -- (8.15,8.45);
   % Legende der Kanäle (unter beiden Teilbildern, y = 0,1)
   \draw[kROS] (2.2,0.1) -- (2.9,0.1) node[leg, right] {ROS~2};
   \draw[kDDS] (5.1,0.1) -- (5.8,0.1) node[leg, right] {DDS};

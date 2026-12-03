@@ -1,0 +1,15 @@
+citekey: Krawczyk1997
+zotero_key: I3N3R8MP
+belege:
+- id: Krawczyk1997.01
+  seite: '1'
+  zitat: This document describes HMAC, a mechanism for message authentication using cryptographic hash functions. HMAC can be used with any iterative cryptographic hash function, e.g., MD5, SHA-1, in combination with a secret shared key.
+  kernaussage: HMAC ist ein Verfahren zur Nachrichtenauthentisierung mit einer kryptografischen Hashfunktion und einem gemeinsamen geheimen Schlüssel.
+  quelle: exzerpt
+  kommentar: Kap. 7, Smartphone-Anbindung
+- id: Krawczyk1997.02
+  seite: '1'
+  zitat: Mechanisms that provide such integrity check based on a secret key are usually called "message authentication codes" (MAC). Typically, message authentication codes are used between two parties that share a secret key in order to validate information transmitted between these parties.
+  kernaussage: Ein MAC prüft mit einem geheimen Schlüssel die Unversehrtheit übertragener Information zwischen zwei Parteien mit gemeinsamem Schlüssel.
+  quelle: exzerpt
+  kommentar: Kap. 7, Smartphone-Anbindung

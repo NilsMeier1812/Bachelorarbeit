@@ -34,7 +34,6 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-\clearpage %nur temporär, weil sonst ein einzelner satz unter dem bild gewesen wäre. ich glaube man kann das auch global verbieten, aber keine ahnung wie
 Der Simulations-Container in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2, die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
 Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu, der Container der Simulation nur, wenn der Controller beim Start gewählt ist.
@@ -51,11 +50,11 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/verteilung-container}
-  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
+  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%im bild a) und b) über die boxen. unten ist schon legende. außerdem wird a und b nirgendswo verwendet, also bitte weg machen und einfach nur text
+
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
@@ -683,9 +682,8 @@ Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App n�
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
 Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
 \qf{Quelle zu Web Bluetooth und Bluetooth Low Energy (GATT)}
-Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) einen nie gesendeten Geräteschlüssel ab.
+Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
 Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, sodass Inhalte weder fälschbar noch wiederholbar sind.
-\qf{Quelle zum schlüsselabhängigen Prüfcode (HMAC, RFC 2104)}
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @c50a8bf
 
 Die Vermittlungsschicht prüft je nach Aktion Rolle, Steuerhoheit und Aktualität des Zustands und führt dann dieselben Funktionen der Bedienoberfläche aus.
