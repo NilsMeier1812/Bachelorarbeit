@@ -9,9 +9,10 @@ Zusätzlich gilt `Richtlinien-BA.md` (Schreibregeln des Lehrstuhls, vor jeder Te
 gilt für Quellen und Belege diese Datei, für Stil, Aufbau und Zitierform die Richtlinien.
 
 **Code-Bezugsstand (seit 24.11.2026, Nils):** Alle Aussagen über den eigenen Code (Datenbasis, Parameter, `% DB:`-Kommentare)
-beziehen sich auf den Branch `BA-Stable` im Repo `NilsMeier1812/G1`, **Stand `b58d319` (03.12.2026, Nils)**, davor `c50a8bf` (27.11.), davor `6a40e47` (= `main` vom 23.11.2026). Ältere
+beziehen sich auf den Branch `BA-Stable` im Repo `NilsMeier1812/G1`, **Stand `e9cef0c` (03.12.2026, Nils, PR #69 gemergt)**, davor `b58d319` (03.12.), davor `c50a8bf` (27.11.), davor `6a40e47` (= `main` vom 23.11.2026). Ältere
 Pläne nennen noch `25d5c1a` (11.11.). Seitdem neu: Demo-GUI und Startmenü umgebaut (PyQt6, Netzwerk-Assistent), Voll-Notaus
 in der Demo-GUI, Pose-Schnellwahl am Controller, Dialog „Neue Hand anlegen“; Planer, IK, Bridge und Lauf-Client unverändert.
+**Neu in `e9cef0c` gegenüber `b58d319` (PR #69):** nur Messwerkzeuge der Evaluation (`g1pilot/tools/eval/`, Doku 7/70–77, `beispiele/arm_winken`) und die Bridge-Option `G1_EVAL_SIM_TIME` (Standard aus), sonst kein Code geändert.
 **Neu in `b58d319` gegenüber `c50a8bf` (PR #65–#67):** Not-Halt und Voll-Notaus in der Sim getrennt wie am echten G1, Hand-Profile und Standardhand (Rubber) auch am echten Roboter.
 **Neu in `c50a8bf` gegenüber `6a40e47` (PR #60–#64):** Armplaner prüft das Ziel an der exakten Geometrie (aufliegende Hand als Ziel möglich,
 2 cm gelten für die echte Eindringtiefe), 1-cm-Bewegungen an Flächen, vierte Startbahn 30 cm anheben; Laufzeit-Gate unverändert auf
