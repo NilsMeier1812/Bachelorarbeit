@@ -8,7 +8,7 @@
     stufe/.style={ba block, minimum width=21mm, text width=19mm, minimum height=24mm, font=\footnotesize},
     ende/.style={ba block, minimum width=21mm, text width=19mm, minimum height=8mm, font=\footnotesize}]
   % Stufen in Prüfreihenfolge
-  \node[stufe] (z) {\textbf{Vorab}\\ Zielprüfung: Kollision mit Körper, Eindringtiefe};
+  \node[stufe] (z) {\textbf{Vorab}\\ Zielprüfung: Eigenkollision, Eindringtiefe};
   \node[stufe, right=of z] (s1) {\textbf{Stufe 1}\\ Gerade im Gelenkraum};
   \node[stufe, right=of s1] (s2) {\textbf{Stufe 2}\\ Optimierung, vier Startbahnen, Abstand $C$};
   \node[stufe, right=of s2] (s3) {\textbf{Stufe 3}\\ RRT-Connect mit $C_\mathrm{min}$, dann Glättung};

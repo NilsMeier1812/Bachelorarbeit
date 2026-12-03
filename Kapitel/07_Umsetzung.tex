@@ -57,7 +57,8 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
-Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle, über UDP die Objekte der Szene (Abschnitt~\ref{sec:szenen}).
+Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
+% DB: UDP-Ports unitree_mujoco/simulate_python/config.py:50,199,204,214; push_listener.py:1-20; scene_reset.py:14,27; scene_state_publisher.py:52,163; g1pilot/g1pilot/navigation/loco_sim.py:270,277; g1pilot/g1pilot/navigation/scene_bridge.py:40,72 @c50a8bf
 Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DDS und die Inspire-Hände per Modbus TCP (Abschnitt~\ref{sec:haende}).
 % DB: g1pilot/docker-compose.yml:120-125, :187-197 (Handy, Hände per Modbus TCP); unitree_mujoco/simulate_python/scene_state_publisher.py:1-22;
 %     g1pilot/g1pilot/manipulation/arm_api.py:1-26; docker/sim_shutdown_watcher.sh:1-15 („Die Demo-GUI laeuft IM Container“) @c50a8bf
@@ -116,7 +117,8 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bridge-signalfluss}
-  \caption[Signalfluss der Kopplungsschicht]{Signalfluss der Kopplungsschicht in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet.}
+  \caption[Signalfluss der Kopplungsschicht]{Signalfluss der Kopplungsschicht in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Die Momente entstehen in jedem Physikschritt, die Zustandsnachricht geht alle 2\,ms und im Gleichschritt einmal je Regelschritt hinaus.}
+  % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:94-97, Lockstep :118-124, unitree_mujoco.py:242 @c50a8bf
   \label{fig:bridge}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -252,7 +254,7 @@ Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine b
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/ersatzregler-zustaende}
-  \caption[Zustände des Ersatzreglers]{Zustände des Ersatzreglers und ihre Übergänge, nur in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft, der Befehl Gehen starten gilt auch aus Bereitschaft und Dämpfen, mit der Unitree-Policy über das Stehen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
+  \caption[Zustände des Ersatzreglers]{Zustände des Ersatzreglers und ihre Übergänge, nur in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -451,7 +453,8 @@ Alle Stufen teilen sich 2,5\,s Rechenzeit.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-rueckfallkette}
-  \caption[Rückfallkette des Bahnplaners]{Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand.}
+  \caption[Rückfallkette des Bahnplaners]{Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand. Ist die gemeinsame Rechenzeit verbraucht, entfallen die übrigen Stufen, und ein Abbruch durch den Armregler beendet die Kette ohne Bahn.}
+  % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @c50a8bf
   \label{fig:rueckfallkette}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -595,9 +598,9 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Zielmarker und HTTP-Brücke senden nur Ziele für die Arme. Der direkte DDS-Zugang umgeht die Zielprogramme.}
+  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Bedienoberfläche und Controller-Programme senden auf alle vier Themengruppen, die Vermittlungsschicht auf alle außer den Fahrbefehlen, Zielmarker und HTTP-Brücke nur Ziele für die Arme. Jedes Zielprogramm abonniert nur die Themen, die es betreffen. Der direkte DDS-Zugang umgeht die Zielprogramme.}
   \label{fig:bedienwege_signal}
-  % DB: Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @c50a8bf
+  % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @c50a8bf
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
