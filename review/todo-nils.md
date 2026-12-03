@@ -133,18 +133,18 @@ Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16
 - [x] **E3 Bezug zum Quelltext:** *keine Programm- und Dateinamen im Text, Funktionsnamen wie „der Armplaner“ sind ok (24.11.)*
 - [x] **E4 Fester Code-Stand:** *am Planer ändert sich vermutlich nichts, Branch „BA-Stable“ angelegt (24.11.), Abgleich läuft über den Koordinator*
 - [x] **E6 Messwerte:** *wie empfohlen, Kap. 8 misst neu (24.11.)*
-- [ ] **E8 Freigaben in `_Vorschläge`:** Zhao2026 (AGILE) und Mamou2009 (V-HACD) freigeben? Die vier optionalen vom
-      16.11. (Lloyd 1982, RFC 2104 HMAC, Dijkstra 1959, Nocedal/Wright 2006) nur, wenn die Verfahrensnamen im Text
-      stehen sollen. *Noch offen.*
+- [x] **E8 Freigaben in `_Vorschläge`:** *Zhao2026 freigegeben und belegt (03.12.), RFC 2104 als Krawczyk1997 belegt (03.12.). Mamou2009 entfällt, V-HACD wird über das GitHub-Repo belegt.*
+- [ ] **E10 Sieben neue Quellen freigeben (03.12.):** in `_Vorschläge`, PDFs hängen schon dran: coal, mujoco-scene-editor,
+      V-HACD, Python-Glossar (GIL), Web Bluetooth, rviz, visualization_msgs. In die Sammlung „Bachelorarbeit“ verschieben
+      (oder mir im Thread schreiben, dass ich sie selbst verschiebe), dann ersetze ich die sechs Markierungen in Kap. 7.
 - [x] **E9 Smartphone:** *nur das Prinzip, keine Anleitung, keine echten Bedienschritte (24.11.)*
 
 **Angaben und Material**
 - [ ] **E5 Unitree-Entwicklerdoku als PDF:** Zitieren ginge auch als Website, aber Belege (`\ev{}`) entstehen nur aus PDFs.
       Deshalb bitte die Seiten als PDF speichern (G1 Basic Services, Arm-Schnittstelle, Sport/Loco-Dienste, gleiche Seiten
       wie Kap. 6, N8) und ins Quellen-Repo `pdf/` laden. Für 7.2.1, 7.3.2, 7.4.1.
-- [ ] **E5 Szenen-Editor:** README des fremden Projekts `mujoco-scene-editor`, auf dem der eigene Editor aufbaut, als
-      PDF ins Quellen-Repo; dann lege ich einen Software-Eintrag an.
-- [ ] **PDFs über die FAU:** Mamou2009 (V-HACD, IEEE) und Ma2017 (OpenHand, IEEE, schon freigegeben, PDF fehlt).
+- [x] **E5 Szenen-Editor:** *README am Tag v0.1.3 selbst gesichert, Eintrag in `_Vorschläge` (03.12., siehe E10).*
+- [ ] **PDFs über die FAU:** ~~Mamou2009~~ (entfällt 03.12.) und Ma2017 (OpenHand, IEEE, schon freigegeben, PDF fehlt).
 - [x] **Szenen:** *keine Szene bildet einen echten Arbeitsplatz ab, im Text meist AP_1 verwenden, weil am vollständigsten (24.11.)*
 - [x] **Haken-Hand:** *rund 110 g gesamt, nicht ganz sicher (24.11.), im Text als Schätzwert kennzeichnen*
 
