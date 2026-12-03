@@ -1,0 +1,15 @@
+citekey: WebBluetooth
+zotero_key: B7SN3DTP
+belege:
+- id: WebBluetooth.01
+  seite: '1'
+  zitat: This document describes an API to discover and communicate with devices over the Bluetooth 4 wireless standard using the Generic Attribute Profile (GATT).
+  kernaussage: Web Bluetooth ist eine Schnittstelle, um Bluetooth-4-Geräte über GATT zu finden und mit ihnen zu kommunizieren.
+  quelle: exzerpt
+  kommentar: Kap. 7
+- id: WebBluetooth.02
+  seite: '2'
+  zitat: The first version of this specification allows web pages, running on a UA in the Central role, to connect to GATT Servers over either a BR/EDR or LE connection.
+  kernaussage: Webseiten im Browser verbinden sich als Central mit GATT-Servern über BR/EDR oder LE.
+  quelle: exzerpt
+  kommentar: Kap. 7

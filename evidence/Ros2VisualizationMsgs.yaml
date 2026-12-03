@@ -1,0 +1,15 @@
+citekey: Ros2VisualizationMsgs
+zotero_key: 2EG4SMRZ
+belege:
+- id: Ros2VisualizationMsgs.01
+  seite: '2'
+  zitat: '# Feedback message sent back from the GUI, e.g. # when the status of an interactive marker was modified by the user.'
+  kernaussage: Ändert die bedienende Person einen interaktiven Marker in der Oberfläche, geht eine Rückmeldung an das Programm.
+  quelle: exzerpt
+  kommentar: Kap. 7
+- id: Ros2VisualizationMsgs.02
+  seite: '2'
+  zitat: '# POSE_UPDATE: the pose has been changed using one of the controls'
+  kernaussage: Die Rückmeldung meldet auch eine geänderte Pose.
+  quelle: exzerpt
+  kommentar: Kap. 7

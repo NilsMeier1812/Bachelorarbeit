@@ -290,7 +290,7 @@ Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, S
 \pruefen{Diskussion V7: Welche Gelenke weichen am stärksten ab, passt das zu Aktor- oder Modellfehlern? Einfluss der im Realbetrieb niedrigeren Reglerverstärkung (tab:sim\_real, Grenzwerte)?}
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, deshalb bleibt die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen, während eine geplante Bahn auf der Fläche enden darf.
-% DB: G1@c50a8bf g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
+% DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 % ======================================================================
 \section{Sichere Bedienung ohne Vorerfahrung}
@@ -439,7 +439,7 @@ Die Umgebung hat 19 solche Funktionsknoten und fünf Diagnosewerkzeuge, die sich
 Damit ist jede Funktion einer einzeln startbaren Einheit zugeordnet (K7.1).
 Die Dokumentation der Umgebung beschreibt alle 19 Funktionsknoten, 18 davon in einer gemeinsamen Übersicht der Knoten und Kanäle, den Knoten der Hände in einem eigenen Dokument (K7.2).
 Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und die Kanäle der Bedienwege, sind ebenfalls dort beschrieben \pruefen{K7.2: Dokumentation der Andockpunkte vollständig? Prüfkriterium „dokumentiert“ mit Kap.~5 abstimmen}.
-% DB: G1@6a40e47 g1pilot/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
+% DB: G1@b58d319 g1pilot/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
 %     sim_arm_wiggle, sim_goal_probe, sim_arm_monitor, sim_leg_hold; Alias nicht doppelt gezählt).
 %     Startdateien g1pilot/launch: robot_state_, manipulation_, hand_, teleoperation_, navigation_launcher.launch.py (+ bringup_sim/real).
 %     Doku: g1pilot/docs/05-T-Nodes-und-Topics.md nennt 18 von 19 Knoten (inspire_hand fehlt), inspire_hand in 22-A/22-T-Inspire-Haende.md;

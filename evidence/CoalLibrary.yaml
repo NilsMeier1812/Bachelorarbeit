@@ -1,0 +1,15 @@
+citekey: CoalLibrary
+zotero_key: APQ7MD8K
+belege:
+- id: CoalLibrary.01
+  seite: '1'
+  zitat: FCL was forked in 2015, creating a new project called HPP-FCL. Since then, a large part of the code has been rewritten or removed (unused and untested code), and new features have been introduced (see below). Due to these major changes, it was decided in 2024 to rename the HPP-FCL project to Coal.
+  kernaussage: Coal ist aus FCL über den Fork HPP-FCL hervorgegangen und wurde 2024 in Coal umbenannt.
+  quelle: exzerpt
+  kommentar: Kap. 7
+- id: CoalLibrary.02
+  seite: '2'
+  zitat: Unlike the original FCL library, Coal implements the well-established GJK algorithm and its variants for collision detection and distance computation.
+  kernaussage: Coal berechnet Kollisionen und Abstände mit dem GJK-Algorithmus und seinen Varianten.
+  quelle: exzerpt
+  kommentar: Kap. 7

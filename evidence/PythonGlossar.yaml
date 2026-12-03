@@ -1,0 +1,9 @@
+citekey: PythonGlossar
+zotero_key: 7QKM2KZD
+belege:
+- id: PythonGlossar.01
+  seite: '1'
+  zitat: The mechanism used by the CPython interpreter to assure that only one thread executes Python bytecode at a time.
+  kernaussage: In CPython führt der GIL dazu, dass zu einem Zeitpunkt nur ein Thread Python-Bytecode ausführt.
+  quelle: exzerpt
+  kommentar: Kap. 7
