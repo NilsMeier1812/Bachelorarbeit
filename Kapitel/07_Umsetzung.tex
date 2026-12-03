@@ -13,7 +13,7 @@ Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in einer Umgebu
 Darin bildet MuJoCo den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
 Die Abschnitte folgen dem Weg eines Befehls, von der Bereitstellung über die Simulation und die Funktionsknoten bis zu den Bedienwegen.
 Was nicht ausdrücklich als nur in der Simulation oder nur im Realbetrieb gültig gekennzeichnet ist, gilt in beiden Betriebsarten.
-Welche Quelltextdatei zu welcher Funktionsbezeichnung gehört, ordnet Tabelle~\ref{tab:quelltext} im Anhang zu \pruefen{Anhangtabelle tab:quelltext (TA.1, AP 5) anlegen}.
+% Tabelle mit Quelltextdatein braucht man eigentlich überhaupt nicht
 % DB: Gliederung nach review/kap7-entwurf/plan-kap7.md §1.1 und §2; keine Sachaussage über Code.
 
 % ======================================================================
@@ -34,6 +34,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
+\clearpage %nur temporär, weil sonst ein einzelner satz unter dem bild gewesen wäre. ich glaube man kann das auch global verbieten, aber keine ahnung wie
 Der Simulations-Container in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2, die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
 Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu, der Container der Simulation nur, wenn der Controller beim Start gewählt ist.
@@ -54,7 +55,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
+%im bild a) und b) über die boxen. unten ist schon legende. außerdem wird a und b nirgendswo verwendet, also bitte weg machen und einfach nur text
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
@@ -212,7 +213,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo und dasselbe Weltmo
 \begin{figure}[htbp]
   \centering
   \fbox{\parbox[c][4.5cm][c]{0.9\textwidth}{\centering Platzhalter: Beispielszene in MuJoCo (links) und dasselbe Weltmodell in der 3D-Anzeige (rechts)}}
-  \pruefen{Bild von Nils: Bilder/kap7/szene-mujoco-rviz.png}
+  \pruefen{Bilder/kap7/szene-mujoco-rviz.png}
   \caption[Beispielszene in Simulation und 3D-Anzeige]{Beispielszene mit Tisch und Kisten in der Simulation und als gemeinsames Weltmodell in der 3D-Anzeige. Feste Hindernisse und Greifobjekte stammen aus derselben Szene.}
   \label{fig:szene}
 \end{figure}
