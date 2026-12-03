@@ -1,0 +1,245 @@
+{
+  "meta": {
+    "werkzeug": "v5_fortbewegung.py",
+    "versuch": "v5_fortbewegung",
+    "zeitpunkt": "2026-12-03T14:40:38",
+    "git": {
+      "commit": "6a8c4a196d3084cc2889b9983155c72a47c4e97d",
+      "branch": "claude/project-thread-1fr226",
+      "geaendert": true,
+      "quelle": "git"
+    },
+    "betriebsart": "Simulation (headless Nachbau ohne ROS/DDS)",
+    "rechner": {
+      "hostname": "vm",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "logische_kerne": 4,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 15.71
+      },
+      "gpu": {
+        "quelle": "keine",
+        "geraete": [
+          "keine GPU gefunden (oder nicht sichtbar im Container)"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.44-fc-v1157",
+        "python": "3.13.18",
+        "container": false
+      }
+    },
+    "parameter": {
+      "weg": "headless",
+      "policies": [
+        "g1_wholebody",
+        "agile_velocity_g1",
+        "agile_velocity_height_g1"
+      ],
+      "wdh": 10,
+      "stoesse": 10,
+      "stoss_kraft_n": 150.0,
+      "stoss_dauer_s": 0.12,
+      "einschwing_s": 2.0,
+      "folge": [
+        [
+          "stehen",
+          "stand",
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          "vor",
+          "walk",
+          0.4,
+          0.0,
+          0.0,
+          6.0
+        ],
+        [
+          "halt1",
+          "walk",
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          "seitlich",
+          "walk",
+          0.0,
+          0.3,
+          0.0,
+          6.0
+        ],
+        [
+          "halt2",
+          "walk",
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ],
+        [
+          "drehen",
+          "walk",
+          0.0,
+          0.0,
+          0.4,
+          6.0
+        ],
+        [
+          "halt3",
+          "walk",
+          0.0,
+          0.0,
+          0.0,
+          3.0
+        ]
+      ],
+      "szene": "scene.xml",
+      "rausch_seed": 12345,
+      "anfangsrauschen_rad": 0.01
+    },
+    "aufruf": "v5_fortbewegung.py headless --wdh 10 --stoesse 10 --out /tmp/claude-0/headless"
+  },
+  "weg": "headless",
+  "policies": {
+    "g1_wholebody": {
+      "stuerze_folge": "0/10",
+      "stoesse_gehalten": "10/10"
+    },
+    "agile_velocity_g1": {
+      "stuerze_folge": "0/10",
+      "stoesse_gehalten": "10/10"
+    },
+    "agile_velocity_height_g1": {
+      "stuerze_folge": "0/10",
+      "stoesse_gehalten": "10/10"
+    }
+  },
+  "verhaeltnis": {
+    "g1_wholebody": {
+      "vor": {
+        "n": 10,
+        "mittel": 1.022322121958641,
+        "std": 0.0001448963069599519,
+        "min": 1.0219887973672854,
+        "p5": 1.0220799353605305,
+        "median": 1.0223521835194387,
+        "p95": 1.0224779466963172,
+        "p99": 1.022486276551088,
+        "max": 1.0224883590147806
+      },
+      "seitlich": {
+        "n": 10,
+        "mittel": 0.8071085796708151,
+        "std": 0.00011388574434385115,
+        "min": 0.80688778166755,
+        "p5": 0.8068933489049763,
+        "median": 0.8071609618031181,
+        "p95": 0.8071748933959262,
+        "p99": 0.8071750394323743,
+        "max": 0.8071750759414864
+      },
+      "drehen": {
+        "n": 10,
+        "mittel": 1.2119156522003423,
+        "std": 0.00011143566688239197,
+        "min": 1.2116654624721435,
+        "p5": 1.2117035064925272,
+        "median": 1.2119654780430877,
+        "p95": 1.2119724014093551,
+        "p99": 1.2119726198071583,
+        "max": 1.211972674406609
+      }
+    },
+    "agile_velocity_g1": {
+      "vor": {
+        "n": 10,
+        "mittel": 0.7410497808097662,
+        "std": 0.017081334242190434,
+        "min": 0.7168920781516478,
+        "p5": 0.7205730612828029,
+        "median": 0.7348954579975338,
+        "p95": 0.7642113876420092,
+        "p99": 0.7643455032773548,
+        "max": 0.7643790321861913
+      },
+      "seitlich": {
+        "n": 10,
+        "mittel": 0.6634506420156552,
+        "std": 0.025467598079698478,
+        "min": 0.6210232068341285,
+        "p5": 0.6271963498019013,
+        "median": 0.6648320235564574,
+        "p95": 0.6947888493064143,
+        "p99": 0.6970301250870676,
+        "max": 0.697590444032231
+      },
+      "drehen": {
+        "n": 10,
+        "mittel": 0.9865112339245015,
+        "std": 0.013828216139783878,
+        "min": 0.9657012889804382,
+        "p5": 0.9687488570708876,
+        "median": 0.9850801212766628,
+        "p95": 1.0043041539529254,
+        "p99": 1.0049919398223444,
+        "max": 1.0051638862896992
+      }
+    },
+    "agile_velocity_height_g1": {
+      "vor": {
+        "n": 10,
+        "mittel": 0.9550989427522534,
+        "std": 0.00022761843494964953,
+        "min": 0.9546581201966984,
+        "p5": 0.9547466828716651,
+        "median": 0.9551451603015335,
+        "p95": 0.955365398009878,
+        "p99": 0.9553792659544401,
+        "max": 0.9553827329405806
+      },
+      "seitlich": {
+        "n": 10,
+        "mittel": 0.9447743094512779,
+        "std": 0.0010613331137151877,
+        "min": 0.9431555686906251,
+        "p5": 0.9433952543696718,
+        "median": 0.9447691579091262,
+        "p95": 0.9461016188448587,
+        "p99": 0.9463146234921546,
+        "max": 0.9463678746539785
+      },
+      "drehen": {
+        "n": 10,
+        "mittel": 0.12797735001134608,
+        "std": 0.0018015603557597526,
+        "min": 0.12591637596438432,
+        "p5": 0.12600210344085852,
+        "median": 0.12791633431336624,
+        "p95": 0.13006371159271418,
+        "p99": 0.1301571449811531,
+        "max": 0.13018050332826284
+      }
+    }
+  },
+  "abgebrochen": false,
+  "hinweise": [
+    "Verhaeltnis = Mittel der gemessenen Geschwindigkeit im eingeschwungenen Teil / Sollwert auf der vorgegebenen Achse (vor: vx, seitlich: vy, drehen: wz).",
+    "Rohdaten ungeglaettet in verlauf.csv; keine Ausreisser entfernt."
+  ],
+  "dateien": [
+    "abschnitte.csv",
+    "stoesse.csv",
+    "summary.json",
+    "verlauf.csv"
+  ]
+}

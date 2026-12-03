@@ -1,0 +1,19 @@
+# werkzeug: v1_code_vergleich.py
+# versuch: v1_code_vergleich
+# zeitpunkt: 2026-12-03T14:40:36
+# git: {"branch": "claude/project-thread-1fr226", "commit": "6a8c4a196d3084cc2889b9983155c72a47c4e97d", "geaendert": true, "quelle": "git"}
+# betriebsart: statisch (Code-Analyse)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1157", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"include_tests": false, "paket": "/tmp/claude-0/pr51/g1pilot"}
+# aufruf: v1_code_vergleich.py --out /tmp/claude-0/headless
+# datei: G1_SIM_MODE in Shell/Compose/Make/Docker
+datei,zeile,wert,code
+docker-compose.yml,86,true,- G1_SIM_MODE=true          # ← Aktiviert Simulation in Python-Code
+docker-compose.yml,177,false,- G1_SIM_MODE=false         # ← Echter Roboter (Unitree-DDS: Domain 0)
+docker/Dockerfile.real,72,false,ENV G1_SIM_MODE=false
+docker/Dockerfile.sim,68,true,ENV G1_SIM_MODE=true
+run_sim.sh,19,true,"G1_SIM_MODE=true docker compose --profile sim up ""$@"""
+run_sim_loco.sh,33,true,G1_SIM_MODE=true HOLD_BASE_MODE=off SIM_LOCKSTEP=$SIM_LOCKSTEP SIM_REALTIME_FACTOR=$SIM_REALTIME_FACTOR \
+run_startup_grasp_loop.sh,11,true,export G1_SIM_MODE=true HOLD_BASE_MODE=off SIM_LOCKSTEP=1 SIM_REALTIME_FACTOR=1.0
+start.sh,327,false,export G1_SIM_MODE=false
+start.sh,492,true,export G1_SIM_MODE=true

@@ -1,0 +1,105 @@
+# werkzeug: v1_code_vergleich.py
+# versuch: v1_code_vergleich
+# zeitpunkt: 2026-12-03T14:40:36
+# git: {"branch": "claude/project-thread-1fr226", "commit": "6a8c4a196d3084cc2889b9983155c72a47c4e97d", "geaendert": true, "quelle": "git"}
+# betriebsart: statisch (Code-Analyse)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1157", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"include_tests": false, "paket": "/tmp/claude-0/pr51/g1pilot"}
+# aufruf: v1_code_vergleich.py --out /tmp/claude-0/headless
+# datei: Aufrufe von Funktionen, die intern die Betriebsart abfragen (eine Ebene)
+datei,zeile,bereich,funktion,ruft,code
+g1pilot/manipulation/arm_controller.py,500,Laufzeit,ArmController.__init__,g1pilot/utils/hand_profile.py::urdf_path,"urdf_path = _hand_urdf_path(os.path.join(pkg_share, 'description_files', 'urdf'),"
+g1pilot/manipulation/arm_controller.py,707,Laufzeit,ArmController.__init__,g1pilot/manipulation/arm_controller.py::ArmController._init_robot_interface,self._init_robot_interface()
+g1pilot/manipulation/arm_controller.py,995,Laufzeit,ArmController._init_robot_interface,g1pilot/utils/common.py::init_dds,"init_dds(self.interface, self.get_logger())"
+g1pilot/manipulation/arm_controller.py,1031,Laufzeit,ArmController._init_robot_interface,g1pilot/utils/common.py::is_sim_mode,if not is_sim_mode():
+g1pilot/manipulation/arm_controller.py,1033,Laufzeit,ArmController._init_robot_interface,g1pilot/manipulation/arm_controller.py::ArmController._init_waist_hold,self._init_waist_hold()
+g1pilot/manipulation/arm_controller.py,1162,Laufzeit,ArmController._init_waist_hold,g1pilot/utils/common.py::is_sim_mode,"if not self.use_robot or is_sim_mode() or not bool(self.get_parameter(""waist_hold"").value):"
+g1pilot/manipulation/arm_controller.py,1163,Laufzeit,ArmController._init_waist_hold,g1pilot/utils/common.py::is_sim_mode,if self.use_robot and not is_sim_mode():
+g1pilot/manipulation/arm_controller.py,1469,Laufzeit,ArmController.shutdown_release,g1pilot/utils/common.py::is_sim_mode,"if not self.use_robot or is_sim_mode() or not getattr(self, ""_initialized"", False):"
+g1pilot/manipulation/arm_controller.py,1895,Laufzeit,ArmController._on_emergency_stop,g1pilot/utils/common.py::is_sim_mode,if k is not None and not is_sim_mode() and self._waist.q_cmd is not None:
+g1pilot/manipulation/arm_controller.py,1897,Laufzeit,ArmController._on_emergency_stop,g1pilot/manipulation/arm_controller.py::ArmController._apply_waist_yaw_target,self._apply_waist_yaw_target()
+g1pilot/manipulation/arm_controller.py,1925,Laufzeit,ArmController._on_full_emergency_stop,g1pilot/manipulation/arm_controller.py::ArmController._on_emergency_stop,self._on_emergency_stop(msg)
+g1pilot/manipulation/arm_controller.py,1957,Laufzeit,ArmController._waist_engage,g1pilot/manipulation/arm_controller.py::ArmController._apply_waist_yaw_target,self._apply_waist_yaw_target()
+g1pilot/manipulation/arm_controller.py,2008,Laufzeit,ArmController._waist_yaw_owner,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode():
+g1pilot/manipulation/arm_controller.py,2014,Laufzeit,ArmController._waist_yaw_block_reason,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_owner,if not self._waist_yaw_owner():
+g1pilot/manipulation/arm_controller.py,2020,Laufzeit,ArmController._waist_yaw_block_reason,g1pilot/utils/common.py::is_sim_mode,"if not is_sim_mode() and (self._weight_state != ""on"" or self._waist.passive):"
+g1pilot/manipulation/arm_controller.py,2034,Laufzeit,ArmController._waist_yaw_can_center,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_owner,if not self._waist_yaw_owner() or self.estop_active:
+g1pilot/manipulation/arm_controller.py,2036,Laufzeit,ArmController._waist_yaw_can_center,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode():
+g1pilot/manipulation/arm_controller.py,2044,Laufzeit,ArmController._waist_yaw_centered,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_owner,if not self._waist_yaw_owner() or self._wyaw.target is None:
+g1pilot/manipulation/arm_controller.py,2054,Laufzeit,ArmController._on_waist_rate,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_block_reason,why = self._waist_yaw_block_reason() if abs(rate) > 1e-6 else None
+g1pilot/manipulation/arm_controller.py,2069,Laufzeit,ArmController._on_waist_center,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_can_center,if not self._waist_yaw_can_center():
+g1pilot/manipulation/arm_controller.py,2080,Laufzeit,ArmController._waist_defer,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_can_center,if self._waist_yaw_centered() or not self._waist_yaw_can_center():
+g1pilot/manipulation/arm_controller.py,2100,Laufzeit,ArmController._apply_waist_yaw_target,g1pilot/utils/common.py::is_sim_mode,if k is None or is_sim_mode() or self._wyaw.target is None:
+g1pilot/manipulation/arm_controller.py,2145,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_owner,if not self._waist_yaw_owner():
+g1pilot/manipulation/arm_controller.py,2146,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._publish_waist_state,self._publish_waist_state(force=False)
+g1pilot/manipulation/arm_controller.py,2157,Laufzeit,ArmController._waist_yaw_tick,g1pilot/utils/common.py::is_sim_mode,home = (float(self._waist.target[k]) if k is not None and not is_sim_mode()
+g1pilot/manipulation/arm_controller.py,2160,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_can_center,if wy.centering and not self._waist_yaw_can_center():
+g1pilot/manipulation/arm_controller.py,2162,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_block_reason,elif not wy.centering and self._waist_yaw_block_reason() is not None:
+g1pilot/manipulation/arm_controller.py,2172,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._apply_waist_yaw_target,self._apply_waist_yaw_target()
+g1pilot/manipulation/arm_controller.py,2177,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_can_center,if self._waist_yaw_centered() or now - pend[2] > timeout or not self._waist_yaw_can_center():
+g1pilot/manipulation/arm_controller.py,2185,Laufzeit,ArmController._waist_yaw_tick,g1pilot/manipulation/arm_controller.py::ArmController._publish_waist_state,self._publish_waist_state()
+g1pilot/manipulation/arm_controller.py,2195,Laufzeit,ArmController._publish_waist_state,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_owner,owner = self._waist_yaw_owner()
+g1pilot/manipulation/arm_controller.py,2198,Laufzeit,ArmController._publish_waist_state,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_block_reason,"""available"": owner and self._waist_yaw_block_reason() is None,"
+g1pilot/manipulation/arm_controller.py,2199,Laufzeit,ArmController._publish_waist_state,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_block_reason,"""reason"": self._waist_yaw_block_reason() or """","
+g1pilot/manipulation/arm_controller.py,2201,Laufzeit,ArmController._publish_waist_state,g1pilot/utils/common.py::is_sim_mode,"""sim"": bool(is_sim_mode()),"
+g1pilot/manipulation/arm_controller.py,2218,Laufzeit,ArmController._publish_waist_state,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_can_center,"""walk_ok"": (not owner or not self._waist_yaw_can_center()"
+g1pilot/manipulation/arm_controller.py,2343,Laufzeit,ArmController._homming_callback,g1pilot/manipulation/arm_controller.py::ArmController._sim_auto_enable_arms,"self._sim_auto_enable_arms(""HOMING"")"
+g1pilot/manipulation/arm_controller.py,2441,Laufzeit,ArmController._on_walk_mode,g1pilot/manipulation/arm_controller.py::ArmController._report_walk_ready_onboard,self._report_walk_ready_onboard()
+g1pilot/manipulation/arm_controller.py,2447,Laufzeit,ArmController._on_walk_mode,g1pilot/manipulation/arm_controller.py::ArmController._sim_auto_enable_arms,"self._sim_auto_enable_arms(""WALK"")"
+g1pilot/manipulation/arm_controller.py,2448,Laufzeit,ArmController._on_walk_mode,g1pilot/utils/common.py::is_sim_mode,if not is_sim_mode() and self.arms_enabled and not self.estop_active:
+g1pilot/manipulation/arm_controller.py,2473,Laufzeit,ArmController._on_walk_mode,g1pilot/manipulation/arm_controller.py::ArmController._sim_auto_enable_arms,"self._sim_auto_enable_arms(""WALK"")"
+g1pilot/manipulation/arm_controller.py,2478,Laufzeit,ArmController._on_walk_mode,g1pilot/manipulation/arm_controller.py::ArmController._report_walk_ready_onboard,self._report_walk_ready_onboard()
+g1pilot/manipulation/arm_controller.py,2496,Laufzeit,ArmController._report_walk_ready_onboard,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode() or self._walk_ready_sent:
+g1pilot/manipulation/arm_controller.py,2507,Laufzeit,ArmController._sim_auto_enable_arms,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode() and not self.arms_enabled and not self.estop_active:
+g1pilot/manipulation/arm_controller.py,2819,Laufzeit,ArmController._on_arm_command,g1pilot/manipulation/arm_controller.py::ArmController._sim_auto_enable_arms,"self._sim_auto_enable_arms(f""arm_command '{req_id}'"")"
+g1pilot/manipulation/arm_controller.py,2922,Laufzeit,ArmController._on_pose_goto,g1pilot/manipulation/arm_controller.py::ArmController._sim_auto_enable_arms,"self._sim_auto_enable_arms(f""POSE ANFAHREN '{name}'"")"
+g1pilot/manipulation/arm_controller.py,3633,Laufzeit,ArmController.main_loop,g1pilot/manipulation/arm_controller.py::ArmController._waist_yaw_tick,self._waist_yaw_tick()
+g1pilot/manipulation/inspire_ftp/backends.py,216,Laufzeit,MujocoContactBackend.__init__,g1pilot/utils/common.py::init_dds,init_dds(interface)
+g1pilot/navigation/loco_client.py,206,Laufzeit,G1LocoClient.__init__,g1pilot/utils/common.py::init_dds,"init_dds(interface, self.get_logger())"
+g1pilot/navigation/loco_sim.py,232,Laufzeit,LocoSim.__init__,g1pilot/utils/common.py::init_dds,"init_dds(interface, self.get_logger())"
+g1pilot/navigation/sim_localization.py,59,Laufzeit,SimLocalization.__init__,g1pilot/utils/common.py::init_dds,"init_dds(interface, self.get_logger())"
+g1pilot/state/robot_state.py,143,Laufzeit,RobotState.__init__,g1pilot/utils/common.py::init_dds,"init_dds(interface, self.get_logger())"
+g1pilot/teleoperation/demo_gui.py,987,Laufzeit,ManipPanel.__init__,g1pilot/utils/hand_profile.py::hand_profile,"hb.setToolTip(f""Starre Hände ({hand_profile()}): keine Finger zum Bewegen. """
+g1pilot/teleoperation/demo_gui.py,1068,Laufzeit,DemoGUI.__init__,g1pilot/utils/common.py::is_sim_mode,self.sim_mode = is_sim_mode()
+g1pilot/teleoperation/demo_gui.py,1108,Laufzeit,DemoGUI.__init__,g1pilot/teleoperation/demo_gui.py::DemoGUI._build,self._build()
+g1pilot/teleoperation/demo_gui.py,1137,Laufzeit,DemoGUI.__init__,g1pilot/teleoperation/demo_gui.py::DemoGUI._refresh_info,self._refresh_info()
+g1pilot/teleoperation/demo_gui.py,1181,Laufzeit,DemoGUI._build,g1pilot/utils/hand_profile.py::hand_profile,hp = hand_profile()
+g1pilot/teleoperation/demo_gui.py,1468,Laufzeit,DemoGUI._refresh_info,g1pilot/teleoperation/demo_gui.py::DemoGUI._refresh_walk_hint,self._refresh_walk_hint()
+g1pilot/teleoperation/demo_gui.py,1504,Laufzeit,DemoGUI.set_view,g1pilot/teleoperation/demo_gui.py::DemoGUI._refresh_controller_view,self._refresh_controller_view()
+g1pilot/teleoperation/demo_gui.py,1747,Laufzeit,DemoGUI._wire,g1pilot/teleoperation/demo_gui.py::DemoGUI.request_mode,self.tiles[WALK].clicked.connect(lambda: self.request_mode(WALK))
+g1pilot/teleoperation/demo_gui.py,1748,Laufzeit,DemoGUI._wire,g1pilot/teleoperation/demo_gui.py::DemoGUI.request_mode,self.tiles[MANIP].clicked.connect(lambda: self.request_mode(MANIP))
+g1pilot/teleoperation/demo_gui.py,1839,Laufzeit,DemoGUI._auto_start,g1pilot/teleoperation/demo_gui.py::DemoGUI.request_mode,"self.request_mode(MANIP, auto=True)"
+g1pilot/teleoperation/demo_gui.py,2478,Laufzeit,DemoGUI.emergency_stop,g1pilot/teleoperation/demo_gui.py::DemoGUI._enter_estop,self._enter_estop()
+g1pilot/teleoperation/demo_gui.py,2492,Laufzeit,DemoGUI.full_emergency_stop,g1pilot/teleoperation/demo_gui.py::DemoGUI._enter_full_estop,self._enter_full_estop()
+g1pilot/teleoperation/demo_gui.py,2517,Laufzeit,DemoGUI._enter_full_estop,g1pilot/teleoperation/demo_gui.py::DemoGUI._enter_estop,self._enter_estop()
+g1pilot/teleoperation/demo_gui.py,2536,Laufzeit,DemoGUI._external_estop,g1pilot/teleoperation/demo_gui.py::DemoGUI._enter_estop,self._enter_estop()
+g1pilot/teleoperation/demo_gui.py,2725,Laufzeit,main,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode():
+g1pilot/teleoperation/demo_gui.py,2750,Laufzeit,<modul>,g1pilot/teleoperation/demo_gui.py::main,main()
+g1pilot/teleoperation/phone/link.py,412,Laufzeit,PhoneLink.snapshot,g1pilot/teleoperation/phone/link.py::PhoneLink._pad_status,pad = self._pad_status(time.monotonic())
+g1pilot/teleoperation/phone/link.py,415,Laufzeit,PhoneLink.snapshot,g1pilot/teleoperation/phone/link.py::PhoneLink._temp_status,tmp = self._temp_status(time.monotonic())
+g1pilot/teleoperation/phone/link.py,468,Laufzeit,PhoneLink.publish_status,g1pilot/teleoperation/phone/link.py::PhoneLink.snapshot,self.gw.publish_status(self.snapshot())
+g1pilot/teleoperation/ps4_arm_teleop.py,851,Laufzeit,main.Ps4ArmTeleop.__init__,g1pilot/utils/common.py::is_sim_mode,"self.declare_parameter(""modes_need_onboard_walk"", not is_sim_mode())"
+g1pilot/teleoperation/ps4_arm_teleop.py,1197,Laufzeit,main.Ps4ArmTeleop._quick_fire,g1pilot/utils/common.py::is_sim_mode,if self.logic.arms_enabled is False and not is_sim_mode():
+g1pilot/tools/sim_arm_monitor.py,54,Werkzeug,main,g1pilot/utils/common.py::resolve_dds,"domain, iface = resolve_dds(args.interface)"
+g1pilot/tools/sim_arm_monitor.py,55,Werkzeug,main,g1pilot/utils/common.py::is_sim_mode,"_log(f""sim_mode={is_sim_mode()}  ->  DDS domain={domain}, interface={iface}"")"
+g1pilot/tools/sim_arm_monitor.py,136,Werkzeug,<modul>,g1pilot/tools/sim_arm_monitor.py::main,main()
+g1pilot/tools/sim_arm_wiggle.py,54,Werkzeug,main,g1pilot/utils/common.py::resolve_dds,"domain, iface = resolve_dds(args.interface)"
+g1pilot/tools/sim_arm_wiggle.py,55,Werkzeug,main,g1pilot/utils/common.py::is_sim_mode,"_log(f""sim_mode={is_sim_mode()}  ->  DDS domain={domain}, interface={iface}"")"
+g1pilot/tools/sim_arm_wiggle.py,139,Werkzeug,<modul>,g1pilot/tools/sim_arm_wiggle.py::main,main()
+g1pilot/tools/sim_dds_check.py,43,Werkzeug,main,g1pilot/utils/common.py::resolve_dds,"domain, iface = resolve_dds(args.interface)"
+g1pilot/tools/sim_dds_check.py,44,Werkzeug,main,g1pilot/utils/common.py::is_sim_mode,"_log(f""sim_mode={is_sim_mode()}  ->  DDS domain={domain}, interface={iface}"")"
+g1pilot/tools/sim_dds_check.py,88,Werkzeug,<modul>,g1pilot/tools/sim_dds_check.py::main,main()
+g1pilot/tools/sim_leg_hold.py,67,Werkzeug,main,g1pilot/utils/common.py::resolve_dds,"domain, iface = resolve_dds(args.interface)"
+g1pilot/tools/sim_leg_hold.py,68,Werkzeug,main,g1pilot/utils/common.py::is_sim_mode,"_log(f""sim_mode={is_sim_mode()} -> DDS domain={domain}, iface={iface}"")"
+g1pilot/tools/sim_leg_hold.py,143,Werkzeug,<modul>,g1pilot/tools/sim_leg_hold.py::main,main()
+g1pilot/utils/common.py,38,Laufzeit,resolve_dds,g1pilot/utils/common.py::is_sim_mode,if is_sim_mode():
+g1pilot/utils/common.py,51,Laufzeit,init_dds,g1pilot/utils/common.py::resolve_dds,"domain_id, dds_iface = resolve_dds(interface)"
+g1pilot/utils/common.py,53,Laufzeit,init_dds,g1pilot/utils/common.py::is_sim_mode,"logger.info(f""[DDS] sim_mode={is_sim_mode()} domain={domain_id} iface={dds_iface}"")"
+g1pilot/utils/hand_profile.py,69,Laufzeit,inspire_active,g1pilot/utils/hand_profile.py::hand_profile,return hand_profile(env) == INSPIRE
+g1pilot/utils/hand_profile.py,75,Laufzeit,urdf_file_name,g1pilot/utils/hand_profile.py::hand_profile,p = hand_profile(env)
+g1pilot/utils/hand_profile.py,98,Laufzeit,urdf_path,g1pilot/utils/hand_profile.py::hand_profile,"f""[hand_profile] {path} fehlt (Profil '{hand_profile(env)}' nicht erzeugt?). """
+g1pilot/utils/hand_profile.py,103,Laufzeit,urdf_path,g1pilot/utils/hand_profile.py::hand_profile,"f""{hand_profile(env)}""))"
+g1pilot/utils/hand_profile.py,113,Laufzeit,mjcf_file_name,g1pilot/utils/hand_profile.py::hand_profile,p = hand_profile(env)
+g1pilot/utils/ik_solver.py,97,Laufzeit,G1IKSolver.__init__,g1pilot/utils/hand_profile.py::urdf_path,"urdf_path = _hand_urdf_path(os.path.join(pkg_share, 'description_files', 'urdf'))"
+launch/bringup_real.launch.py,44,Launch,generate_launch_description,g1pilot/utils/hand_profile.py::hand_profile,hands = hand_profile()
+launch/robot_state_launcher.launch.py,28,Launch,generate_launch_description,g1pilot/utils/hand_profile.py::urdf_path,"urdf = urdf_path(os.path.join(get_package_share_directory(package_name),"
