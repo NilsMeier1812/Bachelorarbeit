@@ -134,9 +134,9 @@ Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16
 - [x] **E4 Fester Code-Stand:** *am Planer ändert sich vermutlich nichts, Branch „BA-Stable“ angelegt (24.11.), Abgleich läuft über den Koordinator*
 - [x] **E6 Messwerte:** *wie empfohlen, Kap. 8 misst neu (24.11.)*
 - [x] **E8 Freigaben in `_Vorschläge`:** *Zhao2026 freigegeben und belegt (03.12.), RFC 2104 als Krawczyk1997 belegt (03.12.). Mamou2009 entfällt, V-HACD wird über das GitHub-Repo belegt.*
-- [ ] **E10 Sieben neue Quellen freigeben (03.12.):** in `_Vorschläge`, PDFs hängen schon dran: coal, mujoco-scene-editor,
+- [x] **E10 Sieben neue Quellen freigeben (03.12.):** in `_Vorschläge`, PDFs hängen schon dran: coal, mujoco-scene-editor,
       V-HACD, Python-Glossar (GIL), Web Bluetooth, rviz, visualization_msgs. In die Sammlung „Bachelorarbeit“ verschieben
-      (oder mir im Thread schreiben, dass ich sie selbst verschiebe), dann ersetze ich die sechs Markierungen in Kap. 7.
+      (oder mir im Thread schreiben, dass ich sie selbst verschiebe), dann ersetze ich die sechs Markierungen in Kap. 7. *Nils hat freigegeben, in „Bachelorarbeit“ verschoben (03.12.).*
 - [x] **E9 Smartphone:** *nur das Prinzip, keine Anleitung, keine echten Bedienschritte (24.11.)*
 
 **Angaben und Material**
@@ -173,14 +173,14 @@ Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
 - [x] **D2 Real-Abbild ohne OMPL:** Im Real-Container fehlt die Planungsbibliothek, der Bahnplaner nimmt dort seinen eingebauten Rückfallweg. Gewollt? → Erledigt 27.11.: OMPL wird nirgends importiert, der Planer nutzt seinen eigenen RRT-Connect. Rückfrage aus dem Text gestrichen. Nils hat OMPL am 27.11. aus dem Code entfernt, im Text kein Thema.
 - [x] **D3 Realbetrieb ohne Weltmodell:** Die Szenenanbindung startet nur in der Simulation, real prüft der Armregler also nur Körper und Arme. So gewollt?
   → Nils 27.11.: ja, ohne Umfelderfassung (LiDAR zu aufwendig) kein Ausweichen real. Als Begründung in den Text übernommen.
-- [ ] **D4 Haken-Hand wiegen:** Text sagt rund 110 g (Schätzwert), das Hand-Profil trägt 0,15 kg je Hand. Je Hand oder beide?
-      *Stand 27.11.: Text sagt 55 g je Hand (deine Angabe), Profil noch 0,15 kg. Seit eb38574 geht die Masse real in die Schwerkraftvorsteuerung ein, also bitte wiegen und im Profil eintragen.*
+- [x] **D4 Haken-Hand wiegen:** Text sagt rund 110 g (Schätzwert), das Hand-Profil trägt 0,15 kg je Hand. Je Hand oder beide?
+      *Stand 27.11.: Text sagt 55 g je Hand (deine Angabe), Profil noch 0,15 kg. Seit eb38574 geht die Masse real in die Schwerkraftvorsteuerung ein, also bitte wiegen und im Profil eintragen.* *55 g je Hand laut Nils (03.12.), im Text.*
 - [ ] **D5 BA-Stable nachziehen:** Abschnitt Roboterhände beschreibt den Handtausch am realen Roboter nach Commit eb38574. Wenn die Tests durch sind und BA-Stable weiterzieht, kurz Bescheid geben, dann stelle ich die Fundstellen um.
   → Nils 27.11.: ca. 55 g je Hand, im Text eingetragen. Offen nur noch: Hand-Profil im Code (0,15 kg) angleichen oder Abweichung begründen.
 - [ ] **D5 Kurz bestätigen:** ~~nur der Ersatzregler liest die Reservefelder (Fußkräfte)~~ (erledigt 02.12.: laut Code liest sie kein Knoten, Sätze gestrichen); Kran-Beobachtung 21.10. (Knielast als Gehfreigabe); Begründung der Geh-Grenzen 0,4 / 0,3 / 0,4; Taillen-Gains real im Code als „ungeprüft“ markiert.
 - [ ] **D6 Kürzen:** Entwurf 23 S. statt Ziel 15 (Langfassung 29 S. und Kürzungsliste in `review/kap7-entwurf/`). Weitere Kandidaten: 7.7 in 7.2.2 aufgehen lassen, Tabelle Auslegungswerte Armregler, Startmenü knapper.
-- [ ] **D7 Not-Halt in der Simulation:** Text und Abb. Zustände Ersatzregler beschreiben schon den Zielstand (normaler Not-Halt dämpft nur den Oberkörper, Dämpfen = Voll-Notaus). Bescheid geben, wenn der Code umgebaut ist (Nils, 02.12.).
-- [ ] **D8 Standardhand am realen Roboter:** im Text schon genannt, Code noch nicht gepusht (Nils, 02.12.). Bescheid geben, dann DB-Angabe nachziehen.
+- [x] **D7 Not-Halt in der Simulation:** Text und Abb. Zustände Ersatzregler beschreiben schon den Zielstand (normaler Not-Halt dämpft nur den Oberkörper, Dämpfen = Voll-Notaus). Bescheid geben, wenn der Code umgebaut ist (Nils, 02.12.). *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
+- [x] **D8 Standardhand am realen Roboter:** im Text schon genannt, Code noch nicht gepusht (Nils, 02.12.). Bescheid geben, dann DB-Angabe nachziehen. *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
 - [x] **D9 Herkunft des Simulators:** Wer hat unitree-mujoco für den G1 angepasst? → Nils 02.12.: unitree_mujoco bringt mehrere Roboter mit, G1 wird ausgewählt und Kleinigkeiten umgestellt. UnitreeMujoco reicht als Quelle, Satz lautet jetzt „eingestellt auf den G1“.
 
 ## Kapitel 8 – Evaluation
