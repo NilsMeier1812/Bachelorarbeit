@@ -21,20 +21,20 @@
   \node[ba block hervor, font=\footnotesize, minimum width=24mm, minimum height=9mm, align=center] (UB) at (8.8,1.95)
     {Überblendung\\mit Gewicht $w$};
   \node[bl, minimum height=44mm, align=center] (MJ) at (14.1,2.6) {MuJoCo\\(Drehmoment-\\Aktoren)};
-  \node[bl, align=center] (ZN) at (9.3,-0.5) {Zustandsnachricht};
+  \node[bl, align=center] (ZN) at (8.8,-0.5) {Zustandsnachricht};
   % Befehle (zwei Befehlswege)
   \draw[ba pfeil] (ER.east |- PD1) -- node[klein, above] {Beine, Taille} (PD1.west);
   \draw[ba pfeil] (ER.east |- PD2) -- node[klein, above] {Arme} node[klein, below] {ohne Sollwert} (PD2.west);
   \draw[ba pfeil] (AR.east) -- node[klein, above] {Arme} node[klein, below] {Gewicht $w$} (PD3.west);
   \draw[ba pfeil] (PD2.east) -| node[klein, above, pos=0.3] {$1-w$} (UB.north);
   \draw[ba pfeil] (PD3.east) -| node[klein, below, pos=0.3] {$w$} (UB.south);
-  \draw[ba pfeil] (PD1.east) -- node[klein, above] {Momente Beine, Taille} (PD1.east -| MJ.west);
-  \draw[ba pfeil] (UB.east) -- node[klein, above] {Momente Arme} (UB.east -| MJ.west);
+  \draw[ba pfeil] (PD1.east) -- node[klein, below, align=center, pos=0.78] {Momente\\Beine, Taille} (PD1.east -| MJ.west);
+  \draw[ba pfeil] (UB.east) -- node[klein, above, align=center, pos=0.62] {Momente\\Arme} (UB.east -| MJ.west);
   % Rückweg
   \draw[ba pfeil] (MJ.south) |- node[klein, above, pos=0.75] {Sensorwerte} (ZN.east);
   \draw[ba pfeil] (ZN.west |- 0,-0.35) -- (-0.3,-0.35) |- (AR.west);
   \draw[ba pfeil] (-0.3,0.9) |- (ER.west);
-  \node[klein, anchor=south west] at (2.6,-0.35) {Gelenkzustand, IMU};
+  \node[klein, anchor=south west] at (-0.2,-0.35) {Gelenkzustand, IMU};
   % Kopplungsschicht
   \begin{scope}[on background layer]
     \node[ba gruppe, fit=(PD1) (PD2) (PD3) (UB) (ZN), inner xsep=8pt, inner ysep=8pt] (KS) {};

@@ -9,9 +9,9 @@
 % ======================================================================
 
 % ---------------------- Kapiteleinleitung -----------------------------
-Die Umgebung läuft in drei Containern.
+Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in einer Umgebung aus mehreren Containern.
 Darin bildet MuJoCo den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
-Das Kapitel setzt damit die Entscheidungen aus Kapitel~\ref{chap:konzept} entlang des Wegs eines Befehls um, von der Bereitstellung über die Simulation und die Funktionsknoten bis zu den Bedienwegen.
+Die Abschnitte folgen dem Weg eines Befehls, von der Bereitstellung über die Simulation und die Funktionsknoten bis zu den Bedienwegen.
 Was nicht ausdrücklich als nur in der Simulation oder nur im Realbetrieb gültig gekennzeichnet ist, gilt in beiden Betriebsarten.
 Welche Quelltextdatei zu welcher Funktionsbezeichnung gehört, ordnet Tabelle~\ref{tab:quelltext} im Anhang zu \pruefen{Anhangtabelle tab:quelltext (TA.1, AP 5) anlegen}.
 % DB: Gliederung nach review/kap7-entwurf/plan-kap7.md §1.1 und §2; keine Sachaussage über Code.
@@ -50,13 +50,14 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/verteilung-container}
-  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Beschriftung an den Linien nennt den Kanal oder die Aufgabe der Verbindung.}
+  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in a) der Simulation und b) dem Realbetrieb. Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
-In der Simulation verbinden die Herstellerschnittstelle über DDS und ein UDP-Kanal für die Objekte der Szene die Container (Abschnitt~\ref{sec:szenen}).
+In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
+Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle, über UDP die Objekte der Szene (Abschnitt~\ref{sec:szenen}).
 Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DDS und die Inspire-Hände per Modbus TCP (Abschnitt~\ref{sec:haende}).
 % DB: g1pilot/docker-compose.yml:120-125, :187-197 (Handy, Hände per Modbus TCP); unitree_mujoco/simulate_python/scene_state_publisher.py:1-22;
 %     g1pilot/g1pilot/manipulation/arm_api.py:1-26; docker/sim_shutdown_watcher.sh:1-15 („Die Demo-GUI laeuft IM Container“) @c50a8bf
@@ -64,13 +65,14 @@ Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DD
 Das Startmenü ist eine grafische Oberfläche auf dem Host und erledigt die Schritte vor dem Start, für die sonst ein Terminal nötig wäre.
 Für die Simulation baut es die gewählte Szene zusammen (Abschnitt~\ref{sec:szenen}), für den Realbetrieb prüft es laufend die Verbindung zu Roboter und Händen und richtet die Netzwerkkarte bei Bedarf ein.
 Den Realbetrieb gibt es erst frei, wenn die bedienende Person bei jedem Start neu bestätigt, die Sicherheitshinweise gelesen zu haben und dass der Bereich frei ist.
-Auch danach bewegt sich der reale Roboter erst, wenn er an der Bedienoberfläche gestartet wird (Abschnitt~\ref{sec:bedienoberflaeche}), während die Simulation selbsttätig startet.
+Auch danach bewegt sich der reale Roboter erst, wenn er an der Bedienoberfläche gestartet wird (Abschnitt~\ref{sec:bedienoberflaeche}).
+Die Simulation startet dagegen selbsttätig, weil dort keine weiteren Sicherheitsmechanismen nötig sind.
 Die Bedienschritte beschreibt Anhang~\ref{anh:dokumentation}.
 % DB: g1pilot/g1_gui.py:1-23; g1pilot/start_gui/views.py:131-260 (SimView), :423-471 (RealView), :423-425 („Die Bestaetigung wird NIE gemerkt“), :519-544, :631-636;
 %     g1pilot/start_gui/network.py:1-9, :26 (POLL_MS = 3000), :34-98; g1pilot/start_gui/netsetup.py:1-13; g1pilot/start_gui/core.py:290-295 (G1_REAL_CONFIRM);
 %     g1pilot/start.sh:390-398 (Szene bauen); g1pilot/g1pilot/teleoperation/sim_autostart.py (nur is_sim_mode) @c50a8bf
 
-Beendet werden die Container von einem Wächter auf dem Host, den die Bedienoberfläche dazu auffordert.
+Beendet werden die Container von einem Wächter auf dem Host, den die Bedienoberfläche dazu auffordern kann.
 Im Realbetrieb stoppt der Wächter zuerst den Steuerungs-Container, damit die laufenden Prozesse am Roboter sauber enden.
 Dazu gibt der Armregler die Arme an den Onboard-Regler zurück, sodass sie beim Beenden nicht springen.
 Erst danach entfernt der Wächter den Container.
@@ -81,7 +83,7 @@ Erst danach entfernt der Wächter den Container.
 \section{Simulationsumgebung}
 \label{sec:simulationsumgebung}
 % ======================================================================
-Die Simulation ersetzt den realen Roboter durch MuJoCo und antwortet den Funktionsknoten mit denselben Nachrichten wie der Roboter.
+Die Simulation ersetzt den realen Roboter durch MuJoCo und kommuniziert mit den Funktionsknoten über dieselben Nachrichten wie der Roboter.
 Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit A2 bis A4.
 Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, eingestellt auf den G1.
 Alles in diesem Abschnitt gilt nur in der Simulation.
@@ -593,8 +595,9 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Der direkte DDS-Zugang umgeht die Zielprogramme.}
+  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Zielmarker und HTTP-Brücke senden nur Ziele für die Arme. Der direkte DDS-Zugang umgeht die Zielprogramme.}
   \label{fig:bedienwege_signal}
+  % DB: Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @c50a8bf
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 

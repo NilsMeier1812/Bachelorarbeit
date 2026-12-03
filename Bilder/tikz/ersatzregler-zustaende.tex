@@ -21,8 +21,8 @@
   \node[ba basis] (I) at (0.1,0) {};
   \draw[hand] (I) -- (B.west);
   % Befehle
-  \draw[hand] (B.east) -- node[lab, above] {Stehen\\starten} (S.west);
-  \draw[hand] ([yshift=2mm]S.east) -- node[lab, above] {Gehen\\starten} ([yshift=2mm]G.west);
+  \draw[hand] (B.east) -- node[lab, above] {Stehen starten} (S.west);
+  \draw[hand] ([yshift=2mm]S.east) -- node[lab, above] {Gehen starten} ([yshift=2mm]G.west);
   \draw[hand] ([yshift=-2mm]G.west) -- node[lab, below, yshift=-1mm] {Stehen starten,\\nach Beruhigung} ([yshift=-2mm]S.east);
   \draw[hand] ([xshift=-6mm]D.north) -- node[lab, left] {Stehen\\starten} ([xshift=-6mm]S.south);
   \draw[hand] (D.west) to[out=180, in=-90] node[lab, pos=0.55, below left] {Start} (B.south);
@@ -30,8 +30,9 @@
   % Selbsttätige Übergänge
   % Abfangen: Stehen -> Gehen (cmd = 0) und nach Beruhigung zurück (loco_sim.py:129-139, :417-429)
   % Beide Bögen setzen bei Gehen an derselben Stelle an (Nils, 02.12.): hin als Abfangen, zurück nach Beruhigung (ohne eigene Beschriftung).
-  \draw[auto] ([xshift=4mm]S.north) to[out=75, in=105, looseness=1.1] node[lab, above] {Abfangen} ([xshift=-6mm]G.north);
-  \draw[auto] ([xshift=-6mm]G.north) to[out=105, in=75, looseness=0.8] ([xshift=12mm]S.north);
+  % 03.12. (Nils): Hinweg ohne Pfeilkopf, nur der Rückweg zeigt die Richtung (eine Schleife Stehen -> Gehen -> Stehen).
+  \draw[auto, -] ([xshift=4mm]S.north) to[out=75, in=105, looseness=1.1] node[lab, above] {Abfangen} ([xshift=-6mm]G.north);
+  \draw[auto] ([xshift=-6mm]G.north) to[out=110, in=70, looseness=1.0] ([xshift=12mm]S.north);
   \draw[auto] ([xshift=6mm]S.south) -- node[lab, right] {Sturz\\erkannt} ([xshift=6mm]D.north);
   \draw[auto] (G.south) to[out=-90, in=0] node[lab, pos=0.3, right=1mm] {Sturz\\erkannt} (D.east);
   % Legende
