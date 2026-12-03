@@ -276,7 +276,7 @@ Neigt sich der Roboter trotzdem zu stark, greift das Abfangen.
 % DB: g1pilot/g1pilot/navigation/stand_balancer.py:78-92,99-113,290-314,343,348-371,380-390 (bal_kp_scale); g1pilot/g1pilot/navigation/com_model.py:23-51;
 %     g1pilot/g1pilot/navigation/loco_sim.py:120-139,166-186,331-346,355-383,417-442 @c50a8bf
 
-Drei Lauf-Policies aus zwei Quellen sind eingebunden (Tabelle~\ref{tab:policies}), die Policy von Unitree aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und zwei Policies von NVIDIA aus WBC-AGILE \qf{WBC-AGILE: Zhao2026, Freigabe fehlt}.
+Drei Lauf-Policies aus zwei Quellen sind eingebunden (Tabelle~\ref{tab:policies}), die Policy von Unitree aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und zwei Policies von NVIDIA aus WBC-AGILE, das quelloffen mit vortrainierten Checkpoints veröffentlicht ist \cite{Zhao2026}\ev{Zhao2026.01,Zhao2026.02}.
 Jede besteht aus einem neuronalen Netz im ONNX-Format \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04} und einer Beschreibungsdatei, die Regelperiode, Gelenke, Regelparameter und Aufbau der Beobachtung festlegt, sodass eine weitere Policy bekannten Formats nur diese beiden Dateien braucht (Abschnitt~\ref{sec:erweiterungskonzept}).
 Die Netze sind unverändert übernommen, die beiden von NVIDIA nur ins ONNX-Format umgewandelt.
 Die Beschreibungsdatei der Unitree-Policy stammt aus derselben Quelle, eigene Festlegungen sind die Beschreibungsdateien der NVIDIA-Policies, die Standpose und das Abfangen.

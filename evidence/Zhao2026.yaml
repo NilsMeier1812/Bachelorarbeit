@@ -1,0 +1,15 @@
+citekey: Zhao2026
+zotero_key: Q4ACNEZH
+belege:
+- id: Zhao2026.01
+  seite: '1'
+  zitat: 'Code: https://github.com/nvidia-isaac/WBC-AGILE'
+  kernaussage: Der Code von AGILE liegt im GitHub-Repo nvidia-isaac/WBC-AGILE.
+  quelle: exzerpt
+  kommentar: Kap. 7, Herkunft der NVIDIA-Policies
+- id: Zhao2026.02
+  seite: '3'
+  zitat: Validation across five tasks and two platforms, with sim-to-real transfer for locomotion, recovery, imitation, and loco-manipulation, released as open-source with pre-trained checkpoints.
+  kernaussage: AGILE ist auf fünf Aufgaben und zwei Plattformen validiert und quelloffen mit vortrainierten Checkpoints veröffentlicht.
+  quelle: exzerpt
+  kommentar: Kap. 7, Herkunft der NVIDIA-Policies
