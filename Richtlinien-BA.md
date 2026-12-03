@@ -318,6 +318,41 @@ Gesondertes Blatt **ohne Seitennummer nach dem Deckblatt**, eigenhändig untersc
 - Verweis: „Gleichung~\ref{eq:…}“ (s. K7).
 - Formelverzeichnis: [REPO] `\formeleintrag{Beschreibung}` direkt nach der Gleichung; Schalter `\MitFormelverzeichnistrue` in main.tex.
 
+### 6.6 Layout eigener Grafiken: Abstände, Ausrichtung, Überlappung (Nils, 02.12.2026)
+Gilt für alle TikZ-Grafiken mit den Stilen aus `ba-grafik.tex`. Gemessen wird im 12-pt-Arbeits-PDF, nicht in einer
+Einzelvorschau. Prüfwerkzeug: `python3 scripts/grafikcheck.py --kapitel N` (nach `scripts/build.py`), es markiert
+die Funde nummeriert in einem Bild je Abbildung. Die Werte in Klammern sind die Schwellen des Skripts.
+
+**Fehler (vor „fertig“ immer beheben):**
+- Kein Text überlappt einen anderen Text.
+- Kein Text ragt über einen Kastenrand oder liegt auf einer Rahmenlinie. Beschriftungen an Pfeilen, die eine
+  Rahmenlinie kreuzen, so setzen, dass sie ganz innen oder ganz außen stehen.
+- Kästen überlappen sich nicht teilweise (ganz enthalten ist erlaubt, z. B. Kasten im Rahmen).
+- Keine Linie und kein Pfeil läuft durch einen Text (auch nicht durch einzelne Buchstaben, auch nicht der Trennstrich
+  zwischen Teilbildern). Linien hinter einem gefüllten Kasten zählen nicht.
+
+**Raster (Warnungen, jede am Bild prüfen und begründet beheben oder bewusst lassen):**
+- **Innenabstand:** Text hält zum eigenen Kastenrand mindestens 2 pt (der Stil `ba block` hat `inner sep` 3 pt).
+- **Zentrierung im Kasten:** Text steht senkrecht mittig (oben und unten höchstens 2 pt verschieden), bei zentriertem
+  Text auch waagerecht. Linksbündiger mehrzeiliger Text ist erlaubt, wenn alle Zeilen bündig beginnen.
+- **Titel eines Rahmens** (`ba gruppe`, Prozessrahmen): steht mittig in seinem eigenen Streifen, also zwischen
+  Rahmenkante und Inhalt mit gleichem Abstand oben und unten (höchstens 2 pt verschieden). Ein Titel unten steht
+  entsprechend mittig zwischen Inhalt und Unterkante. Beispiel Abb. 7.8 vor der Korrektur: „IK-Prozess“ 1,1 pt unter der
+  Oberkante, aber 9,3 pt über dem Inhalt.
+- **Innenabstand eines Rahmens:** links und rechts gleich, oben und unten gleich, jeweils ohne den Titelstreifen
+  (höchstens 3 pt verschieden). Kein Rahmen mit viel Leerraum auf einer Seite.
+- **Gleiche Größen:** Kästen nebeneinander in einer Reihe sind gleich hoch, Kästen übereinander in einer Spalte gleich
+  breit (höchstens 1 pt verschieden). Positivbeispiel Abb. 7.8: alle Kästen einer Reihe gleich groß. Kleine
+  Höhenunterschiede kommen oft von Unterlängen, dann `text depth`/`minimum height` setzen.
+- **Gleiche Abstände:** Zwischenräume einer Reihe oder Spalte sind gleich (höchstens 2,5 pt verschieden).
+- **Bündige Kanten:** Kanten, die übereinanderliegen sollen, sind genau bündig. Ein Versatz zwischen 1 und 4 pt wirkt
+  wie ein Fehler: entweder bündig oder deutlich versetzt.
+- **Luft:** Text klebt nicht an fremden Kästen (mindestens 1,5 pt Abstand).
+
+Kurze Formelzeichen an Geometrie (z. B. $P$, $C$) meldet das Skript nur als Warnung. Fotos und eingebundene
+Rastergrafiken werden nicht vermessen. Das Skript ersetzt das Ansehen nicht: Gewollte Abweichungen (z. B. absichtlich
+versetzte Ebenen) bleiben, wenn sie beim Ansehen begründet sind.
+
 ---
 
 ## 7. Zitieren & Literatur [LF 5, CS 1.7, GS 5.3]
@@ -397,6 +432,7 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 - [ ] Quelle `[n]` bzw. „in Anlehnung an [n]“ bei Fremdinhalten
 - [ ] Vektor/hochaufgelöst, Schrift einheitlich, Achsen nach DIN 461, Maßstab bei Objektfotos, Legende vollständig
 - [ ] Formel im Satz mit Satzzeichen, Variablen erklärt, `\formeleintrag{}`
+- [ ] Eigene Grafik: `scripts/grafikcheck.py` zeigt 0 Fehler, Warnungen am markierten Bild geprüft (§6.6)
 
 ### 11.3 Vor Abgabe (Fragenkatalog [LF 6] + formale Checks)
 - [ ] Zentrale Fragestellung in der Einleitung klar herausgearbeitet?
@@ -437,6 +473,7 @@ kommen als Zeile in `scripts/stil-begriffe.txt`.
 - **2026-11-24 Nils, Einstiegssatz:** Erster Satz jedes Kapitels/Abschnitts fasst den Inhalt in einem Satz als Aussage zusammen, wo es sich natürlich anbietet; nie „Im folgenden Kapitel geht es um …“, nie erzwungen (§4.2).
 
 - **2026-11-24 Nils, Satzzeichen:** Keine Semikolons und keine Gedankenstriche (Em-Dash, auch Halbgeviertstrich als Einschub) im Fließtext, auch wo ein Semikolon sprachlich passt. Stattdessen zwei Sätze, Komma oder Doppelpunkt. Der Bis-Strich in Zahlen- und Kapitelbereichen bleibt (§4.3). Gilt für neue Texte und beim Überarbeiten bestehender Kapitel.
+- **2026-12-02 Nils, Grafik-Layout:** Genauere Regeln für Innenabstände, Zentrierung von Rahmentiteln, gleiche Größen und Abstände, bündige Kanten und Überlappungen (§6.6), prüfbar mit `scripts/grafikcheck.py`. Anlass: Abb. 7.8 (Titel „IK-Prozess“ nicht mittig zwischen Oberkante und Inhalt, gleich große Kästen nebeneinander als gutes Beispiel).
 ---
 
 ## 13. Praxis aus gut bewerteten FAPS-Bachelorarbeiten ([BA-K], [BA-L])

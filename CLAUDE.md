@@ -116,6 +116,7 @@ und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nil
 | Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, `\FloatBarrier`, Textbezug, „et al.“, Schachtelsätze, erster Satz) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
 | Bauen, Kapitel-PDF, Seiten gegen Budget, Overfull-Boxen | `python3 scripts/build.py --kapitel N [--ablage kapN]` | latexmk, Seiten zählen, PDF ausschneiden, Log lesen |
 | Abbildungen im 12pt-PDF ansehen, Reihenfolge prüfen | `python3 scripts/abbildungen.py --kapitel N` bzw. `--reihenfolge` (nach `build.py`) | Seiten suchen und rendern |
+| Grafik-Layout prüfen (Überlappung, Text über Rand/Linie, Innenabstand, Titel mittig, gleiche Größen/Abstände, bündige Kanten) | `python3 scripts/grafikcheck.py --kapitel N` bzw. `--label fig:x` (nach `build.py`) | Abstände im Bild schätzen |
 | Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
 | Nils' Korrekturen im Dokument zurückholen | Tab als Markdown exportieren, `python3 scripts/lesefassung.py Kapitel/<datei>.tex --diff <export>.md` | ganzes Dokument neu lesen |
 
@@ -484,6 +485,9 @@ eine Grafik oder Tabelle sie ausdrücklich nutzt – nie `\captionsetup`, Abstä
 - **Teilbilder** mit „a) …“, „b) …“ unter dem jeweiligen Teil (`ba teiltitel`), getrennt durch `ba trenner`.
 - Vor „fertig“: kompilieren und die Grafik im PDF ansehen (überlappende Beschriftungen, Overfull-Boxen):
   `python3 scripts/build.py`, dann `python3 scripts/abbildungen.py --kapitel N` und die Bilder ansehen.
+- **Layout-Regeln (Nils, 02.12.2026):** Abstände, Zentrierung, gleiche Größen und Überlappungen nach `Richtlinien-BA.md` §6.6.
+  Nach jeder Änderung an einer Grafik `python3 scripts/grafikcheck.py --label fig:<name>`: 0 FEHLER ist Pflicht, jede
+  WARNUNG am markierten Bild (`../ba-build/grafikcheck/`) ansehen und beheben oder bewusst lassen (Grund nennen).
 
 ## Verifier-Prompt (für den Subagenten, wörtlich übernehmen)
 
@@ -513,5 +517,6 @@ python3 scripts/stil.py [--file …] [--summe]  # Stilfunde einzeln (in check.py
 python3 scripts/codebezug.py [--ziel <hash> [--fix]]   # % DB:-Fundstellen gegen G1 BA-Stable
 python3 scripts/build.py [--kapitel N] [--ablage kapN] # bauen, Seiten je Kapitel, Kapitel-PDF
 python3 scripts/abbildungen.py --kapitel N    # Abbildungen als Bild aus dem 12pt-PDF
+python3 scripts/grafikcheck.py --kapitel N    # Grafik-Layout prüfen, Markierungen in ../ba-build/grafikcheck/
 python3 scripts/lesefassung.py Kapitel/x.tex [--diff export.md]  # Lesefassung bzw. Korrekturen zurückholen
 ```

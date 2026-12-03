@@ -90,6 +90,7 @@ nichts inhaltlich, sie zählen, finden und wandeln um. Regeln für den Gebrauch:
 | `stil.py` + `stil-begriffe.txt` | Semikolon, Gedankenstrich, ich/wir, Begriffsliste, `[htbp]`, Textbezug, „et al.“; läuft in `check.py` als Warnung mit (`--ohne-stil` schaltet ab) |
 | `build.py` | Bauen nach `../ba-build`, Seiten je Kapitel gegen `review/seitenbudget.md`, Overfull-Boxen mit Datei, Kapitel-PDF, Ablage in den Projektdateien |
 | `abbildungen.py` | Abbildungen eines Kapitels als Bild aus dem 12pt-PDF (zum Ansehen) |
+| `grafikcheck.py` | Layout eigener Grafiken prüfen (Richtlinien §6.6): FEHLER = Überlappung, Text über Rand/Linie; WARNUNG = Innenabstand, Titel nicht mittig, ungleiche Größen/Abstände, fast bündige Kanten. Markiertes Bild je Abbildung in `../ba-build/grafikcheck/` |
 | `lesefassung.py` | Kapitel als Markdown für das Claude-Dokument, `--diff` holt Korrekturen aus dem Dokument-Export zurück |
 
 Selbst ausführen geht auch lokal (Python 3, pandoc, poppler-utils, TeX Live), ist aber nicht nötig.
