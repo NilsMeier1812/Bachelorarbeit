@@ -54,6 +54,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%beim bild ist die mittellinie nicht symetrisch zwischen den host boxen. info auch an "wiederkehrende aufgaben" damit das prüfskript verbessert wird und fragen warum das nichtr gesehen wurde
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
@@ -302,7 +303,7 @@ Ohne Bodenkontakt kann der Onboard-Regler die Beine nicht auf den Boden bringen 
 
 Fahrbefehle begrenzt die Anbindung auf höchstens 0,4\,m/s vorwärts, 0,3\,m/s seitlich und 0,4\,rad/s Drehung.
 Das sind vorsichtig gewählte Grenzen für die Erprobung am realen Roboter, die sich als Parameter ändern lassen.
-Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt \qf{Wirkung der Befehlsdauer am Onboard-Regler (Unitree-Entwicklerdoku)}.
+Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt. %\qf{Wirkung der Befehlsdauer am Onboard-Regler (Unitree-Entwicklerdoku)}. Temporär ausmarkiert. falls ich vergesse es rückgängig zu machen, mach du es bitte
 Diese Prüfungen und Grenzen gibt es nur im Realbetrieb, die Simulation begrenzt allein über den Befehlsbereich der Policy.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,185-188,196-199 @b58d319
 
@@ -333,13 +334,6 @@ Beide Arten durchlaufen in einem Takt mit dem Sollwert 250\,Hz dieselbe Kette, d
 In beiden Betriebsarten schreibt der Armregler über den Befehlsweg der Arme (Abschnitt~\ref{sec:g1_armsdk}), in der Simulation an die Kopplungsschicht und am realen Roboter an die Oberkörper-Schnittstelle der Firmware.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:268,992-1065,2747-2777,3664-3876 @b58d319, g1pilot/launch/bringup_sim.launch.py:103-122 @b58d319
 
-\begin{figure}[htbp]
-  \centering
-  \input{Bilder/tikz/armregler-regelkette}
-  \caption[Regelkette des Armreglers]{Regelkette des Armreglers. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
-  \label{fig:regelkette}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Für ein Handziel rechnet die inverse Kinematik (Abschnitt~\ref{sec:ik}) die passenden Gelenkwinkel in einem eigenen Prozess, damit eine lange Rechnung den Regeltakt nicht aufhält.
 Ein eigener Thread genügt dafür nicht, weil in CPython zu einem Zeitpunkt nur ein Thread Python-Bytecode ausführt \cite{PythonGlossar}\ev{PythonGlossar.01}.
@@ -347,6 +341,14 @@ Ein neues Handziel ersetzt dort ein noch wartendes, und der Armregler übernimmt
 Handziele außerhalb von 97\,\% der Reichweite rückt die inverse Kinematik auf diese Grenze zurück.
 Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) eine Bahn mit Zeitangaben, der die Kette Schritt für Schritt folgt.
 % DB: g1pilot/g1pilot/manipulation/ik_servo_process.py:1-23,77-182 @b58d319, g1pilot/g1pilot/utils/ik_solver.py:30-53,604-670 @b58d319, g1pilot/g1pilot/manipulation/arm_controller.py:288,292,298,526-533,3512-3530 @b58d319
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/armregler-regelkette}
+  \caption[Regelkette des Armreglers]{Regelkette des Armreglers. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
+  \label{fig:regelkette}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Kette in Abbildung~\ref{fig:regelkette} begrenzt zuerst die Geschwindigkeit der Gelenke, glättet das Ziel, begrenzt dann das Tempo von Hand und Ellbogen und prüft es zuletzt auf Kollision (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und den Schleppfehler, also den Abstand zwischen Soll- und Istwinkel.
