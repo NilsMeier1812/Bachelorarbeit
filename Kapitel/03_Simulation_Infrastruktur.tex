@@ -1,51 +1,64 @@
-% Kap. 3 – GEKÜRZTE FASSUNG 24.11.2026, Einstiegssätze nach Richtlinien §4.2 ergänzt (Claude, Ziel ca. 10 S. Entwurf, Endfassung 8 S. laut review/seitenbudget.md).
-% Vorige Fassung (ca. 14 S.): Git-Commit 2c27066. Plan: review/plan-kap3.md. Belege: evidence/*.yaml.
-% Eigenleistung nur mit Kommentar "% Eigenleistung, Datenbasis: ..." in der Zeile davor.
+% Kap. 3 – Überarbeitung 04.12.2026 nach allen aktuellen Regeln (Richtlinien §4.2, §4.3, §4.7, §12; CLAUDE.md):
+% keine Autoren als Satzsubjekt, kein „laut …“, Schachtelsätze geteilt, einfache Einstiegssätze,
+% 3.2.2 und 3.2.3 zusammengelegt (Nils 25.11., Antworten A–E im Kap.-3-Dokument).
+% Vorige Fassungen: 24.11. (Commit 23bca60), lang ca. 14 S. (Commit 2c27066). Plan: review/plan-kap3.md.
+% Eigenleistung mit Kommentar "% Eigenleistung" bzw. "% DB: <datei>:<zeilen> @<hash>" in der Zeile davor.
 \chapter{Simulation und Software-Infrastruktur}
 \label{chap:simulation}
 % Eigenleistung, Datenbasis: Zielsetzung der Arbeit (Abschnitt 1.2)
-Die Umgebung dieser Arbeit erprobt Funktionen des Unitree G1 zuerst in der Simulation, bevor sie am realen Roboter laufen, und braucht dafür einen Physiksimulator, eine gemeinsame Kommunikations- und Bereitstellungsschicht sowie Schutzfunktionen für den Realbetrieb (Abschnitt~\ref{sec:zielsetzung}).
-Abschnitt~\ref{sec:sim_robotik} ordnet zunächst die Simulation als Werkzeug der Robotik ein, die Abschnitte~\ref{sec:physiksimulatoren} bis~\ref{sec:sicherheit_grundlagen} behandeln die drei Bausteine.
+Neue Funktionen für den Unitree G1 laufen in dieser Arbeit zuerst in der Simulation und erst danach am realen Roboter (Abschnitt~\ref{sec:zielsetzung}).
+Dafür braucht die Umgebung einen Physiksimulator, eine gemeinsame Kommunikations- und Bereitstellungsschicht sowie Schutzfunktionen für den Realbetrieb.
+Abschnitt~\ref{sec:sim_robotik} ordnet zunächst die Simulation als Werkzeug der Robotik ein.
+Die Abschnitte~\ref{sec:physiksimulatoren} bis~\ref{sec:sicherheit_grundlagen} behandeln anschließend die drei Bausteine.
 
 % ======================================================================
 \section{Simulation in der Robotik}
 \label{sec:sim_robotik}
 In der Simulation lassen sich Robotikfunktionen wiederholbar und ohne Risiko für Mensch und Hardware erproben \cite{Choi2021}\ev{Choi2021.05}.
-Wie weit sich ihre Ergebnisse auf reale Roboter übertragen lassen, begrenzen die Unterschiede zwischen Simulation und realem System \cite{Tobin2017}\ev{Tobin2017.04}.
+Die Unterschiede zwischen Simulation und realem System begrenzen jedoch, wie weit sich die Ergebnisse auf reale Roboter übertragen lassen \cite{Tobin2017}\ev{Tobin2017.04}.
 
 \subsection{Einsatzzwecke der Simulation}
 \label{sec:sim_zwecke}
-Physiksimulatoren tragen den Großteil der Robotikforschung: Neue Methoden werden zunächst oder ausschließlich im Simulator erprobt, weil Roboter oft teuer, empfindlich und knapp sind \cite{Collins2021}\ev{Collins2021.01}.
-Die Simulation bietet unter anderem die Chancen, Trainingsdaten für maschinelles Lernen schnell und günstig zu erzeugen, den Entwicklungszyklus zu beschleunigen und zu verbilligen sowie eine sichere und vollständig kontrollierte virtuelle Test- und Verifikationsumgebung bereitzustellen \cite{Choi2021}\ev{Choi2021.03}.
-Beim Lernen von Regelungsstrategien (Policies) mit Reinforcement Learning (RL) führen die Stichprobenineffizienz der Algorithmen und das Risiko von Schäden beim Training dazu, dass die meisten Arbeiten zuerst in der Simulation lernen und erst danach auf Hardware wechseln \cite{Collins2021}\ev{Collins2021.11}.
+Der Großteil der Robotikforschung stützt sich auf Physiksimulatoren \cite{Collins2021}\ev{Collins2021.01}.
+Neue Methoden werden zunächst oder ausschließlich im Simulator erprobt, weil Roboter oft teuer, empfindlich und knapp sind \cite{Collins2021}\ev{Collins2021.01}.
+Die Simulation erzeugt unter anderem schnell und günstig Trainingsdaten für maschinelles Lernen, beschleunigt und verbilligt den Entwicklungszyklus und bietet eine sichere, vollständig kontrollierte Test- und Verifikationsumgebung \cite{Choi2021}\ev{Choi2021.03}.
+Regelungsstrategien (Policies), die mit Reinforcement Learning (RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \cite{Collins2021}\ev{Collins2021.11}.
+Gründe dafür sind die Stichprobenineffizienz der Algorithmen und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}.
 
-Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht: Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}.
-Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}, und der Detaillierungsgrad muss zum Problem passen: Ein zu einfaches Modell kann irreführende Ergebnisse liefern, ein zu komplexes unverhältnismäßigen Aufwand und sehr lange Rechenzeiten verursachen \cite{Choi2021}\ev{Choi2021.16}.
+Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht, denn physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}.
+Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}.
+Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell kann irreführende Ergebnisse liefern, ein zu komplexes verursacht unverhältnismäßigen Aufwand und sehr lange Rechenzeiten \cite{Choi2021}\ev{Choi2021.16}.
 
 Für die Kopplung von Simulation und realer Hardware gibt es eigene Begriffe.
-\qf{Virtuelle Inbetriebnahme und digitaler Zwilling – Lechler2019, VDI/VDE 3693 und Kritzinger2018 liegen nur in \_Vorschläge}
+\qf{Virtuelle Inbetriebnahme und digitaler Zwilling: Lechler2019, VDI/VDE 3693 und Kritzinger2018 liegen nur in \_Vorschläge}
 Bei einer Hardware-in-the-Loop-Simulation (HIL) wird reale Hardware, sofern verfügbar, in die Simulationsschleife eingebunden \cite{Mihalic2022}\ev{Mihalic2022.02}.
 Bei einer Software-in-the-Loop-Lösung (SIL) laufen dagegen die Software eines Steuergeräts und das zugehörige Objektmodell ohne Steuergeräte-Hardware auf einem PC \cite{Mihalic2022}\ev{Mihalic2022.04}.
 
 \subsection{Sim-to-Real-Lücke}
 \label{sec:sim2real}
-Die Unterschiede zwischen Simulation und realem System heißen zusammengefasst Sim-to-Real-Lücke (engl.\ reality gap) und bilden die Barriere für die Nutzung simulierter Daten auf realen Robotern \cite{Tobin2017}\ev{Tobin2017.04}.
+Die Unterschiede zwischen Simulation und realem System heißen zusammengefasst Sim-to-Real-Lücke (engl.\ reality gap) \cite{Tobin2017}\ev{Tobin2017.04}.
+Sie bilden die Barriere für die Nutzung simulierter Daten auf realen Robotern \cite{Tobin2017}\ev{Tobin2017.04}.
 In der Simulation gelernte Policies verschlechtern sich bei der Übertragung auf Hardware typischerweise \cite{Collins2021}\ev{Collins2021.12} und können Eigenheiten der Simulation ausnutzen, die in der Realität fehlen \cite{Ha2025}\ev{Ha2025.06}.
 Die Lücken entstehen hauptsächlich bei den Aktoren, den Sensoren, der zeitlichen Dynamik und der Physik der Interaktion zwischen Roboter und Umgebung \cite{Collins2019}\ev{Collins2019.02}.
 
 Viele physikalische Parameter desselben Roboters können sich mit Temperatur, Feuchte, Positionierung oder Verschleiß stark ändern \cite{Zhao2020}\ev{Zhao2020.07}.
-Eine dominante Quelle von Modellfehlern ist die Aktordynamik: In der Simulation legen Motoren beliebige befohlene Drehmomentverläufe an, reale Aktoren wegen begrenzter Bandbreite und Regelgenauigkeit des unterlagerten Motorreglers dagegen ungenauere \cite{Ha2025}\ev{Ha2025.07}.
-In der Simulation mit Bullet wirken Motorbefehle zudem sofort und Sensoren melden den Zustand ohne Verzögerung, wodurch der Stabilitätsbereich eines Regelkreises in der Simulation deutlich größer ist als auf der Hardware \cite{Tan2018}\ev{Tan2018.07}.
+Eine dominante Quelle von Modellfehlern ist die Aktordynamik \cite{Ha2025}\ev{Ha2025.07}.
+In der Simulation legen Motoren beliebige befohlene Drehmomentverläufe an, reale Aktoren dagegen nur ungenauere, weil Bandbreite und Regelgenauigkeit des unterlagerten Motorreglers begrenzt sind \cite{Ha2025}\ev{Ha2025.07}.
+In Bullet wirken Motorbefehle zudem sofort, und Sensoren melden den Zustand ohne Verzögerung \cite{Tan2018}\ev{Tan2018.07}.
+Dadurch ist der Stabilitätsbereich eines Regelkreises in der Simulation deutlich größer als auf der Hardware \cite{Tan2018}\ev{Tan2018.07}.
 Beim Kontakt verwenden die meisten Simulatoren ein starres Modell, während in der Realität immer Verformungen auftreten \cite{Ha2025}\ev{Ha2025.09}.
-In Versuchen mit dem Unitree G1 erweist sich die Sim-to-Real-Lücke als ausgeprägter als die Abweichungen zwischen zwei Simulatoren, unter anderem wegen verrauschter Sensoreingaben, ungenauer Robotermodelle und Aktorunterschieden \cite{He2025}\ev{He2025.07}.
+Mit dem Unitree G1 erweist sich die Sim-to-Real-Lücke als ausgeprägter als die Abweichungen zwischen zwei Simulatoren \cite{He2025}\ev{He2025.07}.
+Ursachen sind unter anderem verrauschte Sensoreingaben, ungenaue Robotermodelle und Aktorunterschiede \cite{He2025}\ev{He2025.07}.
 
-Zur Verringerung der Lücke lässt sich entweder die Simulation analytisch oder datengetrieben genauer machen, wobei der datengetriebene Weg auch Systemidentifikation heißt, oder der Regler robust gegen Variationen der Systemeigenschaften auslegen \cite{Hwangbo2019}\ev{Hwangbo2019.02}.
-Der erste Weg ist umständlich und oft unmöglich, der zweite kann die Leistung der Policy beeinträchtigen, weshalb in der Praxis meist beide kombiniert werden \cite{Hwangbo2019}\ev{Hwangbo2019.03}.
+Die Lücke lässt sich auf zwei Wegen verringern \cite{Hwangbo2019}\ev{Hwangbo2019.02}.
+Der erste Weg macht die Simulation analytisch oder datengetrieben genauer, der datengetriebene Weg heißt auch Systemidentifikation \cite{Hwangbo2019}\ev{Hwangbo2019.02}.
+Der zweite Weg legt den Regler robust gegen Variationen der Systemeigenschaften aus \cite{Hwangbo2019}\ev{Hwangbo2019.02}.
+Der erste ist umständlich und oft unmöglich, der zweite kann die Leistung der Policy beeinträchtigen, weshalb in der Praxis meist beide kombiniert werden \cite{Hwangbo2019}\ev{Hwangbo2019.03}.
 Zum ersten Weg zählen gelernte Aktormodelle: Ein neuronales Netz bildet am realen Vierbeiner ANYmal die Aktorbefehle auf Drehmomente ab und ersetzt in der Simulation das ideale Aktormodell \cite{Hwangbo2019}\ev{Hwangbo2019.05}.
-Den zweiten Weg verfolgt Domain Randomization, die die Simulation stark randomisiert, um die reale Datenverteilung trotz der Abweichung zwischen Modell und Realität abzudecken \cite{Zhao2020}\ev{Zhao2020.08}.
+Den zweiten Weg verfolgt Domain Randomization, die die Simulation stark randomisiert, um die reale Datenverteilung trotz der Modellabweichung abzudecken \cite{Zhao2020}\ev{Zhao2020.08}.
 Sie wirkt am besten, wenn der randomisierte Parameterbereich klein und die übrige Dynamik genau ist \cite{Acosta2022}\ev{Acosta2022.02}.
 
-% Eigenleistung, Datenbasis: G1@6a40e47 (BA-Stable) g1pilot/g1pilot/utils/common.py:21-55; review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
+% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @65aaaa0 (Eigenleistung: Umschaltung Sim/Real nur über DDS-Domain und Schnittstelle); review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
 Die vorliegende Arbeit trainiert und überträgt keine eigene Policy.
 Sie führt denselben Steuerungscode in der Simulation und am realen G1 aus und wechselt nur die Kommunikationsverbindung (Abschnitt~\ref{sec:sim_real_schalter}).
 Die beschriebenen Ursachen bestimmen deshalb, wie weit ein in der Simulation beobachtetes Verhalten auf den realen Roboter übertragbar ist.
@@ -53,16 +66,17 @@ Die beschriebenen Ursachen bestimmen deshalb, wie weit ein in der Simulation beo
 \subsection{Bewertung der Abbildungsgüte (noch unsicher)}
 \label{sec:abbildungsguete}
 Eine Simulation kann aus zwei Gründen von der Realität abweichen: wegen numerischer Integrationsfehler und wegen Modellfehlern \cite{Erez2015}\ev{Erez2015.13}.
-Die numerischen Fehler lassen sich über die Konsistenz einer Physik-Engine messen: Das System wird mit einem Zeitschritt von 1/64\,ms zu einer Referenztrajektorie integriert und geprüft, wie stark größere Zeitschritte davon abweichen \cite{Erez2015}\ev{Erez2015.14}.
-Für Modellfehler vergleicht ein Ansatz mehrere Simulatoren mit den Bewegungen eines realen Manipulators, die ein Motion-Capture-System als Referenz aufzeichnet \cite{Collins2019}\ev{Collins2019.03}.
+Numerische Fehler lassen sich über die Konsistenz einer Physik-Engine messen \cite{Erez2015}\ev{Erez2015.14}.
+Dazu wird das System mit einem Zeitschritt von 1/64\,ms zu einer Referenztrajektorie integriert und geprüft, wie stark größere Zeitschritte davon abweichen \cite{Erez2015}\ev{Erez2015.14}.
+Modellfehler zeigen sich im Vergleich mit einem realen Roboter, etwa mit den Bewegungen eines Manipulators, die ein Motion-Capture-System als Referenz aufzeichnet \cite{Collins2019}\ev{Collins2019.03}.
 Ein Simulator lässt sich auch danach bewerten, ob eine Methode, die in der Simulation besser abschneidet, auch in der Realität besser ist \cite{Kadian2020}\ev{Kadian2020.01}.
 Der Sim2Real Correlation Coefficient (SRCC) korreliert dazu die Kennzahlen jeder Methode in Simulation und Realität \cite{Kadian2020}\ev{Kadian2020.02}.
 
 Als Zwischenstufe zwischen Simulation und realem Roboter dient der Vergleich zweier Simulatoren (Sim-to-Sim).
 Humanoid-Gym prüft in Isaac Gym trainierte Policies in einer zweiten Physiksimulation auf Robustheit und Generalisierung \cite{Gu2024}\ev{Gu2024.02}.
 Dazu wird dieselbe Trajektorie in Trainings- und Testumgebung abgespielt und die Abweichung mit Kennzahlen wie dem MPJPE bewertet \cite{He2025}\ev{He2025.09}.
-Läuft derselbe Code unverändert in Simulation und Realität, ist eine bestandene Sim-to-Sim-Prüfung nach Einschätzung der Autoren ein starkes Indiz für die Übertragbarkeit auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
-\qf{Definition und Messung des Echtzeitfaktors einer Physiksimulation – kein Beleg vorhanden}
+Läuft derselbe Code unverändert in Simulation und Realität, ist eine bestandene Sim-to-Sim-Prüfung ein starkes Indiz für die Übertragbarkeit auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
+\qf{Definition und Messung des Echtzeitfaktors einer Physiksimulation, kein Beleg vorhanden}
 
 % ======================================================================
 \section{Physiksimulatoren}
@@ -72,45 +86,40 @@ Läuft derselbe Code unverändert in Simulation und Realität, ist eine bestande
 \label{sec:sim_aufbau}
 Eine Physik-Engine ist die Software, die Starrkörperstrukturen sowie Bewegungs- und Kontaktdynamik abbildet \cite{Ayala2020}\ev{Ayala2020.03}.
 Ein Simulationssystem ist dagegen eine vollständige Suite mit Physik-Engine, die zusätzlich Modelleditor, Sensorsimulation und Nutzerinteraktion enthalten kann \cite{Ayala2020}\ev{Ayala2020.03}.
-Ein Robotiksimulator benötigt zusätzlich unter anderem Kollisionserkennung und Reibungsmodelle, den Import von Szenen und Netzen, eine Programmierschnittstelle für C++ oder Python sowie Modelle für Gelenke, Aktoren und Sensoren \cite{Collins2021}\ev{Collins2021.02}.
+Ein Robotiksimulator benötigt außerdem Kollisionserkennung und Reibungsmodelle, den Import von Szenen und Netzen sowie eine Programmierschnittstelle für C++ oder Python \cite{Collins2021}\ev{Collins2021.02}.
+Dazu kommen Modelle für Gelenke, Aktoren und Sensoren \cite{Collins2021}\ev{Collins2021.02}.
 
-In der Robotik ist die Arbeit in generalisierten Gelenkkoordinaten bevorzugt, weil sie effizienter und genauer ist, denn Gelenkbedingungen können dort nicht verletzt werden \cite{Erez2015}\ev{Erez2015.03}.
+In der Robotik wird bevorzugt in generalisierten Gelenkkoordinaten gerechnet \cite{Erez2015}\ev{Erez2015.03}.
+Das ist effizienter und genauer, weil Gelenkbedingungen dort nicht verletzt werden können \cite{Erez2015}\ev{Erez2015.03}.
 Die meisten Robotiksimulatoren integrieren mit festen Zeitschritten, weil die Vorhersage von Kollisionen in komplexen Szenen nicht handhabbar ist \cite{LeLidec2024}\ev{LeLidec2024.02}.
 Ein kleinerer Zeitschritt und bei iterativen Kontaktlösern mehr Iterationen steigern die Genauigkeit, jeweils zulasten der Simulationsgeschwindigkeit \cite{Erez2015}\ev{Erez2015.15,Erez2015.16}.
-Kontakte sind das wichtigste gut zu modellierende Phänomen, wobei die Kollisionserkennung sehr rechenintensiv und oft eine Quelle von Instabilität ist \cite{Collins2021}\ev{Collins2021.16}.
+Kontakte sind das wichtigste gut zu modellierende Phänomen \cite{Collins2021}\ev{Collins2021.16}.
+Die Kollisionserkennung ist dabei sehr rechenintensiv und oft eine Quelle von Instabilität \cite{Collins2021}\ev{Collins2021.16}.
 Alle untersuchten Kontaktmodelle gehen bei Genauigkeit, Robustheit oder Effizienz Kompromisse ein \cite{LeLidec2024}\ev{LeLidec2024.09}.
 
-\subsection{MuJoCo}
+\subsection{MuJoCo und weitere Simulatoren}
 \label{sec:mujoco}
-MuJoCo (Multi-Joint dynamics with Contact) ist eine Physik-Engine für allgemeine Zwecke, die Forschung und Entwicklung unter anderem in Robotik, Biomechanik und maschinellem Lernen durch schnelle und genaue Simulation gelenkiger Strukturen unterstützen soll \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.01}.
-Seit Mai 2022 ist sie Open Source \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}.
-Die Mehrkörperdynamik wird in generalisierten Koordinaten dargestellt und rekursiv berechnet, Kontaktreaktionen nach dem Velocity-Stepping-Ansatz \cite{Todorov2012}\ev{Todorov2012.01}.
-Dabei nutzt MuJoCo eine konvexe Näherung starrer Kontakte, deren Regularisierung den Kontakt weich macht, indem sie die strikte Komplementarität von Kontaktkraft und Abstand lockert \cite{Acosta2022}\ev{Acosta2022.04}.
-Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt, die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
-
-Der Zeitschritt ist laut Dokumentation der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
-Voreingestellt ist \texttt{timestep="0.002"} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.04}.
-\pruefen{Einheit des Zeitschritts (Sekunden) steht nicht im Beleg MujocoDoku2026b.04 – Stelle der XML-Referenz als Beleg ergänzen}
-Voreingestellter Integrator ist \texttt{Euler}, für die meisten Modelle empfiehlt die Dokumentation jedoch \texttt{implicitfast} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.05}.
-
-Modelle beschreibt MuJoCo in der nativen Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch URDF-Dateien \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
-Die Kraft eines Aktuators hängt von einem Verstärkungs- und Bias-Parametern ab \cite{MujocoDoku2026}\ev{MujocoDoku2026.05}, mit denen sich eine direkte Kraftvorgabe oder ein Positions- bzw.\ Geschwindigkeitsservo modellieren lässt \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}.
-MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
-Ein Paar geometrischer Körper wird nur auf Kollision geprüft, wenn der Ausdruck \texttt{(contype1 \& conaffinity2)}\linebreak[0] \texttt{||}\linebreak[0] \texttt{(contype2 \& conaffinity1)} wahr ist \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
-Die Zwangsbedingung \texttt{weld} verschweißt zwei Körper und unterdrückt alle relativen Freiheitsgrade zwischen ihnen \cite{MujocoDoku2026}\ev{MujocoDoku2026.03}.
-Als Sensoren stehen unter anderem Berührungssensoren, inertiale Messeinheiten (IMU), Kraft-Momenten-Sensoren sowie Positions- und Geschwindigkeitssensoren für Gelenke zur Verfügung \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.08}.
-Eigene Software bindet MuJoCo über Python-Bindings mit Zugriff auf die gesamte C-Pro\-gram\-mier\-schnitt\-stelle an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}, und für den G1 stellt Unitree in unitree\_mujoco MJCF-Dateien sowie einen C++- und einen Python-Simulator bereit \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}.
-
-% Eigenleistung, Datenbasis: G1@6a40e47 (BA-Stable) unitree_mujoco/simulate_python/config.py:61-66, unitree_sdk2py_bridge.py:305-307, unitree_robots/g1/g1_23dof.xml (<motor>); review/plan-kap3.md (Code-Befunde)
-Die Simulationsumgebung dieser Arbeit nutzt MuJoCo über das Python-Binding mit einem Zeitschritt von 1\,ms.
-Die Körpergelenke werden über Drehmoment-Aktuatoren (\texttt{motor}) mit einem PD-Regler außerhalb des Simulators angesteuert (Abschnitt~\ref{sec:bridge}).
-
-\subsection{Vergleich mit weiteren Simulatoren (vermutlich nur kurz anschneiden}
 \label{sec:sim_vergleich}
+MuJoCo (Multi-Joint dynamics with Contact) ist eine Physik-Engine für allgemeine Zwecke \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.01}.
+Sie soll Forschung und Entwicklung unter anderem in Robotik, Biomechanik und maschinellem Lernen durch schnelle und genaue Simulation gelenkiger Strukturen unterstützen \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.01}.
+Seit Oktober 2021 ist MuJoCo frei verfügbar und seit Mai 2022 Open Source \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}.
+Starre Kontakte nähert MuJoCo konvex an und macht sie durch eine Regularisierung weich \cite{Acosta2022}\ev{Acosta2022.04}.
+Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt, die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
+Der Zeitschritt ist der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
+
+Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch URDF-Dateien \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
+Aktuatoren lassen sich als direkte Kraftvorgabe oder als Positions- bzw.\ Geschwindigkeitsservo modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}.
+MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
+Eigene Software bindet MuJoCo über Python-Bindings an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}.
+Für den G1 stellt Unitree in unitree\_mujoco MJCF-Dateien sowie einen C++- und einen Python-Simulator bereit \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}.
+% DB: unitree_mujoco/simulate_python/config.py:66 @65aaaa0 (Eigenleistung: 1 ms); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:312-314 @65aaaa0 (PD außerhalb des Simulators); unitree_mujoco/unitree_robots/g1/g1_29dof.xml:388 @65aaaa0 (motor-Aktuatoren)
+Die Simulationsumgebung dieser Arbeit nutzt das Python-Binding mit einem Zeitschritt von 1\,ms.
+Die Körpergelenke steuert sie über \texttt{motor}-Aktuatoren mit einem PD-Regler außerhalb des Simulators an (Abschnitt~\ref{sec:bridge}).
+
 Neben MuJoCo setzt die Forschung zu Lauf- und humanoiden Robotern weitere Simulatoren ein.
 Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Angaben vorliegen.
 
-\begin{table}[hbp]
+\begin{table}[htbp]
     \tabstil
     \centering
     \caption[Simulatoren für Lauf- und humanoide Roboter]{Simulatoren für Lauf- und humanoide Roboter (Auswahl). Angaben nach den zitierten Quellen und mit deren Stand.}
@@ -118,9 +127,7 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|L|L|L|}\hline
         \tabkopfzeile \tabkopf{Simulator} & \tabkopf{Physik und Kontakt} & \tabkopf{Besonderheit} & \tabkopf{Typischer Einsatz}\\\hline
         Gazebo & mehrere Physik-Engines als Back-End \cite{Collins2021}\ev{Collins2021.14} & ROS-Schnittstelle \cite{Collins2021}\ev{Collins2021.05}, Import von URDF-Modellen \cite{Collins2021}\ev{Collins2021.06} & mobile Bodenroboter, darunter Laufroboter \cite{Collins2021}\ev{Collins2021.05}\\\hline
-        Webots & Physik-Engine ODE \cite{Ayala2020}\ev{Ayala2020.06} & große Modelldatenbank mit Robotern, Umgebungen und Sensoren \cite{Collins2021}\ev{Collins2021.07} & u.\,a.\ Evolution zweibeiniger Gangarten \cite{Collins2021}\ev{Collins2021.07}\\\hline
         PyBullet & generalisierte Koordinaten, semi-implizite Integration (Bullet) \cite{Tan2018}\ev{Tan2018.04} & Starrkörpersimulation mehrerer Roboter, ggf.\ schneller als Echtzeit \cite{Collins2021}\ev{Collins2021.09} & Sim-to-Real-Transfer von Laufstrategien für Vierbeiner \cite{Collins2021}\ev{Collins2021.09}\\\hline
-        RaiSim & Starrkörpersimulator mit hochwertiger Kontaktdynamik \cite{Collins2021}\ev{Collins2021.08} & geringerer Funktionsumfang als andere Simulatoren \cite{Collins2021}\ev{Collins2021.08} & RL-Transfer auf reale Vierbeiner \cite{LeLidec2024}\ev{LeLidec2024.04}\\\hline
         Isaac Gym, Isaac Sim & elementare Kontaktmodelle, Fokus auf GPU-Parallelisierung (Isaac Gym) \cite{LeLidec2024}\ev{LeLidec2024.05} & fast eine Million Zustandsübergänge pro Sekunde (Isaac Sim) \cite{Ha2025}\ev{Ha2025.02} & Lernen von Laufbewegungen, u.\,a.\ für Humanoide \cite{Gu2024}\ev{Gu2024.01}\\\hline
         MuJoCo & generalisierte Koordinaten \cite{Todorov2012}\ev{Todorov2012.01}, konvexes, weiches Kontaktmodell \cite{Acosta2022}\ev{Acosta2022.04} & Open Source seit 2022 \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}, GPU-Variante MJX \cite{Ha2025}\ev{Ha2025.02} & RL-Forschung \cite{LeLidec2024}\ev{LeLidec2024.03}, Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}\\\hline
     \end{tabularx}
@@ -129,35 +136,39 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
 
 Die Zeilen der Tabelle~\ref{tab:simulatoren} unterscheiden sich vor allem im Einsatzzweck.
 Gazebo in der ersten Zeile verdankt seine Verbreitung auch der Schnittstelle zum Robot Operating System (ROS) \cite{Collins2021}\ev{Collins2021.05}.
-Die GPU-parallelen Simulatoren der fünften Zeile beschleunigen vor allem das Training: Aufgaben der Fortbewegung und Manipulation, die früher Tage auf Mehrrechnersystemen benötigten, lassen sich in Minuten bis Stunden auf einer einzelnen GPU lösen \cite{Zakka2025}\ev{Zakka2025.04,Zakka2025.05}.
-Selbst mit derselben Physik-Engine Bullet unterschieden sich in einem Vergleich die Ergebnisse zweier Simulatoren deutlich, wobei als mögliche Gründe unterschiedliche Voreinstellungen wie der Zeitschritt und die Implementierung gelten \cite{Collins2019}\ev{Collins2019.07}.
-
+GPU-parallele Simulatoren wie in der dritten Zeile beschleunigen vor allem das Training \cite{Zakka2025}\ev{Zakka2025.04}.
+Aufgaben der Fortbewegung und Manipulation, die früher Tage auf Mehrrechnersystemen benötigten, lassen sich damit in Minuten bis Stunden auf einer einzelnen GPU lösen \cite{Zakka2025}\ev{Zakka2025.05}.
 Für MuJoCo in der letzten Zeile liegen die meisten Vergleichsdaten vor.
-In einem Vergleich aus dem Jahr 2015 war MuJoCo auf robotikrelevanten Systemen am schnellsten und genauesten, wobei keine Engine durchgehend besser als alle anderen war \cite{Erez2015}\ev{Erez2015.26}.
-Die Studie stammt allerdings von den Entwicklern von MuJoCo \cite{Erez2015}\ev{Erez2015.09}.
-Bei Würfelwürfen gaben dagegen Drake und Bullet die Trajektorien genauer wieder als MuJoCo \cite{Acosta2022}\ev{Acosta2022.09}, und im Fall von Humanoid-Gym liegt die Dynamik in MuJoCo näher an der Realität als in Isaac Gym \cite{Gu2024}\ev{Gu2024.04}.
-Einen insgesamt besten Simulator gibt es nach einer weiteren Vergleichsstudie nicht \cite{Sekkat2024}\ev{Sekkat2024.10}.
+In einem Vergleich aus dem Jahr 2015 war MuJoCo auf robotikrelevanten Systemen am schnellsten und genauesten, aber keine Engine war durchgehend besser als alle anderen \cite{Erez2015}\ev{Erez2015.26}.
+Dieser Vergleich stammt allerdings von den Entwicklern von MuJoCo \cite{Erez2015}\ev{Erez2015.09}.
+Bei Würfelwürfen gaben Drake und Bullet die Trajektorien genauer wieder als MuJoCo \cite{Acosta2022}\ev{Acosta2022.09}.
+Beim Training mit Humanoid-Gym lag die Dynamik in MuJoCo dagegen näher an der Realität als in Isaac Gym \cite{Gu2024}\ev{Gu2024.04}.
+Einen insgesamt besten Simulator gibt es nicht \cite{Sekkat2024}\ev{Sekkat2024.10}.
 
 % ======================================================================
 \section{Middleware und Bereitstellung}
 \label{sec:middleware}
-% Eigenleistung, Datenbasis: review/plan-kap3.md (Code-Befunde: ROS 2 Humble, DDS über das Unitree SDK, Docker-Compose); geprüft an G1@6a40e47 g1pilot/docker/Dockerfile.sim:1, Dockerfile.real:7
-Simulation und realer G1 werden in dieser Arbeit über dieselbe DDS-basierte Schnittstelle angesprochen, und die gesamte Software läuft in Containern.
+% DB: g1pilot/docker/Dockerfile.sim:1 @65aaaa0; g1pilot/docker/Dockerfile.real:7 @65aaaa0 (Eigenleistung: ROS 2 Humble in den Images); review/plan-kap3.md (Code-Befunde: DDS über das Unitree SDK, Docker Compose)
+Simulation und realer G1 werden in dieser Arbeit über dieselbe DDS-basierte Schnittstelle angesprochen.
+Die gesamte Software läuft dabei in Containern.
 Beides beruht auf ROS~2, dem Data Distribution Service und Docker.
 
 \subsection{Robot Operating System 2}
 \label{sec:ros2}
 ROS~2 ist eine Softwareplattform zur Entwicklung von Robotikanwendungen, auch Robotik-SDK genannt \cite{Macenski2022}\ev{Macenski2022.03}.
-Sie baut auf dem Data Distribution Service (DDS) auf, einem offenen Kommunikationsstandard \cite{Macenski2022}\ev{Macenski2022.01}, und trennt Anforderungen nach dem Designprinzip der Verteilung in funktional unabhängige Komponenten wie Gerätetreiber, Wahrnehmung und Regelung \cite{Macenski2022}\ev{Macenski2022.04}.
-Die Kommunikation organisiert ROS~2 in Knoten (Nodes) mit den Mustern Topics, Services und Actions \cite{Macenski2022}\ev{Macenski2022.07}.
-Topics sind das häufigste Muster und übertragen Nachrichten asynchron \cite{Macenski2022}\ev{Macenski2022.08}, Services folgen dem Anfrage-Antwort-Prinzip \cite{Macenski2022}\ev{Macenski2022.09}, und Actions sind zielorientierte, asynchrone Schnittstellen mit periodischer Rückmeldung und Abbruchmöglichkeit \cite{Macenski2022}\ev{Macenski2022.10}.
+Sie baut auf dem Data Distribution Service (DDS) auf, einem offenen Kommunikationsstandard \cite{Macenski2022}\ev{Macenski2022.01}.
+Nach dem Designprinzip der Verteilung trennt ROS~2 Anforderungen in funktional unabhängige Komponenten wie Gerätetreiber, Wahrnehmung und Regelung \cite{Macenski2022}\ev{Macenski2022.04}.
+Die Kommunikation ist in Knoten (Nodes) mit den Mustern Topics, Services und Actions organisiert \cite{Macenski2022}\ev{Macenski2022.07}.
+Topics sind das häufigste Muster und übertragen Nachrichten asynchron \cite{Macenski2022}\ev{Macenski2022.08}.
+Services folgen dem Anfrage-Antwort-Prinzip \cite{Macenski2022}\ev{Macenski2022.09}.
+Actions sind zielorientierte, asynchrone Schnittstellen mit periodischer Rückmeldung und Abbruchmöglichkeit \cite{Macenski2022}\ev{Macenski2022.10}.
 Unter der Client-Bibliothek liegt die Abstraktionsschicht rmw (ROS Middleware), deren Implementierungen ohne Codeänderung austauschbar sind \cite{Macenski2022}\ev{Macenski2022.11}.
-% Eigenleistung, Datenbasis: review/plan-kap3.md (Code-Befunde: ROS 2 Humble, rmw_cyclonedds_cpp, nur Topics); geprüft an G1@6a40e47 g1pilot/docker-compose.yml:93,179
+% DB: g1pilot/docker-compose.yml:95,184 @65aaaa0 (Eigenleistung: rmw_cyclonedds_cpp); review/plan-kap3.md (Code-Befunde: nur Topics)
 Die Arbeit nutzt ROS~2 Humble mit der Implementierung \texttt{rmw\_cyclonedds\_cpp} und ausschließlich Topics (Abschnitt~\ref{sec:komponenten}).
 
 \subsection{Data Distribution Service}
 \label{sec:dds}
-Die DDS-Spezifikation beschreibt für die Kommunikation verteilter Anwendungen ein datenzentriertes Modell zum Veröffentlichen und Abonnieren von Daten (Data-Centric Publish-\allowbreak Subscribe, DCPS) \cite{OMG2015}\ev{OMG2015.01}.
+DDS beschreibt ein datenzentriertes Modell, über das verteilte Anwendungen Daten veröffentlichen und abonnieren (Data-Centric Publish-\allowbreak Subscribe, DCPS) \cite{OMG2015}\ev{OMG2015.01}.
 Anwendungen, die Daten beitragen, treten als Publisher auf, Anwendungen, die Daten lesen, als Subscriber \cite{OMG2015}\ev{OMG2015.04}.
 Ein DataWriter bzw.\ DataReader ist der typisierte Zugriffspunkt darauf \cite{OMG2015}\ev{OMG2015.05,OMG2015.06}.
 Ein Topic verbindet einen in der Domain eindeutigen Namen mit einem Datentyp und datenbezogener Dienstgüte \cite{OMG2015}\ev{OMG2015.07}.
@@ -170,47 +181,53 @@ Auch das Unitree SDK kommuniziert über DDS und setzt in seiner Python-Schnittst
 Für die Low-Level-Kommunikation nutzt der G1 die Nachrichten LowCmd für Motorbefehle und LowState für Motorzustände \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 Der Simulator unitree\_mujoco verwendet die Domain~1 und empfiehlt, sie vom realen Roboter mit seiner Voreinstellung Domain~0 zu unterscheiden \cite{UnitreeMujoco}\ev{UnitreeMujoco.07}.
 Als Netzwerkschnittstelle der Simulation empfiehlt er das lokale Loopback \texttt{lo} \cite{UnitreeMujoco}\ev{UnitreeMujoco.08}.
-% Eigenleistung, Datenbasis: G1@6a40e47 (BA-Stable) g1pilot/g1pilot/utils/common.py:21-55
+% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @65aaaa0 (Eigenleistung: Domain 1 mit lo in der Simulation, Domain 0 real)
 Der Steuerungsprozess dieser Arbeit nutzt diese Trennung, wie Abbildung~\ref{fig:dds_domains} zeigt.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/dds-domains}
-  \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}. Die Simulation nutzt Domain~1 mit Loopback-Schnittstelle, der reale Roboter Domain~0 \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Der Steuerungsprozess dieser Arbeit wird je nach Umschalter genau einer Domain zugeordnet, schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
+  \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}. Die Simulation nutzt Domain~1 mit Loopback-Schnittstelle, der reale Roboter Domain~0 \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Ein Umschalter ordnet den Steuerungsprozess dieser Arbeit genau einer Domain zu. Er schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
   \label{fig:dds_domains}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:dds_domains} hat der Steuerungsprozess in beiden Domains dieselben Endpunkte, einen DataWriter für die Befehle und einen DataReader für die Zustände.
 Ein Umschalter ordnet ihn der Domain~1 (Simulation) oder der Domain~0 (Realbetrieb) zu (Abschnitt~\ref{sec:sim_real_schalter}).
-Da die Domains isoliert sind \cite{OMG2015}\ev{OMG2015.09}, kann ein für die Simulation bestimmter Befehl den realen Roboter nicht erreichen, solange beide Domains verschieden sind.
+Da die Domains isoliert sind \cite{OMG2015}\ev{OMG2015.09}, kann ein Befehl für die Simulation den realen Roboter nicht erreichen, solange beide Domains verschieden sind.
 
 \subsection{Containerisierung}
 \label{sec:container}
 Container überführen Quellcode-Repositories in ausführbare Images, die isoliert und ohne aufwendige Integration ins Hostsystem laufen \cite{Cervera2019}\ev{Cervera2019.01}.
-Ohne sie muss für die Ausführung auf einem anderen Rechner die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden \cite{Boettiger2015}\ev{Boettiger2015.02}.
-Von 30 Veröffentlichungen der ICRA~2017 mit Quellcode \cite{Cervera2019}\ev{Cervera2019.03} ließen sich acht Repositories nicht bauen, und nur bei einem von drei Repositories lief ein dokumentiertes Beispiel fehlerfrei \cite{Cervera2019}\ev{Cervera2019.08}.
+Ohne Container muss für die Ausführung auf einem anderen Rechner die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden \cite{Boettiger2015}\ev{Boettiger2015.02}.
+Das gelingt oft nicht: Von 30 Veröffentlichungen der ICRA~2017 mit Quellcode \cite{Cervera2019}\ev{Cervera2019.03} ließen sich acht Repositories nicht bauen \cite{Cervera2019}\ev{Cervera2019.08}.
+Nur bei einem von drei Repositories lief ein dokumentiertes Beispiel fehlerfrei \cite{Cervera2019}\ev{Cervera2019.08}.
 
 Ein Docker-Image enthält die gesamte Software bereits installiert, konfiguriert und getestet, ähnlich dem Abbild einer virtuellen Maschine \cite{Boettiger2015}\ev{Boettiger2015.06}.
 Ein Container ist die laufende Instanz eines Images \cite{Boettiger2015}\ev{Boettiger2015.08}.
-Aus Laufzeitsicht ist ein Container eine Menge ressourcenbegrenzter Prozesse, die über die Linux-Kernelfunktionen Namespaces und Control Groups vom restlichen System isoliert sind \cite{Struhar2020}\ev{Struhar2020.02}.
-Anders als eine virtuelle Maschine teilt ein Docker-Image den Linux-Kernel mit dem Host \cite{Boettiger2015}\ev{Boettiger2015.07}, und für Docker wurde kein zusätzlicher Overhead für Scheduling und Ein- und Ausgabe gemessen \cite{Struhar2020}\ev{Struhar2020.06}.
+Aus Laufzeitsicht ist ein Container eine Menge ressourcenbegrenzter Prozesse, die vom restlichen System isoliert sind \cite{Struhar2020}\ev{Struhar2020.02}.
+Die Isolation nutzt die Linux-Kernelfunktionen Namespaces und Control Groups \cite{Struhar2020}\ev{Struhar2020.02}.
+Anders als eine virtuelle Maschine teilt ein Docker-Image den Linux-Kernel mit dem Host \cite{Boettiger2015}\ev{Boettiger2015.07}.
+Für Docker wurde kein zusätzlicher Overhead für Scheduling und Ein- und Ausgabe gemessen \cite{Struhar2020}\ev{Struhar2020.06}.
 Docker erleichtert zudem die modulare Wiederverwendung, indem ein Container auf einem anderen aufbaut \cite{Boettiger2015}\ev{Boettiger2015.11}.
-% Eigenleistung, Datenbasis: review/plan-kap3.md (Code-Befunde: drei Images, Compose-Datei mit Profilen sim/real, Host-Netzwerk); geprüft an G1@6a40e47 g1pilot/docker-compose.yml:27,69,162, docker/Dockerfile.{mujoco,sim,real}
+% DB: g1pilot/docker-compose.yml:27,71,167 @65aaaa0 (Eigenleistung: Profile sim/real); g1pilot/docker/Dockerfile.mujoco:1 @65aaaa0; g1pilot/docker/Dockerfile.sim:1 @65aaaa0; g1pilot/docker/Dockerfile.real:7 @65aaaa0 (drei Images)
 Die Arbeit stellt ihre Software in drei Images bereit, die eine Compose-Datei mit den Profilen \texttt{sim} und \texttt{real} startet (Abschnitt~\ref{sec:bereitstellung}).
 
 % ======================================================================
 \section{Sicherheit beim Betrieb von Robotern}
 \label{sec:sicherheit_grundlagen}
-Für den sicheren Betrieb von Robotern gelten das europäische Maschinenrecht und eine Reihe von Normen, doch die meisten Robotiknormen setzen laut einem nicht begutachteten Bericht der IEEE Humanoid Study Group feste oder statisch stabile Systeme voraus und berücksichtigen die inhärent instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
+Für den sicheren Betrieb von Robotern gelten das europäische Maschinenrecht und eine Reihe von Normen.
+% Prather2025 ist ein nicht begutachteter Bericht der IEEE Humanoid Study Group (graue Literatur, Eintragstyp im Literaturverzeichnis).
+Die meisten Robotiknormen setzen jedoch feste oder statisch stabile Systeme voraus \cite{Prather2025}\ev{Prather2025.01}.
+Die inhärent instabile Fortbewegung eines Humanoiden berücksichtigen sie nicht \cite{Prather2025}\ev{Prather2025.01}.
 
 \subsection{Rechtsrahmen und Normen}
 \label{sec:normen}
 Die wichtigste europäische Rechtsvorschrift für Gesundheits- und Sicherheitsanforderungen an Maschinen ist die Maschinenrichtlinie \cite{Villani2018}\ev{Villani2018.01}, die Richtlinie 2006/42/EG \cite{MRL2006}\ev{*}.
 Ausgenommen sind Maschinen, die speziell für Forschungszwecke konstruiert und gebaut wurden und zur vorübergehenden Verwendung in Laboratorien bestimmt sind \cite{MRL2006}\ev{MRL2006.02}.
-\pruefen{Ob die Forschungsausnahme auf den Einsatz des G1 am Lehrstuhl zutrifft, mit dem Betreuer klären – keine Eigenbewertung im Text}
+\pruefen{Ob die Forschungsausnahme auf den Einsatz des G1 am Lehrstuhl zutrifft, mit dem Betreuer klären, keine Eigenbewertung im Text}
 Die Maschinenverordnung gilt in der vorliegenden Fassung ab dem 14.~Januar 2027 und hebt die Richtlinie mit Wirkung vom selben Tag auf \cite{MVO2023}\ev{MVO2023.01,MVO2023.02}.
-\pruefen{Datum mit der Berichtigung ABl. L 169/35 abgleichen – sie ändert laut Belegkommentar Datumsangaben und liegt nicht als Text vor}
+\pruefen{Datum mit der Berichtigung ABl. L 169/35 abgleichen, sie ändert nach dem Belegkommentar Datumsangaben und liegt nicht als Text vor}
 Normen konkretisieren diese Anforderungen.
 Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
 
@@ -222,42 +239,53 @@ Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|L|L|}\hline
         \tabkopfzeile \tabkopf{Regelwerk} & \tabkopf{Gegenstand} & \tabkopf{Anwendungsbereich und Bezug zu Humanoiden}\\\hline
         Maschinen\-richt\-linie 2006/42/EG & Sicherheitsanforderungen an Maschinen, u.\,a.\ Risikobeurteilung durch den Hersteller \cite{MRL2006}\ev{MRL2006.03} & Forschungsmaschinen zur vorübergehenden Laborverwendung ausgenommen \cite{MRL2006}\ev{MRL2006.02}\\\hline
-        Maschinen\-ver\-ord\-nung & löst die Richtlinie ab, gilt laut vorliegender Fassung ab 14.01.2027 \cite{MVO2023}\ev{MVO2023.01,MVO2023.02} & Anforderungen an selbstentwickelnde Steuerungen \cite{MVO2023}\ev{MVO2023.07}\\\hline
+        Maschinen\-ver\-ord\-nung & löst die Richtlinie ab, gilt in der vorliegenden Fassung ab 14.01.2027 \cite{MVO2023}\ev{MVO2023.01,MVO2023.02} & Anforderungen an selbstentwickelnde Steuerungen \cite{MVO2023}\ev{MVO2023.07}\\\hline
         ISO 12100 (Typ A) & Grundbegriffe, Risikobeurteilung und Risikominderung \cite{Villani2018}\ev{Villani2018.02} & Grundlage, in produktspezifischen Normen erweitert \cite{Prather2025}\ev{Prather2025.02}\\\hline
         ISO 10218-1/-2 & Industrieroboter mit drei oder mehr programmierbaren Achsen \cite{DGUV2015}\ev{DGUV2015.01} & nichtindustriell anwendbar, solange eigene Normen fehlen \cite{DGUV2015}\ev{DGUV2015.02}\\\hline
         ISO/TS 15066 & zulässige Größen für kollaborative Betriebsarten \cite{Villani2018}\ev{Villani2018.09} & nur fixierte oder statisch stabile Roboter \cite{Prather2025}\ev{Prather2025.05}\\\hline
-        ISO 13482 & Personal-Care-Roboter \cite{Prather2025}\ev{Prather2025.02} & –\\\hline
+        ISO 13482 & Personal-Care-Roboter \cite{Prather2025}\ev{Prather2025.02} & keine Angabe\\\hline
         ISO/AWI 25785-1 (Entwurf) & mobile Industrieroboter mit aktiv geregelter Stabilität \cite{Prather2025}\ev{Prather2025.07} & schließt Humanoide ausdrücklich ein \cite{Prather2025}\ev{Prather2025.07}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen, die folgenden gelten für Industrieroboter, kollaborative Anwendungen und Personal-Care-Roboter.
-\qf{ISO 10218-1/-2 in der Ausgabe 2025 – Inhalt der Neuausgabe liegt nicht als Quelle vor}
+Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen.
+Die folgenden Normen gelten für Industrieroboter, kollaborative Anwendungen und Personal-Care-Roboter.
+\qf{ISO 10218-1/-2 in der Ausgabe 2025: Inhalt der Neuausgabe liegt nicht als Quelle vor}
 Erst das Normprojekt ISO/AWI~25785-1 in der letzten Zeile adressiert Humanoide \cite{Prather2025}\ev{Prather2025.07}.
 
 \subsection{Schutzfunktionen}
 \label{sec:schutzfunktionen}
-Steuerungen sind so auszulegen, dass weder Defekte der Hardware oder Software noch Fehler in der Logik des Steuerkreises oder vernünftigerweise vorhersehbare Bedienungsfehler zu Gefährdungssituationen führen \cite{MRL2006}\ev{MRL2006.04}.
+Steuerungen sind so auszulegen, dass es nicht zu Gefährdungssituationen kommt \cite{MRL2006}\ev{MRL2006.04}.
+Das gilt insbesondere für Defekte der Hardware oder Software, für Fehler in der Logik des Steuerkreises und für vernünftigerweise vorhersehbare Bedienungsfehler \cite{MRL2006}\ev{MRL2006.04}.
 Jede Maschine muss ein oder mehrere Not-Halt-Befehlsgeräte haben, mit denen sich eine unmittelbar drohende oder eintretende Gefahr vermeiden lässt \cite{MRL2006}\ev{MRL2006.08}.
 Die Not-Halt-Funktion muss unabhängig von der Betriebsart jederzeit verfügbar sein und darf andere Schutzmaßnahmen nur ergänzen \cite{MRL2006}\ev{MRL2006.09}.
-EN~60204-1 unterscheidet drei Stoppkategorien: Kategorie~0 setzt durch sofortiges Abschalten der Energie still, Kategorie~1 hält die Energie bis zum Stillstand aufrecht und schaltet sie dann ab, Kategorie~2 setzt gesteuert still und behält die Energie bei \cite{DGUV2015}\ev{DGUV2015.10}.
-In der Betriebsart manuell reduzierte Geschwindigkeit (T1) dürfen Schutzeinrichtungen unwirksam sein, wenn der Roboter über eine gesonderte Stellung des Betriebsartenwahlschalters mit höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung verfährt \cite{DGUV2015}\ev{DGUV2015.04}.
+
+EN~60204-1 unterscheidet drei Stoppkategorien \cite{DGUV2015}\ev{DGUV2015.10}.
+Kategorie~0 setzt durch sofortiges Abschalten der Energie still \cite{DGUV2015}\ev{DGUV2015.10}.
+Kategorie~1 hält die Energie bis zum Stillstand aufrecht und schaltet sie dann ab, Kategorie~2 setzt gesteuert still und behält die Energie bei \cite{DGUV2015}\ev{DGUV2015.10}.
+In der Betriebsart manuell reduzierte Geschwindigkeit (T1) dürfen Schutzeinrichtungen unwirksam sein \cite{DGUV2015}\ev{DGUV2015.04}.
+Voraussetzung sind eine gesonderte Stellung des Betriebsartenwahlschalters und höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \cite{DGUV2015}\ev{DGUV2015.04}.
 Eine Zustimmeinrichtung ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.
-Für den kollaborativen Betrieb legt ISO/TS~15066 unter der Grundannahme einer sicher reduzierten Geschwindigkeit von höchstens 250\,mm/s zulässige Größen wie Mindestabstände und Belastungsgrenzen für den menschlichen Körper fest \cite{Villani2018}\ev{Villani2018.09}.
+Für den kollaborativen Betrieb nimmt ISO/TS~15066 eine sicher reduzierte Geschwindigkeit von höchstens 250\,mm/s an \cite{Villani2018}\ev{Villani2018.09}.
+Darauf aufbauend legt sie zulässige Größen wie Mindestabstände und Belastungsgrenzen für den menschlichen Körper fest \cite{Villani2018}\ev{Villani2018.09}.
 
 \subsection{Besonderheiten zweibeiniger Roboter}
 \label{sec:sicherheit_zweibeiner}
-Einen dynamisch balancierenden Humanoiden setzt der Entzug der Energie nicht sicher still, sondern erzeugt einen unkontrollierten Sturz, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03}.
-Im Vergleich zu Vier- oder Sechsbeinern liegt der Schwerpunkt eines Humanoiden relativ hoch und die konvexe Hülle seiner Füße ist klein, was ihn anfälliger für Stürze macht \cite{Subburaman2023}\ev{Subburaman2023.01}.
+% Ding2026 ist ein nicht begutachteter Preprint (Kennzeichnung im Literaturverzeichnis über den Eintragstyp).
+Einen dynamisch balancierenden Humanoiden setzt der Entzug der Energie nicht sicher still, sondern lässt ihn unkontrolliert stürzen \cite{Ding2026}\ev{Ding2026.03}.
+Dieser Sturz ist wiederum eine Gefährdung \cite{Ding2026}\ev{Ding2026.03}.
+Sein sicherer Zustand muss deshalb von der Regelung aktiv gehalten werden, sodass ihr Ausfall während oder nach einem Stopp eine eigene Gefährdung darstellt \cite{Ding2026}\ev{Ding2026.10}.
+Im Vergleich zu Vier- oder Sechsbeinern liegt der Schwerpunkt eines Humanoiden relativ hoch, und die konvexe Hülle seiner Füße ist klein \cite{Subburaman2023}\ev{Subburaman2023.01}.
+Beides macht ihn anfälliger für Stürze \cite{Subburaman2023}\ev{Subburaman2023.01}.
 Strategien zur Sturzvermeidung haben nur begrenzten Erfolg, sodass das Sturzproblem unvermeidbar und ungelöst bleibt \cite{Subburaman2023}\ev{Subburaman2023.02}.
 Befinden sich Menschen um den Roboter, kann ein Sturz auf sie schwere Verletzungen verursachen \cite{Subburaman2023}\ev{Subburaman2023.10}.
 
-% Ding2026 ist ein nicht begutachteter Preprint (Kennzeichnung im Literaturverzeichnis über den Eintragstyp).
-Dass ein Energieentzug den Humanoiden stürzen lässt, widerspricht der klassischen Maschinensicherheit, in der ein Schutzstopp die Energie entzieht und die Maschine ausläuft oder bis zu einem ungefährlichen Stillstand bremst \cite{Ding2026}\ev{Ding2026.02}.
-Der sichere Zustand muss von der Regelung aktiv gehalten werden, sodass deren Ausfall während oder nach dem Stopp eine eigene Gefährdung darstellt \cite{Ding2026}\ev{Ding2026.10}.
+In der klassischen Maschinensicherheit entzieht ein Schutzstopp die Energie, und die Maschine läuft aus oder bremst bis zu einem ungefährlichen Stillstand \cite{Ding2026}\ev{Ding2026.02}.
+Der aktiv geregelte sichere Zustand eines Beinroboters verletzt diese ausfallpassive Annahme \cite{Ding2026}\ev{Ding2026.01}.
 Zugleich kann ein zu abrupter Halt eine Störung jenseits der Erholungsgrenze des Balancereglers einbringen und einen Sturz auslösen \cite{Ding2026}\ev{Ding2026.09}.
 Eine Fallstudie mit dem G1 schaltet die Energie deshalb nicht ab, sondern befiehlt einen kontrollierten Halt im Stand \cite{Ding2026}\ev{Ding2026.08}.
-Die Bordrechner des G1 sind handelsübliche Standardhardware, sodass ein darauf laufender Sicherheitscontroller keine zertifizierte Sicherheitslaufzeit ist \cite{Ding2026}\ev{Ding2026.05}.
-\qf{Sicherheitshinweise von Unitree zum G1 (Dämpfungsmodus, Not-Aus der Fernbedienung) – Herstellerseite als PDF fehlt}
+Die Bordrechner des G1 sind handelsübliche Standardhardware \cite{Ding2026}\ev{Ding2026.05}.
+Ein darauf laufender Sicherheitscontroller ist deshalb keine zertifizierte Sicherheitslaufzeit \cite{Ding2026}\ev{Ding2026.05}.
+\qf{Sicherheitshinweise von Unitree zum G1 (Dämpfungsmodus, Not-Aus der Fernbedienung): Herstellerseite als PDF fehlt}
 Wie die Umgebung dieser Arbeit damit umgeht, beschreibt das Sicherheitskonzept in Abschnitt~\ref{sec:sicherheitskonzept}.
