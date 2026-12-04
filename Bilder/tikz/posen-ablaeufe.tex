@@ -1,6 +1,6 @@
 % Datenmodell der Posen und Abläufe: Pose und relative Bewegung als Bausteine, Ablauf als Folge, Ausführung über die Planung.
 % Eigene Darstellung (Art E, Kap. 6.4.3). Keine Quelle in der Caption.
-% Basis: G1@25d5c1a g1pilot/docs/23-T-Posen-und-Ablaeufe.md, Abschnitte "Dateiformat" (Pose, relative Bewegung "moves",
+% Basis: G1@6a40e47 g1pilot/docs/23-T-Posen-und-Ablaeufe.md, Abschnitte "Dateiformat" (Pose, relative Bewegung "moves",
 %   Ablauf "sequences" verweist nur auf Posennamen und Bewegungen, dieselbe Pose in mehreren Abläufen, wait_s = Pause,
 %   Verschiebung je Achse höchstens 0,30 m), "Speicherort" (Datei außerhalb des Containers, bind-gemountet) und
 %   "Ablauf-Zustand" (Ausführung am Stück / Schritt für Schritt durch den SequenceRunner der Bedienoberfläche;
@@ -22,10 +22,10 @@
   }
   % Datenebene
   \draw[rahmen] (0,0) rectangle (9.9,6.2);
-  \node[klein, anchor=south west, inner sep=0pt, align=left] at (0.3,0.3) {Daten: eine Datei außerhalb des Containers,\\in Simulation und Realbetrieb dieselbe};
+  \node[klein, anchor=south west, inner sep=0pt, align=left] at (0.3,0.38) {Daten: eine Datei außerhalb des Containers,\\in Simulation und Realbetrieb dieselbe};
   \node[bst] (P) at (2.4,4.9) {Pose\\{\footnotesize gespeicherte Stellung von Armen und Händen, einzeln wählbar\par}};
   \node[bst] (M) at (2.4,2.4) {Relative Bewegung\\{\footnotesize Verschiebung der Hände von der aktuellen Stelle\par}};
-  \node[bst, ba block hervor] (A) at (7.5,3.65) {Ablauf\\{\footnotesize Folge von Posen und relativen Bewegungen, optional mit Pause\par}};
+  \node[bst, draw=baGruen, fill=baFlaeche] (A) at (7.5,3.65) {Ablauf\\{\footnotesize Folge von Posen und relativen Bewegungen, optional mit Pause\par}};
   \draw[ba pfeil] (P.east) -- (4.95,4.9) |- ([yshift=3mm]A.west);
   \draw[ba pfeil] (M.east) -- (4.95,2.4) |- ([yshift=-3mm]A.west);
   % Einlernen (über der Pose, Abstand zum Rahmen 0,6 cm)
@@ -36,6 +36,6 @@
   \draw[ba pfeil] (A.east) -- (X.west);
   \node[kurz] (BW) at (13.2,6.15) {Bedienwege\\{\footnotesize Start, Weiter\par}};
   \draw[ba pfeil] (BW.south) -- (X.north);
-  \node[bst, ba block hervor] (AR) at (13.2,0.75) {Armregelung\\{\footnotesize plant jeden Schritt wie ein einzelnes Ziel, mit Kollisionsprüfung\par}};
+  \node[bst, draw=baGruen, fill=baFlaeche] (AR) at (13.2,0.75) {Armregelung\\{\footnotesize plant jeden Schritt wie ein einzelnes Ziel, mit Kollisionsprüfung\par}};
   \draw[ba pfeil] (X.south) -- node[ueb, right] {Einzelziele} (AR.north);
 \end{tikzpicture}

@@ -71,6 +71,10 @@
     "titel": "On the use of simulation in robotics: Opportunities, challenges, and suggestions for moving forward",
     "zotero_key": "RQPC7XD2"
   },
+  "CoalLibrary": {
+    "titel": "Coal: An extension of the Flexible Collision Library",
+    "zotero_key": "APQ7MD8K"
+  },
   "Coleman2014": {
     "titel": "Reducing the Barrier to Entry of Complex Robotic Software: a MoveIt! Case Study",
     "zotero_key": "R7KCMICQ"
@@ -183,6 +187,10 @@
     "titel": "Tactile sensing in dexterous robot hands — Review",
     "zotero_key": "GZDSZB3G"
   },
+  "Krawczyk1997": {
+    "titel": "HMAC: Keyed-Hashing for Message Authentication",
+    "zotero_key": "I3N3R8MP"
+  },
   "Kronauer2021": {
     "titel": "Latency Analysis of ROS2 Multi-Node Systems",
     "zotero_key": "3T7IZVHT"
@@ -247,6 +255,10 @@
     "titel": "MuJoCo Documentation: Modeling (Version 4.0.0)",
     "zotero_key": "TXKVRBES"
   },
+  "MujocoSceneEditor": {
+    "titel": "Scene Editor for MuJoCo (mujoco-scene-editor)",
+    "zotero_key": "RREKC5JV"
+  },
   "NvidiaGR00TWBC": {
     "titel": "GR00T Whole-Body Control (WBC)",
     "zotero_key": "S4J3KGT2"
@@ -279,6 +291,10 @@
     "titel": "A Pathway Study for Future Humanoid Standards",
     "zotero_key": "B2Z5Q8QA"
   },
+  "PythonGlossar": {
+    "titel": "Glossary: global interpreter lock",
+    "zotero_key": "7QKM2KZD"
+  },
   "Radosavovic2024": {
     "titel": "Real-world humanoid locomotion with reinforcement learning",
     "zotero_key": "PXC8DDBQ"
@@ -286,6 +302,14 @@
   "Romeo2020": {
     "titel": "Methods and Sensors for Slip Detection in Robotics: A Survey",
     "zotero_key": "DGSK8QMA"
+  },
+  "Ros2Rviz": {
+    "titel": "rviz: 3D visualizer for ROS 2",
+    "zotero_key": "529UA8SJ"
+  },
+  "Ros2VisualizationMsgs": {
+    "titel": "common_interfaces: visualization_msgs (InteractiveMarkerControl, InteractiveMarkerFeedback)",
+    "zotero_key": "2EG4SMRZ"
   },
   "Rudin2021": {
     "titel": "Learning to Walk in Minutes Using Massively Parallel Deep Reinforcement Learning",
@@ -347,6 +371,10 @@
     "titel": "dm_control: Software and tasks for continuous control",
     "zotero_key": "5AIT64ZH"
   },
+  "Unitree2026": {
+    "titel": "Unitree G1: Humanoid agent AI avatar",
+    "zotero_key": "G6NZPHNP"
+  },
   "UnitreeMujoco": {
     "titel": "unitree_mujoco",
     "zotero_key": "IUWRXZV9"
@@ -359,9 +387,17 @@
     "titel": "unitree_sdk2_python: Python interface for unitree sdk2",
     "zotero_key": "WBSSHTNF"
   },
+  "UnitreeSDK2PyG1": {
+    "titel": "unitree_sdk2_python: G1-Beispiele und LocoClient",
+    "zotero_key": "A3G5P4RE"
+  },
   "UnitreeXRTeleop": {
     "titel": "XR-Teleoperate: An Open-Source Teleoperation Framework and Data Collection Toolkit for Embodied Intelligence",
     "zotero_key": "4Q6MHIFB"
+  },
+  "VHACD": {
+    "titel": "V-HACD: Volumetric Hierarchical Approximate Convex Decomposition",
+    "zotero_key": "AJGJMJQ2"
   },
   "Valori2021": {
     "titel": "Validating Safety in Human–Robot Collaboration: Standards and New Perspectives",
@@ -370,6 +406,10 @@
   "Villani2018": {
     "titel": "Survey on human–robot collaboration in industrial settings: Safety, intuitive interfaces and applications",
     "zotero_key": "IRICPFK9"
+  },
+  "WebBluetooth": {
+    "titel": "Web Bluetooth: Draft Community Group Report",
+    "zotero_key": "B7SN3DTP"
   },
   "Westervelt2018": {
     "titel": "Feedback control of dynamic bipedal robot locomotion",
@@ -398,6 +438,10 @@
   "Zhao2025": {
     "titel": "XRoboToolkit: A Cross-Platform Framework for Robot Teleoperation",
     "zotero_key": "3PTS9B64"
+  },
+  "Zhao2026": {
+    "titel": "AGILE: A Comprehensive Workflow for Humanoid Loco-Manipulation Learning",
+    "zotero_key": "Q4ACNEZH"
   },
   "Zucker2013": {
     "titel": "CHOMP: Covariant Hamiltonian optimization for motion planning",

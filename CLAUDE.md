@@ -8,6 +8,22 @@ MuJoCo-Simulation, Sim-to-Real; Code und Experimente im Repo `NilsMeier1812/G1`)
 Zusätzlich gilt `Richtlinien-BA.md` (Schreibregeln des Lehrstuhls, vor jeder Textarbeit lesen). Bei Widerspruch
 gilt für Quellen und Belege diese Datei, für Stil, Aufbau und Zitierform die Richtlinien.
 
+**Code-Bezugsstand (seit 24.11.2026, Nils):** Alle Aussagen über den eigenen Code (Datenbasis, Parameter, `% DB:`-Kommentare)
+beziehen sich auf den Branch `BA-Stable` im Repo `NilsMeier1812/G1`, **Stand `65aaaa0` (04.12.2026, Nils, PR #75 gemergt)**, davor `6119836` (04.12.), davor `955ac56` (04.12.), davor `e9cef0c` (03.12.), davor `b58d319` (03.12.), davor `c50a8bf` (27.11.), davor `6a40e47` (= `main` vom 23.11.2026). Ältere
+Pläne nennen noch `25d5c1a` (11.11.). Seitdem neu: Demo-GUI und Startmenü umgebaut (PyQt6, Netzwerk-Assistent), Voll-Notaus
+in der Demo-GUI, Pose-Schnellwahl am Controller, Dialog „Neue Hand anlegen“; Planer, IK, Bridge und Lauf-Client unverändert.
+**Neu in `65aaaa0` gegenüber `6119836` (PR #75):** nur V8-Attrappe ohne `ROS_LOCALHOST_ONLY` im Container (CycloneDDS-Domainfehler) und `NUR_V8=1` für `mittag.sh`.
+**Neu in `6119836` gegenüber `955ac56` (PR #72, davor 1937766):** Messwerkzeuge V8 real an kraftlosen Not-Halt angepasst, `mittag.sh` (V4+V8 nacheinander), Handy-Messmodus `?mess` (Handy-Seite v12, Zeitprotokoll in `phone/timing_log.py`, nur aktiv mit `?mess`) und `v8_handy_auswerten.py`, V8-Voll-Notaus-Haltezeit 1,5 s; Planer, IK, Bridge, Lauf-Client unverändert.
+**Neu in `955ac56` gegenüber `e9cef0c` (PR #70):** nur Messwerkzeug V8 real (`v8_real_auswerten.py`, V7-Rekorder schreibt Not-Halt mit).
+**Neu in `e9cef0c` gegenüber `b58d319` (PR #69):** nur Messwerkzeuge der Evaluation (`g1pilot/tools/eval/`, Doku 7/70–77, `beispiele/arm_winken`) und die Bridge-Option `G1_EVAL_SIM_TIME` (Standard aus), sonst kein Code geändert.
+**Neu in `b58d319` gegenüber `c50a8bf` (PR #65–#67):** Not-Halt und Voll-Notaus in der Sim getrennt wie am echten G1, Hand-Profile und Standardhand (Rubber) auch am echten Roboter.
+**Neu in `c50a8bf` gegenüber `6a40e47` (PR #60–#64):** Armplaner prüft das Ziel an der exakten Geometrie (aufliegende Hand als Ziel möglich,
+2 cm gelten für die echte Eindringtiefe), 1-cm-Bewegungen an Flächen, vierte Startbahn 30 cm anheben; Laufzeit-Gate unverändert auf
+Kugelniveau. OMPL aus `Dockerfile.sim` entfernt (jetzt in keinem Image). KLT-Kisten in der Sim greifbar und maßhaltig (Quader-Kollision),
+`scene_A5.json` entfernt. Handy-Fenster mit QR-Code (`G1_PHONE_WEB_URL`). Neue Tests `test_grasp_collision` (Gruppe sim), `test_qr_code`.
+`% DB:`-Angaben mit `@6a40e47` bleiben gültig, wenn die Datei sich nicht geändert hat (Diff prüfen).
+Bewegt Nils `BA-Stable` weiter, den neuen Hash hier eintragen.
+
 ## Grundprinzip
 
 Du arbeitest **ausschließlich quellenbasiert**. Jede inhaltliche Aussage im Text muss auf eine konkrete,
@@ -49,7 +65,7 @@ Wenn du etwas nicht belegen kannst, **markierst du die Lücke**, statt sie zu f�
 8. **Generierte Dateien nicht von Hand ändern:** `zotero.bib` (verknüpft Overleaf aus Zotero, nur über
    „Aktualisieren“ in Overleaf), `zotero-map.json`, `sources-text/`, `.zotero-cache/`.
 9. **Bevor du eine Aufgabe als fertig meldest:** `python3 scripts/check.py` ausführen. 0 Fehler ist Pflicht;
-   Warnungen nennst du Nils explizit. `\ev{*}` nur für reine Verweise ohne Sachaussage, nie um Fehler
+   Warnungen nennst du Nils explizit (dazu gehören seit 27.11.2026 die Stilfunde aus `scripts/stil.py`). `\ev{*}` nur für reine Verweise ohne Sachaussage, nie um Fehler
    zu kaschieren.
 10. Bei Sprache, Gliederung, Übergängen, LaTeX-Technik darfst du frei helfen – solange dabei keine neuen
     Inhalte ohne Beleg entstehen.
@@ -88,7 +104,88 @@ zitiert werden darf. Web-API: `https://api.zotero.org/users/22350426/...` mit He
 `Zotero-API-Key: dummy` – in Claudes Cloud-Umgebung setzt der Proxy den echten Schlüssel ein.
 
 **Cloud-Sitzungen:** `sources-text/` und `.zotero-cache/` sind gitignored und in einer neuen Sitzung leer.
-Vor dem Exzerpieren oder `check.py` also zuerst `python3 scripts/zot.py text` laufen lassen.
+Jede neue Sitzung beginnt deshalb mit `bash scripts/setup.sh` (siehe „Werkzeuge“).
+
+## Werkzeuge statt Handarbeit (seit 27.11.2026, Nils)
+
+Nils hat am 27.11.2026 Skripte für wiederkehrende, rein mechanische Schritte freigegeben, damit das Nutzungslimit
+reicht. **Jeder Thread nutzt sie, statt dieselben Schritte per Modell zu erledigen.** Sie entscheiden nichts:
+Belegdeckung, Grafikqualität, Formulierungen, Kürzungen und das Bewerten von Nils' Korrekturen bleiben beim Modell.
+Meldet ein Skript etwas, prüft das Modell die Stelle selbst. Läuft ein Skript nicht, von Hand weiterarbeiten
+und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nils melden, nicht stillschweigend umgehen.
+
+| Anlass | Befehl | statt |
+|---|---|---|
+| Neue Cloud-Sitzung | `bash scripts/setup.sh` | Pakete, Quellen-Repo, `zot.py bib/text`, G1 BA-Stable einzeln holen |
+| Code-Fundstellen (`% DB:`) prüfen, neuer BA-Stable-Hash | `python3 scripts/codebezug.py [--file …]`, bei neuem Hash `--ziel <hash>`, dann `--ziel <hash> --fix` | alle Fundstellen von Hand nachzählen |
+| Stilregeln (Semikolon, Gedankenstrich, ich/wir, Begriffe, `[htbp]`, `\FloatBarrier`, Textbezug, „et al.“, Schachtelsätze, erster Satz) | läuft in `check.py` mit, Details `python3 scripts/stil.py --file …` | Kapitel von Hand absuchen |
+| Bauen, Kapitel-PDF, Seiten gegen Budget, Overfull-Boxen | `python3 scripts/build.py --kapitel N [--ablage kapN]` | latexmk, Seiten zählen, PDF ausschneiden, Log lesen |
+| Abbildungen im 12pt-PDF ansehen, Reihenfolge prüfen | `python3 scripts/abbildungen.py --kapitel N` bzw. `--reihenfolge` (nach `build.py`) | Seiten suchen und rendern |
+| Grafik-Layout prüfen (Überlappung, Text über Rand/Linie, Innenabstand, Titel mittig, gleiche Größen/Abstände, bündige Kanten) | `python3 scripts/grafikcheck.py --kapitel N` bzw. `--label fig:x` (nach `build.py`) | Abstände im Bild schätzen |
+| Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
+| Nils' Korrekturen im Dokument zurückholen | Tab als Markdown exportieren, `python3 scripts/lesefassung.py Kapitel/<datei>.tex --diff <export>.md` | ganzes Dokument neu lesen |
+
+Hinweise zum Gebrauch:
+- **codebezug.py:** FEHLER (Datei oder Zeile gibt es nicht) immer beheben. PRÜFEN heißt: Bereich hat sich inhaltlich
+  geändert, die Stelle im Code lesen und Text bzw. Zeilen anpassen. VERSCHOBEN schreibt `--fix` selbst um (Zeilen und
+  `@hash`), aber nur in Zeilen, in denen alles eindeutig ist. Wechselt BA-Stable, erst `--ziel <neu>` ohne `--fix`
+  ansehen, dann `--fix`, dann den Hash oben in dieser Datei eintragen.
+- **stil.py:** Funde sind Hinweise. Umformulieren ist Textarbeit des Modells. Neue Begriffsregeln von Nils als eine
+  Zeile in `scripts/stil-begriffe.txt` eintragen. Die Eigenständigkeitserklärung wird nicht geprüft (vorgegebener Wortlaut).
+- **build.py:** Seitenzahlen sind Messwerte des Arbeits-PDFs (Füllstand der letzten Seite eingerechnet). Mit `--ablage`
+  liegen Gesamt- und Kapitel-PDF datiert in `/mnt/project-files/<ordner>/`, zum Anhängen an die Antwort.
+- **abbildungen.py:** Die Bilder weiter selbst ansehen (Überlappungen, bündige Kanten, gleiche Höhen erkennt kein Skript).
+  Bei Platzhaltern oder unsicherem Ausschnitt kommt die ganze Seite.
+- **lesefassung.py:** Erzeugt Markdown im Stil der bisherigen Lesefassungen (Zitate [Key], [QUELLE FEHLT: …],
+  **[PRÜFEN: …]**, nummerierte Überschriften, Abbildungen als Bild, Tabellen, Gleichungen als latex-Block). Das Modell
+  legt das Dokument an, fügt es abschnittsweise ein, lädt die Bilder hoch und vergleicht das Ergebnis einmal grob mit
+  dem PDF. Warnungen (unbekannte Makros, unaufgelöste Verweise) an der Stelle prüfen. Beim Rückweg zeigt `--diff` nur
+  geänderte Absätze mit .tex-Zeile; Formeln im Dokument sind gerendert und werden nur grob verglichen, eine
+  gemeldete Formeländerung von Hand ansehen.
+
+## Modellwahl: Sonnet-Subagents für Zuarbeit (seit 27.11.2026, Nils)
+
+Der Thread selbst läuft mit Opus 5.5. Nils hat am 27.11.2026 freigegeben, dass Threads **Zuarbeit** an Subagents mit
+Sonnet 5.5 geben (Agent-Aufruf mit `model: "sonnet"`), um das Nutzungslimit zu schonen. Maßstab: kein oder nur ein sehr
+geringer Qualitätsverlust. **Das Schreiben des Textes ist das Wichtigste und bleibt vollständig bei Opus.**
+Diese Freigabe ist die Ausnahme zur Grundregel „keine Subagents ohne Auftrag“, aber nur für die Aufgaben unten.
+
+**Bleibt bei Opus (nie an Sonnet):**
+- Kapiteltext formulieren, überarbeiten und kürzen, auch einzelne Abschnitte, Übergänge, Captions und Lesefassungs-Antworten.
+- Kapitelpläne, Gliederung, Konzeptentscheidungen, Auswahl, was in den Text kommt oder gestrichen wird.
+- Nils' Korrekturen bewerten und beantworten, Rückfragen an Nils, Nachrichten an andere Threads.
+- Belege anlegen: welche Stelle eine Aussage trägt, `kernaussage` formulieren, Paraphrase gegen Beleg abwägen.
+- Phase 4 (Verifier): bleibt ein Opus-Subagent, weil er das Qualitätstor ist.
+- Grafiken beurteilen (Bilder aus `abbildungen.py` ansehen) und den Entwurf einer Grafik festlegen.
+- Zotero-Schreibzugriffe (Citation Key, Einträge in `_Vorschläge`, Link-Anhänge) und Pushes auf `main`.
+
+**Darf an Sonnet (Opus prüft das Ergebnis, bevor es verwendet wird):**
+1. **Faktenblätter aus dem G1-Code:** Dateien in BA-Stable lesen und Fakten als Liste mit `Datei:Zeile@hash`,
+   Parametern und Werten liefern, kein Fließtext. Opus prüft Stichproben (mindestens die Zahlen, die in den Text gehen).
+2. **Fundstellen in Quellen suchen:** in `sources-text/<key>.txt` Kandidatenstellen zu den Fragen aus dem Plan finden,
+   je Stelle gedruckte Seite und wörtlich kopiertes Zitat. Opus wählt aus und legt die Belege an, `check.py` prüft den Wortlaut.
+3. **Recherche-Vorarbeit:** Kandidaten suchen, DOI/ISBN über Crossref bzw. Verlag gegenprüfen, Duplikate in Zotero
+   suchen (nur lesen), Open-Access-PDF über OpenAlex holen und Seite 1 gegen Titel und Erstautor prüfen. Ergebnis als
+   Tabelle. Ob eine Quelle vorgeschlagen wird und das Anlegen in Zotero entscheidet Opus.
+4. **Lange Unterlagen lesen und verdichten:** Berichte, READMEs, Doku, Logs, ältere Thread-Verläufe zur Orientierung.
+   Die Zusammenfassung ist nie Beleg und nie Textvorlage.
+5. **Code-Fundstellen nachziehen:** bei `codebezug.py`-Meldungen PRÜFEN die geänderte Code-Stelle lesen und berichten,
+   was sich geändert hat (alt/neu, Zeilen). Ob und wie der Text angepasst wird, entscheidet Opus.
+6. **Mechanische Ersetzungen nach fester Liste:** Begriffe, Labels, Dateipfade nach einer von Opus vorgegebenen Liste
+   (alt → neu, betroffene Dateien), danach `check.py`. Keine Umformulierung darüber hinaus. Opus liest den Diff.
+7. **TikZ/pgfplots nach genauer Vorgabe:** Opus legt Inhalt, Anordnung und Beschriftung fest, Sonnet setzt sie mit den
+   Stilen aus `ba-grafik.tex` um, kompiliert und behebt Overfull-Boxen. Ansehen und Abnahme macht Opus.
+8. **Lesefassung einpflegen:** Markdown aus `lesefassung.py` abschnittsweise ins Claude-Dokument einfügen und Bilder
+   hochladen, wenn die Docs-Werkzeuge im Subagent verfügbar sind. Den groben Vergleich mit dem PDF macht Opus.
+
+**So wird delegiert:**
+- Nur Aufgaben mit viel Lesen und knappem Ergebnis. Was Opus mit wenigen Werkzeugaufrufen selbst erledigt (ein Skriptlauf,
+  ein Eintrag in `todo-nils.md`), nicht delegieren, der Auftrag kostet sonst mehr, als er spart.
+- Der Auftrag nennt Ziel, Dateien, Ausgabeformat und Grenzen und den Satz: „Halte CLAUDE.md ein. Schreib keinen
+  Kapiteltext, ändere nichts in Zotero, pushe nichts, erfinde keine Werte. Was du nicht findest, meldest du als fehlend.“
+- Mehrere unabhängige Aufträge parallel starten, wenn das Warten sonst Zeit kostet.
+- Liefert Sonnet etwas Unklares oder Widersprüchliches, prüft Opus die Stelle selbst statt nachzufragen. Fällt eine Art
+  von Auftrag zweimal schlecht aus, macht Opus sie in diesem Thread wieder selbst und meldet es Nils.
 
 ## Arbeitsablauf
 
@@ -297,10 +394,13 @@ GitHub empfiehlt Repos unter ca. 1–5 GB; bei großen Mengen Nils auf die Grö�
 ### Phase 2 – Schreiben
 1. Erst passende Belege suchen (`grep -ri "begriff" evidence/`), dann formulieren.
 2. Jede Aussage bekommt Zitat + `\ev{}`. Fehlt ein Beleg: `\qf{}`. Nicht ausweichen auf Eigenwissen.
-   Erster Satz jedes Kapitels/Abschnitts: wo es passt, den Inhalt in einem Satz als Aussage zusammenfassen,
-   nie „Im folgenden Kapitel geht es um …“, nie erzwingen (Nils, 24.11.; `Richtlinien-BA.md` §4.2).
+   Erster Satz jedes Kapitels/Abschnitts: ein normaler, guter Satz, der in den Textfluss passt und grob sagt, worum
+   es geht. Nicht länger oder besonders, muss nicht alles zusammenfassen. Nie „Im folgenden Kapitel geht es um …“,
+   nie erzwingen (Nils, 24.11., präzisiert 30.11.; `Richtlinien-BA.md` §4.2).
    Keine Semikolons und keine Gedankenstriche im Fließtext, stattdessen zwei Sätze, Komma oder Doppelpunkt
    (Nils, 24.11.; `Richtlinien-BA.md` §4.3, §12). Bis-Strich in Bereichen (3–5 S.) bleibt.
+   Keine schwer lesbaren Schachtelsätze, der erste Satz eines Kapitels/Abschnitts bleibt einfach, lieber weniger
+   Information als unlesbar (Nils, 30.11.; `Richtlinien-BA.md` §4.7).
 3. Liste am Ende auf, welche `\qf{}`/`\pruefen{}` du gesetzt hast und welche Literatur fehlen könnte
    (als Suchhinweis für Nils, **nicht** als konkrete Quellenangabe).
 
@@ -384,8 +484,15 @@ eine Grafik oder Tabelle sie ausdrücklich nutzt – nie `\captionsetup`, Abstä
 - **Nie ohne Textbezug (Nils, 09.11.2026):** Jede Tabelle und Abbildung wird im Fließtext vor ihr mit `\ref{}` eingeführt und
   danach im Text erläutert (z. B. Zeilen einer Tabelle beim Besprechen ansprechen). Die `table`/`figure`-Umgebung
   steht direkt nach dem Absatz mit dem ersten Verweis.
+- **Nie hinter den erläuternden Text (Nils, 01.12.2026):** Direkt nach jedem `\end{figure}`/`\end{table}` steht
+  `\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)`. Nach dem Bauen
+  `python3 scripts/abbildungen.py --reihenfolge` (jedes Objekt nach seinem ersten Verweis, höchstens eine Seite später).
 - **Teilbilder** mit „a) …“, „b) …“ unter dem jeweiligen Teil (`ba teiltitel`), getrennt durch `ba trenner`.
-- Vor „fertig“: kompilieren und die Grafik im PDF ansehen (überlappende Beschriftungen, Overfull-Boxen).
+- Vor „fertig“: kompilieren und die Grafik im PDF ansehen (überlappende Beschriftungen, Overfull-Boxen):
+  `python3 scripts/build.py`, dann `python3 scripts/abbildungen.py --kapitel N` und die Bilder ansehen.
+- **Layout-Regeln (Nils, 02.12.2026):** Abstände, Zentrierung, gleiche Größen und Überlappungen nach `Richtlinien-BA.md` §6.6.
+  Nach jeder Änderung an einer Grafik `python3 scripts/grafikcheck.py --label fig:<name>`: 0 FEHLER ist Pflicht, jede
+  WARNUNG am markierten Bild (`../ba-build/grafikcheck/`) ansehen und beheben oder bewusst lassen (Grund nennen).
 
 ## Verifier-Prompt (für den Subagenten, wörtlich übernehmen)
 
@@ -403,11 +510,18 @@ eine Grafik oder Tabelle sie ausdrücklich nutzt – nie `\captionsetup`, Abstä
 ## Befehle
 
 ```bash
-pip install -r requirements.txt              # einmal pro Cloud-Sitzung, falls Pakete fehlen (pdftotext ist da)
+bash scripts/setup.sh                        # Sitzungsstart: Pakete, Quellen-Repo, zot.py bib/text, G1 BA-Stable
+pip install -r requirements.txt              # macht setup.sh mit
 python3 scripts/zot.py bib                   # zotero-map.json aus Zotero, Abgleich mit zotero.bib
 python3 scripts/zot.py text [key ...]        # PDF-Text mit Seitenmarkern (--force zum Neuerzeugen)
 python3 scripts/zot.py link <ITEMKEY> pdf/<Datei>.pdf   # Link-Anhang aufs Quellen-Repo in Zotero
 python3 scripts/zot.py annotations <key>     # Zotero-Markierungen -> evidence/<key>.yaml
 python3 scripts/check.py                     # alles prüfen
 python3 scripts/check.py --pairs review/pairs.jsonl --file Kapitel/02_Humanoide_G1.tex
+python3 scripts/stil.py [--file …] [--summe]  # Stilfunde einzeln (in check.py nur als Summe)
+python3 scripts/codebezug.py [--ziel <hash> [--fix]]   # % DB:-Fundstellen gegen G1 BA-Stable
+python3 scripts/build.py [--kapitel N] [--ablage kapN] # bauen, Seiten je Kapitel, Kapitel-PDF
+python3 scripts/abbildungen.py --kapitel N    # Abbildungen als Bild aus dem 12pt-PDF
+python3 scripts/grafikcheck.py --kapitel N    # Grafik-Layout prüfen, Markierungen in ../ba-build/grafikcheck/
+python3 scripts/lesefassung.py Kapitel/x.tex [--diff export.md]  # Lesefassung bzw. Korrekturen zurückholen
 ```

@@ -50,7 +50,7 @@ Die vorliegende Arbeit trainiert und überträgt keine eigene Policy.
 Sie führt denselben Steuerungscode in der Simulation und am realen G1 aus und wechselt nur die Kommunikationsverbindung (Abschnitt~\ref{sec:sim_real_schalter}).
 Die beschriebenen Ursachen bestimmen deshalb, wie weit ein in der Simulation beobachtetes Verhalten auf den realen Roboter übertragbar ist.
 
-\subsection{Bewertung der Abbildungsgüte}
+\subsection{Bewertung der Abbildungsgüte (noch unsicher)}
 \label{sec:abbildungsguete}
 Eine Simulation kann aus zwei Gründen von der Realität abweichen: wegen numerischer Integrationsfehler und wegen Modellfehlern \cite{Erez2015}\ev{Erez2015.13}.
 Die numerischen Fehler lassen sich über die Konsistenz einer Physik-Engine messen: Das System wird mit einem Zeitschritt von 1/64\,ms zu einer Referenztrajektorie integriert und geprüft, wie stark größere Zeitschritte davon abweichen \cite{Erez2015}\ev{Erez2015.14}.
@@ -105,7 +105,7 @@ Eigene Software bindet MuJoCo über Python-Bindings mit Zugriff auf die gesamte 
 Die Simulationsumgebung dieser Arbeit nutzt MuJoCo über das Python-Binding mit einem Zeitschritt von 1\,ms.
 Die Körpergelenke werden über Drehmoment-Aktuatoren (\texttt{motor}) mit einem PD-Regler außerhalb des Simulators angesteuert (Abschnitt~\ref{sec:bridge}).
 
-\subsection{Vergleich mit weiteren Simulatoren}
+\subsection{Vergleich mit weiteren Simulatoren (vermutlich nur kurz anschneiden}
 \label{sec:sim_vergleich}
 Neben MuJoCo setzt die Forschung zu Lauf- und humanoiden Robotern weitere Simulatoren ein.
 Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Angaben vorliegen.
@@ -125,6 +125,7 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
         MuJoCo & generalisierte Koordinaten \cite{Todorov2012}\ev{Todorov2012.01}, konvexes, weiches Kontaktmodell \cite{Acosta2022}\ev{Acosta2022.04} & Open Source seit 2022 \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}, GPU-Variante MJX \cite{Ha2025}\ev{Ha2025.02} & RL-Forschung \cite{LeLidec2024}\ev{LeLidec2024.03}, Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Zeilen der Tabelle~\ref{tab:simulatoren} unterscheiden sich vor allem im Einsatzzweck.
 Gazebo in der ersten Zeile verdankt seine Verbreitung auch der Schnittstelle zum Robot Operating System (ROS) \cite{Collins2021}\ev{Collins2021.05}.
@@ -178,6 +179,7 @@ Der Steuerungsprozess dieser Arbeit nutzt diese Trennung, wie Abbildung~\ref{fig
   \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}. Die Simulation nutzt Domain~1 mit Loopback-Schnittstelle, der reale Roboter Domain~0 \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Der Steuerungsprozess dieser Arbeit wird je nach Umschalter genau einer Domain zugeordnet, schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
   \label{fig:dds_domains}
 \end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 In Abbildung~\ref{fig:dds_domains} hat der Steuerungsprozess in beiden Domains dieselben Endpunkte, einen DataWriter für die Befehle und einen DataReader für die Zustände.
 Ein Umschalter ordnet ihn der Domain~1 (Simulation) oder der Domain~0 (Realbetrieb) zu (Abschnitt~\ref{sec:sim_real_schalter}).
@@ -228,6 +230,7 @@ Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
         ISO/AWI 25785-1 (Entwurf) & mobile Industrieroboter mit aktiv geregelter Stabilität \cite{Prather2025}\ev{Prather2025.07} & schließt Humanoide ausdrücklich ein \cite{Prather2025}\ev{Prather2025.07}\\\hline
     \end{tabularx}
 \end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen, die folgenden gelten für Industrieroboter, kollaborative Anwendungen und Personal-Care-Roboter.
 \qf{ISO 10218-1/-2 in der Ausgabe 2025 – Inhalt der Neuausgabe liegt nicht als Quelle vor}

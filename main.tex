@@ -93,6 +93,10 @@
 % (Falls du den exakten RGB-Wert aus dem Styleguide hast, kannst du die Zahlen hier anpassen)
 \definecolor{FAPSGruen}{RGB}{151, 193, 57} 
 \input{ba-grafik} % eigener Grafik-/Tabellenstil, ändert nichts an der Vorlage (siehe CLAUDE.md)
+% Keine einzelne Absatzzeile am Seitenende oder -anfang (Schuster- und Hurenkinder), global statt \clearpage (Nils, 03.12.)
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 
 % Ändert das Standard-Zeichen der 1. Ebene in ein grünes Quadrat (\rule macht ein Viereck)
 \setlist[itemize,1]{label=\textcolor{FAPSGruen}{\rule{1ex}{1ex}}}
@@ -195,7 +199,9 @@
 \begin{acronym}[XXXXXXXXX]
     \acro{KI}{Künstliche Intelligenz}
     \acro{DSGVO}{Datenschutz-Grundverordnung}
+    \acro{BLE}{Bluetooth Low Energy}
     \acro{FAPS}{Fertigungsautomatisierung und Produktionssystematik}
+    \acro{KLT}{Kleinladungsträger}
 \end{acronym}
 \cleardoublepage
 
@@ -227,5 +233,6 @@
 \cleardoublepage
 \appendix % Schaltet die Kapitel-Nummerierung auf Buchstaben (A, B, C...) um
 \input{Kapitel/Anhang_A}
+\input{Kapitel/Anhang_Umsetzung}
 
 \end{document}

@@ -161,7 +161,7 @@ Gliederung seit 2026-10-30 (mit Nils erarbeitet, Muster [BA-K]): Anforderungen A
 ### 4.2 Absätze [CS 1.2, LF 4.3.1, CS 1.8]
 - Ein Absatz = **genau ein Argument** (atomar).
 - **Topic Sentence** zuerst (enthält das Argument), Folgesätze stützen es.
-- **Einstiegssatz (Nils, 2026-11-24):** Der erste Satz eines Kapitels oder Abschnitts (alle Ebenen) fasst nach Möglichkeit in einem Satz zusammen, worum es dort geht, als inhaltliche Aussage, die zum Thema hinführt. Muster (6.2.1): „Weil nach A2 und A7 mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen, ist die Umgebung in funktional getrennte Knoten zerlegt, statt die Logik in der Bedienoberfläche zu bündeln.“ Nie als Ankündigung („Im folgenden Kapitel geht es um …“, „In diesem Abschnitt wird … erläutert“). Nie erzwingen: Wo sich kein natürlicher Zusammenfassungssatz anbietet, normal einsteigen.
+- **Einstiegssatz (Nils, 2026-11-24, präzisiert 2026-11-30):** Der erste Satz eines Kapitels oder Abschnitts (alle Ebenen) ist ein ganz normaler, guter Satz, der in den Textfluss passt und dabei grob sagt, worum es dort geht, als inhaltliche Aussage. Er ist weder zwangsläufig länger noch irgendwie besonders und muss nicht alles zusammenfassen: Ein guter, lesbarer Satz ist wichtiger als Vollständigkeit, Details folgen in den nächsten Sätzen (§4.7). Muster (6.3): „Derselbe Steuerungscode läuft in der Simulation und am realen G1, weil beide dieselbe Herstellerschnittstelle bedienen.“ Nie als Ankündigung („Im folgenden Kapitel geht es um …“, „In diesem Abschnitt wird … erläutert“). Nie erzwingen: Wo sich kein natürlicher Satz dieser Art anbietet, normal einsteigen.
 - Absatz alleinstehend verständlich; jeder Satz baut logisch auf dem vorherigen auf; keine logischen Sprünge zwischen Absätzen.
 - **Mind. 2 Sätze** pro Absatz; kein Ein-Satz-Absatz.
 - Keine „Wall of Text“.
@@ -214,6 +214,32 @@ Gliederung seit 2026-10-30 (mit Nils erarbeitet, Muster [BA-K]): Anforderungen A
 - Bedingung: wenn, falls, sofern. Beispiel: z. B., u. a., exemplarisch.
 - Verweis auf Darstellungen (variieren!): „In Abbildung X ist … dargestellt.“, „Tabelle X verdeutlicht/skizziert/bildet … ab/stellt den Zusammenhang zwischen … und … her.“, „Gemäß Abbildung X wird der Wirkzusammenhang von … ersichtlich.“, „Durch Gegenüberstellung von X und Y resultieren folgende Schlussfolgerungen …“.
 
+
+### 4.7 Satzbau und Lesbarkeit (Nils, 30.11.2026)
+Die Arbeit ist komplex, längere Sätze sind deshalb normal. Jeder Satz muss aber beim ersten Lesen verständlich sein.
+Im Zweifel zwei Sätze statt eines Schachtelsatzes, und lieber eine Information weniger als ein unlesbarer Satz.
+Grundlage sind Schreibratgeber von Hochschulen (abgerufen 30.11.2026, nur als Stilhilfe, keine Quellen der Arbeit):
+Schreibzentrum Jena (Braun: „So verbessern Sie Ihren Stil“), Schreibwerkstatt Mainz („Wissenschaftlich formulieren“),
+Schreibberatung VWL Mannheim („Präzise formulieren“), Uni Wien (Brandt, Hamburger Verständlichkeitsmodell),
+KTH Stockholm und Google Technical Writing.
+- **Ein Gedanke pro Satz.** Was ein neues Argument aufmacht, bekommt einen eigenen Satz (Jena, Google).
+- **Die Hauptsache gehört in den Hauptsatz,** nicht in einen Nebensatz (Mainz, Mannheim, Wien).
+- **Höchstens ein Nebensatz vor dem Hauptsatz** (Mainz). ✗ „Weil …, das …, läuft …“
+- **Subjekt und Verb nah beieinander,** keine langen Einschübe mitten im Hauptsatz (Mannheim). ✗ „Der Regler, der …,
+  weil …, sendet …“ → ✓ „Der Regler sendet … Er …, weil …“
+- **Satzlänge variieren:** kurze und mittellange Sätze abwechseln (Mainz). Ab etwa 20 Wörtern gilt ein Satz nicht mehr als
+  leicht verständlich (Jena), ab etwa drei Zeilen ist er meist ein Schachtelsatz (Mannheim). Für diese Arbeit gilt:
+  über 35 Wörter, drei Nebensätze oder zwei Nebensätze in mehr als 28 Wörtern nur, wenn sich der Satz nicht sinnvoll
+  teilen lässt.
+- **Aufzählungen mit eigenem Satzbau** (mehrere Teilsätze nach Doppelpunkt) lieber als eigene Sätze oder Liste schreiben (Google).
+- **Nominalstil maßvoll** (§4.1): keine Ketten aus -ung/-heit/-keit, Genitivketten oder Funktionsverbgefügen (Jena, Mainz, Mannheim).
+- **Erster Satz eines Kapitels oder Abschnitts** (§4.2): ein normaler, gut lesbarer Satz, nicht länger oder voller als
+  die übrigen. Anhaltspunkt: höchstens etwa 25 Wörter, höchstens ein Nebensatz, kein Einschub. Er nennt grob den Kern,
+  Details folgen in den nächsten Sätzen.
+- Beim Teilen eines Satzes wandern `\cite{}\ev{}` mit der Aussage mit. Die Paraphrase darf dabei nicht mehr behaupten als der Beleg.
+- **Mechanisch:** `scripts/stil.py` meldet `schachtelsatz` und `erster-satz` (Schwellen oben). Die Funde sind Hinweise,
+  ob und wie umformuliert wird, entscheidet das Modell bzw. Nils.
+
 ---
 
 ## 5. Formalia & Layout [LF 4, CS 1.8, 3, GS 5.1]
@@ -252,6 +278,7 @@ Gesondertes Blatt **ohne Seitennummer nach dem Deckblatt**, eigenhändig untersc
 
 ### 6.1 Allgemein [LF 4.4, CS 2.1]
 - Jedes Objekt **im Text referenziert**; nach der ersten Erwähnung und möglichst nah am Bezugstext platzieren (LaTeX: `[htbp]`, Referenz vor dem Float).
+- **Objekt vor dem erläuternden Text (Nils, 01.12.2026):** Im PDF darf keine Abbildung oder Tabelle hinter den Text rutschen, der sie erklärt. Deshalb steht direkt nach jedem `\end{figure}` bzw. `\end{table}` ein `\FloatBarrier` (Paket placeins, in main.tex geladen). Das Objekt erscheint so an seiner Stelle oder oben auf der nächsten Seite. Dafür entsteht manchmal Weißraum am Seitenende, den Nils in Kauf nimmt. `scripts/stil.py` meldet fehlende `\FloatBarrier` (Regel `floatbarrier`), `python3 scripts/abbildungen.py --reihenfolge` prüft nach dem Bauen im PDF, dass jedes Objekt nach seinem ersten Verweis und höchstens eine Seite später steht.
 - Objekt + Unter-/Überschrift **alleinstehend verständlich**.
 - Schrift in Objekten = Fließtext (Arial/Helvetica, Deutsch); Größe ~10 pt ok, aber **einheitlich** über alle Objekte.
 - Objekte **zentriert**, Beschriftung **linksbündig** [LF]. [REPO: caption raggedright, small, italic]
@@ -290,6 +317,41 @@ Gesondertes Blatt **ohne Seitennummer nach dem Deckblatt**, eigenhändig untersc
 - Variablen unter der Formel erklären ([LF]: tabellarisch „mit: F: Kraft, m: Masse …“; [CS]: „wobei m die Steigung … symbolisiert“).
 - Verweis: „Gleichung~\ref{eq:…}“ (s. K7).
 - Formelverzeichnis: [REPO] `\formeleintrag{Beschreibung}` direkt nach der Gleichung; Schalter `\MitFormelverzeichnistrue` in main.tex.
+
+### 6.6 Layout eigener Grafiken: Abstände, Ausrichtung, Überlappung (Nils, 02.12.2026)
+Gilt für alle TikZ-Grafiken mit den Stilen aus `ba-grafik.tex`. Gemessen wird im 12-pt-Arbeits-PDF, nicht in einer
+Einzelvorschau. Prüfwerkzeug: `python3 scripts/grafikcheck.py --kapitel N` (nach `scripts/build.py`), es markiert
+die Funde nummeriert in einem Bild je Abbildung. Die Werte in Klammern sind die Schwellen des Skripts.
+
+**Fehler (vor „fertig“ immer beheben):**
+- Kein Text überlappt einen anderen Text.
+- Kein Text ragt über einen Kastenrand oder liegt auf einer Rahmenlinie. Beschriftungen an Pfeilen, die eine
+  Rahmenlinie kreuzen, so setzen, dass sie ganz innen oder ganz außen stehen.
+- Kästen überlappen sich nicht teilweise (ganz enthalten ist erlaubt, z. B. Kasten im Rahmen).
+- Keine Linie und kein Pfeil läuft durch einen Text (auch nicht durch einzelne Buchstaben, auch nicht der Trennstrich
+  zwischen Teilbildern). Linien hinter einem gefüllten Kasten zählen nicht.
+
+**Raster (Warnungen, jede am Bild prüfen und begründet beheben oder bewusst lassen):**
+- **Innenabstand:** Text hält zum eigenen Kastenrand mindestens 2 pt (der Stil `ba block` hat `inner sep` 3 pt).
+- **Zentrierung im Kasten:** Text steht senkrecht mittig (oben und unten höchstens 2 pt verschieden), bei zentriertem
+  Text auch waagerecht. Linksbündiger mehrzeiliger Text ist erlaubt, wenn alle Zeilen bündig beginnen.
+- **Titel eines Rahmens** (`ba gruppe`, Prozessrahmen): steht mittig in seinem eigenen Streifen, also zwischen
+  Rahmenkante und Inhalt mit gleichem Abstand oben und unten (höchstens 2 pt verschieden). Ein Titel unten steht
+  entsprechend mittig zwischen Inhalt und Unterkante. Beispiel Abb. 7.8 vor der Korrektur: „IK-Prozess“ 1,1 pt unter der
+  Oberkante, aber 9,3 pt über dem Inhalt.
+- **Innenabstand eines Rahmens:** links und rechts gleich, oben und unten gleich, jeweils ohne den Titelstreifen
+  (höchstens 3 pt verschieden). Kein Rahmen mit viel Leerraum auf einer Seite.
+- **Gleiche Größen:** Kästen nebeneinander in einer Reihe sind gleich hoch, Kästen übereinander in einer Spalte gleich
+  breit (höchstens 1 pt verschieden). Positivbeispiel Abb. 7.8: alle Kästen einer Reihe gleich groß. Kleine
+  Höhenunterschiede kommen oft von Unterlängen, dann `text depth`/`minimum height` setzen.
+- **Gleiche Abstände:** Zwischenräume einer Reihe oder Spalte sind gleich (höchstens 2,5 pt verschieden).
+- **Bündige Kanten:** Kanten, die übereinanderliegen sollen, sind genau bündig. Ein Versatz zwischen 1 und 4 pt wirkt
+  wie ein Fehler: entweder bündig oder deutlich versetzt.
+- **Luft:** Text klebt nicht an fremden Kästen (mindestens 1,5 pt Abstand).
+
+Kurze Formelzeichen an Geometrie (z. B. $P$, $C$) meldet das Skript nur als Warnung. Fotos und eingebundene
+Rastergrafiken werden nicht vermessen. Das Skript ersetzt das Ansehen nicht: Gewollte Abweichungen (z. B. absichtlich
+versetzte Ebenen) bleiben, wenn sie beim Ansehen begründet sind.
 
 ---
 
@@ -358,6 +420,7 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 - [ ] Topic Sentence vorn, ein Argument, ≥ 2 Sätze, logisch an Vorabsatz angeschlossen
 - [ ] Kein ich/wir/man; kein Konjunktiv (außer Ausblick); Tempus nach K1
 - [ ] Keine Füllwörter, relativen Zeitangaben, vagen Adjektive, Floskeln, rhetorischen Fragen (§4.3)
+- [ ] Keine Schachtelsätze, erster Satz im Abschnitt einfach (§4.7)
 - [ ] Jede fremde Aussage mit `\cite{}` an richtiger Position (§7.2); nur existierende Bib-Einträge (H1)
 - [ ] Begriffe/Schreibweisen konsistent; Abkürzungen via `\ac{}` und im Verzeichnis
 - [ ] Zahlen ≤ 12 ausgeschrieben (außer mit Einheit); `\,` zwischen Wert und Einheit; `z.\,B.` usw.
@@ -369,6 +432,7 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 - [ ] Quelle `[n]` bzw. „in Anlehnung an [n]“ bei Fremdinhalten
 - [ ] Vektor/hochaufgelöst, Schrift einheitlich, Achsen nach DIN 461, Maßstab bei Objektfotos, Legende vollständig
 - [ ] Formel im Satz mit Satzzeichen, Variablen erklärt, `\formeleintrag{}`
+- [ ] Eigene Grafik: `scripts/grafikcheck.py` zeigt 0 Fehler, Warnungen am markierten Bild geprüft (§6.6)
 
 ### 11.3 Vor Abgabe (Fragenkatalog [LF 6] + formale Checks)
 - [ ] Zentrale Fragestellung in der Einleitung klar herausgearbeitet?
@@ -386,7 +450,15 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 
 ---
 
+**Mechanisch geprüft (seit 27.11.2026):** Semikolon, Gedankenstrich, ich/wir, Begriffsliste (z. B. Demo, Gamepad),
+Gleitobjekte ohne `[htbp]` oder ohne folgendes `\FloatBarrier`, Abbildung/Tabelle ohne `\ref` davor, „X et al.“ im Satz sowie seit 30.11.2026 Schachtelsätze und zu
+komplexe erste Sätze (§4.7) meldet `scripts/stil.py`
+(läuft in `check.py` mit). Die übrigen Punkte dieser Liste prüft weiter das Modell. Neue Begriffsregeln von Nils
+kommen als Zeile in `scripts/stil-begriffe.txt`.
+
 ## 12. Projektspezifische Absprachen (von Nils/Betreuer, hier ergänzen)
+- 2026-12-01 Platzierung (Nils): Abbildungen und Tabellen stehen im PDF vor dem Text, der sie erläutert, nie dahinter. Umsetzung `\FloatBarrier` nach jedem Gleitobjekt (§6.1).
+- 2026-11-30 Lesbarkeit (Nils): keine schwer lesbaren Schachtelsätze, erster Satz im Kapitel/Abschnitt nie zu komplex, lieber weniger Information als unlesbar. Regeln §4.7, Prüfung in `scripts/stil.py`.
 - 2026-11-16 Umfang: 60–80 Seiten Text, 80 ist Obergrenze. Entwürfe dürfen länger sein, Nils kürzt selbst (siehe §3.2).
 - 2026-11-17 Präzisierung: Entwurf ≈ Endumfang ÷ 0,6, Nils kürzt ca. 40 %; nicht das Mehrfache (§3.2).
 - 2026-11-16 Gemeinsame To-do-Liste für Nils: `review/todo-nils.md` (was Nils nachreichen oder entscheiden muss, aus allen Kapitel-Threads).
@@ -402,6 +474,7 @@ Dimensions, FAU-Katalog (VPN), Google Scholar (+ Alerts), Scopus, Web of Science
 - **2026-11-24 Nils, Einstiegssatz:** Erster Satz jedes Kapitels/Abschnitts fasst den Inhalt in einem Satz als Aussage zusammen, wo es sich natürlich anbietet; nie „Im folgenden Kapitel geht es um …“, nie erzwungen (§4.2).
 
 - **2026-11-24 Nils, Satzzeichen:** Keine Semikolons und keine Gedankenstriche (Em-Dash, auch Halbgeviertstrich als Einschub) im Fließtext, auch wo ein Semikolon sprachlich passt. Stattdessen zwei Sätze, Komma oder Doppelpunkt. Der Bis-Strich in Zahlen- und Kapitelbereichen bleibt (§4.3). Gilt für neue Texte und beim Überarbeiten bestehender Kapitel.
+- **2026-12-02 Nils, Grafik-Layout:** Genauere Regeln für Innenabstände, Zentrierung von Rahmentiteln, gleiche Größen und Abstände, bündige Kanten und Überlappungen (§6.6), prüfbar mit `scripts/grafikcheck.py`. Anlass: Abb. 7.8 (Titel „IK-Prozess“ nicht mittig zwischen Oberkante und Inhalt, gleich große Kästen nebeneinander als gutes Beispiel).
 ---
 
 ## 13. Praxis aus gut bewerteten FAPS-Bachelorarbeiten ([BA-K], [BA-L])

@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "werkzeug": "v8_real_auswerten.py",
+    "versuch": "v8_real",
+    "zeitpunkt": "2026-12-04T12:29:29",
+    "git": {
+      "commit": "3838cf522ba6cfb635c5c1fca606434b56c261bf",
+      "branch": "claude/project-thread-1fr226",
+      "geaendert": false,
+      "quelle": "git"
+    },
+    "betriebsart": "Realbetrieb (Auswertung V7-Aufzeichnung)",
+    "rechner": {
+      "hostname": "vm",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "logische_kerne": 4,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 15.71
+      },
+      "gpu": {
+        "quelle": "keine",
+        "geraete": [
+          "keine GPU gefunden (oder nicht sichtbar im Container)"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.44-fc-v1252",
+        "python": "3.13.18",
+        "container": false
+      }
+    },
+    "parameter": {
+      "ordner": [
+        "/tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_08-56-00",
+        "/tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-12-01",
+        "/tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-01-11",
+        "/tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-11-33"
+      ],
+      "quelle": "nothalt",
+      "eps_dq_rad_s": 0.02,
+      "v_ruhe_mm_s": 10.0,
+      "halte_s": 0.2,
+      "ziel_fenster_s": 1.5,
+      "raster_s": 0.005,
+      "urdf": "/home/user/G1/g1pilot/description_files/urdf/g1_29dof_rubber.urdf"
+    },
+    "aufruf": "v8_real_auswerten.py /tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_08-56-00 /tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-12-01 /tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-01-11 /tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/paket1/eval/v7_gelenkwinkel/2026-12-04_09-11-33 --out /tmp/claude-0/-home-user/2656775f-ccc9-5316-8fa9-8537f1f512ac/scratchpad/v8real_aus"
+  },
+  "n_auswertbar": 2,
+  "n_aufzeichnungen": 4,
+  "t_antrieb_aus_ms": {
+    "n": 2,
+    "mittel": 100.52599999999944,
+    "std": 5.734635995423101,
+    "min": 96.47099999999931,
+    "p5": 96.87649999999933,
+    "median": 100.52599999999944,
+    "p95": 104.17549999999957,
+    "p99": 104.49989999999958,
+    "max": 104.58099999999959
+  },
+  "t_zielbewegung_endet_ms": {
+    "n": 2,
+    "mittel": 106.41250000000068,
+    "std": 11.921113224023498,
+    "min": 97.98300000000104,
+    "p5": 98.825950000001,
+    "median": 106.41250000000068,
+    "p95": 113.99905000000035,
+    "p99": 114.67341000000033,
+    "max": 114.84200000000033
+  },
+  "nachlauf_ziel_mm": {
+    "n": 2,
+    "mittel": 7.796070895200499,
+    "std": 0.39387675169822906,
+    "min": 7.517557973122951,
+    "p5": 7.545409265330706,
+    "median": 7.796070895200499,
+    "p95": 8.046732525070292,
+    "p99": 8.069013558836495,
+    "max": 8.074583817278047
+  },
+  "nachlauf_ziel_rad": {
+    "n": 2,
+    "mittel": 0.04412969663274069,
+    "std": 0.0038843027202998238,
+    "min": 0.04138307983903533,
+    "p5": 0.041657741518405865,
+    "median": 0.04412969663274069,
+    "p95": 0.04660165174707551,
+    "p99": 0.04682138109057194,
+    "max": 0.04687631342644605
+  },
+  "absacken_mm": {
+    "n": 2,
+    "mittel": 140.99178445080113,
+    "std": 24.459825831460297,
+    "min": 123.69607573873368,
+    "p5": 125.42564660994043,
+    "median": 140.99178445080113,
+    "p95": 156.55792229166184,
+    "p99": 157.94157898862724,
+    "max": 158.2874931628686
+  },
+  "t_hand_ruhe_ms": {
+    "n": 1,
+    "mittel": 2213.5350000000003,
+    "std": 0.0,
+    "min": 2213.5350000000003,
+    "p5": 2213.5350000000003,
+    "median": 2213.5350000000003,
+    "p95": 2213.5350000000003,
+    "p99": 2213.5350000000003,
+    "max": 2213.5350000000003
+  },
+  "t_arm_steht_ms": {
+    "n": 0
+  },
+  "hinweise": [
+    "Zeiten = Ankunft in diesem Prozess; die Taste selbst ist nicht zeitgestempelt, gemessen wird ab der Not-Halt-Nachricht.",
+    "Am echten G1 schaltet NOT-HALT die Arme kraftlos und gedaempft (kp=0), sie sacken ab; 'Arm steht' wird deshalb oft nicht erreicht.",
+    "Statistik nur ueber Laeufe mit in_bewegung = 1."
+  ],
+  "dateien": [
+    "aufzeichnung_1/",
+    "aufzeichnung_2/",
+    "aufzeichnung_3/",
+    "aufzeichnung_4/",
+    "nothalt_real.csv",
+    "summary.json",
+    "verlauf_um_nothalt.csv"
+  ]
+}

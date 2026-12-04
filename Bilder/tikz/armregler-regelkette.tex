@@ -1,0 +1,79 @@
+% Verarbeitungskette des Armreglers je Regeltakt (B7.7, fig:regelkette, Abschnitt sec:regelkette).
+% Eigene Darstellung (Eigenleistung), keine Quelle in der Caption.
+% Datenbasis G1@c50a8bf (BA-Stable), Pfade relativ zu g1pilot/g1pilot/:
+%   Reihenfolge der Blöcke: manipulation/arm_controller.py:3662-3874 (main_loop: Zweige Lauf-Pose, Grundstellung,
+%     geplante Bahn, Rückgabe, reaktives Nachführen), :3879-3887 (Gelenkgeschwindigkeit richtungserhaltend),
+%     :3889-3896 (Glätten, _alpha_dt :3530-3536), :3900 (_limit_cartesian_speed), :3902 (_limit_accel),
+%     :3904 (_apply_collision_gate), :3907 (_limit_tracking_error), :3917 (_write_arm_cmd :1431-1459: PD-Sollwert,
+%     Schwerkraftvorsteuerung, Gewicht, Taille).
+%   Regeltakt 250 Hz: arm_controller.py:268 (rate_hz). Legende "nur im Realbetrieb" (gestrichelte Glieder): Anfahrrampe und Schleppfehler sind in der
+%     Simulation 0 = aus (launch/manipulation_launcher.launch.py:78-79), real 3,0 rad/s^2 bzw. 0,3 rad
+%     (launch/bringup_real.launch.py:110-111). Taille nur real: arm_controller.py:1153-1164 (_init_waist_hold).
+%   IK-Prozess: manipulation/ik_servo_process.py:1-23, :77-182; Planer-Prozess: manipulation/arm_planner_process.py:1-26.
+%   Eingänge: reaktives Nachführen aus Zielmarker, Controller, Bedienoberfläche (ik_servo_process.py:4-6);
+%     geplante Bewegung für Posen, Abläufe, Arm-API und Rückgabe (arm_controller.py:2745-2775, :1356-1386).
+% Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/armregler-regelkette} in einer figure-Umgebung. Nicht skalieren.
+\begin{tikzpicture}[ba]
+  \tikzset{
+    kette/.style={ba block, text width=29mm, minimum height=19mm},
+    real/.style={kette, dash pattern=on 3pt off 2pt},
+    proz/.style={ba block hervor, text width=40mm, minimum height=11mm},
+    gtitel/.style={font=\footnotesize, text=baGrau, anchor=north west, inner sep=1pt},
+    pl/.style={font=\footnotesize, align=left, anchor=west},
+    ein/.style={font=\footnotesize, align=center, text=baGrau, text width=48mm},
+  }
+  % ---------------- Prozesse oberhalb des Regeltakts (symmetrisch um die Mittelachse x = 7,8) ----------------
+  % 03.12. (Nils, grafikcheck §6.6): Box ohne Leerraum oben, Titel mittig in ihren Streifen; oberer Teil um 0,95 nach unten.
+  \begin{scope}[yshift=-0.95cm]
+  \node[proz] (IK) at (3.9,3.8) {Inverse Kinematik für\\das neueste Handziel};
+  \node[proz] (PL) at (11.7,3.8) {Bahnplaner\\(Abschnitt~\ref{sec:bahnplaner})};
+  \draw[ba gruppe] (1.4,3.05) rectangle (6.4,5.08);
+  \node[gtitel, anchor=west] at (1.45,4.715) {IK-Prozess};
+  \draw[ba gruppe] (9.2,3.05) rectangle (14.2,5.08);
+  \node[gtitel, anchor=west] at (9.25,4.715) {Planer-Prozess};
+  % Eingänge
+  \node[ein] (EIK) at (3.9,6.0) {Handziele aus Zielmarker, Controller, Bedienoberfläche};
+  \node[ein] (EPL) at (11.7,6.0) {Gelenk- oder Handziele aus Posen, Abläufen, Arm-API, Rückgabe};
+  \draw[ba pfeil] (EIK.south) -- (IK.north);
+  \draw[ba pfeil] (EPL.south) -- (PL.north);
+  \draw[ba pfeil] (3.9,3.05) -- (3.9,2.2);
+  \node[pl] at (4.0,2.625) {letztes Gelenkziel};
+  \draw[ba pfeil] (11.7,3.05) -- (11.7,2.2);
+  \node[pl] at (11.8,2.625) {zeitparametrierte Bahn};
+  \end{scope}
+  % ---------------- Regeltakt: alle acht Glieder in einer Gruppe ----------------
+  % Box im Stil des Host-PCs aus fig:verteilung (Nils, 02.12.); Eingänge enden mit Pfeil an der Oberkante, Ausgang verlässt sie unten.
+  % Innenabstand oben 0,3 wie zwischen Inhalt und Titel bzw. Titel und Unterkante.
+  \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0.0,-4.45) rectangle (15.6,1.25);
+  \node[gtitel, anchor=east] at (15.5,-3.975) {Armregler};
+  % Reihe 1 (links nach rechts)
+  \node[kette] (B1) at (1.85,0.0) {Zielkonfiguration\\nach Betriebsart};
+  \node[kette] (B2) at (5.8,0.0) {Geschwindigkeit der Gelenke begrenzen};
+  \node[kette] (B3) at (9.75,0.0) {Ziel glätten};
+  \node[kette] (B4) at (13.7,0.0) {Tempo von Hand\\und Ellbogen\\begrenzen};
+  % Reihe 2 (rechts nach links)
+  \node[real] (B5) at (13.7,-2.55) {Anfahrrampe};
+  \node[kette] (B6) at (9.75,-2.55) {Kollisions\-überwachung (Abschnitt~\ref{sec:laufzeitueberwachung})};
+  \node[real] (B7) at (5.8,-2.55) {Schleppfehler begrenzen};
+  \node[kette] (B8) at (1.85,-2.55) {Befehl mit\\Vorsteuerung der\\Schwerkraft};
+  % Fluss
+  \draw[ba pfeil] (B1) -- (B2);
+  \draw[ba pfeil] (B2) -- (B3);
+  \draw[ba pfeil] (B3) -- (B4);
+  \draw[ba pfeil] (B4) -- (B5);
+  \draw[ba pfeil] (B5) -- (B6);
+  \draw[ba pfeil] (B6) -- (B7);
+  \draw[ba pfeil] (B7) -- (B8);
+  % Prozesse -> Zielkonfiguration (zwei getrennte Eintrittspunkte oben an Glied 1)
+  % Box als Blackbox (Nils, 02.12.): Pfeile enden an der Oberkante, innen keine Verbindungslinien.
+  % Zwei Ausgänge verlassen die Box unten, symmetrisch zur Mittelachse x = 7,8 (wie die Eingänge oben).
+  \node[ba block, text width=48mm, minimum height=11mm, anchor=north] (OUT) at (3.9,-5.0)
+    {Befehlsweg der Arme\\mit Überblendgewicht};
+  \node[real, text width=48mm, minimum height=11mm, anchor=north] (OUTT) at (11.7,-5.0)
+    {Befehl an die Taille};
+  \draw[ba pfeil] (3.9,-4.45) -- (OUT.north);
+  \draw[ba pfeil] (11.7,-4.45) -- (OUTT.north);
+  % Legende
+  \node[ba block, dash pattern=on 3pt off 2pt, minimum width=6mm, minimum height=4mm, inner sep=0pt] (LG) at (12.4,-6.95) {};
+  \node[font=\footnotesize, anchor=west] at (12.8,-6.95) {nur im Realbetrieb};
+\end{tikzpicture}

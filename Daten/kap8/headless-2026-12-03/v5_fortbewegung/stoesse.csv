@@ -1,0 +1,40 @@
+# werkzeug: v5_fortbewegung.py
+# versuch: v5_fortbewegung
+# zeitpunkt: 2026-12-03T14:40:38
+# git: {"branch": "claude/project-thread-1fr226", "commit": "6a8c4a196d3084cc2889b9983155c72a47c4e97d", "geaendert": true, "quelle": "git"}
+# betriebsart: Simulation (headless Nachbau ohne ROS/DDS)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1157", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"anfangsrauschen_rad": 0.01, "einschwing_s": 2.0, "folge": [["stehen", "stand", 0.0, 0.0, 0.0, 3.0], ["vor", "walk", 0.4, 0.0, 0.0, 6.0], ["halt1", "walk", 0.0, 0.0, 0.0, 3.0], ["seitlich", "walk", 0.0, 0.3, 0.0, 6.0], ["halt2", "walk", 0.0, 0.0, 0.0, 3.0], ["drehen", "walk", 0.0, 0.0, 0.4, 6.0], ["halt3", "walk", 0.0, 0.0, 0.0, 3.0]], "policies": ["g1_wholebody", "agile_velocity_g1", "agile_velocity_height_g1"], "rausch_seed": 12345, "stoesse": 10, "stoss_dauer_s": 0.12, "stoss_kraft_n": 150.0, "szene": "scene.xml", "wdh": 10, "weg": "headless"}
+# aufruf: v5_fortbewegung.py headless --wdh 10 --stoesse 10 --out /tmp/claude-0/headless
+# datei: je Stoss: Zeitpunkt, Kraft, Richtung, Sturz
+policy,nr,t_stoss_s,kraft_n,richtung,dauer_s,sturz,sturz_t_s,abgefangen
+g1_wholebody,1,4.0,150.0,links,0.12,0,,0
+g1_wholebody,2,4.08,150.0,rechts,0.12,0,,0
+g1_wholebody,3,4.16,150.0,links,0.12,0,,0
+g1_wholebody,4,4.24,150.0,rechts,0.12,0,,0
+g1_wholebody,5,4.32,150.0,links,0.12,0,,0
+g1_wholebody,6,4.4,150.0,rechts,0.12,0,,0
+g1_wholebody,7,4.48,150.0,links,0.12,0,,0
+g1_wholebody,8,4.5600000000000005,150.0,rechts,0.12,0,,0
+g1_wholebody,9,4.64,150.0,links,0.12,0,,0
+g1_wholebody,10,4.72,150.0,rechts,0.12,0,,0
+agile_velocity_g1,1,4.0,150.0,links,0.12,0,,0
+agile_velocity_g1,2,4.08,150.0,rechts,0.12,0,,0
+agile_velocity_g1,3,4.16,150.0,links,0.12,0,,0
+agile_velocity_g1,4,4.24,150.0,rechts,0.12,0,,0
+agile_velocity_g1,5,4.32,150.0,links,0.12,0,,0
+agile_velocity_g1,6,4.4,150.0,rechts,0.12,0,,0
+agile_velocity_g1,7,4.48,150.0,links,0.12,0,,0
+agile_velocity_g1,8,4.5600000000000005,150.0,rechts,0.12,0,,0
+agile_velocity_g1,9,4.64,150.0,links,0.12,0,,0
+agile_velocity_g1,10,4.72,150.0,rechts,0.12,0,,0
+agile_velocity_height_g1,1,4.0,150.0,links,0.12,0,,0
+agile_velocity_height_g1,2,4.08,150.0,rechts,0.12,0,,0
+agile_velocity_height_g1,3,4.16,150.0,links,0.12,0,,0
+agile_velocity_height_g1,4,4.24,150.0,rechts,0.12,0,,0
+agile_velocity_height_g1,5,4.32,150.0,links,0.12,0,,0
+agile_velocity_height_g1,6,4.4,150.0,rechts,0.12,0,,0
+agile_velocity_height_g1,7,4.48,150.0,links,0.12,0,,0
+agile_velocity_height_g1,8,4.5600000000000005,150.0,rechts,0.12,0,,0
+agile_velocity_height_g1,9,4.64,150.0,links,0.12,0,,0
+agile_velocity_height_g1,10,4.72,150.0,rechts,0.12,0,,0

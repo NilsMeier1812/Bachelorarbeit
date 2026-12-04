@@ -8,6 +8,35 @@ Umfang (Betreuerin, 23.11.2026): 60–80 Seiten inkl. Abbildungen und Tabellen, 
 Literaturverzeichnis; 80 ist hart, Ziel 70–75. Entwürfe etwa Endumfang ÷ 0,6, Nils kürzt.
 Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 
+## Kapitel 1 – Einleitung
+
+Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum Bearbeiten:
+[Claude-Dokument Kapitelplan Kap. 1](https://claude.ai/artifact/4mAyMppsMTB2uLoj3k4X9D), Antwort in die letzte Spalte.
+
+**Entscheidungen**
+- [ ] **E1 Forschungsfragen:** F3 ohne Bezug auf eine Nutzerbefragung, F4 als Entwurfsfrage „Wie lässt sich die Umgebung
+      modular aufbauen?“ (Wortlaut im Plan). Hängt mit Kap. 5, P3 zusammen.
+- [ ] **E2 / Q1 Recherche freigeben:** 1–2 Quellen, dass Unternehmen Nutzen, Kosten und Risiko eines Humanoiden vor einer
+      Anschaffung schwer abschätzen können (einziges „Quelle fehlt“ in Kap. 1). Gleiche Lücke wie in Kap. 5.1.
+- [ ] **E3–E5:** G1Pilot schon in 1.2 nennen (ja), Name der Umgebung erst nach deiner Wahl, Video nicht in der Einleitung.
+
+**Angaben und Material**
+- [ ] Overleaf `zotero.bib` aktualisieren: siehe Kap. 5 (Afzal2021 wird jetzt auch in Kap. 1 zitiert).
+
+## Kapitel 2 – Humanoide Roboter und der Unitree G1
+
+Plan und Fragen: [Claude-Dokument Kapitelplan Kap. 2](https://claude.ai/artifact/1t2irkY9H1D4WeYmvxWfaC).
+Entwurf: `Kapitel/02_Humanoide_G1.tex` (Überarbeitung 04.12.2026 nach deinen Punkten 1–6).
+
+- [ ] **F7 zotero.bib in Overleaf aktualisieren und pushen:** neue Keys `Unitree2026` und `UnitreeSDK2PyG1`
+      (Citation Keys am 04.12. gesetzt). Bis dahin erscheinen beide im PDF als fettes [Key] und erzeugen zwei Overfull-Boxen.
+- [x] **F1 Zwei Vorschläge freigeben:** *erledigt (Nils, 04.12.), alle Markierungen in 2.1–2.3 durch Zitate ersetzt.*
+- [x] **F2 Ausstattung des Laborroboters:** *hinfällig (Nils, 04.12.): Laborroboter = G1 EDU, Tab. 2.2 entfernt.*
+- [x] **F3 Unitree-Entwicklerdoku:** *erledigt ohne Doku: Zustände 4 und 501 stehen jetzt als Eigenleistung mit Code-Bezug
+      (loco_client.py, Realtest), die Wirkung des Gewichts ist als „beschreibt das Beispiel nicht“ formuliert.
+      Nach Nils (04.12.) darf die Entwicklerdoku ohne PDF zitiert werden, für Kap. 2 ist sie nicht mehr nötig.*
+- [ ] **F5 optional:** Foto des Laborroboters nach `Bilder/kap2/g1-labor.jpg`.
+
 ## Kapitel 4 – Fähigkeiten humanoider Roboter und verwandte Arbeiten
 
 Entwurf: `Kapitel/04_Faehigkeiten_Verwandte_Arbeiten.tex`, Plan `review/plan-kap4.md`.
@@ -91,31 +120,100 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 **Entscheidungen**
 - [ ] **N2 Entwurfsgrundsätze** in der Kapiteleinleitung (Erklärung im Thread): einverstanden?
 - [x] **N10 Nachweis der Erweiterbarkeit (8.4.1):** *entfällt in dieser Form (Betreuerin, 23.11.):* kein Nachweis, sondern Frage „wie modular?“ mit dem Docker-Container als Lösung. Siehe Kap. 5, N5.
-- [ ] **Voll-Notaus in der Bedienoberfläche** (23.11.): Text und Abb. 6.3 sind angepasst. Sobald der Code im G1-Repo ist, kurz Bescheid geben (Commit), damit die Datenbasis im Kommentar stimmt.
+- [x] **Voll-Notaus in der Bedienoberfläche** (23.11.): Text und Abb. 6.3 sind angepasst. → Code ist in BA-Stable @ 6a40e47 (Knopf VOLL-NOTAUS 1,5 s halten), Datenbasis-Kommentar nachgetragen (24.11.).
 
 ## Kapitel 7 – Umsetzung
 
 Plan zum Bearbeiten und Kommentieren: [Claude-Dokument Kapitelplan Kap. 7](https://claude.ai/artifact/TTAF3ZjZz9Esuakvih5DzC),
 Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16.11. auf Branch `claude/project-thread-jepdj5`.
 
-**Entscheidungen** (zu jeder gibt es eine Empfehlung, „wie empfohlen“ genügt)
-- [ ] **E1 Gliederung:** 7.5 „Roboterhände“ mit eigenen Händen (7.5.2), `tab:bedienwege` nach 6.4.2, kein eigener
-      Sicherheitsabschnitt, Streamdeck entfällt. Einverstanden?
-- [ ] **E3 Bezug zum Quelltext:** keine Programm- und Dateinamen im Fließtext, dafür Zuordnungstabelle im Anhang?
-- [ ] **E4 Fester Code-Stand:** Ändert sich bis zur Abgabe noch etwas an Planer, Händen oder Bedienwegen? Dann Tag im
-      G1-Repo setzen (gleich mit Kap. 5).
-- [ ] **E6 Messwerte** aus der Technik-Doku nicht in Kap. 7, sondern für Kap. 8 neu messen?
-- [ ] **E8 Freigaben in `_Vorschläge`:** Zhao2026 (AGILE) und Mamou2009 (V-HACD) freigeben; die vier optionalen vom
-      16.11. (Lloyd 1982, RFC 2104 HMAC, Dijkstra 1959, Nocedal/Wright 2006) nur, wenn die Verfahrensnamen im Text
-      stehen sollen.
-- [ ] **E9 Smartphone:** nur das Prinzip (Kopplung, Prüfcode, Rollen, Zeitgrenzen), kein Protokolldetail?
+**Entscheidungen**
+- [x] **E1 Gliederung:** *wie empfohlen (24.11.)*
+- [x] **E2 Umfang:** *Seitenbudget 24.11.: 15 S. Endfassung inkl. Abbildungen, Entwurf 20–40 % darüber*
+- [x] **E3 Bezug zum Quelltext:** *keine Programm- und Dateinamen im Text, Funktionsnamen wie „der Armplaner“ sind ok (24.11.)*
+- [x] **E4 Fester Code-Stand:** *am Planer ändert sich vermutlich nichts, Branch „BA-Stable“ angelegt (24.11.), Abgleich läuft über den Koordinator*
+- [x] **E6 Messwerte:** *wie empfohlen, Kap. 8 misst neu (24.11.)*
+- [x] **E8 Freigaben in `_Vorschläge`:** *Zhao2026 freigegeben und belegt (03.12.), RFC 2104 als Krawczyk1997 belegt (03.12.). Mamou2009 entfällt, V-HACD wird über das GitHub-Repo belegt.*
+- [x] **E10 Sieben neue Quellen freigeben (03.12.):** in `_Vorschläge`, PDFs hängen schon dran: coal, mujoco-scene-editor,
+      V-HACD, Python-Glossar (GIL), Web Bluetooth, rviz, visualization_msgs. In die Sammlung „Bachelorarbeit“ verschieben
+      (oder mir im Thread schreiben, dass ich sie selbst verschiebe), dann ersetze ich die sechs Markierungen in Kap. 7. *Nils hat freigegeben, in „Bachelorarbeit“ verschoben (03.12.).*
+- [x] **E9 Smartphone:** *nur das Prinzip, keine Anleitung, keine echten Bedienschritte (24.11.)*
 
 **Angaben und Material**
-- [x] **E5 Unitree-Entwicklerdoku als PDF:** *Website mit Abrufdatum genügt (23.11.)*, siehe Kap. 6, N8 (gleiche Seiten). Für 7.2.1, 7.3.2, 7.4.1.
-- [ ] **E5 Szenen-Editor:** README des fremden Projekts `mujoco-scene-editor`, auf dem der eigene Editor aufbaut, als
-      PDF ins Quellen-Repo; dann lege ich einen Software-Eintrag an.
-- [ ] **PDFs über die FAU:** Mamou2009 (V-HACD, IEEE) und Ma2017 (OpenHand, IEEE, schon freigegeben, PDF fehlt).
-- [ ] **E7 Bildschirmfotos** in hoher Auflösung nach `Bilder/`: Demo-Oberfläche (Pflicht) und eine Arbeitsplatz-Szene
-      in MuJoCo neben RViz (optional).
-- [ ] **Szenen:** Welche mitgelieferte Szene (A5, AP_1 bis AP_3) bildet welchen realen Arbeitsplatz ab?
-- [ ] **Haken-Hand wiegen:** Masse im Hand-Profil ist mit 0,15 kg nur geschätzt.
+- [ ] **E5 Unitree-Entwicklerdoku als PDF:** Zitieren ginge auch als Website, aber Belege (`\ev{}`) entstehen nur aus PDFs.
+      Deshalb bitte die Seiten als PDF speichern (G1 Basic Services, Arm-Schnittstelle, Sport/Loco-Dienste, gleiche Seiten
+      wie Kap. 6, N8) und ins Quellen-Repo `pdf/` laden. Für 7.2.1, 7.3.2, 7.4.1.
+- [x] **E5 Szenen-Editor:** *README am Tag v0.1.3 selbst gesichert, Eintrag in `_Vorschläge` (03.12., siehe E10).*
+- [ ] **PDFs über die FAU:** ~~Mamou2009~~ (entfällt 03.12.) und Ma2017 (OpenHand, IEEE, schon freigegeben, PDF fehlt).
+- [x] **Szenen:** *keine Szene bildet einen echten Arbeitsplatz ab, im Text meist AP_1 verwenden, weil am vollständigsten (24.11.)*
+- [x] **Haken-Hand:** *rund 110 g gesamt, nicht ganz sicher (24.11.), im Text als Schätzwert kennzeichnen*
+
+**E7 Bildschirmfotos und Fotos für Kap. 7** (24.11., alles in einem Rutsch). Bitte in hoher Auflösung nach
+`Bilder/kap7/` legen (Bildschirmfotos in voller Größe, Zuschnitt und Beschriftung mache ich), Dateiname wie in Klammern.
+Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
+- [ ] **Pflicht: Demo-GUI Gesamtansicht** in der Simulation mit AP_1, Roboter steht (`demo-gui-gesamt.png`). Für 7.6.1.
+- [ ] **Pflicht: Demo-GUI mit Not-Halt und Voll-Notaus** gut sichtbar, gern im Realbetrieb (`demo-gui-notaus.png`). Für 7.6.1.
+- [ ] **Pflicht: MuJoCo-Fenster mit Szene AP_1** und daneben RViz mit demselben Weltmodell (`szene-mujoco-rviz.png`). Für 7.2.3.
+- [ ] **Pflicht: Foto des realen G1 mit Inspire-Hand und mit Haken-Hand** (`hand-inspire.jpg`, `hand-haken.jpg`). Für 7.5.
+- [ ] **Reserve: Startmenü** mit den Umgebungs-Kacheln (`startmenue.png`). Für 7.1.
+- [ ] **Reserve: Demo-GUI Ansicht „Controller“** mit der Gamepad-Belegung (`demo-gui-controller.png`). Für 7.6.2.
+- [ ] **Reserve: Smartphone-Bedienung**, ein Bildschirm mit verbundenem Roboter (`smartphone.png`). Für 7.6.3.
+- [ ] **Reserve: Dialog „Neue Hand anlegen“** mit erkannter Montage (`hand-anlegen.png`). Für 7.5.2.
+- [ ] **Reserve: Szenen-Editor** mit geöffneter Szene AP_1 (`szenen-editor.png`). Für 7.2.3.
+- [ ] **Reserve: Planer in RViz**, Hand fährt um ein Hindernis, geplante Bahn sichtbar (`planer-bahn-rviz.png`). Für 7.4.3.
+
+**Rückmeldung 26.11.** (Tab „Rückmeldung 26.11.“ im Kapitelplan, je Punkt Feld „Deine Antwort“)
+- [x] **P1–P9:** *beantwortet 26.11., eingearbeitet im Kapitelplan (Abschnitt „Festlegungen aus der Rückmeldung vom 26.11.“)*
+- [ ] **P4 Kollision der Greifobjekte:** Prompt für deinen Agenten im Tab „Rückmeldung 26.11.“ bzw. `/mnt/project-files/kap7/prompt-greifobjekte-kollision.md`. Danach BA-Stable neu setzen und Hash melden.
+- [ ] **P7 Planer-Studie:** Ergebnisse schicken, dann entscheiden wir über „gewolltes Berühren“ im Text.
+- [ ] *(optional)* **P5 Policy-Werkzeug:** nur, wenn nach den Messungen Zeit bleibt. Für die Arbeit eher Komfort als zusätzliche Aussage.
+
+**Entwurf 27.11.** (Lesefassung https://claude.ai/artifact/4pVHGCeMJg3vQ4wmyVP895, 23 S.; Rückfragen stehen dort als [PRÜFEN])
+- [x] **D1 PR #61/#62 mergen und BA-Stable neu setzen:** 7.2.2 (Greifobjekte über Quader) und 7.4.3/7.4.4 (Zielprüfung an exakter Geometrie, Startbahn 30 cm) sind schon auf diesem Stand geschrieben. Neuen Hash nennen. → Erledigt 27.11.: BA-Stable = c50a8bf, alle Fundstellen in Kap. Umsetzung darauf umgestellt, PR-Markierungen entfernt.
+- [x] **D2 Real-Abbild ohne OMPL:** Im Real-Container fehlt die Planungsbibliothek, der Bahnplaner nimmt dort seinen eingebauten Rückfallweg. Gewollt? → Erledigt 27.11.: OMPL wird nirgends importiert, der Planer nutzt seinen eigenen RRT-Connect. Rückfrage aus dem Text gestrichen. Nils hat OMPL am 27.11. aus dem Code entfernt, im Text kein Thema.
+- [x] **D3 Realbetrieb ohne Weltmodell:** Die Szenenanbindung startet nur in der Simulation, real prüft der Armregler also nur Körper und Arme. So gewollt?
+  → Nils 27.11.: ja, ohne Umfelderfassung (LiDAR zu aufwendig) kein Ausweichen real. Als Begründung in den Text übernommen.
+- [x] **D4 Haken-Hand wiegen:** Text sagt rund 110 g (Schätzwert), das Hand-Profil trägt 0,15 kg je Hand. Je Hand oder beide?
+      *Stand 27.11.: Text sagt 55 g je Hand (deine Angabe), Profil noch 0,15 kg. Seit eb38574 geht die Masse real in die Schwerkraftvorsteuerung ein, also bitte wiegen und im Profil eintragen.* *55 g je Hand laut Nils (03.12.), im Text.*
+- [ ] **D5 BA-Stable nachziehen:** Abschnitt Roboterhände beschreibt den Handtausch am realen Roboter nach Commit eb38574. Wenn die Tests durch sind und BA-Stable weiterzieht, kurz Bescheid geben, dann stelle ich die Fundstellen um.
+  → Nils 27.11.: ca. 55 g je Hand, im Text eingetragen. Offen nur noch: Hand-Profil im Code (0,15 kg) angleichen oder Abweichung begründen.
+- [ ] **D5 Kurz bestätigen:** ~~nur der Ersatzregler liest die Reservefelder (Fußkräfte)~~ (erledigt 02.12.: laut Code liest sie kein Knoten, Sätze gestrichen); Kran-Beobachtung 21.10. (Knielast als Gehfreigabe); Begründung der Geh-Grenzen 0,4 / 0,3 / 0,4; Taillen-Gains real im Code als „ungeprüft“ markiert.
+- [ ] **D6 Kürzen:** Entwurf 23 S. statt Ziel 15 (Langfassung 29 S. und Kürzungsliste in `review/kap7-entwurf/`). Weitere Kandidaten: 7.7 in 7.2.2 aufgehen lassen, Tabelle Auslegungswerte Armregler, Startmenü knapper.
+- [x] **D7 Not-Halt in der Simulation:** Text und Abb. Zustände Ersatzregler beschreiben schon den Zielstand (normaler Not-Halt dämpft nur den Oberkörper, Dämpfen = Voll-Notaus). Bescheid geben, wenn der Code umgebaut ist (Nils, 02.12.). *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
+- [x] **D8 Standardhand am realen Roboter:** im Text schon genannt, Code noch nicht gepusht (Nils, 02.12.). Bescheid geben, dann DB-Angabe nachziehen. *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
+- [x] **D9 Herkunft des Simulators:** Wer hat unitree-mujoco für den G1 angepasst? → Nils 02.12.: unitree_mujoco bringt mehrere Roboter mit, G1 wird ausgewählt und Kleinigkeiten umgestellt. UnitreeMujoco reicht als Quelle, Satz lautet jetzt „eingestellt auf den G1“.
+
+## Kapitel 8 – Evaluation
+
+Entwurf: `Kapitel/08_Evaluation.tex` (25.11., ca. 12 S. mit leeren Ergebnistabellen). Plan und Fragen M1–M9 zum Bearbeiten:
+[Claude-Dokument Kap. 8 – Plan und Fragen](https://claude.ai/artifact/39C7DTmREcrEFxtpSCXfR2) (Antwort in die letzte Spalte).
+Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) und die Analyse des modularen Aufbaus (8.4.2).
+
+**Messdaten (am wichtigsten)**
+- [ ] **M1 Stand der Versuche:** je V2, V5, V7, V8, V9, V11 kurz: gemacht ja/nein, Datum, Ordner der Rohdaten. Auf BA-Stable (6a40e47) gibt es noch keine Messmittel und keine Daten (gleich Kap. 5 „Durchführen“, N11).
+- [ ] **V3 Werbevideo** (M5, gleich Kap. 5 N10): drei Sätze plus ein Standbild; M6: QR-Code auf das Video ja/nein.
+- [ ] **Referenz-PC** (M4): siehe Kap. 5, N4.
+
+**Entscheidungen**
+- [x] **M2 Gliederung 8.4** „Aufgabenunabhängigkeit und modularer Aufbau“ ohne Versuch mit externem Projekt. Erledigt: P3/P5 in Kap. 5 freigegeben (25.11.), 8.4.2 weist A7 jetzt über K7.1/K7.2 per Analyse nach.
+- [ ] **M11 Planer-Messreihe (Tischstudie 26.11.):** Rohdaten, Auswerteskripte und Tabellen „nach_fix“ (Stand nach PR #62) ins Repo, z. B. `Daten/kap8/planer/`, oder sagen, wo sie liegen. Gebraucht für Gesamterfolg, Planungszeit und Abstände in V7 (8.2.3). Der Bericht allein reicht nicht als Datenbasis.
+- [ ] **M10 Begriff Video:** „Werbevideo“ oder „Imagevideo“? Kap. 5 und 8 schreiben jetzt einheitlich „Werbevideo“, bei Wunsch auf „Imagevideo“ umstellen (beide Kapitel).
+- [ ] **M3 V1-Zählung** (60 Stellen in 10 Dateien, 7 Zweckgruppen) als Ergebnis übernehmen?
+- [ ] **M7–M9:** verfehlte Zielwerte offen benennen, Messreihen in Anhang B, Liste der Limitierungen in 8.5.3.
+
+**Abhängigkeit:** Kap. 9 (Z-Punkte) übernimmt die Ergebnisse aus 8.1–8.5; V1 ist schon da (Abschnitt 8.1.1).
+
+## Kapitel 9 – Zusammenfassung und Ausblick
+
+Entwurf: `Kapitel/09_Zusammenfassung.tex` (ca. 4 S.), Plan mit Fragen Z1–Z9 als Claude-Dokument
+https://claude.ai/artifact/XuFk1M5Ke3kRyD95SYhnTv (Antwort in die letzte Spalte, leer = wie empfohlen).
+Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap. 5 und 8 stehen.
+
+**Entscheidungen**
+- [ ] **Z3 Wortlaut F4:** Modularität als Entwurfsfrage mit Container-Profilen und Andockpunkten als Antwort, ohne Nachweis? Hängt an Kap. 5 (P1–P7).
+- [ ] **Z7 Ausblick-Themen:** Policy-Transfer, Abgleich mit Realdaten, Navigation mit Wahrnehmung, externes Projekt, Sicherheitsnachweis. Gibt es ein konkretes Folgeprojekt am Lehrstuhl?
+- [ ] **Z8 Nutzerstudie im Ausblick** (ein Satz: sinnvoll, sobald eine zweite Fassung verglichen werden kann)?
+- [ ] **Z9 Eigenname der Plattform:** siehe Kap. 6 bzw. Koordinator, Kap. 9 wird danach umbenannt.
+
+**Abhängigkeiten** (kein Material von dir nötig, nur Hinweis)
+- [ ] Ergebnisse Kap. 8 (V1–V9) und Abgleich A1–A7 in 8.4.1, siehe Kap. 5 „Durchführen“.
