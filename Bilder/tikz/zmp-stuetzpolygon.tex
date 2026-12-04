@@ -37,7 +37,7 @@
     \draw[ba pfeil, line width=1.2pt] ($(P)+(0,-1.0)$) -- ($(P)+(0,-0.05)$);
     \node[anchor=west] at ($(P)+(0.1,-0.7)$) {$\vec{F}_\mathrm{B}$};
     \fill[black] (P) circle (0.9mm);
-    \node[anchor=north east, fill=white, inner sep=1pt] at ($(P)+(-0.12,-0.1)$) {$P$};
+    \node[anchor=north east, fill=white, inner sep=1pt] at ($(P)+(-0.12,-0.2)$) {$P$};
     % Stützpolygon (Fußlänge)
     \draw[ba doppelpfeil] ($(Ferse)+(0,-1.35)$) -- ($(Spitze)+(0,-1.35)$);
     \draw[ba duenn, baGrau] (Ferse) -- ++(0,-1.5);
@@ -70,10 +70,10 @@
     \draw[ba pfeil, line width=1.2pt, baAkzent] ($(Spitze)+(0,-1.0)$) -- ($(Spitze)+(0,-0.05)$);
     \node[anchor=west, ba gesucht] at ($(Spitze)+(0.1,-0.7)$) {$\vec{F}_\mathrm{B}$};
     \fill[baAkzent] (Spitze) circle (0.9mm);
-    \node[anchor=north east, ba gesucht, fill=white, inner sep=1pt] at ($(Spitze)+(-0.12,-0.1)$) {$P$};
+    \node[anchor=north east, ba gesucht, fill=white, inner sep=1pt] at ($(Spitze)+(-0.12,-0.2)$) {$P$};
     % Drehung des Fußes um die Spitze
     \draw[ba pfeil, baAkzent] ($(Spitze)+(176:3.0)$) arc[start angle=176, end angle=156, radius=3.0];
-    \node[anchor=south, ba gesucht, align=center] at ($(Spitze)+(152:3.1)$) {Fuß kippt\\um die Spitze};
+    \node[anchor=south west, ba gesucht, align=left] at (-0.85,1.45) {Fuß kippt\\um die Spitze};
     \node[ba teiltitel, align=center] at (1.6,-2.15) {b) $P$ an der Fußspitze};
   \end{scope}
 \end{tikzpicture}
