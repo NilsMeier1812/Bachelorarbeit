@@ -19,10 +19,9 @@ Durch Form und Bewegung nach menschlichem Vorbild können sie menschliche Werkze
 \subsection{Aufbau und Freiheitsgrade humanoider Roboter}
 \label{sec:humanoide_aufbau}
 Ein Humanoider gliedert sich wie der menschliche Körper und braucht dafür deutlich mehr Gelenke als ein Industrieroboter.
-Er besteht aus Rumpf, Hüfte, Kopf, Hals, zwei Armen mit Händen sowie zwei Beinen mit Füßen, und jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Nick- und Gierachse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
-Kinematisch ist ein Zweibeiner eine offene Kette aus zwei Beinen, die an der Hüfte meist mit einem Rumpf verbunden sind \cite{Westervelt2018}\ev{Westervelt2018.04}.
+Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
 
-Nach einer Übersicht realer Humanoider benötigt ein solcher Roboter mindestens 20 Freiheitsgrade, und mit ihrer Zahl wachsen Baugröße, Rechen- und Energiebedarf und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Da ein Humanoider Roboter in der Regel mindestens 20 Freiheitsgrade benötigt, wachsen Baugröße, Rechen- und Energiebedarf und damit die Kosten schnell an \cite{Saeedvand2019}\ev{Saeedvand2019.05}. %claude, ist die quelle so noch korrekt und passt der satz? der vorherige hat mir nicht gefallen
 Die Aufgabe des Gehens selbst hat dagegen nur wenige Freiheitsgrade, denn im Kern bringt der Roboter seinen Schwerpunkt von einem Ort zum anderen \cite{Westervelt2018}\ev{Westervelt2018.10}.
 Die übrigen Freiheitsgrade stehen für Haltung und Handhabung zur Verfügung, beim G1 vor allem in Taille und Armen (Abschnitt~\ref{sec:g1_hardware}).
 Wie sich die redundanten Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\ref{sec:ik}.
