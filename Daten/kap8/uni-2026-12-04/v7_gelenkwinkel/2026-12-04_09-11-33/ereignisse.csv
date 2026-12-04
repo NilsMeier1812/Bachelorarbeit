@@ -1,0 +1,18 @@
+# werkzeug: v7_gelenkwinkel_aufzeichnen.py
+# versuch: v7_gelenkwinkel
+# zeitpunkt: 2026-12-04T09:11:33
+# git: {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}
+# betriebsart: Realbetrieb
+# rechner: {"cpu": {"logische_kerne": 8, "modell": "Intel(R) Xeon(R) CPU E3-1270 v5 @ 3.60GHz", "physische_kerne": 4}, "gpu": {"geraete": ["card1 vendor=0x10de"], "quelle": "/sys/class/drm"}, "hostname": "faps-pc", "os": {"container": true, "kernel": "6.8.0-149-generic", "name": "Ubuntu 22.04.5 LTS", "python": "3.10.12"}, "ram": {"gesamt_gib": 31.16}}
+# parameter: {"ablauf": null, "max_dauer_s": 600.0, "nachlauf_s": 5.0, "pose_datei": "/ros2_ws/src/g1pilot/data/arm_poses.json", "posen": ["Neben Box"], "schritte": [{"pose": "Neben Box", "wait_s": 0.0}], "trigger": "manuell", "umgebung": {"G1_ENV": "", "G1_EVAL_SIM_TIME": "", "G1_HANDS": "rubber", "HOLD_BASE_MODE": "", "SIM_LOCKSTEP": ""}, "vorlauf_s": 2.0}
+# aufruf: v7_gelenkwinkel_aufzeichnen.py --posen Neben Box --nachlauf 5
+# datei: goto / arm_command-Status / sequence-Status / nothalt / voll_notaus
+t_s,quelle,inhalt
+0.002065,sequence,"{""state"": ""idle"", ""name"": """", ""step"": 0, ""n"": 0, ""mode"": ""step"", ""pose"": """", ""event"": ""init""}"
+7.683162,goto,Neben Box
+7.692675,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""left"", ""right""]}"
+7.787743,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""left"", ""right""]}"
+11.963418,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""left"", ""right""]}"
+15.060391,goto,Grunstellung
+15.069371,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""left"", ""right""]}"
+15.147123,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""left"", ""right""]}"
