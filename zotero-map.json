@@ -371,6 +371,10 @@
     "titel": "dm_control: Software and tasks for continuous control",
     "zotero_key": "5AIT64ZH"
   },
+  "Unitree2026": {
+    "titel": "Unitree G1: Humanoid agent AI avatar",
+    "zotero_key": "G6NZPHNP"
+  },
   "UnitreeMujoco": {
     "titel": "unitree_mujoco",
     "zotero_key": "IUWRXZV9"
@@ -382,6 +386,10 @@
   "UnitreeSDK2Py": {
     "titel": "unitree_sdk2_python: Python interface for unitree sdk2",
     "zotero_key": "WBSSHTNF"
+  },
+  "UnitreeSDK2PyG1": {
+    "titel": "unitree_sdk2_python: G1-Beispiele und LocoClient",
+    "zotero_key": "A3G5P4RE"
   },
   "UnitreeXRTeleop": {
     "titel": "XR-Teleoperate: An Open-Source Teleoperation Framework and Data Collection Toolkit for Embodied Intelligence",

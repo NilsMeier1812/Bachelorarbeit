@@ -1,5 +1,3 @@
-# VORBEREITET, noch nicht freigegeben. Zotero G6NZPHNP in _Vorschläge (Webseite, Abruf 2026-11-25).
-# Nach Freigabe: Citation Key "Unitree2026" setzen, zot.py bib + text, Datei nach evidence/ verschieben, check.py.
 # Seiten = Seiten des Ausdrucks pdf/Unitree_2026_G1-Produktseite_2026-11-25.pdf (Fußzeile "n / 14").
 citekey: Unitree2026
 zotero_key: G6NZPHNP
@@ -82,3 +80,15 @@ belege:
     kernaussage: "Laut Hersteller ist der Humanoide komplex aufgebaut und sehr kraftvoll; zwischen Roboter und Menschen ist ausreichender Sicherheitsabstand zu halten."
     quelle: exzerpt
     kommentar: "Kap. 2.1.2 / 2.2 (Fußnote [6])"
+  - id: Unitree2026.14
+    seite: "12"
+    zitat: "Waist joint：Z±155°、X±30°、Y±30° Knee joint：0~165° Hip joint：P±154°、R-30~+170°、Y±158° Wrist joint：P±92.5°、Y±92.5°"
+    kernaussage: "Bewegungsbereiche beim G1 EDU: Taille um Z, X und Y, Knie, Hüfte um P, R und Y, Handgelenk um P und Y. Bei der Grundausführung fehlen die Taillenachsen X und Y und das Handgelenk in dieser Zeile."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2, Abb. 2.1 (Zusatzachsen der EDU-Option in Taille und Handgelenk)"
+  - id: Unitree2026.15
+    seite: "12"
+    zitat: "Three-fingered dexterous hand Dex3-1 Parameter: The thumb has 3 active degrees of freedom; the index finger has 2 active degrees of freedom; the middle finger has 2 active degrees of freedom."
+    kernaussage: "Die Dreifingerhand Dex3-1 hat 3 aktive Freiheitsgrade im Daumen und je 2 im Zeige- und Mittelfinger."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2 (Hände getrennt vom Grundkörper)"

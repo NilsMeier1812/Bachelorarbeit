@@ -1,9 +1,8 @@
 % Kapitel 2: Grundlagen. Entwurf 25.11.2026 (Kapitel-Thread Kap. 2), Ziel Endfassung 5 S., Entwurf ca. 6,5 S.
 % Plan: Claude-Dokument https://claude.ai/artifact/1t2irkY9H1D4WeYmvxWfaC (Fragen F1–F6).
-% Code-Bezug: G1 Branch BA-Stable @ 6a40e47 (nur für Rückverweise, Kap. 2 beschreibt fremde Hardware und Schnittstellen).
-% Markierungen der Form \qf{Freigabe <Beleg-ID>}: Beleg ist fertig vorbereitet in review/kap2-belege-vorbereitet/,
-% die Quelle (Unitree2026 = Zotero G6NZPHNP, UnitreeSDK2PyG1 = Zotero A3G5P4RE) wartet in _Vorschläge auf Nils' Freigabe.
-% Nach der Freigabe jede Markierung durch \cite{<Key>}\ev{<Beleg-IDs>} ersetzen.
+% Code-Bezug: G1 Branch BA-Stable @ 65aaaa0 (nur für Rückverweise, Kap. 2 beschreibt fremde Hardware und Schnittstellen).
+% Überarbeitet 04.12.2026 nach Nils' Punkten 1-6: Unitree2026 und UnitreeSDK2PyG1 freigegeben, Tab. Kenndaten entfernt,
+% Abb. 2.1 zeigt Grundkörper und Hände statt Indizes.
 \chapter{Humanoide Roboter und der Unitree G1}
 \label{chap:humanoide}
 Der Unitree G1 legt mit seinem Körperbau und seinen Herstellerschnittstellen fest, was die Plattform dieser Arbeit steuern kann und auf welchen Wegen.
@@ -18,16 +17,17 @@ Durch Form und Bewegung nach menschlichem Vorbild können sie menschliche Werkze
 
 \subsection{Aufbau und Freiheitsgrade humanoider Roboter}
 \label{sec:humanoide_aufbau}
-Ein Humanoider gliedert sich wie der menschliche Körper und braucht dafür deutlich mehr Gelenke als ein Industrieroboter.
+Ein Humanoider gliedert sich wie der menschliche Körper.
 Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
 
-Da ein Humanoider Roboter in der Regel mindestens 20 Freiheitsgrade benötigt, wachsen Baugröße, Rechen- und Energiebedarf und damit die Kosten schnell an \cite{Saeedvand2019}\ev{Saeedvand2019.05}. %claude, ist die quelle so noch korrekt und passt der satz? der vorherige hat mir nicht gefallen
+Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade. Mit ihrer Zahl wachsen in der Regel Baugröße, Rechen- und Energiebedarf und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+% Nils 04.12. (Kommentar beantwortet im Thread): Quelle passt, aber „Da …, wachsen … schnell“ behauptete eine Ursache und ein Tempo, die Saeedvand nicht nennt. Deshalb zwei Sätze, „in der Regel“ steht für „generally“.
 Die Aufgabe des Gehens selbst hat dagegen nur wenige Freiheitsgrade, denn im Kern bringt der Roboter seinen Schwerpunkt von einem Ort zum anderen \cite{Westervelt2018}\ev{Westervelt2018.10}.
 Die übrigen Freiheitsgrade stehen für Haltung und Handhabung zur Verfügung, beim G1 vor allem in Taille und Armen (Abschnitt~\ref{sec:g1_hardware}).
 Wie sich die redundanten Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\ref{sec:ik}.
 
 Ein mechanisches Modell heißt voll aktuiert, wenn es so viele unabhängige Aktoren wie Freiheitsgrade hat, und unteraktuiert, wenn es weniger hat \cite{Westervelt2018}\ev{Westervelt2018.09}.
-Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seiner Umgebung, und weil seine Füße klein sind, kann ein großes Knöchelmoment den Fuß abkippen lassen, sodass der Roboter unteraktuiert ist \cite{Westervelt2018}\ev{Westervelt2018.11}.
+Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seiner Umgebung. Weil seine Füße nur eine begrenzte Fläche haben, kann ein großes Knöchelmoment den Fuß abkippen lassen. Der Roboter ist dann unteraktuiert \cite{Westervelt2018}\ev{Westervelt2018.11}.
 Als Herausforderung zweibeiniger Roboter gilt entsprechend die Stabilität beim Gehen in unterschiedlichen Umgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
 Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}.
 
@@ -42,10 +42,10 @@ Beine liegen nahe, wo Umgebungen für menschliches Gehen, Laufen und Klettern ge
 Der Einsatz befindet sich überwiegend in der Erprobung.
 Hersteller testen Humanoide in Pilotprojekten in Fabriken, Logistikzentren und Gesundheitseinrichtungen \cite{Prather2025}\ev{Prather2025.09}.
 Solange Klassifikation, Stabilitäts- und Interaktionsnormen nicht gemeinsam entwickelt sind, bleiben Humanoide auf kontrollierte Umgebungen und Pilotprojekte beschränkt \cite{Prather2025}\ev{Prather2025.15}.
-Der Hersteller des G1 sieht die Branche selbst in einer frühen Phase der Erkundung und rät, die Grenzen humanoider Roboter vor dem Kauf genau zu verstehen \qf{Freigabe Unitree2026.12}.
+Der Hersteller des G1 sieht die Branche selbst in einer frühen Phase der Erkundung und rät, die Grenzen humanoider Roboter vor dem Kauf genau zu verstehen \cite{Unitree2026}\ev{Unitree2026.12}.
 Im Jahr 2007 waren Laufmaschinen noch in keinem Bereich angekommen, in dem ihr Nutzen ihren Neuheitswert übersteigt \cite{Westervelt2018}\ev{Westervelt2018.14}.
 
-Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse zusammen, die die Literatur für den Schritt von der Erprobung in den regulären Einsatz nennt, und ordnet ihnen zu, wo die Plattform dieser Arbeit ansetzt.
+Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse zusammen, die die Literatur für den Schritt in den regulären Einsatz nennt. Zu jedem Hemmnis zeigt sie, wo die Plattform dieser Arbeit ansetzt.
 
 \begin{table}[htbp]
     \tabstil
@@ -83,66 +83,50 @@ Die Hemmnisse Nutzen und Erprobungsrisiko greift der Handlungsbedarf in Abschnit
 
 \section{Hardware des Unitree G1}
 \label{sec:g1_hardware}
-Der Unitree G1 ist ein Humanoide von rund 1,3\,m Größe, den der Hersteller in einer Grundausführung mit 23 und als G1 EDU mit 23 bis 43 Gelenkfreiheitsgraden anbietet \qf{Freigabe Unitree2026.01, Unitree2026.03}.
-Stehend misst er 1320\,×\,450\,×\,200\,mm und wiegt mit Akku etwa 35\,kg \qf{Freigabe Unitree2026.01, Unitree2026.02}.
-Beide Ausführungen haben je Bein sechs Freiheitsgrade, die Grundausführung je Arm fünf und in der Taille einen \qf{Freigabe Unitree2026.03}.
-Der G1 EDU lässt sich um zwei Freiheitsgrade in der Taille und um zwei im Handgelenk erweitern \qf{Freigabe Unitree2026.03, Unitree2026.04}.
-In der Forschung verbreitet ist die Ausführung mit 29 Freiheitsgraden \cite{Ze2025}\ev{Ze2025.02} \cite{Luo2026}\ev{Luo2026.03}, die auch der Laborroboter dieser Arbeit hat \pruefen{F2: Laborroboter = G1 EDU mit 29 Gelenken (Taille 3, Arm je 7)?}.
+Der Unitree G1 ist ein Humanoide von etwa 1,3\,m Größe \cite{Ze2025}\ev{Ze2025.03}.
+Stehend misst er 1320\,×\,450\,×\,200\,mm und wiegt mit Akku etwa 35\,kg \cite{Unitree2026}\ev{Unitree2026.01,Unitree2026.02}.
 
-Abbildung~\ref{fig:g1_kinematik} zeigt die 29 Gelenke in der Reihenfolge, in der die Herstellerschnittstelle sie adressiert.
-Das Low-Level-Beispiel des Herstellers arbeitet mit 29 Motoren \qf{Freigabe UnitreeSDK2PyG1.02}.
-Die Indizes 0 bis 5 gehören zum linken Bein, 6 bis 11 zum rechten, 12 bis 14 zur Taille, 15 bis 21 zum linken und 22 bis 28 zum rechten Arm \qf{Freigabe UnitreeSDK2PyG1.03, .04, .15, .16, .17, .18}.
-Bei gesperrter Taille sind die Taillenindizes für Roll- und Nickachse ungültig \qf{Freigabe UnitreeSDK2PyG1.04}.
+Bei den Freiheitsgraden ist zwischen dem Grundkörper und den Händen zu unterscheiden.
+Für die Grundausführung nennt der Hersteller 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \cite{Unitree2026}\ev{Unitree2026.03}.
+Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{Unitree2026}\ev{Unitree2026.03,Unitree2026.04}.
+Mit beiden Optionen dreht die Taille um drei Achsen und das Handgelenk um zwei zusätzliche \cite{Unitree2026}\ev{Unitree2026.14}, sodass der Grundkörper 29 Freiheitsgrade hat.
+Diese Ausführung ist in Forschungsarbeiten verbreitet \cite{Ze2025}\ev{Ze2025.02} \cite{Luo2026}\ev{Luo2026.03}.
+% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-17 @65aaaa0 (Eigenleistung: Robotermodelle g1_29dof_*), Laborroboter = G1 EDU (Nils, 04.12.)
+Auch der Laborroboter dieser Arbeit ist ein G1 EDU mit 29 Freiheitsgraden.
+
+Die Hände kommen zum Grundkörper hinzu.
+Für den G1 EDU bietet der Hersteller optional eine kraftgeregelte Dreifingerhand mit sieben Freiheitsgraden an \cite{Unitree2026}\ev{Unitree2026.04}, mit drei im Daumen und je zwei in Zeige- und Mittelfinger \cite{Unitree2026}\ev{Unitree2026.15}.
+Die Obergrenze von 43 Freiheitsgraden in der Herstellerangabe \cite{Unitree2026}\ev{Unitree2026.03} entspricht damit dem Grundkörper mit 29 Freiheitsgraden und zwei solchen Händen.
+Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/g1-kinematik}
-  \caption[Gelenke des Unitree G1 in der Ausführung mit 29 Freiheitsgraden]{Gelenke des Unitree G1 in der Ausführung mit 29 Freiheitsgraden, Vorderansicht. Links und rechts aus Sicht des Roboters, Zahl hinter dem Gelenknamen = Freiheitsgrade, rechts die Indizes der Herstellerschnittstelle. Eigene Darstellung nach \qf{Freigabe UnitreeSDK2PyG1}.}
+  \caption[Freiheitsgrade des Unitree G1]{Freiheitsgrade des Unitree G1, Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{Unitree2026}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
   \label{fig:g1_kinematik}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-In Abbildung~\ref{fig:g1_kinematik} tragen Beine und Taille zusammen 15 Gelenke, die beim Gehen der Laufregler führt (Abschnitt~\ref{sec:g1_onboard}).
-Die 14 Armgelenke mit je drei Freiheitsgraden in Schulter und Handgelenk bilden zwei redundante Ketten mit sieben Freiheitsgraden, die die Plattform selbst regelt (Abschnitt~\ref{sec:armuebergabe}).
-Die Hände zählen nicht zu den 29 Gelenken.
+In Abbildung~\ref{fig:g1_kinematik} drehen Schulter und Hüfte um je drei Achsen, Knie und Ellbogen um je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
+Die zusätzlichen Achsen der Taille und des Handgelenks fehlen der Grundausführung \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.21}.
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (Eigenleistung: rt/arm_sdk); g1pilot/g1pilot/navigation/loco_client.py:28-34 @65aaaa0 (Onboard-Regler beim Gehen)
+Beim Gehen führt der eingebaute Laufregler die Beine (Abschnitt~\ref{sec:g1_onboard}), die beiden Arme mit je sieben Freiheitsgraden regelt die Plattform selbst (Abschnitt~\ref{sec:armuebergabe}).
+% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @65aaaa0 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
+Die Hand behandelt die Plattform als austauschbares Endglied am Handgelenk, ein Handwechsel ändert den Grundkörper also nicht (Abschnitt~\ref{sec:hand_profile}).
+Am Laborroboter kommen unter anderem Inspire-Hände RH56DFTP zum Einsatz, die über Ethernet, RS485 oder CAN angebunden werden \cite{Inspire2024}\ev{Inspire2024.05}.
+Aufbau, Antrieb und Sensorik dieser Hände beschreibt Abschnitt~\ref{sec:haende_sdt}.
 
-Tabelle~\ref{tab:g1_kenndaten} stellt die Kenndaten beider Ausführungen und des Laborroboters gegenüber.
-Die Gelenkmotoren sind trägheitsarme Permanentmagnet-Synchronmotoren mit Doppel\-encoder und lokaler Luftkühlung \qf{Freigabe Unitree2026.05, Unitree2026.07}.
-Das Kniegelenk hat den stärksten Motor und erreicht beim G1 EDU 120\,N\,m, die Armlast liegt bei etwa 3\,kg und hängt stark von der Armstellung ab \qf{Freigabe Unitree2026.06, Unitree2026.10, Unitree2026.11}.
-
-\begin{table}[htbp]
-    \tabstil
-    \centering
-    \caption[Kenndaten des Unitree G1]{Kenndaten des Unitree G1 nach Herstellerangabe \qf{Freigabe Unitree2026} und Ausstattung des Laborroboters.}
-    \label{tab:g1_kenndaten}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|L|L|L|}\hline
-        \tabkopfzeile \tabkopf{Merkmal} & \tabkopf{G1} & \tabkopf{G1 EDU} & \tabkopf{Laborroboter}\\\hline
-        Abmessungen stehend & 1320\,×\,450\,×\,200\,mm & 1320\,×\,450\,×\,200\,mm & wie G1 EDU\\\hline
-        Masse mit Akku & etwa 35\,kg & etwa 35\,kg und mehr & \pruefen{F2}\\\hline
-        Freiheitsgrade gesamt & 23 & 23 bis 43 & 29 \pruefen{F2}\\\hline
-        Bein\,/\,Taille\,/\,Arm & 6\,/\,1\,/\,5 & 6\,/\,1 bis 3\,/\,5 bis 7 & 6\,/\,3\,/\,7 \pruefen{F2}\\\hline
-        Max. Kniemoment & 90\,N\,m & 120\,N\,m & wie G1 EDU\\\hline
-        Max. Armlast & etwa 2\,kg & etwa 3\,kg & wie G1 EDU\\\hline
-        Sensorik & Tiefenkamera, 3D-LiDAR & Tiefenkamera, 3D-LiDAR & \pruefen{F2: Modelle}\\\hline
-        Rechner & Achtkern-CPU & Achtkern-CPU, optional Rechenmodul (z.\,B. Orin) & \pruefen{F2: Rechenmodul}\\\hline
-        Akkulaufzeit & etwa 2\,h & etwa 2\,h & wie G1 EDU\\\hline
-        Eigene Software & nein & ja & ja\\\hline
-        Hände & keine & optional Dreifingerhand & Inspire RH56DFTP \pruefen{F2}\\\hline
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
-Zur Wahrnehmung besitzen beide Ausführungen eine Tiefenkamera und ein 3D-LiDAR, zur Berechnung eine Achtkern-CPU \qf{Freigabe Unitree2026.07}.
-Nur der G1 EDU lässt sich um ein Hochleistungs-Rechenmodul wie Orin ergänzen \qf{Freigabe Unitree2026.08}, und nur er unterstützt eigene Software \qf{Freigabe Unitree2026.09}.
-Für die Plattform ist diese Ausführung damit Voraussetzung.
+Neben den optionalen Gelenken unterscheiden sich Grundausführung und G1 EDU vor allem in drei Punkten.
+Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09}, für die Plattform ist er damit Voraussetzung.
+Er ist außerdem kräftiger: Das Maximalmoment im Knie steigt von 90 auf 120\,N\,m und die maximale Armlast von etwa 2 auf etwa 3\,kg \cite{Unitree2026}\ev{Unitree2026.06}.
+Das Kniemoment ist dabei das Moment des größten Gelenkmotors \cite{Unitree2026}\ev{Unitree2026.10}, die Armlast hängt stark von der Armstellung ab \cite{Unitree2026}\ev{Unitree2026.11}.
+Schließlich lässt sich nur der G1 EDU um ein Hochleistungs-Rechenmodul wie Orin ergänzen \cite{Unitree2026}\ev{Unitree2026.08}.
 In Forschungsarbeiten mit dem G1 laufen Policies und ihre Verwaltung vollständig an Bord auf einer Jetson-Orin-GPU \cite{Luo2026}\ev{Luo2026.04}.
+Gleich sind bei beiden die Gelenkmotoren, trägheitsarme Permanentmagnet-Synchronmotoren mit Doppel\-encoder und lokaler Luftkühlung \cite{Unitree2026}\ev{Unitree2026.05,Unitree2026.07}.
+Gleich sind auch Tiefenkamera, 3D-LiDAR und Achtkern-CPU \cite{Unitree2026}\ev{Unitree2026.07} sowie die Akkulaufzeit von etwa 2\,h \cite{Unitree2026}\ev{Unitree2026.09}.
 
 Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}.
 Beim G1 liefert der Low-Level-Zustand neben den Gelenkwerten auch IMU-Daten und die Akkuspannung \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.05}, eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
-
-Statt der Grundausführung ohne Hände trägt der Laborroboter Inspire-Hände RH56DFTP \pruefen{F2: beide Seiten Inspire RH56DFTP?}, die über Ethernet, RS485 oder CAN angebunden werden \cite{Inspire2024}\ev{Inspire2024.05}.
-Aufbau, Antrieb und Sensorik dieser Hände beschreibt Abschnitt~\ref{sec:haende_sdt}.
-% Optional (F5): Foto des Laborroboters nach Bilder/kap2/g1-labor.jpg, dann hier als Abbildung einfügen.
 
 \section{Software-Schnittstellen des Unitree G1}
 \label{sec:g1_software}
@@ -152,7 +136,7 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander, die folge
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/g1-schnittstellen}
-  \caption[Zugriffsebenen der Herstellerschnittstelle des G1]{Zugriffsebenen der Herstellerschnittstelle des G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Laufregler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \qf{Freigabe UnitreeSDK2PyG1} und \cite{Hu2026}\ev{Hu2026.02}.}
+  \caption[Zugriffsebenen der Herstellerschnittstelle des G1]{Zugriffsebenen der Herstellerschnittstelle des G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Laufregler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \cite{UnitreeSDK2PyG1}\ev{*} und \cite{Hu2026}\ev{Hu2026.02}.}
   \label{fig:g1_schnittstellen}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -163,14 +147,14 @@ Alle drei Ebenen erreicht eigene Software über das Unitree SDK2, das den Robote
 Die Topics laufen über DDS (Abschnitt~\ref{sec:dds}), beim G1 mit der Nachrichtendefinition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.06}.
 Auf der untersten Ebene sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
-Ein Motorbefehl enthält neben einem Modus den Sollwinkel, die Sollgeschwindigkeit, ein Vorsteuermoment sowie die Verstärkungen für Winkel- und Geschwindigkeitsabweichung \qf{Freigabe UnitreeSDK2PyG1.14}.
+Ein Motorbefehl enthält neben einem Modus den Sollwinkel, die Sollgeschwindigkeit, ein Vorsteuermoment sowie die Verstärkungen für Winkel- und Geschwindigkeitsabweichung \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.14}.
 Den Regler auf Gelenkebene führt der Roboter selbst aus, eine übergeordnete Policy übergibt ihm nur Soll-Gelenkwinkel \cite{Luo2026}\ev{Luo2026.03}.
-Das Low-Level-Beispiel des Herstellers sendet seine Befehle alle 2\,ms \qf{Freigabe UnitreeSDK2PyG1.05}.
+Das Low-Level-Beispiel des Herstellers sendet seine Befehle alle 2\,ms \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.05}.
 
-Bevor das Beispiel auf die unterste Ebene schreibt, gibt es den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \qf{Freigabe UnitreeSDK2PyG1.06}.
+Bevor das Beispiel auf die unterste Ebene schreibt, gibt es den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.06}.
 Die unterste Ebene setzt also voraus, dass der eingebaute Bewegungsregler abgeschaltet ist.
 Danach sind auch die Positions- und Geschwindigkeitsdaten des Laufdienstes am realen Roboter nicht mehr lesbar \cite{UnitreeMujoco}\ev{UnitreeMujoco.03}.
-% Eigenleistung, Datenbasis: G1@6a40e47 g1pilot/manipulation/arm_controller.py:1003 (schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (Eigenleistung: schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
 Am realen G1 schreibt die Plattform deshalb nicht auf diese Ebene, sondern nutzt nur Lauf-Dienst und arm\_sdk (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 \subsection{Onboard-Regler und Zustandsmaschine}
@@ -181,8 +165,10 @@ Andere Arbeiten stützen sich für die Stabilität auf niedriger Ebene ausdrück
 
 Angesprochen wird der Laufregler über einen Client, der einen Zustand der Zustandsmaschine über seine Nummer anwählt und Sollgeschwindigkeiten übergibt.
 Tabelle~\ref{tab:g1_fsm} listet die Zustände, die die Plattform verwendet.
-Die Nummern 0, 1 und 500 mit ihren Aufrufen stammen aus dem Client des Herstellers \qf{Freigabe UnitreeSDK2PyG1.11, UnitreeSDK2PyG1.12}, die Zustände 4 und 501 nennt nur die Entwicklerdokumentation \qf{Unitree-Entwicklerdoku, F3}.
-Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \qf{Freigabe UnitreeSDK2PyG1.13}, das Anhalten setzt alle drei auf null \qf{Freigabe UnitreeSDK2PyG1.12}.
+Die Nummern 0, 1 und 500 mit ihren Aufrufen stammen aus dem Client des Herstellers \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.12}.
+% DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @65aaaa0 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
+Die Zustände 4 und 501 kommen im Client nicht vor. Die Plattform wählt sie direkt über ihre Nummer, ihre Wirkung ist am Laborroboter erprobt.
+Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}, das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
 
 \begin{table}[htbp]
     \tabstil
@@ -200,17 +186,18 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-% Eigenleistung, Datenbasis: G1@6a40e47 g1pilot/docs/30-T-Stehen-und-Gehen.md und 51-T-Notaus.md (loco_client: damp -> 1, preparation -> 4 aus Damp/Zero Torque, walk -> 501, Voll-Notaus -> Damp)
+% DB: g1pilot/docs/30-T-Stehen-und-Gehen.md und 51-T-Notaus.md @65aaaa0 (Eigenleistung: loco_client: damp -> 1, preparation -> 4 aus Damp/Zero Torque, walk -> 501, Voll-Notaus -> Damp)
 Die Zustände in Tabelle~\ref{tab:g1_fsm} bilden zugleich die Stufen, über die die Plattform den Roboter anhält: Der Voll-Notaus wählt den Zustand 1, der Wiederanlauf führt über den Zustand 4 zurück zum Gehen (Abschnitt~\ref{sec:zustaende}).
 Die Arbeitsteilung zwischen eingebautem Laufregler für das Gehen und eigenem Regler für die Arme übernimmt sie aus ihrem Ausgangsprojekt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.02}.
 
 \subsection{Oberkörper-Schnittstelle arm\_sdk}
 \label{sec:g1_armsdk}
 Über die Oberkörper-Schnittstelle arm\_sdk übernimmt eigene Software Arme und Taille, ohne den Laufregler abzuschalten.
-Das offizielle Beispiel sendet dazu Befehle für die 14 Armgelenke und die drei Taillengelenke im Nachrichtentyp LowCmd auf ein eigenes Topic \qf{Freigabe UnitreeSDK2PyG1.08}.
-Den sonst ungenutzten Eintrag mit Index~29 verwendet es als Gewicht \qf{Freigabe UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \qf{Freigabe UnitreeSDK2PyG1.09}.
-Zum Freigeben fährt das Beispiel das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \qf{Freigabe UnitreeSDK2PyG1.10}.
+Das offizielle Beispiel sendet dazu Befehle für die 14 Armgelenke und die drei Taillengelenke im Nachrichtentyp LowCmd auf ein eigenes Topic \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
+Den sonst ungenutzten Eintrag mit Index~29 verwendet es als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
+Zum Freigeben fährt das Beispiel das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
+Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Laufreglers verrechnet, beschreibt das Beispiel nicht.
 
-Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Laufreglers verrechnet, geht aus dem Beispiel nicht hervor \qf{Unitree-Entwicklerdoku: Wirkung des Gewichts, F3}.
 Die Plattform nutzt die Schnittstelle für die Übergabe der Arme zwischen Laufregler und eigener Armregelung (Abschnitt~\ref{sec:armuebergabe}).
-Weil das Beispiel auch die Taille über arm\_sdk führt, wirkt ein Befehl auf dieser Schnittstelle zugleich auf den Oberkörper als Ganzes, was beim Gehen mit aktiver Taille zu beachten ist \pruefen{Wirkung auf die Taille im Zustand 501 mit Realtest oder Doku abgleichen}.
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:254 @65aaaa0 (Eigenleistung: waist_mode, Standard hold); g1pilot/g1pilot/manipulation/waist_hold.py:113-114 @65aaaa0 (hold = Taillenstellung beim Übernehmen)
+Weil arm\_sdk auch die Taille umfasst, hält die Plattform beim Übernehmen der Arme zugleich die Taille, standardmäßig in der Stellung, die sie beim Übernehmen hatte.

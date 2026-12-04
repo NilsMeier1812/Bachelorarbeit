@@ -1,5 +1,3 @@
-# VORBEREITET, noch nicht freigegeben. Zotero A3G5P4RE in _Vorschläge (Software, Commit 814556d, Abruf 2026-11-25).
-# Nach Freigabe: Citation Key "UnitreeSDK2PyG1" setzen, zot.py bib + text, Datei nach evidence/ verschieben, check.py.
 # Seiten = Seiten des Ausdrucks pdf/Unitree_unitree_sdk2_python_G1-Beispiele_814556d.pdf.
 citekey: UnitreeSDK2PyG1
 zotero_key: A3G5P4RE
@@ -112,3 +110,21 @@ belege:
     kernaussage: "Das rechte Schulternickgelenk hat Index 22 (erstes Gelenk des rechten Arms)."
     quelle: exzerpt
     kommentar: "Kap. 2.2, fig:g1_kinematik"
+  - id: UnitreeSDK2PyG1.19
+    seite: "3"
+    zitat: "LeftShoulderPitch = 15 LeftShoulderRoll = 16 LeftShoulderYaw = 17 LeftElbow = 18 LeftWristRoll = 19 LeftWristPitch = 20 # NOTE: INVALID for g1 23dof LeftWristYaw = 21 # NOTE: INVALID for g1 23dof"
+    kernaussage: "Der linke Arm hat Schulter (Pitch, Roll, Yaw), Ellbogen und Handgelenk (Roll, Pitch, Yaw). Handgelenk-Pitch und -Yaw gibt es beim G1 mit 23 Freiheitsgraden nicht."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2, Abb. 2.1"
+  - id: UnitreeSDK2PyG1.20
+    seite: "3"
+    zitat: "LeftHipPitch = 0 LeftHipRoll = 1 LeftHipYaw = 2 LeftKnee = 3 LeftAnklePitch = 4"
+    kernaussage: "Das linke Bein hat Hüfte (Pitch, Roll, Yaw), Knie und Sprunggelenk (Pitch, dazu Roll mit Index 5)."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2, Abb. 2.1"
+  - id: UnitreeSDK2PyG1.21
+    seite: "3"
+    zitat: "WaistYaw = 12 WaistRoll = 13 # NOTE: INVALID for g1 23dof/29dof with waist locked"
+    kernaussage: "Die Taille hat Yaw (Index 12) und Roll (13). Roll ist beim G1 mit 23 Freiheitsgraden und bei 29 mit gesperrter Taille ungültig."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2, Abb. 2.1 (wie .04)"
