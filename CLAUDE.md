@@ -9,9 +9,10 @@ Zusätzlich gilt `Richtlinien-BA.md` (Schreibregeln des Lehrstuhls, vor jeder Te
 gilt für Quellen und Belege diese Datei, für Stil, Aufbau und Zitierform die Richtlinien.
 
 **Code-Bezugsstand (seit 24.11.2026, Nils):** Alle Aussagen über den eigenen Code (Datenbasis, Parameter, `% DB:`-Kommentare)
-beziehen sich auf den Branch `BA-Stable` im Repo `NilsMeier1812/G1`, **Stand `6119836` (04.12.2026, Nils, PR #72 gemergt)**, davor `955ac56` (04.12.), davor `e9cef0c` (03.12.), davor `b58d319` (03.12.), davor `c50a8bf` (27.11.), davor `6a40e47` (= `main` vom 23.11.2026). Ältere
+beziehen sich auf den Branch `BA-Stable` im Repo `NilsMeier1812/G1`, **Stand `65aaaa0` (04.12.2026, Nils, PR #75 gemergt)**, davor `6119836` (04.12.), davor `955ac56` (04.12.), davor `e9cef0c` (03.12.), davor `b58d319` (03.12.), davor `c50a8bf` (27.11.), davor `6a40e47` (= `main` vom 23.11.2026). Ältere
 Pläne nennen noch `25d5c1a` (11.11.). Seitdem neu: Demo-GUI und Startmenü umgebaut (PyQt6, Netzwerk-Assistent), Voll-Notaus
 in der Demo-GUI, Pose-Schnellwahl am Controller, Dialog „Neue Hand anlegen“; Planer, IK, Bridge und Lauf-Client unverändert.
+**Neu in `65aaaa0` gegenüber `6119836` (PR #75):** nur V8-Attrappe ohne `ROS_LOCALHOST_ONLY` im Container (CycloneDDS-Domainfehler) und `NUR_V8=1` für `mittag.sh`.
 **Neu in `6119836` gegenüber `955ac56` (PR #72, davor 1937766):** Messwerkzeuge V8 real an kraftlosen Not-Halt angepasst, `mittag.sh` (V4+V8 nacheinander), Handy-Messmodus `?mess` (Handy-Seite v12, Zeitprotokoll in `phone/timing_log.py`, nur aktiv mit `?mess`) und `v8_handy_auswerten.py`, V8-Voll-Notaus-Haltezeit 1,5 s; Planer, IK, Bridge, Lauf-Client unverändert.
 **Neu in `955ac56` gegenüber `e9cef0c` (PR #70):** nur Messwerkzeug V8 real (`v8_real_auswerten.py`, V7-Rekorder schreibt Not-Halt mit).
 **Neu in `e9cef0c` gegenüber `b58d319` (PR #69):** nur Messwerkzeuge der Evaluation (`g1pilot/tools/eval/`, Doku 7/70–77, `beispiele/arm_winken`) und die Bridge-Option `G1_EVAL_SIM_TIME` (Standard aus), sonst kein Code geändert.
