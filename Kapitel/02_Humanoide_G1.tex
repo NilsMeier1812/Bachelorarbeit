@@ -20,11 +20,14 @@ Durch Form und Bewegung nach menschlichem Vorbild können sie menschliche Werkze
 Ein Humanoider gliedert sich wie der menschliche Körper.
 Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
 
-Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade. Mit ihrer Zahl wachsen tendenziell Baugröße, Rechen- und Energiebedarf und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade.%Quelle? sagt wer? Was ich so an Infos finde ist meistens sogar mehr als 30-40 als grundlage. Könnte man dann so bauen (wenn die quellen das hergeben), dass allgemein humanoide ca. 30-50 DOF haben und das teuer rechenaufwendig etc ist. Der G1 hat gezielt weniger um Preis zu sparen etc. 
+%Könnte man also direkt als grund für niedrigen Preis etc verwenden. man muss aber schauen wie gut das hier in 2.1.1. passt
+
+%Mit ihrer Zahl wachsen tendenziell Baugröße, Rechen- und Energiebedarf und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 % Nils 04.12. (Kommentar beantwortet im Thread): Quelle passt, aber „Da …, wachsen … schnell“ behauptete eine Ursache und ein Tempo, die Saeedvand nicht nennt. Deshalb zwei Sätze, „tendenziell“ steht für „generally“.
-Die Aufgabe des Gehens selbst hat dagegen nur wenige Freiheitsgrade, denn im Kern bringt der Roboter seinen Schwerpunkt von einem Ort zum anderen \cite{Westervelt2018}\ev{Westervelt2018.10}.
-Die übrigen Freiheitsgrade stehen für Haltung und Handhabung zur Verfügung, beim G1 vor allem in Taille und Armen (Abschnitt~\ref{sec:g1_hardware}).
-Wie sich die redundanten Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\ref{sec:ik}.
+Die Aufgabe des Gehens selbst hat dagegen nur wenige Freiheitsgrade, denn im Kern bringt der Roboter seinen Schwerpunkt von einem Ort zum anderen \cite{Westervelt2018}\ev{Westervelt2018.10}. %Der satz ist so schwer zu verstehen. wie ist gemeint, dass gehen nur wenig freiheitgrade hat. Wird da gemeint, dass es am ende nur xy und drehung ist? 
+Die übrigen Freiheitsgrade stehen für Haltung und Handhabung zur Verfügung, beim G1 vor allem in Armen und Taille (Abschnitt~\ref{sec:g1_hardware}).
+Wie sich die Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\ref{sec:ik}. %redundant raus. ist beim verweiß unwichtig und stellt eher Fragen. Das sie redundant sind wird dann im kapitel erklärt
 
 Ein mechanisches Modell heißt voll aktuiert, wenn es so viele unabhängige Aktoren wie Freiheitsgrade hat, und unteraktuiert, wenn es weniger hat \cite{Westervelt2018}\ev{Westervelt2018.09}.
 Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seiner Umgebung. Weil seine Füße nur eine begrenzte Fläche haben, kann ein großes Knöchelmoment den Fuß abkippen lassen. Der Roboter ist dann unteraktuiert \cite{Westervelt2018}\ev{Westervelt2018.11}.
@@ -43,7 +46,7 @@ Der Einsatz befindet sich überwiegend in der Erprobung.
 Hersteller testen Humanoide in Pilotprojekten in Fabriken, Logistikzentren und Gesundheitseinrichtungen \cite{Prather2025}\ev{Prather2025.09}.
 Solange Klassifikation, Stabilitäts- und Interaktionsnormen nicht gemeinsam entwickelt sind, bleiben Humanoide auf kontrollierte Umgebungen und Pilotprojekte beschränkt \cite{Prather2025}\ev{Prather2025.15}.
 Die Humanoiden-Industrie befindet sich weltweit noch in einer frühen Phase der Erkundung \cite{Unitree2026}\ev{Unitree2026.12}.
-Im Jahr 2007 waren Laufmaschinen noch in keinem Bereich angekommen, in dem ihr Nutzen ihren Neuheitswert übersteigt \cite{Westervelt2018}\ev{Westervelt2018.14}.
+Im Jahr 2007 waren Laufmaschinen noch in keinem Bereich angekommen, in dem ihr Nutzen ihren Neuheitswert übersteigt \cite{Westervelt2018}\ev{Westervelt2018.14}. %weiß nicht ob das so eine sinnvolle aussage ist, dass 2007 laufmaschinen noch nirgendswo angekommen sind. wir haben fast 20 jahre später. wenn du eine quelle aus 2026 findest können wir das statement so lassen, aber 2007 ist komplett irrelevant
 
 Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo die Plattform dieser Arbeit ansetzt.
 
@@ -54,8 +57,8 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulär
     \label{tab:hemmnisse}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|L|L|}\hline
         \tabkopfzeile \tabkopf{Hemmnis} & \tabkopf{Kern} & \tabkopf{Bezug zur Plattform}\\\hline
-        Unklarer Nutzen & Kein klarer Return on Investment, weil der Wert je Aufgabe verschieden ist & Aufgaben lassen sich vor dem Einsatz in der Simulation und dann am realen Roboter erproben (Kapitel~\ref{chap:konzept})\\\hline
-        Kosten & Hohe Entwicklungs- und Wartungskosten, Leistungs-Kosten-Verhältnis unter dem zweckgebundener Maschinen & Nicht adressiert. Erprobung in der Simulation braucht keinen Roboter\\\hline
+        Unklarer Nutzen & Kein klarer Return on Investment, weil der Wert je Aufgabe verschieden ist & Aufgaben lassen sich vor dem Einsatz in der Simulation und dann am realen Roboter erproben um eine grobe Einschätzung der Fähigkeiten zu bekommen (Kapitel~\ref{chap:konzept})\\\hline
+        Kosten & Hohe Entwicklungs- und Wartungskosten, Leistungs-Kosten-Verhältnis unter dem zweckgebundener Maschinen & Erprobung in der Simulation braucht keinen Roboter und die Entwicklungskosten sinken, weil mehr Fehler an der echten Hardware vermieden werden\\\hline
         Sicherheit & Umkippen gefährdet auch Personen ohne Kontakt, Normen für Humanoide fehlen & Halt in Stufen und Schutzfunktionen (Abschnitt~\ref{sec:sicherheitskonzept}), keine Zertifizierung\\\hline
         Technische Reife & Aktorik, Feinmotorik, Hardwareschäden bei Realversuchen & Riskante Bewegungen zuerst in der Simulation, Aktorik und Feinmotorik nicht adressiert\\\hline
     \end{tabularx}
@@ -63,7 +66,7 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulär
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Das erste Hemmnis ist der unklare Nutzen.
-Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Amortisationszeit \cite{Prather2025}\ev{Prather2025.11}.
+Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Amortisationszeit \cite{Prather2025}\ev{Prather2025.11}.%Amortisationszeit kenn ich nicht. würde ich durch eine einfachereres wort ersetzen. 
 Für Humanoide bleibt der Return on Investment dagegen unklar, weil sie viele Aufgaben mit jeweils unterschiedlichem Wert für den Betreiber übernehmen sollen \cite{Prather2025}\ev{Prather2025.10}.
 
 Eng damit verbunden sind die Kosten.
@@ -76,28 +79,25 @@ Für Montage und Maschinenbeschickung sind physische Sicherheit, Zuverlässigkei
 Die Normenlage dazu behandelt Abschnitt~\ref{sec:normen}.
 
 Schließlich ist schon die Erprobung am realen Roboter riskant.
-In Versuchen mit agilen Ganzkörperbewegungen führte die Belastung zu Motorüberhitzung und Hardwareausfällen, und zwei G1 wurden dabei teilweise beschädigt \cite{He2025}\ev{He2025.14}.
+In Versuchen mit agilen Ganzkörperbewegungen führte die Belastung zu Motorüberhitzung und Hardwareausfällen, und zwei G1 wurden dabei teilweise beschädigt \cite{He2025}\ev{He2025.14}. %Hier ist es tatsächlich wichtig, dass im Text steht, welche Tests das sind. weil es ja wirklich konkret um die geht. Bsp: 2025 wurden bei Versuchen von [hier name oder so einfügen] Ganzkörperbewegungen trainiert. Bei diesen Versuchen führte die Belastung usw.
 Insgesamt begrenzt die verfügbare Aktortechnik die Humanoidenentwicklung \cite{Saeedvand2019}\ev{Saeedvand2019.12}.
 % Eigenleistung (Argumentation), Bezug Kap. 5.1
-Die Hemmnisse Nutzen und Erprobungsrisiko greift der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} auf, Kosten, Normen und Aktorik liegen außerhalb dieser Arbeit.
+Die Hemmnisse Nutzen und Erprobungsrisiko greift der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} auf.
 
 \section{Hardware des Unitree G1}
 \label{sec:g1_hardware}
-Der Unitree G1 ist ein Humanoide von etwa 1,3\,m Größe \cite{Ze2025}\ev{Ze2025.03}.
-Stehend misst er 1320\,×\,450\,×\,200\,mm und wiegt mit Akku etwa 35\,kg \cite{Unitree2026}\ev{Unitree2026.01,Unitree2026.02}.
-
+Der Unitree G1 ist ein Humanoide von etwa 1,3\,m Größe und wiegt mit Akku etwa 35\,kg \cite{Unitree2026}\ev{Unitree2026.01,Unitree2026.02}. 
 Bei den Freiheitsgraden ist zwischen dem Grundkörper und den Händen zu unterscheiden.
 Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \cite{Unitree2026}\ev{Unitree2026.03}.
 Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{Unitree2026}\ev{Unitree2026.03,Unitree2026.04}.
+Bei dieser Version hat der Grundkörper dann 29 Freiheitsgrade
 Mit beiden Optionen dreht die Taille um drei Achsen und das Handgelenk um zwei zusätzliche \cite{Unitree2026}\ev{Unitree2026.14}, sodass der Grundkörper 29 Freiheitsgrade hat.
-Mit 29 Freiheitsgraden kommt der G1 auch in Forschungsarbeiten zum Einsatz \cite{Ze2025}\ev{Ze2025.02} \cite{Luo2026}\ev{Luo2026.03}.
-% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-17 @65aaaa0 (Eigenleistung: Robotermodelle g1_29dof_*), Laborroboter = G1 EDU (Nils, 04.12.)
-Der Laborroboter dieser Arbeit ist ebenfalls ein G1 EDU mit 29 Freiheitsgraden.
+Der in dieser Arbeit verwendete Roboter ist ebenfalls ein G1 EDU mit 29 Freiheitsgraden.
 
-Die Hände kommen zum Grundkörper hinzu.
+Zusätzlich zum Grundkörper können noch Freiheitsgrade durch Hände dazukommen.
 Für den G1 EDU ist optional eine kraftgeregelte Dreifingerhand mit sieben Freiheitsgraden erhältlich \cite{Unitree2026}\ev{Unitree2026.04}, mit drei im Daumen und je zwei in Zeige- und Mittelfinger \cite{Unitree2026}\ev{Unitree2026.15}.
 Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{Unitree2026}\ev{Unitree2026.03} setzt sich damit aus dem Grundkörper mit 29 Freiheitsgraden und zwei solchen Händen zusammen.
-Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
+Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar. %hier sollte aufjedenfall noch die Verwendung von Inspire Händen erwähnt werden. die haben nochmal mehr Freiheitsgrade. Man kann ja dazu schreiben, dass sie nur eine erweiterung sind und nicht direkt zum G1 und oder Unitree gehören
 
 \begin{figure}[htbp]
   \centering
@@ -106,7 +106,11 @@ Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
   \label{fig:g1_kinematik}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%Hinweis zum Laborroboter entfernen. steht schon im Text, also nur die drei boxen
 
+%Roboter kleiner Scalieren, dass er ca. gleich hoch ist wie die drei boxen rechts
+
+%Roboter evtl noch bisschen detailierer machen und nicht nur Striche. könnte aber auch schlecht sein, also bau mal bitte testweise beide und schick sie mir dann in den chat
 In Abbildung~\ref{fig:g1_kinematik} drehen Schulter und Hüfte um je drei Achsen, Knie und Ellbogen um je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
 Die zusätzlichen Achsen der Taille und des Handgelenks fehlen der Grundausführung \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.21}.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (Eigenleistung: rt/arm_sdk); g1pilot/g1pilot/navigation/loco_client.py:28-34 @65aaaa0 (Onboard-Regler beim Gehen)
