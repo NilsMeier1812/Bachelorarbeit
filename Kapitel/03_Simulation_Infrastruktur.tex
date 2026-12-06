@@ -289,3 +289,18 @@ Die Bordrechner des G1 sind handelsübliche Standardhardware \cite{Ding2026}\ev{
 Ein darauf laufender Sicherheitscontroller ist deshalb keine zertifizierte Sicherheitslaufzeit \cite{Ding2026}\ev{Ding2026.05}.
 \qf{Sicherheitshinweise von Unitree zum G1 (Dämpfungsmodus, Not-Aus der Fernbedienung): Herstellerseite als PDF fehlt}
 Wie die Umgebung dieser Arbeit damit umgeht, beschreibt das Sicherheitskonzept in Abschnitt~\ref{sec:sicherheitskonzept}.
+
+% ======================================================================
+\section{Fazit}
+\label{sec:fazit_simulation}
+% Seit 06.12.2026 (Nils 25.11./06.12.: Kap. 5 aufgelöst): Teil des früheren Handlungsbedarfs (Kap. 5.1, Commit d8cab3c),
+% Aussagekraft der Simulation (früher D2) und Sicherheitsteil (früher D3). Wertung „nicht für eine Bedienumgebung als Ganzes“:
+% eigene Auswertung der in 3.1 betrachteten Arbeiten (review/plan-sdt-verwandte-arbeiten.md).
+Für eine Umgebung um den G1 lassen diese Grundlagen zwei Punkte offen.
+Die Aussagekraft der Simulation ist für gelernte Regelungsstrategien und einzelne Systeme untersucht (Abschnitte~\ref{sec:sim2real} und~\ref{sec:abbildungsguete}), nicht für eine Bedienumgebung als Ganzes.
+Physisches Testen vor dem Einsatz bleibt dabei zwingend \cite{Choi2021}\ev{Choi2021.02}.
+
+Der zweite Punkt betrifft die Sicherheit im Realbetrieb.
+Die meisten Robotiknormen setzen feste oder statisch stabile Systeme voraus \cite{Prather2025}\ev{Prather2025.01}.
+Beim laufenden Zweibeiner erzeugt dagegen gerade der Energieentzug einen unkontrollierten Sturz \cite{Ding2026}\ev{Ding2026.03}.
+Schutzmechanismen für den G1 können sich an den Normen deshalb nur orientieren und müssen den Sturz beim Halt mitbedenken.
