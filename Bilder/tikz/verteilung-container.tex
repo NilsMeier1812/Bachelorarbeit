@@ -9,6 +9,8 @@
 %   g1pilot/start_gui/netsetup.py:1-13 (Einrichtung der Netzwerkkarte für das Roboter-LAN);
 %   Arm-API per HTTP: Kap. 6 tab:andockpunkte („beide, lokal“).
 % 01.12.2026 (Nils, W2): Smartphone entfernt, G1 und Hände in eine Aussparung des Host-PCs hochgezogen.
+% 07.12.2026 (Nils): Trenner mittig, Domain-Beschriftung an den DDS-Linien zwischen den Containern, Host-Aussparung
+%   real so, dass der Container links und rechts gleich weit vom Rand steht, Startmenü-Pfeil schwarz (ba pfeil).
 % 03.12.2026 (Nils): Fremdes Programm (HTTP) entfernt, Kanäle wieder als Legende, Farben ROS 2 grün, DDS orange, UDP schwarz,
 %   Modbus blau gestrichelt (zusätzlich Linienart je Kanal), Unitree G1 zweizeilig.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/verteilung-container} in einer figure-Umgebung. Nicht skalieren.
@@ -26,7 +28,7 @@
     kUDP/.style={draw=black, ba normal},
     kMB/.style={draw=baBlau, ba dick, dash pattern=on 6pt off 2pt},
     leg/.style={font=\footnotesize, anchor=west, inner sep=1pt},
-    kStart/.style={draw=baGrau, ba duenn, ->},
+    kStart/.style={ba pfeil},
   }
   % Raster je Teilbild (x0 = 0 bzw. 8,3): Host 0..7,7 x 1,3..7,8; Container links 0,25..3,35, rechts 4,35..7,45, je 1,6..5,8;
   % obere Reihe y = 6,65; Prozessreihe A y = 4,15, Reihe B y = 2,55; Kanäle zwischen Containern y = 4,5 und 3,8.
@@ -34,40 +36,42 @@
   % ---------------- a) Simulation ----------------
   \draw[host] (0,1.3) rectangle (7.7,7.8);
   \node[klein, anchor=north west, inner sep=0pt] at (0.2,7.68) {Host-PC};
-  \node[oben] at (1.8,6.65) {Startmenü};
+  \node[oben] at (1.625,6.65) {Startmenü};
   \node[oben] at (5.9,6.65) {Wächter};
-  \draw[behaelter] (0.25,1.6) rectangle (3.35,5.8);
+  \draw[behaelter] (0.25,1.6) rectangle (3.05,5.8); % schmaler, damit „Domain~1“ zwischen die Container passt (07.12.)
   \draw[behaelter] (4.35,1.6) rectangle (7.45,5.8);
   \node[klein, anchor=north west, align=left, inner sep=0pt] at (0.4,5.65) {Container\\Physiksimulation};
   \node[klein, anchor=north west, align=left, inner sep=0pt] at (4.5,5.65) {Container\\Steuerung};
-  \node[proz, minimum height=26mm] (SIM) at (1.8,3.35) {MuJoCo-\\Simulation mit\\Kopplungs-\\schicht};
+  \node[proz, minimum height=26mm, minimum width=22mm, text width=20mm] (SIM) at (1.625,3.35) {MuJoCo-\\Simulation mit\\Kopplungs-\\schicht};
   \node[proz] (FKa) at (5.9,4.15) {Funktions-\\knoten};
   \node[proz] (BOa) at (5.9,2.55) {Bedien-\\oberfläche};
   \draw[kDDS] (SIM.east |- 0,4.5) -- (FKa.west |- 0,4.5);
+  \node[kanal, anchor=south] at (3.7,4.5) {Domain~1}; % Mitte zwischen den Containern (Nils, 07.12.)
   \draw[kUDP] (SIM.east |- 0,3.8) -- (FKa.west |- 0,3.8);
   \draw[kROS] (FKa) -- (BOa);
   \node[ba teiltitel, anchor=south] at (3.85,7.95) {Simulation};
   % ---------------- b) Realbetrieb ----------------
-  \draw[host] (8.3,7.8) -- (16.0,7.8) -- (16.0,1.3) -- (12.5,1.3) -- (12.5,3.45) -- (8.3,3.45) -- cycle;
+  \draw[host] (8.3,7.8) -- (16.0,7.8) -- (16.0,1.3) -- (12.4,1.3) -- (12.4,3.45) -- (8.3,3.45) -- cycle;
   \node[klein, anchor=north west, inner sep=0pt] at (8.5,7.68) {Host-PC};
-  \node[oben] at (10.1,6.65) {Startmenü};
+  \node[oben] at (10.0,6.65) {Startmenü};
   \node[oben] at (14.2,6.65) {Wächter};
   \draw[behaelter] (12.65,1.6) rectangle (15.75,5.8);
   \node[klein, anchor=north west, align=left, inner sep=0pt] at (12.8,5.65) {Container\\Steuerung};
-  \node[proz] (NIC) at (10.1,4.15) {Netzwerkkarte\\(Roboter-LAN)};
+  \node[proz] (NIC) at (10.0,4.15) {Netzwerkkarte\\(Roboter-LAN)};
   \node[proz] (FKb) at (14.2,4.15) {Funktions-\\knoten};
   \node[proz] (BOb) at (14.2,2.55) {Bedien-\\oberfläche};
   \node[aussen] (G1) at (9.35,2.05) {Unitree\\G1};
   \node[aussen] (HA) at (11.25,2.05) {Inspire-\\Hände};
   \draw[kDDS] (NIC.east |- 0,4.5) -- (FKb.west |- 0,4.5);
+  \node[kanal, anchor=south] at (11.975,4.5) {Domain~0}; % Mitte zwischen NIC.east und Containerrand
   \draw[kMB] (NIC.east |- 0,3.8) -- (FKb.west |- 0,3.8);
   \draw[kDDS] (9.35,0 |- NIC.south) -- (G1.north);
   \draw[kMB] (11.25,0 |- NIC.south) -- (HA.north);
   \draw[kROS] (FKb) -- (BOb);
-  \draw[kStart] (10.1,6.2) -- node[klein, right, pos=0.45] {richtet ein} (10.1,0 |- NIC.north);
+  \draw[kStart] (10.0,6.2) -- node[klein, right, pos=0.45] {richtet ein} (10.0,0 |- NIC.north);
   \node[ba teiltitel, anchor=south] at (12.15,7.95) {Realbetrieb};
   % Trenner zwischen den Teilbildern
-  \draw[ba trenner] (8.15,0.6) -- (8.15,8.45);
+  \draw[ba trenner] (8.0,0.6) -- (8.0,8.45); % mittig zwischen den Host-Boxen (7,7 und 8,3)
   % Legende der Kanäle (unter beiden Teilbildern, y = 0,1)
   \draw[kROS] (2.2,0.1) -- (2.9,0.1) node[leg, right] {ROS~2};
   \draw[kDDS] (5.1,0.1) -- (5.8,0.1) node[leg, right] {DDS};

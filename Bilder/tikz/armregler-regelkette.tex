@@ -15,16 +15,16 @@
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/armregler-regelkette} in einer figure-Umgebung. Nicht skalieren.
 \begin{tikzpicture}[ba]
   \tikzset{
-    kette/.style={ba block, text width=29mm, minimum height=19mm},
+    kette/.style={ba block, text width=29mm, minimum height=14mm},
     real/.style={kette, dash pattern=on 3pt off 2pt},
     proz/.style={ba block hervor, text width=40mm, minimum height=11mm},
     gtitel/.style={font=\footnotesize, text=baGrau, anchor=north west, inner sep=1pt},
     pl/.style={font=\footnotesize, align=left, anchor=west},
-    ein/.style={font=\footnotesize, align=center, text=baGrau, text width=48mm},
+    ein/.style={font=\footnotesize, align=center, text=baGrau, text width=56mm},
   }
   % ---------------- Prozesse oberhalb des Regeltakts (symmetrisch um die Mittelachse x = 7,8) ----------------
   % 03.12. (Nils, grafikcheck §6.6): Box ohne Leerraum oben, Titel mittig in ihren Streifen; oberer Teil um 0,95 nach unten.
-  \begin{scope}[yshift=-0.95cm]
+  \begin{scope}[yshift=-1.2cm]
   \node[proz] (IK) at (3.9,3.8) {Inverse Kinematik für\\das neueste Handziel};
   \node[proz] (PL) at (11.7,3.8) {Bahnplaner\\(Abschnitt~\ref{sec:bahnplaner})};
   \draw[ba gruppe] (1.4,3.05) rectangle (6.4,5.08);
@@ -44,18 +44,18 @@
   % ---------------- Regeltakt: alle acht Glieder in einer Gruppe ----------------
   % Box im Stil des Host-PCs aus fig:verteilung (Nils, 02.12.); Eingänge enden mit Pfeil an der Oberkante, Ausgang verlässt sie unten.
   % Innenabstand oben 0,3 wie zwischen Inhalt und Titel bzw. Titel und Unterkante.
-  \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0.0,-4.45) rectangle (15.6,1.25);
-  \node[gtitel, anchor=east] at (15.5,-3.975) {Armregler};
+  \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0.0,-3.4) rectangle (15.6,1.0);
+  \node[gtitel, anchor=east] at (15.5,-3.0) {Armregler};
   % Reihe 1 (links nach rechts)
   \node[kette] (B1) at (1.85,0.0) {Zielkonfiguration\\nach Betriebsart};
   \node[kette] (B2) at (5.8,0.0) {Geschwindigkeit der Gelenke begrenzen};
   \node[kette] (B3) at (9.75,0.0) {Ziel glätten};
   \node[kette] (B4) at (13.7,0.0) {Tempo von Hand\\und Ellbogen\\begrenzen};
   % Reihe 2 (rechts nach links)
-  \node[real] (B5) at (13.7,-2.55) {Anfahrrampe};
-  \node[kette] (B6) at (9.75,-2.55) {Kollisions\-überwachung (Abschnitt~\ref{sec:laufzeitueberwachung})};
-  \node[real] (B7) at (5.8,-2.55) {Schleppfehler begrenzen};
-  \node[kette] (B8) at (1.85,-2.55) {Befehl mit\\Vorsteuerung der\\Schwerkraft};
+  \node[real] (B5) at (13.7,-1.9) {Anfahrrampe};
+  \node[kette] (B6) at (9.75,-1.9) {Kollisions\-überwachung (Abschnitt~\ref{sec:laufzeitueberwachung})};
+  \node[real] (B7) at (5.8,-1.9) {Schleppfehler begrenzen};
+  \node[kette] (B8) at (1.85,-1.9) {Befehl mit\\Vorsteuerung der\\Schwerkraft};
   % Fluss
   \draw[ba pfeil] (B1) -- (B2);
   \draw[ba pfeil] (B2) -- (B3);
@@ -67,13 +67,13 @@
   % Prozesse -> Zielkonfiguration (zwei getrennte Eintrittspunkte oben an Glied 1)
   % Box als Blackbox (Nils, 02.12.): Pfeile enden an der Oberkante, innen keine Verbindungslinien.
   % Zwei Ausgänge verlassen die Box unten, symmetrisch zur Mittelachse x = 7,8 (wie die Eingänge oben).
-  \node[ba block, text width=48mm, minimum height=11mm, anchor=north] (OUT) at (3.9,-5.0)
+  \node[ba block, text width=48mm, minimum height=11mm, anchor=north] (OUT) at (3.9,-3.95)
     {Befehlsweg der Arme\\mit Überblendgewicht};
-  \node[real, text width=48mm, minimum height=11mm, anchor=north] (OUTT) at (11.7,-5.0)
+  \node[real, text width=48mm, minimum height=11mm, anchor=north] (OUTT) at (11.7,-3.95)
     {Befehl an die Taille};
-  \draw[ba pfeil] (3.9,-4.45) -- (OUT.north);
-  \draw[ba pfeil] (11.7,-4.45) -- (OUTT.north);
-  % Legende
-  \node[ba block, dash pattern=on 3pt off 2pt, minimum width=6mm, minimum height=4mm, inner sep=0pt] (LG) at (12.4,-6.95) {};
-  \node[font=\footnotesize, anchor=west] at (12.8,-6.95) {nur im Realbetrieb};
+  \draw[ba pfeil] (3.9,-3.4) -- (OUT.north);
+  \draw[ba pfeil] (11.7,-3.4) -- (OUTT.north);
+  % Legende (07.12., Nils: kompakter): im unteren Streifen der Box, gegenüber dem Titel
+  \node[ba block, dash pattern=on 3pt off 2pt, minimum width=6mm, minimum height=4mm, inner sep=0pt] (LG) at (0.5,-3.0) {};
+  \node[font=\footnotesize, anchor=west] at (0.9,-3.0) {nur im Realbetrieb};
 \end{tikzpicture}

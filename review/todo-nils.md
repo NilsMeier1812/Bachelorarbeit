@@ -133,6 +133,8 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 Plan zum Bearbeiten und Kommentieren: [Claude-Dokument Kapitelplan Kap. 7](https://claude.ai/artifact/TTAF3ZjZz9Esuakvih5DzC),
 Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16.11. auf Branch `claude/project-thread-jepdj5`.
 
+- [ ] **E11 Befehlsdauer (07.12.):** Das \qf zur Wirkung der Befehlsdauer am Onboard-Regler (Unitree-Entwicklerdoku) ist auf deinen Wunsch nur auskommentiert (`07_Umsetzung.tex`, Satz „…länger als 0,5\,s ausbleibt.“). Vor Abgabe wieder einkommentieren oder mit Quelle belegen.
+
 **Entscheidungen**
 - [x] **E1 Gliederung:** *wie empfohlen (24.11.)*
 - [x] **E2 Umfang:** *Seitenbudget 24.11.: 15 S. Endfassung inkl. Abbildungen, Entwurf 20–40 % darüber*

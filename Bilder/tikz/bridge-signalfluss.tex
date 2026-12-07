@@ -32,9 +32,9 @@
   \draw[ba pfeil] (UB.east) -- node[klein, above, align=center, pos=0.62] {Momente\\Arme} (UB.east -| MJ.west);
   % Rückweg
   \draw[ba pfeil] (MJ.south) |- node[klein, above, pos=0.75] {Sensorwerte} (ZN.east);
-  \draw[ba pfeil] (ZN.west |- 0,-0.35) -- (-0.3,-0.35) |- (AR.west);
+  \draw[ba pfeil] (ZN.west) -- (-0.3,-0.5) |- (AR.west); % mittig aus ZN.west (Nils, 07.12.)
   \draw[ba pfeil] (-0.3,0.9) |- (ER.west);
-  \node[klein, anchor=south west] at (-0.2,-0.35) {Gelenkzustand, IMU};
+  \node[klein, anchor=south west] at (-0.2,-0.5) {Gelenkzustand, IMU};
   % Kopplungsschicht
   \begin{scope}[on background layer]
     \node[ba gruppe, fit=(PD1) (PD2) (PD3) (UB) (ZN), inner xsep=8pt, inner ysep=8pt] (KS) {};

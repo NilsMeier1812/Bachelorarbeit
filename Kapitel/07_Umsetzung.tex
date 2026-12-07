@@ -10,11 +10,11 @@
 
 % ---------------------- Kapiteleinleitung -----------------------------
 Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in einer Umgebung aus mehreren Containern.
-Darin bildet eine MuJoCo-Modell den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
-Die Abschnitte folgen dem Weg eines Befehls, von der Bereitstellung über die Simulation und die Funktionsknoten bis zu den Bedienwegen.
-%Dieser satz ist super schwer zu lesen. Evlt noch bisschen aufweiten und dafür zwei Sätze
-Was nicht ausdrücklich als nur in der Simulation oder nur im Realbetrieb gültig gekennzeichnet ist, gilt in beiden Betriebsarten.
-% Tabelle mit Quelltextdatein braucht man eigentlich überhaupt nicht
+Darin bildet ein MuJoCo-Modell den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
+Das Kapitel beginnt mit der Bereitstellung der Container und beschreibt danach die Simulation und die Funktionsknoten.
+Am Ende stehen die Bedienwege, über die Befehle in die Umgebung gelangen.
+Die meisten Teile arbeiten in Simulation und Realbetrieb gleich.
+Gilt etwas nur in einer der beiden Betriebsarten, ist es ausdrücklich gekennzeichnet.
 % DB: Gliederung nach review/kap7-entwurf/plan-kap7.md §1.1 und §2; keine Sachaussage über Code.
 
 % ======================================================================
@@ -25,7 +25,7 @@ Die Software verteilt sich auf drei Container: einen für die Physiksimulation u
 Ein Startmenü nimmt sie ohne Terminal in Betrieb.
 Jeder Container entsteht aus einem eigenen Container-Abbild, und die Container-Profile aus Abschnitt~\ref{sec:container_profile} legen fest, welche Container starten.
 Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
-% DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50 (kein onnxruntime) @b58d319
+% DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50 (kein onnxruntime) @65aaaa0
 
 \begin{figure}[htbp]
   \centering
@@ -34,11 +34,10 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
   \label{fig:container_inhalt}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%in der Grafik ist irgendwie "3D" anders als der rest. also die 3 ist nach unten verschoeben, also wäre es eine andere schriftart. im latex ist es aber einfach text. woran liegt das, dass das "3D" irgendwie verschoben aussieht?
 Der Simulations-Container in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2, die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
 Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu, der Container der Simulation nur, wenn der Controller beim Start gewählt ist.
-% DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50; g1pilot/docker-compose.yml:171-172,253 (real immer); g1pilot/docker-compose.ps4.yml:1-30, g1pilot/start.sh:533-540 (Sim bei G1_PS4_ARMS=1) @b58d319
+% DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50; g1pilot/docker-compose.yml:173-174,255 (real immer); g1pilot/docker-compose.ps4.yml:1-30, g1pilot/start.sh:533-540 (Sim bei G1_PS4_ARMS=1) @65aaaa0
 
 Welche Betriebsart läuft, entscheidet allein das gestartete Profil.
 Das Profil \emph{sim} startet Physiksimulation und Steuerung, das Profil \emph{real} nur die Steuerung.
@@ -55,16 +54,13 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%beim bild ist die mittellinie nicht symetrisch zwischen den host boxen. info auch an "wiederkehrende aufgaben" damit das prüfskript verbessert wird und fragen warum das nichtr gesehen wurde
 
 
-%In der Abb bitte noch bei den beiden DDS linien (Funktionsknoten weg) noch "Domain 1/Domain 0" drüber schreiben? dann macht der satz in der abbildungsbeschreibung mehr sinn. Zum G1 hin nicht. nur die zwei horizontalen. Außerdem bitte bei Real die Host PC box noch unten leicht breiter, dass das padding links zum container gleichgroß ist wie rechts
-%Außerdem der Pfeil vom Startmenü ist ein anderer als sonst in der Arbeit. mach den bitte auch schwarz wie in den anderen grafiken
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
-% DB: UDP-Ports unitree_mujoco/simulate_python/config.py:50,199,204,214; push_listener.py:1-20; scene_reset.py:14,27; scene_state_publisher.py:52,163; g1pilot/g1pilot/navigation/loco_sim.py:299,306; g1pilot/g1pilot/navigation/scene_bridge.py:40,72 @b58d319
+% DB: UDP-Ports unitree_mujoco/simulate_python/config.py:50,199,204,214; push_listener.py:1-20; scene_reset.py:14,27; scene_state_publisher.py:52,163; g1pilot/g1pilot/navigation/loco_sim.py:299,306; g1pilot/g1pilot/navigation/scene_bridge.py:40,72 @65aaaa0
 Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DDS und die Inspire-Hände per Modbus TCP (Abschnitt~\ref{sec:haende}).
 % DB: g1pilot/docker-compose.yml:120-125, :187-197 (Handy, Hände per Modbus TCP); unitree_mujoco/simulate_python/scene_state_publisher.py:1-22;
 %     g1pilot/g1pilot/manipulation/arm_api.py:1-26; docker/sim_shutdown_watcher.sh:1-15 („Die Demo-GUI laeuft IM Container“) @c50a8bf
@@ -94,13 +90,13 @@ Die Simulation ersetzt den realen Roboter durch ein MuJoCo-Modell und kommunizie
 Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit A2 bis A4.
 Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, konfiguriert für den G1.
 Alles in diesem Abschnitt gilt nur in der Simulation.
-% DB: unitree_mujoco/simulate_python/unitree_mujoco.py:1-23, :118-131; unitree_mujoco/simulate_python/config.py:3 (ROBOT = "g1") @b58d319
+% DB: unitree_mujoco/simulate_python/unitree_mujoco.py:1-23, :118-131; unitree_mujoco/simulate_python/config.py:3 (ROBOT = "g1") @65aaaa0
 
 \subsection{Kopplung von MuJoCo und DDS}
 \label{sec:bridge}
 Die Kopplungsschicht bildet die Nachrichten des realen Roboters nach.
 Für die Funktionsknoten macht es damit keinen Unterschied, ob die Simulation oder der Roboter antwortet.
-Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt.
+Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt \cite{UnitreeMujoco}\ev{UnitreeMujoco.01,UnitreeMujoco.05}.
 Wie dort empfohlen, läuft er auf Domain~1 über die Loopback-Schnittstelle \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}.
 Neu sind ein zweiter Befehlsweg für die Arme, das Halten und Aufstellen des Roboters, Zusatzgrößen für den Ersatzregler und ein eigener Kanal für die Finger der simulierten Hände (Abschnitt~\ref{sec:haende}).
 % DB: unitree_mujoco/simulate_python/config.py:51-52 (DOMAIN_ID 1, lo); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:100-110, :238-257 (rt/lowcmd, rt/arm_sdk, rt/inspire/*);
@@ -118,20 +114,19 @@ Für die Arme berechnet die Kopplungsschicht das Moment aus beiden Wegen und mis
 Der Ersatzregler gibt für die Arme keine Sollwerte vor, sein Anteil liefert dort also kein Moment.
 Wie die Firmware Zwischenwerte des Gewichts verrechnet, ist nicht dokumentiert (Abschnitt~\ref{sec:g1_armsdk}), die lineare Überblendung ist deshalb eine Annahme der Simulation.
 Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
-% DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:280-285 (ARM_LO 15, ARM_HI 28, WEIGHT_IDX 29), :420-447 (w begrenzt auf [0,1], w*tau_a + (1-w)*tau_l, Beine/Taille direkt) @b58d319
+% DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:287-292 (ARM_LO 15, ARM_HI 28, WEIGHT_IDX 29), :427-454 (w begrenzt auf [0,1], w*tau_a + (1-w)*tau_l, Beine/Taille direkt) @65aaaa0
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bridge-signalfluss}
   \caption[Signalfluss der Kopplungsschicht]{Signalfluss der Kopplungsschicht in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Die Momente entstehen in jedem Physikschritt, die Zustandsnachricht geht alle 2\,ms und im Gleichschritt einmal je Regelschritt hinaus.}
-  % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:94-97, Lockstep :118-124, unitree_mujoco.py:242 @b58d319
+  % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:96-99, Lockstep :125-131, unitree_mujoco.py:242 @65aaaa0
   \label{fig:bridge}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%ZN.west ist nach oben verschoben. also der Pfeil aus Zn.west
 
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der IMU.
-% DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:487-557 (PublishLowState) @b58d319; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :184-207, :554-557) liest kein Knoten (grep 02.12.), daher nicht im Text
+% DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:494-564 (PublishLowState) @65aaaa0; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :191-214, :561-564) liest kein Knoten (grep 02.12.), daher nicht im Text
 
 Die Kopplungsschicht hält den Roboter außerdem über eine Schweiß-Zwangsbedingung zwischen Rumpf und Welt fest \cite{MujocoDoku2026}\ev{MujocoDoku2026.03}, solange der Ersatzregler in Bereitschaft ist.
 Dessen Zustand liest sie aus dem sonst ungenutzten Eintrag~29 des Befehlswegs der Fortbewegung.
@@ -143,7 +138,7 @@ Wechselt der Ersatzregler ins Stehen, stellt sie den Roboter mit beiden Füßen 
 Die Simulation rechnet mit einem Physikschritt von 1\,ms.
 Diese Schrittgröße ist nötig, weil der Dämpfungsanteil des PD-Reglers außerhalb des Simulators entsteht.
 MuJoCo integriert ihn deshalb nicht implizit, wie es der Simulator für die Geschwindigkeitsrückführung eigener Aktuatoren vorsieht \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.05}.
-% DB: unitree_mujoco/simulate_python/config.py:61-67 (SIMULATE_DT 0.001, Begründung im Kommentar, VIEWER_DT 0.02); unitree_mujoco/simulate_python/unitree_mujoco.py:111 @b58d319
+% DB: unitree_mujoco/simulate_python/config.py:61-67 (SIMULATE_DT 0.001, Begründung im Kommentar, VIEWER_DT 0.02); unitree_mujoco/simulate_python/unitree_mujoco.py:111 @65aaaa0
 
 Die eingebundenen Lauf-Policies erwarten einen Regelschritt von 20\,ms.
 Damit eine Policy auf jedem Rechner dieselbe simulierte Zeit je Schritt sieht, laufen Simulation und Ersatzregler im Gleichschritt.
@@ -173,7 +168,7 @@ Eine Szene setzt sich aus dem Roboter und einer frei gestaltbaren Umgebung aus O
 Eine neue Arbeitsumgebung erfordert so keine Änderung am Programm (A1).
 Damit sind Szenen einer der Andockpunkte aus Abschnitt~\ref{sec:andockpunkte}, denn ein anderes Projekt kann eigene Szenen als reine Daten mitbringen.
 Die Umgebung entsteht in einem grafischen Editor, der auf einem fremden Projekt aufbaut, einem Szeneneditor für MuJoCo im Browser \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:1-36, :96-138 (build_base), :880-971 (merge_environment, Boden/Licht verworfen); unitree_mujoco/scene_editor/README.md:5-8, :20-32 @b58d319
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:1-36, :96-138 (build_base), :880-971 (merge_environment, Boden/Licht verworfen); unitree_mujoco/scene_editor/README.md:5-8, :20-32 @65aaaa0
 
 Beim Start ergänzt ein Generator die gebaute Umgebung um den Roboter mit der gewählten Hand (Abschnitt~\ref{sec:haende}).
 Hinzu kommen Boden, Licht und die Schweiß-Zwangsbedingung, und aus allem zusammen schreibt der Generator eine Szene im Format MJCF (Abschnitt~\ref{sec:mujoco}).
@@ -186,14 +181,14 @@ Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) u
 Für die Kollision ersetzt MuJoCo jedes Netz durch seine konvexe Hülle \cite{MujocoDoku2026}\ev{MujocoDoku2026.17}, nicht konvexe Objekte sind als Vereinigung konvexer Teile an einem Körper zu modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.18}.
 Ein Arbeitsplatz aus einem einzigen Netz wäre für MuJoCo also ein voller Block, in dem abgelegte Objekte stecken.
 Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in bis zu 64 nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung.
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @b58d319
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @65aaaa0
 
 Dasselbe gilt für Greifobjekte mit Hohlräumen wie einen \ac{KLT}, dessen Innenraum und Grifftaschen in der konvexen Hülle verschlossen wären.
 Er kollidiert deshalb über viele kleine achsparallele Quader, die Wände und Grifftaschen maßhaltig nachbilden, und sein Netz dient nur der Darstellung.
 Die Quader entstehen aus einem Gitter mit höchstens 4\,mm Kantenlänge, das an den geraden Wandflächen ausgerichtet ist.
 Gerade Wände bleiben dadurch glatt, nur schräge oder runde Flächen werden zu kleinen Stufen.
 Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen \ac{KLT} gegenüber.
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:486-534 (Begründung Wand-Gitter, GRASP_VOXEL 0.004), :727-828 (_grasp_boxes), :853-877 (add_grasp_collision, konvex -> keine Quader) @b58d319
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:486-534 (Begründung Wand-Gitter, GRASP_VOXEL 0.004), :727-828 (_grasp_boxes), :853-877 (add_grasp_collision, konvex -> keine Quader) @65aaaa0
 
 \begin{figure}[htbp]
   \centering
@@ -205,7 +200,7 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
 
 Die Inspire-Hände und eigene Hand-Profile berühren alle Objekte der Umgebung, aber nicht den eigenen Körper.
 Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Umgebung in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:955-965 (Kollisions-Bits, ENV_COLLISION_BITS = 3 :79); unitree_robots/g1/g1_29dof_inspire_ftp.xml:227 ff. (Hand-Geoms contype 2) @b58d319
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:955-965 (Kollisions-Bits, ENV_COLLISION_BITS = 3 :79); unitree_robots/g1/g1_29dof_inspire_ftp.xml:227 ff. (Hand-Geoms contype 2) @65aaaa0
 
 Die Objekte kennt die Steuerung über das Weltmodell, eine gemeinsame Liste aller Objekte der Szene mit ihrer Lage und ihrer Größe als Quader.
 Die Simulation sendet sie zehnmal je Sekunde über UDP an die Steuerung, wo ein Funktionsknoten daraus Marker für die 3D-Anzeige, die Kollisionsprüfung des Armreglers (Abschnitt~\ref{sec:kollisionsmodell}) und die Karte der Navigation (Abschnitt~\ref{sec:navigation}) veröffentlicht.
@@ -226,7 +221,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo und dasselbe Weltmo
 
 Abbildung~\ref{fig:szene} zeigt links den Arbeitsplatz, wie ihn die Physik rechnet, und rechts dieselben Objekte als Marker der 3D-Anzeige \pruefen{Beschreibung an das Bild anpassen}.
 Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
-% DB: g1pilot/g1pilot/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @b58d319
+% DB: g1pilot/g1pilot/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @65aaaa0
 
 % ======================================================================
 \section{Fortbewegung}
@@ -234,14 +229,14 @@ Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hinder
 % Basis: Doku g1pilot/docs/30-T-Stehen-und-Gehen.md (nur Wegweiser); Code loco_sim.py, loco_client.py.
 Stehen und Gehen übernimmt in der Simulation ein eigener Ersatzregler und am realen Roboter der Onboard-Regler des Herstellers, beide über dieselben Bedienbefehle.
 Beide abonnieren dieselben ROS-2-Topics für Start, Stehen, Gehen, Not-Halt und die normierte Sollgeschwindigkeit, sodass die Bedienwege (Abschnitt~\ref{sec:bedienwege}) nicht zwischen Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:fortbewegungspfade}, A4).
-% DB: g1pilot/g1pilot/navigation/loco_sim.py:305-316 @b58d319; g1pilot/g1pilot/navigation/loco_client.py:236-253 @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_sim.py:305-316 @65aaaa0; g1pilot/g1pilot/navigation/loco_client.py:236-253 @65aaaa0
 
 \subsection{Ersatzregler in der Simulation}
 \label{sec:ersatzregler}
 % Basis: Doku 30-T "Zwei kombinierte Regler", "Zustandsmaschine", "Abfangen", "Bekannte Einschränkungen".
 Der Ersatzregler verbindet eine Lauf-Policy, die die Geschwindigkeits\-vorgabe umsetzt, mit einem modellbasierten Standregler, der den Roboter am Platz hält.
 Er rechnet mit 50\,Hz, der Taktrate der eingebundenen Policies, im Gleichschritt mit der Simulation (Abschnitt~\ref{sec:bridge}).
-% DB: g1pilot/g1pilot/navigation/loco_sim.py:247-249,367,771-822 @b58d319; g1pilot/g1pilot/navigation/walk_policy.py:86; g1pilot/policies/*/deploy.yaml (step_dt 0.02) @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_sim.py:247-249,367,771-822 @65aaaa0; g1pilot/g1pilot/navigation/walk_policy.py:86; g1pilot/policies/*/deploy.yaml (step_dt 0.02) @65aaaa0
 
 Abbildung~\ref{fig:ersatzregler_zustaende} zeigt die vier Zustände des Ersatzreglers und ihre Übergänge.
 In der Bereitschaft hält die Kopplungsschicht die Basis über die Schweiß-Zwangsbedingung fest, und die Beine stehen mit erhöhter Dämpfung in der Standpose.
@@ -254,7 +249,7 @@ Beim Abfangen geht er kurz vom Stehen ins Gehen, wie die beiden orangen Bögen i
 Sobald der Roboter ruhig ist, kehrt er selbsttätig ins Stehen zurück, spätestens nach 3\,s.
 Das Dämpfen ist zugleich der Zustand des Voll-Notaus (Abbildung~\ref{fig:betriebszustaende}) und schaltet den Armregler ab.
 Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine bleiben aktiv.
-% DB: Not-Halt nur Oberkörper, Voll-Notaus dämpft alles: g1pilot/g1pilot/navigation/loco_sim.py:531-568 @b58d319
+% DB: Not-Halt nur Oberkörper, Voll-Notaus dämpft alles: g1pilot/g1pilot/navigation/loco_sim.py:531-568 @65aaaa0
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:89-98,355-429,431-466,502-517,559-566 (kein Auto-Umschalten),672-692; g1pilot/g1pilot/navigation/walk_policy.py:295,309-316 (stand_eps, Phase aus);
 %     g1pilot/g1pilot/teleoperation/demo_gui.py:1881-1907 (GREIFEN -> start_balancing, GEHEN -> start_walking); g1pilot/g1pilot/teleoperation/demo_ui.py:40-44 (Modi GEHEN/GREIFEN) @c50a8bf
 
@@ -268,7 +263,7 @@ Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine b
 
 Den selbsttätigen Übergang ins Dämpfen (Abbildung~\ref{fig:ersatzregler_zustaende}) löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}.
 Sie spricht an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60 Grad liegt.
-% DB: g1pilot/g1pilot/navigation/loco_sim.py:159-162,644-652,826-830,864-870 @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_sim.py:159-162,644-652,826-830,864-870 @65aaaa0
 
 Im Zustand Stehen übernimmt der Standregler.
 Kommt der Roboter aus dem Gehen, bremst zuerst die Policy.
@@ -299,29 +294,29 @@ Am realen Roboter leitet eine dünne Anbindung dieselben Bedienbefehle wie beim 
 Die Herstellerbibliothek ruft den Regler über Anfrage und Antwort auf \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Dass der Onboard-Regler den Unterkörper übernimmt, stammt aus G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}, dessen Grundgerüst der Anbindung zu etwa 20\,\% erhalten ist (Tabelle~\ref{tab:eigenleistung}).
 Eigen sind die Prüfung des Bodenkontakts, die Wege des Halts und der Abgleich der Betriebsart.
-% DB: g1pilot/NOTICE.md:21; g1pilot/g1pilot/navigation/loco_client.py:16-21,153-154,179-186,205-216 @b58d319
+% DB: g1pilot/NOTICE.md:21; g1pilot/g1pilot/navigation/loco_client.py:16-21,153-154,179-186,205-216 @65aaaa0
 
 Das Gehen gibt die Anbindung nur frei, wenn der Roboter in der Vorbereitung steht, kein Not-Halt aktiv ist und beide Knie Last tragen.
 Die Last schätzt sie aus dem Motormoment am Knie: Es muss mindestens 10\,Nm betragen, und der Messwert darf höchstens 0,5\,s alt sein.
 Die Last am Knie dient als Kriterium, weil die gemeldete Betriebsart am Kran nicht zwischen hängend und stehend unterscheidet.
 Ohne Bodenkontakt kann der Onboard-Regler die Beine nicht auf den Boden bringen und bewegt sie unkontrolliert, wie ein Realtest am Kran gezeigt hat.
-% DB: g1pilot/g1pilot/navigation/ground_contact.py:3-22,27-79; g1pilot/g1pilot/navigation/loco_client.py:419-436,764-811 @b58d319; Beobachtung am Kran: Nils, Realtest 21.10.2026 (bestätigt 27.11.2026)
+% DB: g1pilot/g1pilot/navigation/ground_contact.py:3-22,27-79; g1pilot/g1pilot/navigation/loco_client.py:419-436,764-811 @65aaaa0; Beobachtung am Kran: Nils, Realtest 21.10.2026 (bestätigt 27.11.2026)
 
 Fahrbefehle begrenzt die Anbindung auf höchstens 0,4\,m/s vorwärts, 0,3\,m/s seitlich und 0,4\,rad/s Drehung.
 Das sind vorsichtig gewählte Grenzen für die Erprobung am realen Roboter, die sich als Parameter ändern lassen.
 Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt. %\qf{Wirkung der Befehlsdauer am Onboard-Regler (Unitree-Entwicklerdoku)}. Temporär ausmarkiert. falls ich vergesse es rückgängig zu machen, mach du es bitte
 Diese Prüfungen und Grenzen gibt es nur im Realbetrieb, die Simulation begrenzt allein über den Befehlsbereich der Policy.
-% DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,185-188,196-199 @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,185-188,196-199 @65aaaa0
 
 Halt-Befehle haben Vorrang vor laufenden Aufrufen.
 Der Not-Halt sendet die Geschwindigkeit null und dämpft die Beine nur, wenn das eingestellt ist.
 Der Voll-Notaus wählt zuerst den Dämpfungszustand (Abbildung~\ref{fig:betriebszustaende}).
 Beide warten höchstens 0,5\,s auf einen laufenden Aufruf.
-% DB: g1pilot/g1pilot/navigation/loco_client.py:88-92,116,163,264-277,383-397,438-524,538-573; g1pilot/launch/bringup_real.launch.py:194-195 @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_client.py:88-92,116,163,264-277,383-397,438-524,538-573; g1pilot/launch/bringup_real.launch.py:194-195 @65aaaa0
 
 Der Onboard-Regler kennt mehrere Betriebsarten wie Dämpfen, Vorbereitung und Gehen (Tabelle~\ref{tab:g1_fsm}), die sich auch an der Fernbedienung des Herstellers umschalten lassen.
 Deshalb fragt die Anbindung zweimal pro Sekunde die aktuelle Betriebsart ab und sperrt die Fahrbefehle, wenn sie zweimal hintereinander nicht zum eigenen Zustand passt.
-% DB: g1pilot/g1pilot/navigation/loco_client.py:1089-1103 @b58d319
+% DB: g1pilot/g1pilot/navigation/loco_client.py:1089-1103 @65aaaa0
 
 % ======================================================================
 \section{Armregelung und Bahnplanung}
@@ -346,7 +341,7 @@ Ein eigener Thread genügt dafür nicht, weil in CPython zu einem Zeitpunkt nur 
 Ein neues Handziel ersetzt dort ein noch wartendes, und der Armregler übernimmt in jedem Takt das zuletzt gelieferte Ergebnis.
 Handziele außerhalb von 97\,\% der Reichweite rückt die inverse Kinematik auf diese Grenze zurück.
 Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) eine Bahn mit Zeitangaben, der die Kette Schritt für Schritt folgt.
-% DB: g1pilot/g1pilot/manipulation/ik_servo_process.py:1-23,77-182 @b58d319, g1pilot/g1pilot/utils/ik_solver.py:30-53,604-670 @b58d319, g1pilot/g1pilot/manipulation/arm_controller.py:288,292,298,526-533,3512-3530 @b58d319
+% DB: g1pilot/g1pilot/manipulation/ik_servo_process.py:1-23,77-182 @65aaaa0, g1pilot/g1pilot/utils/ik_solver.py:30-53,604-670 @65aaaa0, g1pilot/g1pilot/manipulation/arm_controller.py:289,293,299,545-552,3732-3750 @65aaaa0
 
 \begin{figure}[htbp]
   \centering
@@ -355,11 +350,10 @@ Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) ein
   \label{fig:regelkette}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%Die Grafik nimmt auch zu viel Platz weg... Entfernen möchte ich sie nicht, aber mir fällt auch nichts gutes ein um sie kompakter zu machen. hast du eine Idee?
 Die Kette in Abbildung~\ref{fig:regelkette} begrenzt zuerst die Geschwindigkeit der Gelenke, glättet das Ziel, begrenzt dann das Tempo von Hand und Ellbogen und prüft es zuletzt auf Kollision (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und den Schleppfehler, also den Abstand zwischen Soll- und Istwinkel.
 Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer Schwerkraftvorsteuerung, die die Bibliothek Pinocchio aus dem Starrkörpermodell berechnet \cite{Carpentier2019}\ev{Carpentier2019.01}.
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:729-746,1118-1153,1403-1431,1433-1461,1571-1603,3881-3919 @b58d319, g1pilot/launch/bringup_real.launch.py:114-143 @b58d319, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:759-776,1148-1183,1433-1461,1463-1491,1601-1633,4111-4149 @65aaaa0, g1pilot/launch/bringup_real.launch.py:114-143 @65aaaa0, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @65aaaa0
 
 Der Realbetrieb ist vorsichtiger ausgelegt als die Simulation: Hand und Ellbogen bewegen sich höchstens mit 0,25 statt 0,5\,m/s, und die Arme sind weicher eingestellt.
 Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in Anhang~\ref{app:armregler} gegenüber.
@@ -376,7 +370,7 @@ Das Modell nähert Arme, Hände und Körper durch Kugeln an.
 Der Abstand eines Punkts zu einer Kugel ist einfach der Abstand zu ihrem Mittelpunkt minus ihren Radius \cite{Zucker2013}\ev{Zucker2013.07}, und der Schnitttest zweier Kugeln ist eine sehr schnelle Operation \cite{Hubbard1996}\ev{Hubbard1996.03}.
 Ein Dreiecksnetz der Hand liegt dagegen genauer an, ist aber wie jeder engere Hüllkörper aufwendiger zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
 Weil Planer und Überwachung Abstände für sehr viele Armstellungen in kurzer Zeit brauchen, überwiegt hier die Geschwindigkeit.
-% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:3-31 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:3-31 @65aaaa0
 
 % Erzeugung und Auflösung der Kugelsätze.
 Das Kugelmodell entsteht beim Start selbsttätig aus den Kollisionsnetzen des Robotermodells.
@@ -386,8 +380,8 @@ Nur am letzten Glied mit den Fingern erreichen einzelne Kugeln bis 3,5\,cm.
 Für Abstände zum eigenen Körper reicht ein gröberes Modell mit Kugeln bis etwa 5\,cm ab dem Ellbogen.
 Den Körper selbst nähern Kugeln bis etwa 9\,cm an.
 Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausgetauschte Hand auf dieselbe Weise entsteht (Abschnitt~\ref{sec:hand_profile}).
-% DB: Radien gemessen 02.12.2026 mit Daten/kugelmodell/radien_messen.py gegen @b58d319: Inspire Glied 5 max 2,04 cm, Glied 6 max 3,10/3,46 cm (Zielwert hand_r_max 2,2 cm, arm_geometry.py:396 wird dort nicht erreicht), Arm max 3,98 cm, Eigenkörper max 5,34 cm, Körper max 9,02 cm
-% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:39-62,114-149,195-250,335-436 @b58d319, Daten/kugelmodell/README.md (Abbildung aus Stand fdb9cba, arm_geometry.py bis 6a40e47 unverändert)
+% DB: Radien gemessen 02.12.2026 mit Daten/kugelmodell/radien_messen.py gegen @65aaaa0: Inspire Glied 5 max 2,04 cm, Glied 6 max 3,10/3,46 cm (Zielwert hand_r_max 2,2 cm, arm_geometry.py:396 wird dort nicht erreicht), Arm max 3,98 cm, Eigenkörper max 5,34 cm, Körper max 9,02 cm
+% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:39-62,114-149,195-250,335-436 @65aaaa0, Daten/kugelmodell/README.md (Abbildung aus Stand fdb9cba, arm_geometry.py bis 6a40e47 unverändert)
 
 % Gekürzt: nur Teilbild a) aus Bilder/tikz/kugelmodell-haende-3d.tex (Datei unverändert, dort beide Teilbilder mit Haken).
 \begin{figure}[htbp]
@@ -406,7 +400,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
 
 In Abbildung~\ref{fig:kugelmodell} stehen die Kugeln über die Handfläche hinaus.
 Dieser Überstand bestimmt beim reaktiven Nachführen den kleinsten Abstand der Hand zu einer Fläche (Abschnitt~\ref{sec:laufzeitueberwachung}).
-% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:387-408,624-634 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:387-408,624-634 @65aaaa0
 
 % Abstände, Weltmodell, Greifobjekte, Sim/Real.
 Objekte kennt das Modell als Quader aus dem Weltmodell der Szene (Abschnitt~\ref{sec:szenen}).
@@ -416,7 +410,7 @@ Weil das Weltmodell nur in der Simulation aus der Szene entsteht, prüft das Mod
 Am realen Roboter erfasst die Umgebung ihr Umfeld nicht, weil eine Erfassung etwa per LiDAR den Rahmen der Arbeit übersteigt.
 Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % DB: Begründung Nils 27.11.2026 (keine Umfelderfassung real, LiDAR zu aufwendig)
-% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @b58d319, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @b58d319, unitree_mujoco/simulate_python/scene_objects.py:283-315 @b58d319, g1pilot/launch/bringup_sim.launch.py:125-132 @b58d319, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @65aaaa0, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @65aaaa0, unitree_mujoco/simulate_python/scene_objects.py:283-315 @65aaaa0, g1pilot/launch/bringup_sim.launch.py:125-132 @65aaaa0, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @65aaaa0
 
 \subsection{Bahnplaner}
 \label{sec:bahnplaner}
@@ -424,7 +418,7 @@ Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 Für jede Bewegung zu einem festen Ziel berechnet der Bahnplaner eine Bahn, die in der Mitte Abstand zu Objekten hält.
 Im Regelfall darf sie nur an Start und Ziel nah an Objekte heranführen, weil die Hand dort oft auf einer Fläche liegt oder ein Objekt greift.
 Feste Ziele sind gespeicherte Posen und Abläufe (Abschnitt~\ref{sec:posen_ablaeufe}), Ziele über die Arm-Schnittstelle (Abschnitt~\ref{sec:entwickler_api}), Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
-% DB: g1pilot/g1pilot/manipulation/arm_planner.py:6-26 @b58d319, g1pilot/g1pilot/manipulation/arm_controller.py:1384-1387,2365,2485-2488,2839,2864,2968 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_planner.py:6-26 @65aaaa0, g1pilot/g1pilot/manipulation/arm_controller.py:1414-1417,2401,2523-2526,2877,2902,3006 @65aaaa0
 
 % Leitidee Trichter.
 Der verlangte Abstand der Kugeln zu den Objekten ist deshalb in der Bahnmitte am größten und wird zu Start und Ziel hin kleiner, wie ein Trichter.
@@ -433,7 +427,7 @@ Voll gelten die 5\,cm erst ab 15\,cm Entfernung von Start oder Ziel.
 Am Endpunkt selbst verlangt der Planer keinen Abstand.
 Steckt eine Kugel dort schon in einem Objekt, darf sie von dort starten, aber nicht tiefer eindringen.
 Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
-% DB: g1pilot/g1pilot/manipulation/arm_planner.py:13-26,72-85,112-114,160-180,251-272,297-316 @b58d319, Daten/planer-trichter.py (Rechnung aus den Voreinstellungen)
+% DB: g1pilot/g1pilot/manipulation/arm_planner.py:13-26,72-85,112-114,160-180,251-272,297-316 @65aaaa0, Daten/planer-trichter.py (Rechnung aus den Voreinstellungen)
 
 \begin{figure}[htbp]
   \centering
@@ -449,7 +443,7 @@ Ein Gradientenverfahren verformt sie so, dass sie möglichst glatt bleibt und de
 Liegt das Ziel nahe an einem Objekt, zieht es die Hand außerdem auf den letzten 10\,cm möglichst entlang ihrer Fingerrichtung heran, ist dort kein Platz, von oben.
 Die Suchrichtung ist dabei so gewichtet, dass eine Korrektur an einer Stelle die ganze Bahn glatt verformt, wie es auch CHOMP nutzt \cite{Schulman2014}\ev{Schulman2014.03}.
 Bevorzugt werden so Änderungen, die wenig zusätzliche Beschleunigung erzeugen \cite{Zucker2013}\ev{Zucker2013.06}.
-% DB: g1pilot/g1pilot/manipulation/arm_planner.py:86-88,102-109,194-245,356-464 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_planner.py:86-88,102-109,194-245,356-464 @65aaaa0
 
 % Rückfallkette.
 Weil die Optimierung in lokalen Minima hängen bleiben kann (Abschnitt~\ref{sec:bahnplanung_sdt}), durchläuft der Planer die Stufen in Abbildung~\ref{fig:rueckfallkette}, bis eine Bahn die Abschlussprüfung besteht.
@@ -457,13 +451,13 @@ Vorab lehnt er ein Ziel ab, das mit dem eigenen Körper kollidiert oder an der e
 Die Optimierung startet nacheinander von der Geraden und von Bögen, die die Hand anheben oder zurückziehen.
 Findet sie keine gültige Bahn, sucht ein stichprobenbasierter Planer nach dem Prinzip von RRT-Connect \cite{Kuffner2000}\ev{Kuffner2000.01} mit dem kleinsten zulässigen Abstand.
 Alle Stufen teilen sich 2,5\,s Rechenzeit.
-% DB: g1pilot/g1pilot/manipulation/arm_planner.py:65-91,516-615,706-833 @b58d319, g1pilot/g1pilot/manipulation/arm_geometry.py:621-696 @b58d319, g1pilot/g1pilot/manipulation/arm_planner_process.py:53-58,115-125 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_planner.py:65-91,516-615,706-833 @65aaaa0, g1pilot/g1pilot/manipulation/arm_geometry.py:621-696 @65aaaa0, g1pilot/g1pilot/manipulation/arm_planner_process.py:53-58,115-125 @65aaaa0
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-rueckfallkette}
   \caption[Rückfallkette des Bahnplaners]{Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand. Ist die gemeinsame Rechenzeit verbraucht, entfallen die übrigen Stufen, und ein Abbruch durch den Armregler beendet die Kette ohne Bahn.}
-  % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @b58d319
+  % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @65aaaa0
   \label{fig:rueckfallkette}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -481,28 +475,28 @@ Der Armregler verwirft ein Ergebnis, sobald eine neuere Anfrage oder ein Abbruch
 % Rückbezug tab:schutzmechanismen (Kollisionsprüfung zur Laufzeit), Stelle in der Regelkette.
 Die Laufzeitüberwachung prüft in jedem Regeltakt den kommandierten Schritt der Arme, beim reaktiven Nachführen wie bei geplanten Bahnen.
 Sie bildet die Kollisionsprüfung zur Laufzeit aus Tabelle~\ref{tab:schutzmechanismen}, sitzt in der Regelkette hinter den Begrenzern für Tempo und Anfahrt (Abbildung~\ref{fig:regelkette}) und schützt auch, wenn sich ein Objekt nach der Planung bewegt hat.
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1731-1763,3897-3910 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1761-1793,4127-4140 @65aaaa0
 
 % Umgebung: Untergrenzen, Projektion, Verlangsamung.
 Zu Objekten gilt je Paar aus Kugel und Objekt eine Untergrenze, 0\,cm für Handkugeln, damit die Hand aufsetzen darf, und 1\,cm für die übrigen Armkugeln, gegenüber Greifobjekten gilt für Handkugeln keine.
 Würde ein Schritt ein Paar unter seine Untergrenze bringen, entfernt die Überwachung nur den Anteil des Schritts, der auf das Objekt zuführt.
 Die Hand gleitet so an der Fläche entlang, und erst wenn auch der verbleibende Schritt eine Untergrenze verletzt, hält der Arm an.
 Beim reaktiven Nachführen verkleinert die Überwachung außerdem Schritte, die sich einem Objekt auf weniger als 5\,cm über der Untergrenze nähern, bis auf 25\,\%.
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:200-206,1625-1647,1665-1729,1742-1750 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:201-207,1655-1677,1695-1759,1772-1780 @65aaaa0
 
 % Selbstkollision.
 Auf Selbstkollision, also Berührung mit dem eigenen Körper und dem anderen Arm, prüft die Überwachung an den konvexen Hüllen von Ellbogen, Handgelenk und Handbasis, ob sie sich durchdringen, die Finger bleiben zum Greifen ausgenommen.
 Dafür nutzt sie das geometrische Modell der Starrkörperbibliothek Pinocchio, deren Kollisions- und Abstandsberechnung auf FCL aufbaut \cite{Carpentier2019}\ev{Carpentier2019.03,Carpentier2019.04}.
 In der eingesetzten Fassung rechnet diese Prüfung die Bibliothek coal, die aus FCL hervorgegangen ist \cite{CoalLibrary}\ev{CoalLibrary.01,CoalLibrary.02}.
 Eine Durchdringung hält den Arm an, und ein Randband von 3\,cm darf nur eine geplante Bahn neu betreten, weil der Planer sie schon exakt geprüft hat.
-% DB: g1pilot/g1pilot/utils/ik_solver.py:53,89,232-300,327-345 @b58d319, g1pilot/g1pilot/manipulation/arm_controller.py:1605-1609,1752-1760 @b58d319
+% DB: g1pilot/g1pilot/utils/ik_solver.py:53,89,232-300,327-345 @65aaaa0, g1pilot/g1pilot/manipulation/arm_controller.py:1635-1639,1782-1790 @65aaaa0
 
 % Gewolltes Berühren, Bahnuhr, Sim/Real.
 Während einer geplanten Bewegung sinken die Untergrenzen auf die Werte an Start und Ziel der Bahn abzüglich 3\,mm, sodass die Bewegung mit aufliegender Hand enden darf.
 Das reaktive Nachführen hält dagegen schon an, wenn die Handkugeln die Fläche erreichen, also etwas über ihr.
 Hält die Überwachung eine geplante Bewegung an, steht auch deren Zeitablauf, und nach 3\,s Stillstand bricht die Bewegung ab.
 Die Prüfung gegen Objekte wirkt nur in der Simulation (Abschnitt~\ref{sec:kollisionsmodell}).
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1625-1647,3117-3126,3737-3797 @b58d319, g1pilot/g1pilot/manipulation/arm_geometry.py:624-638 @b58d319, g1pilot/launch/manipulation_launcher.launch.py:32,36 @b58d319, g1pilot/launch/bringup_real.launch.py:119 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1655-1677,3161-3170,3957-4017 @65aaaa0, g1pilot/g1pilot/manipulation/arm_geometry.py:624-638 @65aaaa0, g1pilot/launch/manipulation_launcher.launch.py:32,36 @65aaaa0, g1pilot/launch/bringup_real.launch.py:119 @65aaaa0
 
 % ======================================================================
 \section{Roboterhände}
@@ -512,7 +506,7 @@ Außerdem steht die starre Standardhand zur Wahl, die für die Aufgaben dieser A
 Welche Hand montiert ist, wählt die bedienende Person beim Start, und alle Funktionsknoten rechnen dann mit dem Modell genau dieser Hand.
 Beide Seiten tragen immer dieselbe Hand, die linke gespiegelt.
 Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
-% DB: g1pilot/g1pilot/utils/hand_profile.py:1-29,33-39 @b58d319 (inspire, rubber, eigene Profile; Sim und real); g1pilot/docs/25-A-Eigene-Haende.md:27-72 @b58d319 (gleiche Hand beidseitig);
+% DB: g1pilot/g1pilot/utils/hand_profile.py:1-29,33-39 @65aaaa0 (inspire, rubber, eigene Profile; Sim und real); g1pilot/docs/25-A-Eigene-Haende.md:27-72 @65aaaa0 (gleiche Hand beidseitig);
 %     g1pilot/start.sh:250-292 @b58d319 (Frage „Welche Hände sind am G1 montiert?“); g1pilot/start_gui/core.py:53-62 @b58d319
 
 \begin{figure}[htbp]
@@ -537,7 +531,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
 
 Der Haken in Abbildung~\ref{fig:haende}~b besteht aus zwei gedruckten, starren Teilen ohne bewegliche Finger, eines je Hand.
 Er wiegt etwa 55\,g je Hand.
-% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:1-16 @b58d319
+% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:1-16 @65aaaa0
 
 \subsection{Schnittstelle der Inspire-Hände}
 \label{sec:hand_schnittstelle}
@@ -548,20 +542,20 @@ Jeder Freiheitsgrad nimmt einen Winkelwert von 0 bis 1000 an \cite{Inspire2024}\
 Die Umgebung bildet jeden dieser Werte auf die gekoppelten Gelenke ab.
 Die gemeinsame Schnittstelle (Abschnitt~\ref{sec:haende_sdt}) läuft mit 50\,Hz, nimmt Fingerziele aus Posen und Bedienoberfläche an und gibt die Winkel als Gelenkzustand und Kräfte und Taktilwerte in einer eigenen Statusnachricht zurück.
 Hinter ihr stehen drei austauschbare Anbindungen: eine reine Anzeige ohne Physik und Kraft, deren Finger dem Sollwert mit begrenzter Geschwindigkeit folgen, die Kontaktphysik in der Simulation und Modbus TCP im Realbetrieb.
-% DB: g1pilot/g1pilot/manipulation/inspire_ftp/joint_map.py:1-61 @b58d319, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:45,49,195-208 @b58d319,
+% DB: g1pilot/g1pilot/manipulation/inspire_ftp/joint_map.py:1-61 @65aaaa0, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:45,49,195-208 @65aaaa0,
 %     g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:51-108,111-387,390-515,518-564 @c50a8bf, g1pilot/launch/bringup_sim.launch.py:171-183 @c50a8bf, g1pilot/launch/bringup_real.launch.py:197-210 @c50a8bf, unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:61-90,403-416 @c50a8bf
 
 Die in der Simulation voreingestellte Kontaktphysik bewegt die Finger je Hand über 12 Positionsservos, deren Verstärkung das Physikmodell festlegt \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.02}.
 Berührungssensoren \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.08} in 17 Taktilzonen je Hand messen den Kontakt, und die Summe der Zonen eines Fingers ergibt seine Kraft.
 Übersteigt die Kraft eines Fingers die eingestellte Grenze, voreingestellt 500\,g, öffnet die Anbindung ihn im Verhältnis zur Überschreitung.
 Sie bildet so die reale Hand nach, deren Greifkraft sich über Kraftschwellen einstellen lässt \cite{Inspire2024}\ev{Inspire2024.01}.
-% DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:111-387 @b58d319, g1pilot/g1pilot/manipulation/inspire_ftp/model.py:18-35 @b58d319
+% DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:111-387 @65aaaa0, g1pilot/g1pilot/manipulation/inspire_ftp/model.py:18-35 @65aaaa0
 
 Im Realbetrieb spricht die Anbindung die Hände über Modbus TCP an, das die Hand über IP-Adresse und Port steuert \cite{Inspire2024}\ev{Inspire2024.06}.
 Sie schreibt Sollwerte nur bei Änderung und liest die Istwerte mit 20\,Hz in einem eigenen Ablauf je Hand, damit eine langsame oder getrennte Verbindung den Takt der Anbindung nicht blockiert.
 Die Kraftgrenze wirkt dort in der Hand selbst.
 Ein Not-Halt schaltet in Simulation und Realbetrieb beide Hände ab, und die reale Hand bekommt dabei ihren gemessenen Winkel als Ziel, sodass sie stehen bleibt.
-% DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:390-515 @b58d319, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:80-85,251-258 @b58d319
+% DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:390-515 @65aaaa0, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:80-85,251-258 @65aaaa0
 
 \subsection{Austauschbare Hand-Profile}
 \label{sec:hand_profile}
@@ -573,26 +567,26 @@ Die Beschreibung nennt Masse, Montage am Handgelenk, Werkzeugpunkt und die erlau
 Der Generator legt das Netz in das Koordinatensystem des Handgelenks.
 Dafür gibt die Beschreibung an, welche Richtung der Handform vom Arm weg und welche zur Handfläche zeigt.
 Für die linke Hand spiegelt der Generator das Netz, sodass ein einziges Netz für beide Hände genügt.
-% DB: g1pilot/g1pilot/utils/hand_profile.py:1-29 @b58d319
-% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:11-52 @b58d319
-% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:1-28,53,154-190 @b58d319
+% DB: g1pilot/g1pilot/utils/hand_profile.py:1-29 @65aaaa0
+% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:11-52 @65aaaa0
+% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:1-28,53,154-190 @65aaaa0
 
 Weil die Kollisionserkennung des Physikmodells mit der konvexen Hülle eines Netzes arbeitet \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.10}, zerlegt der Generator die Handform mit V-HACD in mehrere nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01}.
 Ändern sich Profil oder Generator, erzeugt er die Modelle beim Start neu.
-% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:54-83,193-236,437-441 @b58d319
-% DB: g1pilot/start.sh:153-209 @b58d319
+% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:54-83,193-236,437-441 @65aaaa0
+% DB: g1pilot/start.sh:153-209 @65aaaa0
 
 Das erzeugte Physikmodell nutzen die Simulation und das Schwerpunktmodell des Ersatzreglers.
 Das Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt nutzen inverse Kinematik, Kollisionsmodell (Abschnitt~\ref{sec:kollisionsmodell}), Selbstkollisionsprüfung, Schwerkraftvorsteuerung und Anzeige, in der Simulation wie am realen Roboter.
 Ein neues Profil wirkt so ohne Änderung am Code auf alle diese Teile.
 Die Bedienschritte zum Anlegen eines Profils stehen in Anhang~\ref{anh:dokumentation}.
-% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @b58d319
-% DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:494-500,729-733, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @b58d319
+% DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @65aaaa0
+% DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:513-519,759-763, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @65aaaa0
 
 Am realen Roboter ist ein falsches Handmodell gefährlich, weil Kollisionsprüfung, Werkzeugpunkt und Schwerkraftvorsteuerung dann nicht zur montierten Hand passen.
 Fehlt das gewählte Profil oder lässt es sich nicht erzeugen, bricht der Start dort deshalb ab, während die Simulation mit einer Warnung auf die Inspire-Hand ausweicht.
 Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die Ansteuerung der Inspire-Finger ab, und die Bedienoberfläche sperrt die Seite für die Finger.
-% DB: g1pilot/g1pilot/utils/hand_profile.py:35-36,81-108 @b58d319 (HandProfileError, kein Rückfall real, Sim fällt auf DEFAULT_URDF = Inspire zurück); g1pilot/launch/bringup_real.launch.py:39-45,208 @b58d319 (inspire_hands nur bei hands == inspire);
+% DB: g1pilot/g1pilot/utils/hand_profile.py:35-36,81-108 @65aaaa0 (HandProfileError, kein Rückfall real, Sim fällt auf DEFAULT_URDF = Inspire zurück); g1pilot/launch/bringup_real.launch.py:39-45,208 @65aaaa0 (inspire_hands nur bei hands == inspire);
 %     g1pilot/start.sh:264-272 @eb38574 (Abbruch, G1_INSPIRE_HANDS=0); g1pilot/g1pilot/teleoperation/demo_gui.py:445-451,984-992 @eb38574 (Seite HÄNDE gesperrt)
 
 % ======================================================================
@@ -601,17 +595,16 @@ Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die An
 Die Bedienwege senden nur Befehle, sodass Bewegungslogik und Schutzmechanismen in den Funktionsknoten liegen.
 Ausgenommen ist allein der direkte Zugang über DDS, der die Funktionsknoten bewusst umgeht (Abschnitt~\ref{sec:entwickler_api}).
 Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zur Herstellerschnittstelle, der die Aufteilung aus Abschnitt~\ref{sec:bedienwege_konzept} umsetzt.
-% DB: g1pilot/docs/10-T-Demo-GUI.md (Grundsatz), g1pilot/g1pilot/teleoperation/demo_gui.py:1140 (Anbindung des Smartphones an die Bedienoberfläche), g1pilot/g1pilot/manipulation/arm_api.py:3-30 (Brücke ohne Regellogik) @b58d319
+% DB: g1pilot/docs/10-T-Demo-GUI.md (Grundsatz), g1pilot/g1pilot/teleoperation/demo_gui.py:1174 (Anbindung des Smartphones an die Bedienoberfläche), g1pilot/g1pilot/manipulation/arm_api.py:3-30 (Brücke ohne Regellogik) @65aaaa0
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen). Bedienoberfläche und Controller-Programme senden auf alle vier Themengruppen, die Vermittlungsschicht auf alle außer den Fahrbefehlen, Zielmarker und HTTP-Brücke nur Ziele für die Arme. Jedes Zielprogramm abonniert nur die Themen, die es betreffen. Der direkte DDS-Zugang umgeht die Zielprogramme.}
+  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
   \label{fig:bedienwege_signal}
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%Abbildung leider viel zu groß. nimmt aktuell eine komplette Seite ein. Evtl muss man die leider vereinfachen, zb Schutzmechanismen zusammen in einen Block "Schutzmechanismen". Ich weiß aber nicht wie gut mann die komprimieren kann. Die Bildunterschrift muss aufjedenfall weniger. Auch Fremdes Programm(DDS) kann hier weg. Nimmt viel platz weg und ist hier eigentlich nicht die aussage der abbildung
 
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Themen (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
@@ -619,18 +612,18 @@ Die Bedienwege überwachen, ob ihre Eingaben rechtzeitig eintreffen, damit ein A
 Am Controller stoppt das Gehen nach 0,3\,s und die Hand nach 0,5\,s ohne Daten.
 Das Smartphone verliert die Steuerhoheit nach 2\,s ohne Herzschlag, und ein Ablaufschritt der Bedienoberfläche ohne Antwort bricht nach 4\,s ab.
 Eingabegerät, Schnittstelle und die wichtigsten Zeitgrenzen je Bedienweg fasst Tabelle~\ref{tab:bedienwege_umsetzung} in Anhang~\ref{app:bedienwege} zusammen, den Funktionsumfang nennt Tabelle~\ref{tab:bedienwege}.
-% DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:230; g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:854; g1pilot/g1pilot/teleoperation/phone/gateway.py:47-52; g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 @b58d319
-% DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1140; g1pilot/g1pilot/teleoperation/phone/link.py:96-102,168-172; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631; g1pilot/g1pilot/teleoperation/ps4_walk.py:350-370; g1pilot/g1pilot/manipulation/arm_api.py:3-30 @b58d319
+% DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:230; g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:899; g1pilot/g1pilot/teleoperation/phone/gateway.py:47-52; g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 @65aaaa0
+% DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1174; g1pilot/g1pilot/teleoperation/phone/link.py:96-102,172-176; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631; g1pilot/g1pilot/teleoperation/ps4_walk.py:350-370; g1pilot/g1pilot/manipulation/arm_api.py:3-30 @65aaaa0
 
 Nur der direkte Zugang über DDS hat keine Zeitüberwachung, weil er die Funktionsknoten und damit alle Schutzmechanismen umgeht (Abschnitt~\ref{sec:entwickler_api}).
-% DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @65aaaa0
 
 \subsection{Bedienoberfläche}
 \label{sec:bedienoberflaeche}
 Die Bedienoberfläche ist ein Fenster, das Befehle sendet und Zustände anzeigt (Abschnitt~\ref{sec:komponenten}).
 Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet erst der Armregler.
 Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste wählt Modus (Gehen oder Greifen) und Ansicht, die Arbeitsfläche enthält nur die Funktionen des aktiven Modus, die Seitenleiste trägt Not-Halt und Voll-Notaus, und die Statusleiste meldet Zustand und Verlauf.
-% DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1161-1167,1336-1397 @b58d319
+% DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1195-1201,1370-1431 @65aaaa0
 
 \begin{figure}[htbp]
   \centering
@@ -650,7 +643,7 @@ Eine Pose speichert nur das zuletzt kommandierte Gelenkziel als Endpunkt, weil d
 Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der nächste Schritt über den Armregler gesendet wird.
 Voreingestellt läuft ein Ablauf in der Simulation am Stück durch, am realen Roboter wartet er vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
 Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
-% DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2651-2662; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:176-198,2141-2195 @b58d319
+% DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2689-2700; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:179-201,2175-2229 @65aaaa0
 
 Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, die Navigation und den Auto-Start ab.
 Der Voll-Notaus wirkt dagegen auf den ganzen Roboter einschließlich der Beine (Abschnitt~\ref{sec:zustaende}) und ist deshalb ein Haltetaster.
@@ -677,12 +670,12 @@ Am realen Roboter beginnt der Controller mit der niedrigsten Stufe und erlaubt h
 Für das Gehen sendet der Controller nur, solange die Totmanntaste gehalten wird, und zwar auf einem eigenen Befehlsweg.
 Seine drei Tempostufen entsprechen 35, 65 und 100\,\% der Geschwindigkeitsgrenze des jeweiligen Reglers (Abschnitt~\ref{sec:onboard_anbindung}).
 Den Modus der Beine schaltet der Controller am realen Roboter nie selbst um, das bleibt der Bedienoberfläche vorbehalten.
-% DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:6-21,30-47,215-232; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631 @b58d319
+% DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:6-21,30-47,215-232; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631 @65aaaa0
 
 Die Pose-Schnellwahl ordnet 16 Plätzen je eine Pose zu, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest.
 Er fordert die Pose auf demselben Weg wie die Bedienoberfläche an, sodass die Bahn geplant und geprüft wird.
 Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus von 2\,s bricht bei ausbleibenden Daten ab.
-% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:537-557,586-640,1177-1215; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @b58d319
+% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:570-590,619-673,1233-1271; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @65aaaa0
 
 \subsection{Smartphone}
 \label{sec:smartphone}
@@ -704,7 +697,7 @@ Fällt die Steuerhoheit weg, bricht die Bedienoberfläche eine vom Smartphone ge
 \label{sec:entwickler_api}
 Entwickler erreichen die Arme auf drei Ebenen, die umso weniger Schutz bieten, je tiefer sie ansetzen.
 Abbildung~\ref{fig:api_ebenen} ordnet sie nach Tabelle~\ref{tab:andockpunkte} vom Zielmarker über die Arm-Schnittstelle bis zum direkten Zugang über DDS.
-% DB: Ebenen nach Kap. 6 tab:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @b58d319
+% DB: Ebenen nach Kap. 6 tab:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @65aaaa0
 
 \begin{figure}[htbp]
   \centering
@@ -717,16 +710,16 @@ Abbildung~\ref{fig:api_ebenen} ordnet sie nach Tabelle~\ref{tab:andockpunkte} vo
 Auf der obersten Ebene in Abbildung~\ref{fig:api_ebenen} setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
 RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein interaktiver Marker meldet eine von der bedienenden Person geänderte Pose an das Programm zurück \cite{Ros2VisualizationMsgs}\ev{Ros2VisualizationMsgs.01,Ros2VisualizationMsgs.02}.
 Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Thema wie Bedienoberfläche und Controller.
-% DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @b58d319
+% DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @65aaaa0
 
 Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
 Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (Anhang~\ref{anh:dokumentation}) und prüft nur das Format, Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar, für einen Zugriff von außen muss eine Adresse freigegeben werden, ein Kennwort lässt sich zusätzlich setzen.
-% DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @b58d319
+% DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @65aaaa0
 
 Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in der Simulation \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, wenn sie ihre Verbindung auf Domain 1 und die Schnittstelle \texttt{lo} richten \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}.
 Dieser Weg umgeht Armregler, Kollisionsprüfung und Begrenzer und ist für Projekte gedacht, die einen eigenen vollständigen Regler mitbringen.
-% DB: g1pilot/g1pilot/utils/common.py:15-47 @b58d319
+% DB: g1pilot/g1pilot/utils/common.py:15-47 @65aaaa0
 
 % ======================================================================
 \section{Autonome Navigation in der Simulation}
@@ -749,4 +742,4 @@ Am Ziel dreht sich der Roboter auf der Stelle in die gewünschte Blickrichtung, 
 
 Am realen Roboter ist die Navigation nicht eingebunden, weil dort eine Lokalisierung fehlt.
 In der Simulation kommt die Position des Roboters direkt aus MuJoCo, am realen Roboter würde sie eine Erfassung des Umfelds erfordern, die den Rahmen der Arbeit übersteigt (Abschnitt~\ref{sec:kollisionsmodell}).
-% DB: g1pilot/g1pilot/navigation/sim_localization.py:1-19,60-96; g1pilot/launch/bringup_real.launch.py (ohne Navigation); Begründung Nils 27.11.2026 (LiDAR zu aufwendig) @b58d319
+% DB: g1pilot/g1pilot/navigation/sim_localization.py:1-19,60-96; g1pilot/launch/bringup_real.launch.py (ohne Navigation); Begründung Nils 27.11.2026 (LiDAR zu aufwendig) @65aaaa0
