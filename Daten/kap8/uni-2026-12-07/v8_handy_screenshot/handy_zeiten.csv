@@ -1,0 +1,11 @@
+# Quelle: Bildschirmfoto der Handy-Seite v12 im Messmodus (?mess), 07.12.2026, Handy-Uhr (performance.now)
+# Werte abgeschrieben aus handy_messmodus_12-54.jpg. Zeitprotokoll des PCs (empfang.csv) wurde nicht geschrieben.
+# klick_senden = Klick bis Sendebeginn (Warten in der BLE-Warteschlange + Signieren)
+# schreiben = Sendebeginn bis Bestaetigung des BLE-Schreibens (writeValueWithResponse)
+# klick_antwort = Klick bis Statusantwort des PCs auf dem Handy
+nr,klick_senden_ms,schreiben_ms,klick_antwort_ms
+1,663.1,179.6,1334.5
+2,310.5,121.6,1155.8
+3,281.8,119.5,1009.1
+4,501.2,59.8,1227.4
+5,504.3,129.3,1290.1
