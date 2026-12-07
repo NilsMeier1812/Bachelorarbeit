@@ -1,0 +1,23 @@
+% Zeitanteile des Not-Halts am realen G1 je Auslöser, Versuch V8 (Kap. 7, Abschnitt sec:eval_sicherheit).
+% Eigene Darstellung (Eigenleistung). Mediane der Teilzeiten, 07.12.2026.
+% Daten: Daten/kap8/nothalt_zeiten.csv aus Daten/kap8/uni-2026-12-07/
+%   reaktion = t_antrieb_aus_ms (v8_real/nothalt_real.csv bzw. v8_real_handy/nothalt_real.csv, Median)
+%   warten, schreiben = Handy-Messmodus (v8_handy_screenshot/handy_zeiten.csv, Median)
+% Stil: ba-grafik.tex (ba plot). Nicht skalieren.
+\pgfplotstableread[col sep=semicolon]{Daten/kap8/nothalt_zeiten.csv}\nothalttab
+\begin{tikzpicture}[ba]
+  \begin{axis}[ba plot, xbar stacked, bar width=11pt,
+      width=13cm, height=4.6cm,
+      xmin=0, xmax=800, xtick={0,100,...,800},
+      xlabel={Zeit ab Druck bzw. ab Eintreffen der Nachricht in ms},
+      ytick=data, yticklabels from table={\nothalttab}{weg},
+      y tick label style={font=\small},
+      enlarge y limits=0.3, ymajorgrids=false,
+      legend style={at={(0.5,1.04)}, anchor=south, legend columns=-1, /tikz/every even column/.append style={column sep=6pt}},
+      ]
+    \addplot[fill=baGrau, draw=none] table[x=warten, y=idx] {\nothalttab};
+    \addplot[fill=baHellblau, draw=none] table[x=schreiben, y=idx] {\nothalttab};
+    \addplot[fill=baGruen, draw=none] table[x=reaktion, y=idx] {\nothalttab};
+    \legend{Warten am Handy, Schreiben über Bluetooth, Nachricht bis Antrieb kraftlos}
+  \end{axis}
+\end{tikzpicture}

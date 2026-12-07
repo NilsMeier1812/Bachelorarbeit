@@ -379,7 +379,7 @@ Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstä
 \label{sec:eval_f3}
 % F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, keine Nutzerstudie, Betreuerin 23.11.).
 Ein Bedienfehler oder der Ausfall eines Bedienwegs soll am Roboter zu keiner unbegrenzten Bewegung führen (A5), und die Umgebung soll ohne Robotik- und Programmiererfahrung in Betrieb gehen (A6).
-Die Schutzmechanismen prüft V8 an der Attrappe, den Bedienaufwand misst V9 über Schritte und Zeiten.
+Die Schutzmechanismen prüft V8 an der Attrappe und den Not-Halt zusätzlich am Roboter, den Bedienaufwand misst V9 über Schritte und Zeiten.
 
 \subsection{Schutzmechanismen}
 \label{sec:eval_sicherheit}
@@ -391,7 +391,20 @@ So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslös
 % DB: test/run_tests.sh, Gruppe „sicherheit“: 26 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
 Der Versuch umfasst vier Teile: den Lauf der Testgruppe „sicherheit“ mit 26 Testdateien, die größte Geschwindigkeit der Hand bei provozierten Zielsprüngen (K5.1), die Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (K5.3) und die Zeit vom Ausfall eines Bedienwegs bis zum Halt (K5.4).
 Ein Testlauf zählt nur, wenn kein Test übersprungen wurde, denn bei fehlenden Abhängigkeiten entfallen ganze Testdateien.
-Die Zeitmessungen laufen zehnmal an der Attrappe und als Ergänzung dreimal am Roboter \pruefen{Messmittel für K5.3/K5.4 (Kap. 5 N11) vorhanden? Ergänzung am Roboter gemacht?}.
+Die Zeitmessungen laufen zehnmal an der Attrappe \pruefen{V8 an der Attrappe steht noch aus (NUR\_V8=1 mittag.sh)}.
+
+% Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
+% DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
+Die Reaktion des Not-Halts (K5.3) ist zusätzlich am Roboter gemessen.
+Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Handy.
+% Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
+Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
+Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommen der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt, und der größte Weg der Hand nach dem Not-Halt.
+Die Lage der Hand folgt aus den Gelenkwinkeln über die Vorwärtskinematik.
+% DB: g1pilot/teleoperation/phone/web/app.js:54-73@6d519dc (sendSigned: Messmodus, ts = Sendebeginn in der Warteschlange, tw = Schreiben bestätigt), :46-51 (enqueue)
+Für das Handy erfasst die Seite in einem Messmodus zusätzlich mit der Uhr des Handys, wann nach dem Druck das Senden beginnt und wann das Schreiben über Bluetooth bestätigt ist.
+Mit der Bestätigung liegt der Befehl beim Rechner vor, die Zeit bis dahin ist deshalb eine obere Schranke für den Weg über Bluetooth.
+Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
 \paragraph*{Ergebnisse}
 Tabelle~\ref{tab:sicherheit} stellt die Ergebnisse den Zielwerten aus Abschnitt~\ref{sec:anforderungen} gegenüber.
@@ -418,10 +431,71 @@ Tabelle~\ref{tab:sicherheit} stellt die Ergebnisse den Zielwerten aus Abschnitt~
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Zielwerte: K5.1 250 mm/s (Villani2018.09, DGUV2015.04, Kap. 5); K5.3 ≤ 100 ms [V]; K5.4 ≤ 1 s [V]; Auslegungswerte der Zeitüberwachungen stehen in Kap. 7, nicht hier.
 
-\pruefen{Ergebnisse V8 in zwei bis drei Sätzen, inkl. Anzahl Testfunktionen am Mess-Stand}
+\pruefen{Ergebnisse V8 an der Attrappe in zwei bis drei Sätzen, inkl. Anzahl Testfunktionen am Mess-Stand}
+
+Bei allen 16 Auslösungen am Roboter war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,45 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
+Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Not-Halt am realen G1 je Auslöser]{Not-Halt am realen G1 während einer geplanten Armfahrt (V8), Median und in Klammern kleinster und größter Wert. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
+    \label{tab:nothalt_real}
+    \begin{tabularx}{\textwidth}{Lrrrr}
+        \toprule
+        \tabkopf{Auslöser} & \tabkopf{$n$} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm} & \tabkopf{Weg danach in mm}\\
+        \midrule
+        Controller & 5 & 103 (80--128) & 7,8 (7,4--8,9) & 167 (108--256)\\
+        Bedienoberfläche & 6 & 121 (111--138) & 8,9 (7,0--10,2) & 210 (98--272)\\
+        Handy & 5 & 113 (95--130) & 8,8 (6,8--10,1) & 215 (144--248)\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy).
+
+Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 113\,ms beim Handy und 121\,ms bei der Bedienoberfläche.
+Den Zielwert von 100\,ms aus K5.3 unterschreiten nur 2 der 16 Auslösungen.
+Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 10\,mm näher.
+Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
+% t_hand_ruhe_ms: 1308-4524 ms in 15 von 16 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
+Beim Handy kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/nothalt-zeiten}
+  \caption[Zeitanteile des Not-Halts je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (V8), Mediane der Teilzeiten. Beim Handy beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
+  \label{fig:nothalt_zeiten}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Daten: Daten/kap8/uni-2026-12-07/v8_handy_screenshot/handy_zeiten.csv (5 Drücke, vom Bildschirmfoto der Handy-Seite abgeschrieben, Foto liegt bei). Zeitprotokoll des Rechners fehlt.
+
+Am Handy wartet der Befehl nach dem Druck 282 bis 663\,ms, bis das Senden beginnt, das bestätigte Schreiben dauert weitere 60 bis 180\,ms.
+Damit liegt der Not-Halt spätestens 401 bis 843\,ms nach dem Druck beim Rechner, im Median nach 561\,ms.
 
 \paragraph*{Diskussion}
-\pruefen{Diskussion V8: Woraus setzen sich die Zeiten zusammen (Taktrate der Knoten, Zeitüberwachung)? Abstand zu den Auslegungswerten aus Kap. 7}
+\pruefen{Diskussion V8 an der Attrappe: Zeitüberwachung, Abstand zu den Auslegungswerten aus Kap. 6}
+
+% DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
+Am Roboter verfehlt der Not-Halt den Zielwert aus K5.3 knapp.
+Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
+Die Ursache dieser Wartezeit ist nicht weiter untersucht.
+% DB: g1pilot/teleoperation/demo_gui.py:2607-2613@6d519dc (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1413-1416@6d519dc (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@6d519dc (Handy ruft denselben Not-Halt der Bedienoberfläche)
+Bedienoberfläche und Handy schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
+Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist, belegt ist sie nicht.
+
+Beim Handy überwiegt die Zeit vor dem Senden.
+% DB: g1pilot/teleoperation/phone/web/app.js:46-51@6d519dc (eine Warteschlange für alle Bluetooth-Vorgänge), :126, :252 (Statusabfrage alle 150 bzw. 400 ms)
+Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, und der Not-Halt wartet dort hinter den laufenden Abfragen des Roboterzustands.
+Vom Druck bis zum kraftlosen Antrieb vergehen so grob 0,5 bis 1\,s, gegenüber rund 0,1\,s ab der Nachricht bei den anderen Wegen.
+Das Handy ist deshalb als zusätzlicher Not-Halt geeignet, nicht als maßgeblicher.
+Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die allen Bedienwegen übergeordnet ist (Abschnitt~\ref{sec:versuchsplan}).
+Ein Vorrang des Not-Halts in der Warteschlange würde die Wartezeit verkürzen.
+
+Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
+Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht, der Nachlauf in Richtung des Ziels bleibt unter 1\,cm.
+Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
+Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und 16 Auslösungen und bilden die Streuung über viele Fahrten nur grob ab.
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), die Ergebnisse belegen deshalb ihre Wirkung, nicht die Erfüllung einer Norm.
 Die Attrappe zeigt die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
 
