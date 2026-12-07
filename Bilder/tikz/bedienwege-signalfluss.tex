@@ -11,7 +11,7 @@
     ein/.style={ba block, font=\footnotesize, minimum width=29mm, minimum height=9.5mm, text width=26mm},
     prog/.style={ba block hervor, font=\footnotesize, minimum width=34mm, minimum height=9.5mm, text width=31mm},
     thema/.style={ba block, font=\footnotesize, minimum width=27mm, minimum height=9.5mm, text width=25mm, inner sep=2pt},
-    ziel/.style={ba block hervor, font=\footnotesize, minimum width=31mm, minimum height=11.5mm, text width=28mm},
+    ziel/.style={ba block hervor, font=\footnotesize, minimum width=31mm, minimum height=9.5mm, text width=28mm},
     kopf/.style={font=\footnotesize, text=baGrau, anchor=south, align=center},
   }
   % ---------------- Spaltenköpfe ----------------
@@ -42,19 +42,21 @@
   \node[thema] at (9.05,-1.2) {Modus und\\Freigabe};
   \node[thema] at (9.05,-2.4) {Fahrbefehle};
   \node[thema, minimum height=21.5mm] at (9.05,-4.2) {Ziele für Arme\\und Hände};
-  % ---------------- Zielprogramme ----------------
-  \draw[ba gruppe] (11.3,0.675) rectangle (15.0,-5.475);
-  \node[ziel] (Z1) at (13.15,-0.6) {Armregler};
-  \node[ziel] (Z2) at (13.15,-2.4) {Fortbewegung};
-  \node[ziel] (Z3) at (13.15,-4.2) {Hände};
-  % ---------------- Herstellerschnittstelle (unten) ----------------
-  \node[ba block, fill=baHellgrau!40, font=\footnotesize, minimum width=117mm, minimum height=11.5mm, text width=112mm] (HS) at (9.15,-6.6)
-    {Herstellerschnittstelle (DDS):\\Kopplungsschicht der Simulation oder realer Roboter};
+  % ---------------- Zielprogramme (07.12., Nils: Herstellerschnittstelle in dieser Spalte, spart eine Zeile) ----------------
+  % Zielprogramme auf den Zeilen 0, -1,2, -2,4. Die Pfeile von den Befehlsthemen treffen die Lücken zwischen den Kästen,
+  % damit keine Zuordnung Thema -> Zielprogramm behauptet wird (jedes Zielprogramm abonniert nur seine Themen).
+  \draw[ba gruppe] (11.3,0.675) rectangle (15.0,-3.075);
+  \node[ziel] (Z1) at (13.15,0)    {Armregler};
+  \node[ziel] (Z2) at (13.15,-1.2) {Fortbewegung};
+  \node[ziel] (Z3) at (13.15,-2.4) {Hände};
+  % ---------------- Herstellerschnittstelle (unten in der Spalte, Zeile der HTTP-Brücke) ----------------
+  \node[ba block, fill=baHellgrau!40, font=\footnotesize, minimum width=31mm, minimum height=9.5mm, text width=28mm] (HS) at (13.15,-4.8)
+    {Herstellerschnitt-\\stelle (DDS)};
   % ---------------- Pfeile ----------------
   \foreach \i in {1,2,3,4,5} {\draw[ba pfeil] (E\i.east) -- (P\i.west);}
   \draw[ba pfeil] (7.1,0)    -- (7.5,0);
   \draw[ba pfeil] (7.1,-1.2) -- (7.5,-1.2);
   \foreach \i in {3,4,5} {\draw[ba pfeil] (P\i.east) -- (P\i -| 7.5,0);}
-  \foreach \y in {-0.6,-2.4,-4.2} {\draw[ba pfeil] (10.6,\y) -- (11.3,\y);}
-  \draw[ba pfeil] (13.15,-5.475) -- (HS.north -| 13.15,0);
+  \foreach \y in {-0.6,-1.8} {\draw[ba pfeil] (10.6,\y) -- (11.3,\y);}
+  \draw[ba pfeil] (13.15,-3.075) -- (HS.north);
 \end{tikzpicture}
