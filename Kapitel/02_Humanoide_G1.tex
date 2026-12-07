@@ -92,7 +92,7 @@ Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der
 Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{Unitree2026}\ev{Unitree2026.03,Unitree2026.04}.
 Bei dieser Version hat der Grundkörper dann 29 Freiheitsgrade
 Mit beiden Optionen dreht die Taille um drei Achsen und das Handgelenk um zwei zusätzliche \cite{Unitree2026}\ev{Unitree2026.14}, sodass der Grundkörper 29 Freiheitsgrade hat.
-Der in dieser Arbeit verwendete Roboter ist ebenfalls ein G1 EDU mit 29 Freiheitsgraden.
+Der in dieser Arbeit verwendete Roboter ist ebenfalls ein G1 EDU mit 29 Freiheitsgraden. 
 
 Zusätzlich zum Grundkörper können noch Freiheitsgrade durch Hände dazukommen.
 Für den G1 EDU ist optional eine kraftgeregelte Dreifingerhand mit sieben Freiheitsgraden erhältlich \cite{Unitree2026}\ev{Unitree2026.04}, mit drei im Daumen und je zwei in Zeige- und Mittelfinger \cite{Unitree2026}\ev{Unitree2026.15}.
@@ -112,13 +112,14 @@ Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar. %hier sollte aufje
 
 %Roboter evtl noch bisschen detailierer machen und nicht nur Striche. könnte aber auch schlecht sein, also bau mal bitte testweise beide und schick sie mir dann in den chat
 In Abbildung~\ref{fig:g1_kinematik} drehen Schulter und Hüfte um je drei Achsen, Knie und Ellbogen um je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
-Die zusätzlichen Achsen der Taille und des Handgelenks fehlen der Grundausführung \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.21}.
+Die zusätzlichen Achsen der Taille und des Handgelenks fehlen der Grundausführung  % Diese zwei Sätze bitte umschreiben. 1. In Abbildung 2.1 dreht sich nichts und 2. die beiden sätze sauberer schreiben. 
+\cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.21}.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (Eigenleistung: rt/arm_sdk); g1pilot/g1pilot/navigation/loco_client.py:28-34 @65aaaa0 (Onboard-Regler beim Gehen)
-Beim Gehen führt der eingebaute Laufregler die Beine (Abschnitt~\ref{sec:g1_onboard}), die beiden Arme mit je sieben Freiheitsgraden regelt die Plattform selbst (Abschnitt~\ref{sec:armuebergabe}).
+Beim Gehen führt der eingebaute Laufregler die Beine (Abschnitt~\ref{sec:g1_onboard}), die beiden Arme mit je sieben Freiheitsgraden regelt die Plattform selbst (Abschnitt~\ref{sec:armuebergabe}). %In zwei Sätze. Außerdem führt der Laufregler nicht nur beim Gehen, oder? also der satz impliziert, dass es noch einen anderen zustand gibt, aber die beine werden ja absolut immer vom laufregler geführt, außer wenn damp zb vollnotaus oder startup
 % DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @65aaaa0 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
-Die Hand behandelt die Plattform als austauschbares Endglied am Handgelenk, ein Handwechsel ändert den Grundkörper also nicht (Abschnitt~\ref{sec:hand_profile}).
-Am Laborroboter kommen die Rubber Hands von Unitree, Inspire-Hände RH56DFTP und eigene gedruckte Hände zum Einsatz, die Abschnitt~\ref{sec:haende_sdt} vergleicht.
-Die Inspire-Hände werden über Ethernet, RS485 oder CAN angebunden \cite{Inspire2024}\ev{Inspire2024.05}.
+Die Hand wird von der Plattform als austauschbares Endglied behandelt, welches am Handgelenk ansetzt. Ein Handwechseln ändert somit den Grundkörper nicht. (Abschnitt~\ref{sec:hand_profile}).
+Am Laborroboter kommen die Rubber Hands von Unitree, Inspire-Hände RH56DFTP und eigene gedruckte Hände zum Einsatz, die Abschnitt~\ref{sec:haende_sdt} vergleicht. %Allgemeiner halten. Der Laborroboter hat hier eigentlich noch nichts verloren finde ich. Schreib einfach, dass es die Rubberhands gibt und zb auch andere Firmen wie inspire-robots hande herstellen. von eigenen 3d gedruckten hand kann hier nicht die rede sein, weil das nicht grundlagen ist. 
+Die Inspire-Hände werden über Ethernet, RS485 oder CAN angebunden \cite{Inspire2024}\ev{Inspire2024.05}. %RS485 und Can irrelevant für meine Arbeit. dann lieber kurz Modbus erwähnen
 
 Neben den optionalen Gelenken unterscheiden sich Grundausführung und G1 EDU vor allem in drei Punkten.
 Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09}, für die Plattform ist er damit Voraussetzung.
@@ -127,7 +128,7 @@ Das Kniemoment ist dabei das Moment des größten Gelenkmotors \cite{Unitree2026
 Schließlich lässt sich nur der G1 EDU um ein Hochleistungs-Rechenmodul wie Orin ergänzen \cite{Unitree2026}\ev{Unitree2026.08}.
 Mit einer Jetson-Orin-GPU lassen sich Policies und ihre Verwaltung vollständig an Bord des G1 betreiben \cite{Luo2026}\ev{Luo2026.04}.
 Gleich sind bei beiden die Gelenkmotoren, trägheitsarme Permanentmagnet-Synchronmotoren mit Doppel\-encoder und lokaler Luftkühlung \cite{Unitree2026}\ev{Unitree2026.05,Unitree2026.07}.
-Gleich sind auch Tiefenkamera, 3D-LiDAR und Achtkern-CPU \cite{Unitree2026}\ev{Unitree2026.07} sowie die Akkulaufzeit von etwa 2\,h \cite{Unitree2026}\ev{Unitree2026.09}.
+Gleich sind auch Tiefenkamera, 3D-LiDAR und Achtkern-CPU \cite{Unitree2026}\ev{Unitree2026.07} sowie die Akkulaufzeit von etwa 2\,h \cite{Unitree2026}\ev{Unitree2026.09}. %Kürz bitte diesen Teil noch etwas. also von "Neben den optionalen Gelenken" bis hier. Die unterschiede sind nicht ganz so wichtig und zb Orin nachrüstung ist für mich völlig egal. akkulaufzeit, IMU, Gelenkwinkel und kg und Nm sind eher wichtiger
 
 Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}.
 Beim G1 liefert der Low-Level-Zustand neben den Gelenkwerten auch IMU-Daten und die Akkuspannung \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.05}, eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
@@ -146,8 +147,9 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander, die folge
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 \subsection{Unitree SDK2 und DDS-Kommunikation}
+%Mir fällt grade auf, dass nirgendswas zu Fast/Cyclone DDS steht. Ich verwende schon Cyclone DDS, oder? Das sollte aufjedenfall irgendwo erwähnt werden
 \label{sec:g1_sdk}
-Alle drei Ebenen erreicht eigene Software über das Unitree SDK2, das den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
+Alle drei Ebenen erreicht eigene Software über das Unitree SDK2, welches den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Die Topics laufen über DDS (Abschnitt~\ref{sec:dds}), beim G1 mit der Nachrichtendefinition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.06}.
 Auf der untersten Ebene sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
@@ -165,13 +167,13 @@ Am realen G1 schreibt die Plattform deshalb nicht auf diese Ebene, sondern nutzt
 \label{sec:g1_onboard}
 Stehen und Gehen übernimmt beim G1 ein eingebauter Laufregler, den eigene Software nur über Zustände und Sollgeschwindigkeiten anspricht.
 Seine Implementierung ist nicht quelloffen. Die inneren Mechanismen sind daher nicht bekannt, und er lässt sich nur von außen als Referenz nutzen \cite{Hu2026}\ev{Hu2026.02}.
-Für die Stabilität auf niedriger Ebene sorgen die Onboard-Regler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
+Für die Stabilität auf niedriger Ebene sorgen die Onboard-Regler des G1 \cite{Durrani2026}\ev{Durrani2026.04}. % Was ist mit stabilität auf niedriger Ebene gemeint?
 
-Angesprochen wird der Laufregler über einen Client, der einen Zustand der Zustandsmaschine über seine Nummer anwählt und Sollgeschwindigkeiten übergibt.
+Angesprochen wird der Laufregler über einen Client, der einen Zustand der Zustandsmaschine über seine Nummer anwählt und Sollgeschwindigkeiten übergibt. %Satz entschachteln
 Tabelle~\ref{tab:g1_fsm} listet die Zustände, die die Plattform verwendet.
 Die Nummern 0, 1 und 500 mit ihren Aufrufen stammen aus dem Client des Herstellers \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.12}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @65aaaa0 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
-Die Zustände 4 und 501 kommen im Client nicht vor. Die Plattform wählt sie direkt über ihre Nummer, ihre Wirkung ist am Laborroboter erprobt.
+Die Zustände 4 und 501 kommen im Client nicht vor. Die Plattform wählt sie direkt über ihre Nummer, ihre Wirkung ist am Laborroboter erprobt.%Was soll 4 und 501 kommen im Client nicht vor heißen? erschließt sich mir nicht. Wirkung am Laborroboter erprobt?
 Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}, das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
 
 \begin{table}[htbp]
@@ -190,14 +192,11 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-% DB: g1pilot/docs/30-T-Stehen-und-Gehen.md und 51-T-Notaus.md @65aaaa0 (Eigenleistung: loco_client: damp -> 1, preparation -> 4 aus Damp/Zero Torque, walk -> 501, Voll-Notaus -> Damp)
-Die Zustände in Tabelle~\ref{tab:g1_fsm} bilden zugleich die Stufen, über die die Plattform den Roboter anhält: Der Voll-Notaus wählt den Zustand 1, der Wiederanlauf führt über den Zustand 4 zurück zum Gehen (Abschnitt~\ref{sec:zustaende}).
-Die Arbeitsteilung zwischen eingebautem Laufregler für das Gehen und eigenem Regler für die Arme übernimmt sie aus ihrem Ausgangsprojekt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.02}.
 
 \subsection{Oberkörper-Schnittstelle arm\_sdk}
 \label{sec:g1_armsdk}
 Über die Oberkörper-Schnittstelle arm\_sdk übernimmt eigene Software Arme und Taille, ohne den Laufregler abzuschalten.
-Das offizielle Beispiel sendet dazu Befehle für die 14 Armgelenke und die drei Taillengelenke im Nachrichtentyp LowCmd auf ein eigenes Topic \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
+Das offizielle Beispiel sendet dazu Befehle für die 14 Armgelenke und die drei Taillengelenke im Nachrichtentyp LowCmd auf ein eigenes Topic \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}. %Satz umbauen ohne "offizielles Beispiel". beispiel gerne als quelle aber nicht als wort nennen
 Den sonst ungenutzten Eintrag mit Index~29 verwendet es als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
 Zum Freigeben fährt das Beispiel das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
 Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Laufreglers verrechnet, beschreibt das Beispiel nicht.

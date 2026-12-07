@@ -17,7 +17,7 @@
   \node[ba block, minimum width=10.0cm, minimum height=9mm] (onb) at (-2.7,-0.3) {Onboard-Software mit Laufregler (nicht quelloffen)};
   % Gelenkregler und Motoren
   \node[ba block, minimum width=15.4cm, minimum height=9mm] (pd) at (0,-1.9) {Gelenkregler je Motor mit Sollwinkel, Sollgeschwindigkeit, Moment und Verstärkungen};
-  \node[ba block, fill=baHellgrau!40, minimum width=15.4cm, minimum height=8mm] (mot) at (0,-3.3) {29 Gelenkmotoren des G1};
+  \node[ba block, fill=baHellgrau!40, minimum width=15.4cm, minimum height=8mm] (mot) at (0,-3.3) {Gelenkmotoren des G1};
   % Pfeile
   \foreach \c in {loco,arm,low} \draw[ba pfeil] (app.south -| \c) -- (\c.north);
   \draw[ba pfeil] (loco.south) -- (loco.south |- onb.north);
