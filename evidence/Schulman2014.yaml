@@ -19,3 +19,9 @@ belege:
   kernaussage: 'Kernmerkmale von CHOMP: zeitparametrierungsinvariante Kosten, vorberechnete vorzeichenbehaftete Abstandsfelder zur Kollisionsprüfung, vorkonditionierter Gradientenabstieg.'
   quelle: exzerpt
   kommentar: Kap. 4.2.3
+- id: Schulman2014.04
+  seite: "1"
+  zitat: "statically stable walking motion for the 34 DOF Atlas humanoid robot"
+  kernaussage: "Der Humanoide Atlas hat (im untersuchten Modell) 34 Freiheitsgrade."
+  quelle: exzerpt
+  kommentar: "Kap. 2.1.1 (Beispiel Zahl der Freiheitsgrade, Nils 07.12.)"

@@ -128,3 +128,9 @@ belege:
     kernaussage: "CoP = Punkt am Boden, an dem die resultierende Bodenreaktionskraft angreift; in der Literatur zu Laufrobotern oft ZMP genannt."
     quelle: exzerpt
     kommentar: "Fußnote 4"
+  - id: Westervelt2018.22
+    seite: "19"
+    zitat: "Recently, the HRP project has produced HRP-2, a three-dimensional, 30DOF biped weighing 58 kg and measuring 1.54 m in height"
+    kernaussage: "HRP-2 ist ein dreidimensionaler Zweibeiner mit 30 Freiheitsgraden, 58 kg und 1,54 m."
+    quelle: exzerpt
+    kommentar: "Kap. 2.1.1 (Beispiel Zahl der Freiheitsgrade, Nils 07.12.)"

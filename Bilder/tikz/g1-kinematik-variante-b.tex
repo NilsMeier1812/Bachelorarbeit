@@ -1,0 +1,75 @@
+% ALTERNATIVE zu g1-kinematik.tex (Nils wählt, 07.12.2026). Zum Wechseln in Kapitel/02_Humanoide_G1.tex \input{Bilder/tikz/g1-kinematik-variante-b} einsetzen.
+% Freiheitsgrade des Unitree G1 in Vorderansicht: Grundkörper (Gelenke mit Zahl der Freiheitsgrade, +2 = Option G1 EDU)
+% und austauschbare Hand; rechts die Ausbaustufen 23 -> 29 -> 43.
+% Eigene Darstellung. Quellen: Unitree2026 S. 12 (.03, .04, .15), UnitreeSDK2PyG1 S. 3 (.19-.21, Gelenknamen).
+% Überarbeitet 04.12.2026 (Nils: Indizes raus, Roboter und Hände klar trennen).
+% 07.12.2026 (Nils): Hinweis Laborroboter raus, Figur so hoch wie die drei Kästen. VARIANTE B (Flächen).
+% Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/g1-kinematik} in einer figure-Umgebung. Nicht skalieren.
+\begin{tikzpicture}[ba,
+    gbein/.style={ba gelenk},
+    gtaille/.style={ba gelenk, fill=baGrau},
+    garm/.style={ba gelenk, fill=baBlau},
+    gname/.style={font=\small, text=baGrau},
+  ]
+  % ---------------- Figur (Roboter von vorn, seine linke Seite rechts im Bild), Höhe wie die Kästen rechts ----------
+  \coordinate (N)  at (0,3.45);    % Hals
+  \coordinate (W)  at (0,1.5);     % Taille
+  \coordinate (P)  at (0,1.05);    % Becken
+  \coordinate (SR) at (-0.75,3.2); \coordinate (SL) at (0.75,3.2);   % Schultern
+  \coordinate (ER) at (-1.4,2.8); \coordinate (EL) at (1.4,2.8);   % Ellbogen
+  \coordinate (GR) at (-1.95,2.45);\coordinate (GL) at (1.95,2.45);  % Handgelenke
+  \coordinate (TR) at (-2.2,2.25); \coordinate (TL) at (2.2,2.25);   % Hände
+  \coordinate (HR) at (-0.5,0.9); \coordinate (HL) at (0.5,0.9);   % Hüften
+  \coordinate (KR) at (-0.5,-0.1); \coordinate (KL) at (0.5,-0.1); % Knie
+  \coordinate (AR) at (-0.5,-1.1);  \coordinate (AL) at (0.5,-1.1);  % Sprunggelenke
+  % Körper als Flächen: Rumpf, Becken, Kopf, Glieder als breite Bänder, darauf die Gelenke
+  \tikzset{koerper/.style={fill=baHellgrau!70, draw=baGrau, ba duenn, rounded corners=2pt},
+           band/.style={line width=6pt, line cap=round, line join=round}}
+  \foreach \a/\b/\c/\d in {HR/KR/KR/AR, HL/KL/KL/AL} {
+    \draw[band, baGrau] (\a) -- (\b) -- (\d); \draw[band, line width=4.6pt, baHellgrau!70] (\a) -- (\b) -- (\d);}
+  \foreach \s/\e/\g/\t in {SR/ER/GR/TR, SL/EL/GL/TL} {
+    \draw[band, line width=5pt, baBlau] (\s) -- (\e) -- (\g); \draw[band, line width=3.6pt, baHellblau] (\s) -- (\e) -- (\g);}
+  \draw[koerper] (-0.62,1.68) rectangle (0.62,3.38);        % Rumpf
+  \draw[koerper] (-0.6,0.78) rectangle (0.6,1.32);          % Becken
+  \draw[ba glied, color=baGrau] (P) -- (W);                 % Taillengelenk zwischen Becken und Rumpf
+  \draw[koerper, rounded corners=4pt] (-0.27,3.5) rectangle (0.27,4.06);  % Kopf
+  \draw[koerper] (-0.85,-1.38) rectangle (-0.15,-1.2);        % Füße
+  \draw[koerper] (0.15,-1.38) rectangle (0.85,-1.2);
+  % Gelenke
+  \foreach \p in {HR,HL,KR,KL,AR,AL} \node[gbein] at (\p) {};
+  \node[gtaille] at (W) {};
+  \foreach \p in {SR,SL,ER,EL,GR,GL} \node[garm] at (\p) {};
+  % austauschbare Hand: gestrichelt, nicht Teil des Grundkörpers
+  \node[draw=baBlau, ba hilfslinie, color=baBlau, fill=white, minimum size=4.5mm, inner sep=0pt] at (TR) {};
+  \node[draw=baBlau, ba hilfslinie, color=baBlau, fill=white, minimum size=4.5mm, inner sep=0pt] at (TL) {};
+  % Gelenknamen mit Zahl der Freiheitsgrade (rechte Körperseite = links im Bild, Taille links neben dem Rumpf)
+  \node[gname, anchor=east] at ($(SR)+(-0.2,0.25)$) {Schulter 3};
+  \node[gname, anchor=east] at ($(ER)+(-0.2,0.1)$) {Ellbogen 1};
+  \node[gname, anchor=south west] at ($(GL)+(0.1,0.12)$) {Handgelenk 1\,+\,2};
+  \node[gname, anchor=north west] at ($(TL)+(-0.15,-0.2)$) {Hand, austauschbar};
+  \node[gname, anchor=east] at ($(HR)+(-0.25,0)$) {Hüfte 3};
+  \node[gname, anchor=east] at ($(KR)+(-0.25,0)$) {Knie 1};
+  \node[gname, anchor=east] at ($(AR)+(-0.25,0)$) {Sprunggelenk 2};
+  \node[gname, anchor=east] at (-0.25,1.5) {Taille 1\,+\,2};
+  % Seitenangabe
+  \node[gname, anchor=north] at (-0.62,-1.45) {rechts};
+  \node[gname, anchor=north] at (0.62,-1.45)  {links};
+
+  % ---------------- Ausbaustufen: Grundkörper und Hände ----------
+  \begin{scope}[xshift=9.7cm]
+    \tikzset{stufegeo/.style={minimum width=6.2cm, minimum height=13mm, text width=5.8cm, align=left, anchor=north, inner xsep=2mm},
+             summe/.style={font=\bfseries, anchor=east}}
+    \node[gname, anchor=south] at (0,3.75) {Freiheitsgrade, aufsummiert};
+    \node[ba block, stufegeo] (s1) at (0,3.6) {\textbf{G1 Grundausführung}\\ Bein 2\,×\,6, Taille 1, Arm 2\,×\,5};
+    \node[summe] at ($(s1.east)+(-0.2,0)$) {23};
+    \node[ba block hervor, stufegeo] (s2) at (0,1.6) {\textbf{+ Option G1 EDU}\\ Taille +\,2, Handgelenk je +\,2};
+    \node[summe] at ($(s2.east)+(-0.2,0)$) {29};
+    \node[ba block, stufegeo, dash pattern=on 3pt off 2pt, draw=baBlau] (s3) at (0,-0.4) {\textbf{+ zwei Hände, austauschbar}\\ z.\,B. Dex3-1 mit 2\,×\,7};
+    \node[summe] at ($(s3.east)+(-0.2,0)$) {43};
+    \draw[ba pfeil] (s1.south) -- (s2.north);
+    \draw[ba pfeil] (s2.south) -- (s3.north);
+    % Klammer: Grundkörper
+    \draw[ba duenn, draw=baGrau] ($(s1.north west)+(-0.25,0)$) -- ++(-0.15,0) |- ($(s2.south west)+(-0.25,0)$);
+    \node[gname, rotate=90, anchor=south] at ($(s1.north west)!0.5!(s2.south west)+(-0.45,0)$) {Grundkörper};
+  \end{scope}
+\end{tikzpicture}
