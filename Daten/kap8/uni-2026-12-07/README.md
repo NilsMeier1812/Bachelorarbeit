@@ -1,4 +1,4 @@
-# Not-Halt am echten G1, 07.12.2026 (BA-Stable 65aaaa0)
+# Not-Halt am echten G1, 07.12.2026
 
 11 V7-Aufzeichnungen (`v7_gelenkwinkel/`, Pose „Neben Box“, `--nachlauf 5`), je ein NOT-HALT mitten in der Fahrt.
 Auslöser laut Nils: erst Controller (PS-Taste), dann Bedienoberfläche. Zuordnung aus den Ereignissen: Bei der
@@ -13,3 +13,5 @@ Auswertung `v8_real/` (`v8_real_auswerten.py`, Stand 65aaaa0), Zeiten ab Ankunft
 | Bedienoberfläche | 6 | 121 ms (111–138) | 124 ms (100–126) | 8,9 mm (7,0–10,2) | 210 mm (98–272) |
 
 Alle 11 Läufe `in_bewegung = 1` (0,45–0,53 rad/s vorher). Dazu kommen die zwei Läufe vom 04.12. (Ordner uni-2026-12-04).
+
+Code-Stand am Roboter nicht mitgeschrieben (`summary.json`: commit unbekannt). Auswertung mit BA-Stable `6d519dc`.
