@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "werkzeug": "v8_real_auswerten.py",
+    "versuch": "v8_real",
+    "zeitpunkt": "2026-12-07T11:43:26",
+    "git": {
+      "commit": "6d519dcfdb2ac449b0b4faeb3685d09ec51910cf",
+      "branch": "HEAD",
+      "geaendert": false,
+      "quelle": "git"
+    },
+    "betriebsart": "Realbetrieb (Auswertung V7-Aufzeichnung)",
+    "rechner": {
+      "hostname": "vm",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "logische_kerne": 4,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 15.71
+      },
+      "gpu": {
+        "quelle": "keine",
+        "geraete": [
+          "keine GPU gefunden (oder nicht sichtbar im Container)"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.44-fc-v1300",
+        "python": "3.13.18",
+        "container": false
+      }
+    },
+    "parameter": {
+      "ordner": [
+        "/tmp/v7heute.1V4t/2026-12-07_11-28-20",
+        "/tmp/v7heute.1V4t/2026-12-07_11-28-40",
+        "/tmp/v7heute.1V4t/2026-12-07_11-28-54",
+        "/tmp/v7heute.1V4t/2026-12-07_11-31-25",
+        "/tmp/v7heute.1V4t/2026-12-07_11-31-41",
+        "/tmp/v7heute.1V4t/2026-12-07_11-32-01",
+        "/tmp/v7heute.1V4t/2026-12-07_11-32-26",
+        "/tmp/v7heute.1V4t/2026-12-07_11-32-52",
+        "/tmp/v7heute.1V4t/2026-12-07_11-33-12",
+        "/tmp/v7heute.1V4t/2026-12-07_11-33-32",
+        "/tmp/v7heute.1V4t/2026-12-07_11-33-50"
+      ],
+      "quelle": "nothalt",
+      "eps_dq_rad_s": 0.02,
+      "v_ruhe_mm_s": 10.0,
+      "halte_s": 0.2,
+      "ziel_fenster_s": 1.5,
+      "raster_s": 0.005,
+      "urdf": "/home/user/G1/g1pilot/description_files/urdf/g1_29dof_rubber.urdf"
+    },
+    "aufruf": "v8_real_auswerten.py /tmp/v7heute.1V4t/2026-12-07_11-28-20 /tmp/v7heute.1V4t/2026-12-07_11-28-40 /tmp/v7heute.1V4t/2026-12-07_11-28-54 /tmp/v7heute.1V4t/2026-12-07_11-31-25 /tmp/v7heute.1V4t/2026-12-07_11-31-41 /tmp/v7heute.1V4t/2026-12-07_11-32-01 /tmp/v7heute.1V4t/2026-12-07_11-32-26 /tmp/v7heute.1V4t/2026-12-07_11-32-52 /tmp/v7heute.1V4t/2026-12-07_11-33-12 /tmp/v7heute.1V4t/2026-12-07_11-33-32 /tmp/v7heute.1V4t/2026-12-07_11-33-50 --out /tmp/v8aus.Fedd"
+  },
+  "n_auswertbar": 11,
+  "n_aufzeichnungen": 11,
+  "t_antrieb_aus_ms": {
+    "n": 11,
+    "mittel": 114.18281818181818,
+    "std": 15.967681308306354,
+    "min": 79.81600000000012,
+    "p5": 91.41000000000022,
+    "median": 118.91499999999944,
+    "p95": 132.95049999999998,
+    "p99": 136.80209999999994,
+    "max": 137.76499999999993
+  },
+  "t_zielbewegung_endet_ms": {
+    "n": 11,
+    "mittel": 108.56654545454549,
+    "std": 14.950301464275874,
+    "min": 81.40500000000017,
+    "p5": 85.88850000000025,
+    "median": 108.15900000000012,
+    "p95": 125.12400000000002,
+    "p99": 125.65040000000006,
+    "max": 125.78200000000007
+  },
+  "nachlauf_ziel_mm": {
+    "n": 11,
+    "mittel": 8.431069174508425,
+    "std": 1.182123714727997,
+    "min": 6.975411434432227,
+    "p5": 7.149010051418422,
+    "median": 7.794842100938171,
+    "p95": 10.106235243696155,
+    "p99": 10.184172837201135,
+    "max": 10.203657235577381
+  },
+  "nachlauf_ziel_rad": {
+    "n": 11,
+    "mittel": 0.04961991847845812,
+    "std": 0.004251828019356824,
+    "min": 0.04205095937221681,
+    "p5": 0.04392287451419774,
+    "median": 0.05005674610002586,
+    "p95": 0.055705778910453474,
+    "p99": 0.0569666162742277,
+    "max": 0.057281825615171256
+  },
+  "absacken_mm": {
+    "n": 11,
+    "mittel": 188.80636208945836,
+    "std": 61.76901313910968,
+    "min": 97.66486231773948,
+    "p5": 102.7743188120244,
+    "median": 195.8751820208873,
+    "p95": 269.6860903893913,
+    "p99": 271.28064666484556,
+    "max": 271.6792857337091
+  },
+  "t_hand_ruhe_ms": {
+    "n": 10,
+    "mittel": 2645.0488,
+    "std": 1072.9125970184361,
+    "min": 1307.929,
+    "p5": 1443.7003,
+    "median": 2515.7475,
+    "p95": 4438.305450000001,
+    "p99": 4507.065090000001,
+    "max": 4524.255000000001
+  },
+  "t_arm_steht_ms": {
+    "n": 0
+  },
+  "hinweise": [
+    "Zeiten = Ankunft in diesem Prozess; die Taste selbst ist nicht zeitgestempelt, gemessen wird ab der Not-Halt-Nachricht.",
+    "Am echten G1 schaltet NOT-HALT die Arme kraftlos und gedaempft (kp=0), sie sacken ab; 'Arm steht' wird deshalb oft nicht erreicht.",
+    "Statistik nur ueber Laeufe mit in_bewegung = 1."
+  ],
+  "dateien": [
+    "aufzeichnung_1/",
+    "aufzeichnung_10/",
+    "aufzeichnung_11/",
+    "aufzeichnung_2/",
+    "aufzeichnung_3/",
+    "aufzeichnung_4/",
+    "aufzeichnung_5/",
+    "aufzeichnung_6/",
+    "aufzeichnung_7/",
+    "aufzeichnung_8/",
+    "aufzeichnung_9/",
+    "nothalt_real.csv",
+    "summary.json",
+    "verlauf_um_nothalt.csv"
+  ]
+}
