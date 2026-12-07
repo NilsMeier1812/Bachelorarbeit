@@ -86,3 +86,9 @@ belege:
     kernaussage: "Agile Ganzkörperbewegungen belasten die Roboter stark und führten bei der Datenerhebung zu Motorüberhitzung und Hardwareausfällen; zwei Unitree G1 wurden in den Versuchen der Autoren teilweise beschädigt."
     quelle: exzerpt
     kommentar: "Kap. 2.1.2 (Risiko Realversuche, Hardwareschäden). Gilt für agile Bewegungen im Versuch der Autoren."
+  - id: He2025.15
+    seite: "1"
+    zitat: "ASAP: Aligning Simulation and Real-World Physics"
+    kernaussage: "Titel: Das Verfahren heißt ASAP."
+    quelle: exzerpt
+    kommentar: "Kap. 2.1.2 (Name der Versuche, Nils 07.12.)"

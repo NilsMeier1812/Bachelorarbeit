@@ -34,13 +34,15 @@ Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum B
 Plan und Fragen: [Claude-Dokument Kapitelplan Kap. 2](https://claude.ai/artifact/1t2irkY9H1D4WeYmvxWfaC).
 Entwurf: `Kapitel/02_Humanoide_G1.tex` (Überarbeitung 04.12.2026 nach deinen Punkten 1–6).
 
-- [ ] **F7 zotero.bib in Overleaf aktualisieren und pushen:** neue Keys `Unitree2026` und `UnitreeSDK2PyG1`
-      (Citation Keys am 04.12. gesetzt). Bis dahin erscheinen beide im PDF als fettes [Key] und erzeugen zwei Overfull-Boxen.
+- [x] **F7 zotero.bib in Overleaf aktualisieren:** *erledigt, beide Keys lösen auf.*
 - [x] **F1 Zwei Vorschläge freigeben:** *erledigt (Nils, 04.12.), alle Markierungen in 2.1–2.3 durch Zitate ersetzt.*
 - [x] **F2 Ausstattung des Laborroboters:** *hinfällig (Nils, 04.12.): Laborroboter = G1 EDU, Tab. 2.2 entfernt.*
 - [x] **F3 Unitree-Entwicklerdoku:** *erledigt ohne Doku: Zustände 4 und 501 stehen jetzt als Eigenleistung mit Code-Bezug
       (loco_client.py, Realtest), die Wirkung des Gewichts ist als „beschreibt das Beispiel nicht“ formuliert.
       Nach Nils (04.12.) darf die Entwicklerdoku ohne PDF zitiert werden, für Kap. 2 ist sie nicht mehr nötig.*
+- [ ] **F8 Quelle Rubber Hands (07.12.):** Für den Satz in 2.2 „Neben den Händen von Unitree …“ fehlt ein Beleg, dass Unitree
+      die Rubber Hands anbietet (z. B. Produktseite oder Handbuch als PDF ins Quellen-Repo). Bis dahin steht dort `\qf{}`.
+- [ ] **F9 Abb. 2.1 wählen (07.12.):** Variante A (Striche, eingebunden) oder B (Flächen, `Bilder/tikz/g1-kinematik-variante-b.tex`).
 - [ ] **F5 optional:** Foto des Laborroboters nach `Bilder/kap2/g1-labor.jpg`.
 
 ## Kapitel 4 – Fähigkeiten humanoider Roboter und verwandte Arbeiten
