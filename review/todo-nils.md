@@ -8,6 +8,12 @@ Umfang (Betreuerin, 23.11.2026): 60–80 Seiten inkl. Abbildungen und Tabellen, 
 Literaturverzeichnis; 80 ist hart, Ziel 70–75. Entwürfe etwa Endumfang ÷ 0,6, Nils kürzt.
 Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 
+## Ganze Arbeit – Schlussprüfung vor der Abgabe (15.12.2026)
+
+- [ ] **⚠️ WICHTIG – Abkürzungen (Nils, 07.12.2026):** Ganz am Ende prüfen, dass **jede Abkürzung bei ihrer ersten
+      Verwendung im Text einmal ausgeschrieben bzw. erläutert** wird (ganze Arbeit, Kap. 1–8 und Anhang). Erst prüfen,
+      wenn alle Kapitel fertig sind, nicht vorher (Text ändert sich noch).
+
 ## Kapitel 1 – Einleitung
 
 Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum Bearbeiten:
