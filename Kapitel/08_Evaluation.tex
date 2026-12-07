@@ -64,7 +64,7 @@ Tabelle~\ref{tab:versuchsplan} nennt die Versuche im Einzelnen.
         & \ref{sec:eval_echtzeit}\\\hline
         V5 & Fortbewegung je Lauf-Policy: Geschwindigkeitsfolge, Wechsel Gehen/Stehen, Stöße & Simulation, Kann: Roboter & K4.3 & Simulation 10, Roboter 3 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
         & \ref{sec:eval_fortbewegung}\\\hline
-        V7 & Dieselbe Posenfolge in Simulation und am Roboter mit Aufzeichnung der Gelenkwinkel, in der Simulation auch Planungserfolg und -zeit & Simulation, Roboter & K4.1, K4.2 & Simulation 10, Roboter 3 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
+        V7 & Dieselbe Posenfolge in Simulation und am Roboter mit Aufzeichnung der Gelenkwinkel, in der Simulation auch Planungserfolg und -zeit & Simulation, Roboter & K4.1, K4.2 & Simulation 10, Roboter 10 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
         & \ref{sec:eval_manipulation}\\\hline
         V8 & Schutzmechanismen: Tests, Handgeschwindigkeit bei Zielsprüngen, Reaktionszeit des Not-Halts, Ausfall eines Bedienwegs & Attrappe, Kann: Roboter & K5.1 bis K5.5 & Attrappe 10, Roboter 3 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
         & \ref{sec:eval_sicherheit}\\\hline
@@ -326,7 +326,12 @@ Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Pos
 Die Literatur vergleicht Simulation und Realität, indem sie dieselbe Trajektorie in beiden Umgebungen abspielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}, oder über den euklidischen Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
 V7 übernimmt beide Ideen mit einer Einschränkung: Als Referenz dienen die Gelenkwinkelgeber des Roboters, weil kein Motion-Capture-System zur Verfügung steht \pruefen{bestätigen: kein Motion-Capture am Lehrstuhl verfügbar}.
 Aus den Gelenkwinkeln berechnet die Vorwärtskinematik die Lage der Hand am Ende jeder Pose (K4.2).
-Die Posenfolge umfasst \pruefen{Anzahl Posen, Auswahl (Arbeitsraum vorne, seitlich, über Kopf), Hand} Posen und läuft in der Simulation zehnmal, am Roboter dreimal.
+% Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/ (README.md), Ablauf „V7“ aus data/arm_poses.json (Posen in summary.json jeder Aufzeichnung), Messung 07.12.2026.
+Die Posenfolge bewegt nur den rechten Arm.
+Sie führt von einer Startpose neben dem Körper über vier Posen zurück zur Startpose: vorne in Brusthöhe, seitlich ausgestreckt, vorne tief und nah vor dem Körper.
+An jeder Pose wartet der Ablauf 0,5\,s.
+Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in der Simulation wird mit jedem Lauf am Roboter verglichen.
+Abgeglichen werden die Läufe am Beginn jeder Fahrt.
 Planungserfolg und Planungszeit bestimmt eine eigene Messreihe in der Simulation, die den Bahnplaner ohne die übrigen Knoten aufruft.
 Sie umfasst 83 Fahrten zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
 Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
@@ -336,30 +341,46 @@ Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und
 %     Rohdaten und Skripte noch nicht im Repo (Ziel: Daten/kap8/planer/), siehe todo-nils.md M11.
 
 \paragraph*{Ergebnisse}
-Tabelle~\ref{tab:v7} nennt die Abweichungen je Pose.
+Alle 20 Läufe erreichten jede Pose der Folge.
+Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel und von der Hand im jeweils anderen Lauf entfernt ist.
 
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Abweichung der Armbewegung zwischen Simulation und Roboter]{Abweichung der Armbewegung zwischen Simulation und Roboter (V7), Mittelwert über drei Durchläufe am Roboter gegen den Mittelwert über zehn in der Simulation. Zielwert der Handabweichung 2\,cm.}
+    \caption[Lage der Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (V7), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen. Zielwert für den Abstand zwischen Simulation und Roboter 20\,mm (K4.2).}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{Lrrr}
         \toprule
-        \tabkopf{Pose} & \tabkopf{Gelenkwinkel mittel in °} & \tabkopf{Gelenkwinkel max. in °} & \tabkopf{Hand am Ende in cm}\\
+        \tabkopf{Pose} & \tabkopf{Simulation zu Ziel in mm} & \tabkopf{Roboter zu Ziel in mm} & \tabkopf{Simulation zu Roboter in mm}\\
         \midrule
-        \pruefen{Pose 1} & \pruefen{V7} & \pruefen{V7} & \pruefen{V7}\\
-        \pruefen{Pose 2} & \pruefen{V7} & \pruefen{V7} & \pruefen{V7}\\
-        \pruefen{Pose 3} & \pruefen{V7} & \pruefen{V7} & \pruefen{V7}\\
-        \midrule
-        alle Posen & \pruefen{V7} & \pruefen{V7} & \pruefen{V7}\\
+        Start (neben dem Körper) & 0,2 (0,1--2,3) & 7,3 (3,4--7,7) & 7,4 (3,5--8,6)\\
+        1 vorne in Brusthöhe & 5,3 (3,9--6,5) & 32,6 (28,7--37,9) & 27,4 (22,4--34,1)\\
+        2 seitlich ausgestreckt & 4,4 (3,5--5,3) & 25,8 (22,7--27,2) & 21,8 (18,5--24,1)\\
+        3 vorne tief & 5,6 (4,3--7,6) & 22,2 (17,3--27,8) & 16,5 (10,1--23,5)\\
+        4 nah vor dem Körper & 4,5 (3,2--5,5) & 14,5 (13,2--17,5) & 10,4 (8,1--14,6)\\
+        Ende (Startpose) & 2,4 (1,5--3,1) & 10,7 (9,4--12,5) & 8,6 (6,3--11,1)\\
         \bottomrule
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-% Zielwert K4.2 ≤ 2 cm [V] (Setzung Kap. 5, nicht nachträglich an das Ergebnis anpassen). Verlauf über der Zeit als Diagramm ergänzen, sobald Daten da sind
-% (pgfplots, ba plot, Gelenkwinkel Sim und Real eines Gelenks über der Zeit). Vollständige Reihen in Anhang B (Frage M8).
+% Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
+% Zielwert K4.2 ≤ 2 cm [V] (Setzung Kap. 5, nicht nachträglich an das Ergebnis anpassen).
 
-\pruefen{Ergebnisse V7 in drei Sätzen: mittlere und größte Gelenkwinkelabweichung, Handabweichung gegen 2\,cm}
+In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
+Der Abstand zwischen Simulation und Roboter bleibt bei vier von sechs Posen unter dem Zielwert von 20\,mm, bei den Posen vorne in Brusthöhe und seitlich ausgestreckt liegt er im Median darüber (Abbildung~\ref{fig:v7_hand_ende}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/v7-hand-ende}
+  \caption[Abstand der Hand zwischen Simulation und Roboter je Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (V7), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert. Die gestrichelte Linie markiert den Zielwert aus K4.2.}
+  \label{fig:v7_hand_ende}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% Daten: v7_sim_real/vergleiche/*/gelenke.csv (r_*, abw_mittel_grad, abw_max_grad), schritte summary.json schrittdauer.
+Über die Fahrten hinweg weichen die Gelenkwinkel des rechten Arms im Mittel um 1,5 bis 6,0\,° ab, am meisten am Ellbogen.
+Die größten Abweichungen von bis zu 42\,° treten mitten in einer Fahrt auf, weil die Fahrten unterschiedlich lange dauern.
+Zur Pose vorne in Brusthöhe braucht der Arm in der Simulation 4,7\,s, am Roboter 3,4\,s.
 
 In der Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
 Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen um 1\,cm direkt an der Platte in 24 von 24.
@@ -369,7 +390,14 @@ Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen
 
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
-\pruefen{Diskussion V7: Welche Gelenke weichen am stärksten ab, passt das zu Aktor- oder Modellfehlern? Einfluss der im Realbetrieb niedrigeren Reglerverstärkung (tab:sim\_real, Grenzwerte)?}
+Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
+% DB: g1pilot/launch/bringup_real.launch.py:126-129@6d519dc (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@6d519dc (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
+% Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
+Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60 statt 150 wie in der Simulation.
+Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
+Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft, nachgewiesen ist der Zusammenhang nicht.
+Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
+Den Verlauf über der Zeit verfälschen die unterschiedlichen Fahrtdauern, die Endlagen sind davon nicht betroffen.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, deshalb bleibt die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen, während eine geplante Bahn auf der Fläche enden darf.
 % DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).

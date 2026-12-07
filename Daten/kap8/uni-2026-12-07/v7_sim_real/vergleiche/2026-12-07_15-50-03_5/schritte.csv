@@ -1,0 +1,16 @@
+# werkzeug: v7_auswerten.py
+# versuch: v7_vergleich
+# zeitpunkt: 2026-12-07T15:50:03
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
+# betriebsart: offline (ohne Roboter und ohne Simulation)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1300", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"a": "/tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-43-11", "a_betriebsart": "Simulation", "a_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "ab_schritt": 1, "abgleich": "schritt", "b": "/tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-14-03", "b_betriebsart": "Realbetrieb", "b_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "name_a": "Simulation", "name_b": "Roboter", "raster_hz": 100.0, "urdf": "description_files/urdf/g1_29dof_rubber.urdf"}
+# aufruf: v7_auswerten.py /tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-43-11 /tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-14-03 --name-a Simulation --name-b Roboter --out /tmp/v7cmp2
+# datei: Abweichung Ist A - Ist B je Schritt (alle 14 Armgelenke); abw_beim_start = Unterschied der Ausgangslage
+schritt,pose,fensterlaenge_s,abw_mittel_rad,abw_max_rad,gelenk_max,abw_beim_start_rad
+1,5,0.67,0.07754741397350501,0.41920286611924273,l_wrist_roll,0.41915532823574775
+2,1,4.2,0.09035543561194856,0.4192321333685892,l_wrist_roll,0.41913925889002174
+3,2,5.17,0.08799960051859844,0.41924054463741484,l_wrist_roll,0.4190677355875517
+4,3,4.97,0.08177477534759654,0.4192367897242471,l_wrist_roll,0.419218490128628
+5,4,2.68,0.11919157289105786,0.41922620022676405,l_wrist_roll,0.4191751886978355
+6,5,5.91,0.1246356549816058,0.7099278162986483,r_elbow,0.41911877696597344

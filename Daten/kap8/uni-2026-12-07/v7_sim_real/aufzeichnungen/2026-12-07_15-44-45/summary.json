@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "werkzeug": "v7_gelenkwinkel_aufzeichnen.py",
+    "versuch": "v7_gelenkwinkel",
+    "zeitpunkt": "2026-12-07T15:44:45",
+    "git": {
+      "commit": "unbekannt",
+      "branch": "",
+      "geaendert": null,
+      "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"
+    },
+    "betriebsart": "Simulation",
+    "rechner": {
+      "hostname": "faps-pc",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) CPU E3-1270 v5 @ 3.60GHz",
+        "logische_kerne": 8,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 31.16
+      },
+      "gpu": {
+        "quelle": "nvidia-smi",
+        "geraete": [
+          "Quadro K2200, 580.178.04, 4096 MiB"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 22.04.5 LTS",
+        "kernel": "6.8.0-149-generic",
+        "python": "3.10.12",
+        "container": true
+      }
+    },
+    "parameter": {
+      "ablauf": "V7",
+      "posen": null,
+      "trigger": "auto",
+      "pose_datei": "/ros2_ws/src/g1pilot/data/arm_poses.json",
+      "schritte": [
+        {
+          "pose": "5",
+          "wait_s": 0.5
+        },
+        {
+          "pose": "1",
+          "wait_s": 0.5
+        },
+        {
+          "pose": "2",
+          "wait_s": 0.5
+        },
+        {
+          "pose": "3",
+          "wait_s": 0.5
+        },
+        {
+          "pose": "4",
+          "wait_s": 0.5
+        },
+        {
+          "pose": "5",
+          "wait_s": 0.0
+        }
+      ],
+      "vorlauf_s": 2.0,
+      "nachlauf_s": 3.0,
+      "max_dauer_s": 600.0,
+      "umgebung": {
+        "HOLD_BASE_MODE": "",
+        "SIM_LOCKSTEP": "1",
+        "G1_HANDS": "rubber",
+        "G1_ENV": "",
+        "G1_EVAL_SIM_TIME": ""
+      }
+    },
+    "aufruf": "v7_gelenkwinkel_aufzeichnen.py --ablauf V7 --trigger auto"
+  },
+  "schritte_soll": [
+    {
+      "pose": "5",
+      "wait_s": 0.5
+    },
+    {
+      "pose": "1",
+      "wait_s": 0.5
+    },
+    {
+      "pose": "2",
+      "wait_s": 0.5
+    },
+    {
+      "pose": "3",
+      "wait_s": 0.5
+    },
+    {
+      "pose": "4",
+      "wait_s": 0.5
+    },
+    {
+      "pose": "5",
+      "wait_s": 0.0
+    }
+  ],
+  "posen": {
+    "5": {
+      "right_arm": [
+        0.34902504255672684,
+        -0.1867576683135282,
+        -0.00072644469720348,
+        0.8572949569766406,
+        -0.008882965443912285,
+        0.00029127574958293947,
+        0.0003662213366621601
+      ]
+    },
+    "1": {
+      "right_arm": [
+        -0.6089043170102959,
+        -0.2375849758169365,
+        -0.04381400592362081,
+        0.41869280560889865,
+        0.017477707085987518,
+        -0.19979653186074342,
+        -0.02317854102520494
+      ]
+    },
+    "2": {
+      "right_arm": [
+        0.7033354107746601,
+        -1.2175983947601519,
+        -0.6300993944970685,
+        0.6206081204865954,
+        -0.2553641590838584,
+        -0.16482224455858208,
+        0.005862896442697005
+      ]
+    },
+    "3": {
+      "right_arm": [
+        0.3416035539223641,
+        0.036015252173603615,
+        -0.24492011816024006,
+        0.1357419124812864,
+        0.8613997749940427,
+        0.39429052156484967,
+        0.20587949387856874
+      ]
+    },
+    "4": {
+      "right_arm": [
+        0.6339235675400965,
+        -0.7144356471805255,
+        0.29677325117651554,
+        -0.668849417522732,
+        0.08409823913355385,
+        0.434589595143024,
+        0.5226861473299864
+      ]
+    }
+  },
+  "schritte": [
+    {
+      "pose": "5",
+      "t_goto": 2.002392,
+      "t_accepted": 2.039034,
+      "t_executing": 2.063681,
+      "t_ende": 2.152161,
+      "zustand": "reached",
+      "grund": ""
+    },
+    {
+      "pose": "1",
+      "t_goto": 2.654073,
+      "t_accepted": 2.659038,
+      "t_executing": 2.733411,
+      "t_ende": 7.446112,
+      "zustand": "reached",
+      "grund": ""
+    },
+    {
+      "pose": "2",
+      "t_goto": 7.955647,
+      "t_accepted": 7.965118,
+      "t_executing": 8.045784,
+      "t_ende": 12.746635,
+      "zustand": "reached",
+      "grund": ""
+    },
+    {
+      "pose": "3",
+      "t_goto": 13.250711,
+      "t_accepted": 13.259938,
+      "t_executing": 13.352417,
+      "t_ende": 18.137027,
+      "zustand": "reached",
+      "grund": ""
+    },
+    {
+      "pose": "4",
+      "t_goto": 18.648375,
+      "t_accepted": 18.656021,
+      "t_executing": 18.7504,
+      "t_ende": 20.765334,
+      "zustand": "reached",
+      "grund": ""
+    },
+    {
+      "pose": "5",
+      "t_goto": 21.272386,
+      "t_accepted": 21.339209,
+      "t_executing": 21.466946,
+      "t_ende": 24.342074,
+      "zustand": "reached",
+      "grund": ""
+    }
+  ],
+  "erreicht": 6,
+  "anzahl_schritte": 6,
+  "ende": {
+    "event": "done",
+    "text": "Ablauf »V7« fertig."
+  },
+  "n_ist": 833,
+  "n_soll": 1237,
+  "ist_rate_hz": 30.43850491446734,
+  "soll_rate_hz": 45.23497807825913,
+  "dateien": [
+    "ereignisse.csv",
+    "ist.csv",
+    "soll.csv",
+    "summary.json"
+  ]
+}

@@ -1,0 +1,23 @@
+% Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose, Versuch V7 (Kap. 7, sec:eval_manipulation).
+% Eigene Darstellung (Eigenleistung). Median über 100 Paare (10 Simulationsläufe x 10 Roboterläufe), Fehlerbalken = kleinster und größter Wert.
+% Daten: Daten/kap8/v7_hand_ende.csv aus Daten/kap8/uni-2026-12-07/v7_sim_real/vergleiche/*/hand_ende.csv (abw_ab_mm, Seite right).
+% Stil: ba-grafik.tex (ba plot). Nicht skalieren.
+\pgfplotstableread[col sep=semicolon]{Daten/kap8/v7_hand_ende.csv}\vsiebentab
+\begin{tikzpicture}[ba]
+  \begin{axis}[ba plot, ybar, bar width=16pt,
+      width=12cm, height=5.6cm,
+      ymin=0, ymax=40, ytick={0,10,...,40},
+      ylabel={Abstand Simulation zu Roboter in mm},
+      xlabel={Pose der Folge},
+      xtick=data, xticklabels from table={\vsiebentab}{pose},
+      enlarge x limits=0.1, xmajorgrids=false,
+      ]
+    \addplot[fill=baGruen, draw=none,
+             error bars/.cd, y dir=both, y explicit,
+             error bar style={line width=0.6pt, solid},
+             error mark options={line width=0.6pt, rotate=90, mark size=3pt}]
+      table[x=idx, y=sr, y error plus=ep, y error minus=em] {\vsiebentab};
+    \draw[ba grenzwert] (axis cs:-0.6,20) -- (axis cs:5.6,20);
+    \node[anchor=south east, font=\small, text=baAkzent] at (axis cs:5.45,20.5) {Zielwert 20\,mm (K4.2)};
+  \end{axis}
+\end{tikzpicture}

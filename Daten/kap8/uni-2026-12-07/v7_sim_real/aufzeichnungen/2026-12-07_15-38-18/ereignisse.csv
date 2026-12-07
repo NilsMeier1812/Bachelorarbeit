@@ -1,0 +1,42 @@
+# werkzeug: v7_gelenkwinkel_aufzeichnen.py
+# versuch: v7_gelenkwinkel
+# zeitpunkt: 2026-12-07T15:38:18
+# git: {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}
+# betriebsart: Realbetrieb
+# rechner: {"cpu": {"logische_kerne": 8, "modell": "Intel(R) Xeon(R) CPU E3-1270 v5 @ 3.60GHz", "physische_kerne": 4}, "gpu": {"geraete": ["card1 vendor=0x10de"], "quelle": "/sys/class/drm"}, "hostname": "faps-pc", "os": {"container": true, "kernel": "6.8.0-149-generic", "name": "Ubuntu 22.04.5 LTS", "python": "3.10.12"}, "ram": {"gesamt_gib": 31.16}}
+# parameter: {"ablauf": "V7", "max_dauer_s": 600.0, "nachlauf_s": 3.0, "pose_datei": "/ros2_ws/src/g1pilot/data/arm_poses.json", "posen": null, "schritte": [{"pose": "5", "wait_s": 0.5}, {"pose": "1", "wait_s": 0.5}, {"pose": "2", "wait_s": 0.5}, {"pose": "3", "wait_s": 0.5}, {"pose": "4", "wait_s": 0.5}, {"pose": "5", "wait_s": 0.0}], "trigger": "manuell", "umgebung": {"G1_ENV": "", "G1_EVAL_SIM_TIME": "", "G1_HANDS": "rubber", "HOLD_BASE_MODE": "", "SIM_LOCKSTEP": ""}, "vorlauf_s": 2.0}
+# aufruf: v7_gelenkwinkel_aufzeichnen.py --ablauf V7
+# datei: goto / arm_command-Status / sequence-Status / nothalt / voll_notaus
+t_s,quelle,inhalt
+0.000674,sequence,"{""state"": ""idle"", ""name"": """", ""step"": 0, ""n"": 0, ""mode"": ""auto"", ""pose"": """", ""event"": ""done""}"
+1.275835,goto,5
+1.281304,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 1, ""n"": 6, ""mode"": ""auto"", ""pose"": ""5"", ""event"": ""step""}"
+1.290527,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+1.348557,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+1.539399,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+2.090132,goto,1
+2.090669,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 2, ""n"": 6, ""mode"": ""auto"", ""pose"": ""1"", ""event"": ""step""}"
+2.095844,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+2.211233,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+5.632211,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+6.178981,goto,2
+6.179465,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 3, ""n"": 6, ""mode"": ""auto"", ""pose"": ""2"", ""event"": ""step""}"
+6.192804,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+6.300261,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+10.810137,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+11.379456,goto,3
+11.383237,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 4, ""n"": 6, ""mode"": ""auto"", ""pose"": ""3"", ""event"": ""step""}"
+11.390579,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+11.490328,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+15.766435,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+16.281464,goto,4
+16.284848,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 5, ""n"": 6, ""mode"": ""auto"", ""pose"": ""4"", ""event"": ""step""}"
+16.292694,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+16.395818,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+19.154151,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+19.694989,goto,5
+19.695862,sequence,"{""state"": ""sent"", ""name"": ""V7"", ""step"": 6, ""n"": 6, ""mode"": ""auto"", ""pose"": ""5"", ""event"": ""step""}"
+19.706965,status,"{""id"": """", ""state"": ""accepted"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+19.947753,status,"{""id"": """", ""state"": ""executing"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+25.036369,status,"{""id"": """", ""state"": ""reached"", ""source"": ""pose_store"", ""sides"": [""right""]}"
+25.044648,sequence,"{""state"": ""idle"", ""name"": """", ""step"": 0, ""n"": 0, ""mode"": ""auto"", ""pose"": """", ""event"": ""done""}"

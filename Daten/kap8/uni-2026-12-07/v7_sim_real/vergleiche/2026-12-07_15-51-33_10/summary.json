@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "werkzeug": "v7_auswerten.py",
+    "versuch": "v7_vergleich",
+    "zeitpunkt": "2026-12-07T15:51:33",
+    "git": {
+      "commit": "8fad11fc07012288a1d2c106527cb412385c602a",
+      "branch": "claude/project-thread-1fr226",
+      "geaendert": false,
+      "quelle": "git"
+    },
+    "betriebsart": "offline (ohne Roboter und ohne Simulation)",
+    "rechner": {
+      "hostname": "vm",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "logische_kerne": 4,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 15.71
+      },
+      "gpu": {
+        "quelle": "keine",
+        "geraete": [
+          "keine GPU gefunden (oder nicht sichtbar im Container)"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.44-fc-v1300",
+        "python": "3.13.18",
+        "container": false
+      }
+    },
+    "parameter": {
+      "a": "/tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-46-52",
+      "b": "/tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-15-14",
+      "name_a": "Simulation",
+      "name_b": "Roboter",
+      "a_git": {
+        "branch": "",
+        "commit": "unbekannt",
+        "geaendert": null,
+        "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"
+      },
+      "b_git": {
+        "branch": "",
+        "commit": "unbekannt",
+        "geaendert": null,
+        "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"
+      },
+      "a_betriebsart": "Simulation",
+      "b_betriebsart": "Realbetrieb",
+      "abgleich": "schritt",
+      "raster_hz": 100.0,
+      "ab_schritt": 1,
+      "urdf": "description_files/urdf/g1_29dof_rubber.urdf"
+    },
+    "aufruf": "v7_auswerten.py /tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-46-52 /tmp/v7all.PmMy/v7_gelenkwinkel/2026-12-07_15-15-14 --name-a Simulation --name-b Roboter --out /tmp/v7cmp2"
+  },
+  "name_a": "Simulation",
+  "name_b": "Roboter",
+  "hinweise": [],
+  "abgleich": "schritt",
+  "ab_schritt": 1,
+  "schritte": [
+    {
+      "schritt": 1,
+      "pose": "5",
+      "fensterlaenge_s": 0.72,
+      "abw_mittel_rad": 0.07738937146085575,
+      "abw_max_rad": 0.41924422306077164,
+      "gelenk_max": "l_wrist_roll",
+      "abw_beim_start_rad": 0.41914834839856596
+    },
+    {
+      "schritt": 2,
+      "pose": "1",
+      "fensterlaenge_s": 4.09,
+      "abw_mittel_rad": 0.08911606502466433,
+      "abw_max_rad": 0.4192505177940906,
+      "gelenk_max": "l_wrist_roll",
+      "abw_beim_start_rad": 0.4191801075053611
+    },
+    {
+      "schritt": 3,
+      "pose": "2",
+      "fensterlaenge_s": 5.24,
+      "abw_mittel_rad": 0.08792188842707019,
+      "abw_max_rad": 0.41925210414380554,
+      "gelenk_max": "l_wrist_roll",
+      "abw_beim_start_rad": 0.4191560582892423
+    },
+    {
+      "schritt": 4,
+      "pose": "3",
+      "fensterlaenge_s": 4.95,
+      "abw_mittel_rad": 0.08036754316263044,
+      "abw_max_rad": 0.4192441737280704,
+      "gelenk_max": "l_wrist_roll",
+      "abw_beim_start_rad": 0.4191376776153106
+    },
+    {
+      "schritt": 5,
+      "pose": "4",
+      "fensterlaenge_s": 2.69,
+      "abw_mittel_rad": 0.11789187133634578,
+      "abw_max_rad": 0.4192322155631982,
+      "gelenk_max": "l_wrist_roll",
+      "abw_beim_start_rad": 0.41915786089928864
+    },
+    {
+      "schritt": 6,
+      "pose": "5",
+      "fensterlaenge_s": 5.82,
+      "abw_mittel_rad": 0.12518956221830213,
+      "abw_max_rad": 0.7200279451498758,
+      "gelenk_max": "r_elbow",
+      "abw_beim_start_rad": 0.4191679872322106
+    }
+  ],
+  "vergleichszeit_s": 23.57,
+  "gesamt": {
+    "abw_mittel_rad": 0.09886492305630669,
+    "abw_max_rad": 0.7200279451498758
+  },
+  "gelenke": {
+    "l_shoulder_pitch": {
+      "abw_mittel_rad": 0.07304316687794098,
+      "abw_max_rad": 0.07469419212528883,
+      "abw_rms_rad": 0.07304474509197814,
+      "folgefehler_a_mittel_rad": 0.00016817961443292318,
+      "folgefehler_a_max_rad": 0.0009854301889753447,
+      "folgefehler_b_mittel_rad": 0.004036859653736101,
+      "folgefehler_b_max_rad": 0.006270855665206909
+    },
+    "l_shoulder_roll": {
+      "abw_mittel_rad": 0.17026471824853437,
+      "abw_max_rad": 0.1711036539807954,
+      "abw_rms_rad": 0.17026492667177942,
+      "folgefehler_a_mittel_rad": 0.00021797796497162366,
+      "folgefehler_a_max_rad": 0.0009227413984650712,
+      "folgefehler_b_mittel_rad": 0.010085132762851444,
+      "folgefehler_b_max_rad": 0.010129773325444236
+    },
+    "l_shoulder_yaw": {
+      "abw_mittel_rad": 0.00683344064410827,
+      "abw_max_rad": 0.0070250063508639216,
+      "abw_rms_rad": 0.006833519925697543,
+      "folgefehler_a_mittel_rad": 4.765700668837173e-05,
+      "folgefehler_a_max_rad": 0.0002880412771250585,
+      "folgefehler_b_mittel_rad": 0.007690920709012734,
+      "folgefehler_b_max_rad": 0.007830482212636707
+    },
+    "l_elbow": {
+      "abw_mittel_rad": 0.31955998993814305,
+      "abw_max_rad": 0.31962305383007084,
+      "abw_rms_rad": 0.31955999078743647,
+      "folgefehler_a_mittel_rad": 1.604352930971817e-05,
+      "folgefehler_a_max_rad": 0.00010592542310783326,
+      "folgefehler_b_mittel_rad": 0.011802953525784563,
+      "folgefehler_b_max_rad": 0.011817455291748047
+    },
+    "l_wrist_roll": {
+      "abw_mittel_rad": 0.419163003246754,
+      "abw_max_rad": 0.41925210414380554,
+      "abw_rms_rad": 0.41916300461974565,
+      "folgefehler_a_mittel_rad": 1.7867207649957713e-07,
+      "folgefehler_a_max_rad": 1.4447443360586894e-06,
+      "folgefehler_b_mittel_rad": 8.793686241952579e-05,
+      "folgefehler_b_max_rad": 0.00023391377348019882
+    },
+    "l_wrist_pitch": {
+      "abw_mittel_rad": 0.05443633633117161,
+      "abw_max_rad": 0.05449919673572286,
+      "abw_rms_rad": 0.05443634007868396,
+      "folgefehler_a_mittel_rad": 8.587519756900543e-06,
+      "folgefehler_a_max_rad": 3.914915918828641e-05,
+      "folgefehler_b_mittel_rad": 0.0013866230079149667,
+      "folgefehler_b_max_rad": 0.0014289411833941015
+    },
+    "l_wrist_yaw": {
+      "abw_mittel_rad": 0.011993702190137265,
+      "abw_max_rad": 0.01203577278841501,
+      "abw_rms_rad": 0.011993708922668397,
+      "folgefehler_a_mittel_rad": 1.8404706640309095e-05,
+      "folgefehler_a_max_rad": 3.6489288079309365e-05,
+      "folgefehler_b_mittel_rad": 0.0017119806881602106,
+      "folgefehler_b_max_rad": 0.0017532034251748659
+    },
+    "r_shoulder_pitch": {
+      "abw_mittel_rad": 0.05428721836574975,
+      "abw_max_rad": 0.22304022837764886,
+      "abw_rms_rad": 0.0753356307234785,
+      "folgefehler_a_mittel_rad": 0.02133201469696098,
+      "folgefehler_a_max_rad": 0.06860762600140924,
+      "folgefehler_b_mittel_rad": 0.008371245879521289,
+      "folgefehler_b_max_rad": 0.0389783941319603
+    },
+    "r_shoulder_roll": {
+      "abw_mittel_rad": 0.05319856939965621,
+      "abw_max_rad": 0.2583094505322848,
+      "abw_rms_rad": 0.087821284443896,
+      "folgefehler_a_mittel_rad": 0.024612464319324148,
+      "folgefehler_a_max_rad": 0.09880796601596242,
+      "folgefehler_b_mittel_rad": 0.013111019078368173,
+      "folgefehler_b_max_rad": 0.043367646322991615
+    },
+    "r_shoulder_yaw": {
+      "abw_mittel_rad": 0.031464161938582154,
+      "abw_max_rad": 0.1825154850851911,
+      "abw_rms_rad": 0.051849377688162876,
+      "folgefehler_a_mittel_rad": 0.01336123347267255,
+      "folgefehler_a_max_rad": 0.07296408517350923,
+      "folgefehler_b_mittel_rad": 0.011405311054803406,
+      "folgefehler_b_max_rad": 0.035255860910609504
+    },
+    "r_elbow": {
+      "abw_mittel_rad": 0.10405257242674198,
+      "abw_max_rad": 0.7200279451498758,
+      "abw_rms_rad": 0.20326964194676772,
+      "folgefehler_a_mittel_rad": 0.023638234866381756,
+      "folgefehler_a_max_rad": 0.13809530883374516,
+      "folgefehler_b_mittel_rad": 0.01344639179745036,
+      "folgefehler_b_max_rad": 0.036066428532826544
+    },
+    "r_wrist_roll": {
+      "abw_mittel_rad": 0.026399767353284077,
+      "abw_max_rad": 0.2439828581330922,
+      "abw_rms_rad": 0.052445114835266426,
+      "folgefehler_a_mittel_rad": 0.02213210603409685,
+      "folgefehler_a_max_rad": 0.12441259684251105,
+      "folgefehler_b_mittel_rad": 0.006939298377551533,
+      "folgefehler_b_max_rad": 0.02305426771060315
+    },
+    "r_wrist_pitch": {
+      "abw_mittel_rad": 0.027879028227616755,
+      "abw_max_rad": 0.20061723927978234,
+      "abw_rms_rad": 0.05501561274763928,
+      "folgefehler_a_mittel_rad": 0.011899813670457615,
+      "folgefehler_a_max_rad": 0.04773236527571506,
+      "folgefehler_b_mittel_rad": 0.006868492595913555,
+      "folgefehler_b_max_rad": 0.01852232591475189
+    },
+    "r_wrist_yaw": {
+      "abw_mittel_rad": 0.031533247599873325,
+      "abw_max_rad": 0.23125130364831356,
+      "abw_rms_rad": 0.06529937005109632,
+      "folgefehler_a_mittel_rad": 0.010639484530686171,
+      "folgefehler_a_max_rad": 0.056849663060196676,
+      "folgefehler_b_mittel_rad": 0.004617667663396607,
+      "folgefehler_b_max_rad": 0.01344458461172554
+    }
+  },
+  "hand_ende": {
+    "abw_hand_mm": {
+      "n": 6,
+      "mittel": 16.460337040786175,
+      "std": 8.08437946282155,
+      "min": 7.485484712264113,
+      "p5": 7.642668269400895,
+      "median": 17.146885919404355,
+      "p95": 25.867576525343296,
+      "p99": 27.01421904448474,
+      "max": 27.3008796742701
+    },
+    "a_zu_ziel_mm": {
+      "n": 6,
+      "mittel": 3.680505573160224,
+      "std": 1.923712809446899,
+      "min": 0.2856763122453749,
+      "p5": 0.8763447551045755,
+      "median": 4.340824150337246,
+      "p95": 5.288174610860175,
+      "p99": 5.331770802604596,
+      "max": 5.342669850540701
+    },
+    "b_zu_ziel_mm": {
+      "n": 6,
+      "mittel": 19.90995192384271,
+      "std": 9.707360732389912,
+      "min": 7.517027327806306,
+      "p5": 8.271733725592792,
+      "median": 21.309234203934547,
+      "p95": 30.854673571337887,
+      "p99": 32.02306727303676,
+      "max": 32.31516569846148
+    },
+    "bezug": "TCP-Rahmen des Planers (ArmGeometry.fk), im Becken-Rahmen; Taille aus der jeweiligen Messung."
+  },
+  "schrittdauer": [
+    {
+      "schritt": 1,
+      "pose": "5",
+      "dauer_a_s": 0.10650800000000027,
+      "dauer_b_s": 0.19160699999999986,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    },
+    {
+      "schritt": 2,
+      "pose": "1",
+      "dauer_a_s": 4.694872,
+      "dauer_b_s": 3.4429610000000004,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    },
+    {
+      "schritt": 3,
+      "pose": "2",
+      "dauer_a_s": 4.7907969999999995,
+      "dauer_b_s": 4.502039999999999,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    },
+    {
+      "schritt": 4,
+      "pose": "3",
+      "dauer_a_s": 4.762503999999998,
+      "dauer_b_s": 4.288052,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    },
+    {
+      "schritt": 5,
+      "pose": "4",
+      "dauer_a_s": 2.0093069999999997,
+      "dauer_b_s": 2.7380390000000006,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    },
+    {
+      "schritt": 6,
+      "pose": "5",
+      "dauer_a_s": 2.8230629999999977,
+      "dauer_b_s": 5.082563999999998,
+      "zustand_a": "reached",
+      "zustand_b": "reached"
+    }
+  ],
+  "diagramm_fehler": "No module named 'matplotlib'",
+  "dateien": [
+    "gelenke.csv",
+    "hand_ende.csv",
+    "schritte.csv",
+    "summary.json",
+    "verlauf.csv"
+  ]
+}
