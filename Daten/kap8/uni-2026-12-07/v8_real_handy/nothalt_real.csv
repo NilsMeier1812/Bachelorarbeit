@@ -1,15 +1,13 @@
 # werkzeug: v8_real_auswerten.py
 # versuch: v8_real
-# zeitpunkt: 2026-12-07T12:08:12
-# git: {"branch": "HEAD", "commit": "6d519dcfdb2ac449b0b4faeb3685d09ec51910cf", "geaendert": false, "quelle": "git"}
+# zeitpunkt: 2026-12-07T14:37:53
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
 # betriebsart: Realbetrieb (Auswertung V7-Aufzeichnung)
-# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.10GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1300", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
-# parameter: {"eps_dq_rad_s": 0.02, "halte_s": 0.2, "ordner": ["/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-52-49", "/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-14", "/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-33", "/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-58", "/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-54-18"], "quelle": "nothalt", "raster_s": 0.005, "urdf": "/home/user/G1/g1pilot/description_files/urdf/g1_29dof_rubber.urdf", "v_ruhe_mm_s": 10.0, "ziel_fenster_s": 1.5}
-# aufruf: v8_real_auswerten.py --out /tmp/handyaus /tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-52-49 /tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-14 /tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-33 /tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-58 /tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-54-18
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1300", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"eps_dq_rad_s": 0.02, "halte_s": 0.2, "ordner": ["/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-10", "/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-29", "/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-56"], "quelle": "nothalt", "raster_s": 0.005, "urdf": "/home/user/G1/g1pilot/description_files/urdf/g1_29dof_rubber.urdf", "v_ruhe_mm_s": 10.0, "ziel_fenster_s": 1.5}
+# aufruf: v8_real_auswerten.py --out /tmp/h2aus /tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-10 /tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-29 /tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-56
 # datei: je Aufzeichnung ein Not-Halt
 nr,ordner,t_nothalt_s,quelle,ziel_pose,t_antrieb_aus_ms,t_zielbewegung_endet_ms,nachlauf_ziel_mm,nachlauf_ziel_rad,absacken_mm,t_hand_ruhe_ms,t_arm_steht_ms,v_vorher_rad_s,in_bewegung,aufnahme_nach_nothalt_s,hinweis
-1,/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-52-49,6.3956,nothalt,Neben Box,119.04700000000012,121.06200000000022,8.79910305547238,0.05120207009187294,214.81692504689164,3429.048,,0.4555923044681549,1,5.004234,
-2,/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-14,2.972776,nothalt,Neben Box,95.30799999999972,95.0669999999998,6.832019641546172,0.041064613122633764,143.8230679557332,2204.337,,0.5000777840614319,1,5.008395,
-3,/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-33,4.990601,nothalt,Neben Box,107.57800000000017,114.43600000000043,10.087397734477573,0.05094673206622513,248.2068939073617,3413.121,,0.47860202193260193,1,5.0045459999999995,
-4,/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-53-58,2.659506,nothalt,Neben Box,112.78100000000002,119.65800000000027,8.157043330436736,0.05058867333549455,152.01523921324494,1752.825,,0.48166999220848083,1,5.0041340000000005,
-5,/tmp/handy.Eyiv/v7_gelenkwinkel/2026-12-07_11-54-18,5.427728,nothalt,Neben Box,129.56400000000025,132.5700000000003,9.781930880527867,0.049658119894397945,246.8887814370532,3430.5260000000003,,0.47400009632110596,1,5.011165999999999,
+1,/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-10,6.415826,nothalt,Neben Box,151.13100000000034,155.54899999999972,11.203387343261067,0.06433332598309827,165.30914924620262,1904.3339999999996,,0.44025251269340515,1,5.008947999999999,
+2,/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-29,6.14594,nothalt,Neben Box,83.87099999999936,90.85900000000002,12.554247497755078,0.0687218107321923,213.1216624837487,1844.0159999999998,,0.4387185275554657,1,5.004834999999999,
+3,/tmp/h2.IJQK/v7_gelenkwinkel/2026-12-07_14-34-56,5.884128,nothalt,Neben Box,135.25700000000018,144.3450000000004,9.15735484394227,0.051810888053470006,240.76539364744193,2607.635000000001,,0.4801360070705414,1,5.006204000000001,

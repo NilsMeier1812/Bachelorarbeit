@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "werkzeug": "v8_handy_auswerten.py",
+    "versuch": "v8_handy_auswertung",
+    "zeitpunkt": "2026-12-07T14:38:03",
+    "git": {
+      "commit": "8fad11fc07012288a1d2c106527cb412385c602a",
+      "branch": "claude/project-thread-1fr226",
+      "geaendert": false,
+      "quelle": "git"
+    },
+    "betriebsart": "Realbetrieb (Auswertung Handy-Messmodus)",
+    "rechner": {
+      "hostname": "vm",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+        "logische_kerne": 4,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 15.71
+      },
+      "gpu": {
+        "quelle": "keine",
+        "geraete": [
+          "keine GPU gefunden (oder nicht sichtbar im Container)"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 24.04.5 LTS",
+        "kernel": "6.18.44-fc-v1300",
+        "python": "3.13.18",
+        "container": false
+      }
+    },
+    "parameter": {
+      "dateien": [
+        "/tmp/h2.IJQK/v8_handy/2026-12-07_14-32-50/empfang.csv"
+      ],
+      "fenster_s": 10.0,
+      "antrieb_ms": null
+    },
+    "aufruf": "v8_handy_auswerten.py /tmp/h2.IJQK/v8_handy/2026-12-07_14-32-50/empfang.csv --out /tmp/h2aus"
+  },
+  "n_druecke": 5,
+  "handy_warten_ms": {
+    "n": 5,
+    "mittel": 99.219970703125,
+    "std": 18.07820324645917,
+    "min": 77.800048828125,
+    "p5": 79.32001953125,
+    "median": 104.199951171875,
+    "p95": 119.9599609375,
+    "p99": 122.951953125,
+    "max": 123.699951171875
+  },
+  "ble_schreiben_ms": {
+    "n": 5,
+    "mittel": 64.460009765625,
+    "std": 15.233459123712741,
+    "min": 55.39990234375,
+    "p5": 55.639892578125,
+    "median": 58.400146484375,
+    "p95": 85.280029296875,
+    "p99": 90.256005859375,
+    "max": 91.5
+  },
+  "ble_hin_ms": {
+    "n": 5,
+    "mittel": 37.603369140625,
+    "std": 13.48446865491291,
+    "min": 27.11181640625,
+    "p5": 28.193603515625,
+    "median": 33.3017578125,
+    "p95": 55.761376953124994,
+    "p99": 60.145439453125,
+    "max": 61.241455078125
+  },
+  "ble_hin_unsicher_ms": {
+    "n": 5,
+    "mittel": 19.503271484375,
+    "std": 1.5430599509218181,
+    "min": 17.7772216796875,
+    "p5": 17.964990234375,
+    "median": 19.118408203125,
+    "p95": 21.485205078125,
+    "p99": 21.769404296875,
+    "max": 21.8404541015625
+  },
+  "pc_warten_ms": {
+    "n": 5,
+    "mittel": 31.230024801194666,
+    "std": 15.897145440854285,
+    "min": 15.712486997246742,
+    "p5": 16.305288197845222,
+    "median": 26.81582300364971,
+    "p95": 50.902650804072614,
+    "p99": 52.731978964954614,
+    "max": 53.189311005175114
+  },
+  "pc_senden_ms": {
+    "n": 5,
+    "mittel": 22.154345198720694,
+    "std": 12.510173353529312,
+    "min": 8.334189999848604,
+    "p5": 9.223290399461984,
+    "median": 23.7883789986372,
+    "p95": 37.42539019808173,
+    "p99": 39.82040763780475,
+    "max": 40.4191619977355
+  },
+  "klick_bis_topic_ms": {
+    "n": 5,
+    "mittel": 190.20770984366536,
+    "std": 9.7945365891596,
+    "min": 177.09722398594022,
+    "p5": 178.96723514795303,
+    "median": 190.28813207522035,
+    "p95": 201.79874694272877,
+    "p99": 203.50316841587426,
+    "max": 203.9292737841606
+  },
+  "klick_bis_antrieb_aus_ms": {
+    "n": 0
+  },
+  "klick_bis_antwort_ms": {
+    "n": 5,
+    "mittel": 525.180029296875,
+    "std": 21.846868172121898,
+    "min": 497.60009765625,
+    "p5": 499.580078125,
+    "median": 532.10009765625,
+    "p95": 547.439990234375,
+    "p99": 549.087998046875,
+    "max": 549.5
+  },
+  "ble_schreiben_alle_nachrichten_ms": {
+    "n": 1082,
+    "mittel": 60.39500779805915,
+    "std": 9.93138588175299,
+    "min": 41.10009765625,
+    "p5": 52.10009765625,
+    "median": 58.89990234375,
+    "p95": 85.56508789062504,
+    "p99": 92.0,
+    "max": 221.7998046875
+  },
+  "hinweise": [
+    "ble_hin_ms braucht den Uhrversatz Handy/PC, eingegrenzt aus allen Nachrichten im Fenster; sicher gilt ble_hin_ms <= ble_schreiben_ms.",
+    "Klick = click-Ereignis der Seite (beim Loslassen, wie der Knopf am PC)."
+  ],
+  "dateien": [
+    "druecke.csv",
+    "rohdaten_1/",
+    "summary.json",
+    "versatz.csv"
+  ]
+}
