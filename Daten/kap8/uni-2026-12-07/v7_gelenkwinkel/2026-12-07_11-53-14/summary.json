@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "werkzeug": "v7_gelenkwinkel_aufzeichnen.py",
+    "versuch": "v7_gelenkwinkel",
+    "zeitpunkt": "2026-12-07T11:53:14",
+    "git": {
+      "commit": "unbekannt",
+      "branch": "",
+      "geaendert": null,
+      "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"
+    },
+    "betriebsart": "Realbetrieb",
+    "rechner": {
+      "hostname": "faps-pc",
+      "cpu": {
+        "modell": "Intel(R) Xeon(R) CPU E3-1270 v5 @ 3.60GHz",
+        "logische_kerne": 8,
+        "physische_kerne": 4
+      },
+      "ram": {
+        "gesamt_gib": 31.16
+      },
+      "gpu": {
+        "quelle": "/sys/class/drm",
+        "geraete": [
+          "card1 vendor=0x10de"
+        ]
+      },
+      "os": {
+        "name": "Ubuntu 22.04.5 LTS",
+        "kernel": "6.8.0-149-generic",
+        "python": "3.10.12",
+        "container": true
+      }
+    },
+    "parameter": {
+      "ablauf": null,
+      "posen": [
+        "Neben Box"
+      ],
+      "trigger": "manuell",
+      "pose_datei": "/ros2_ws/src/g1pilot/data/arm_poses.json",
+      "schritte": [
+        {
+          "pose": "Neben Box",
+          "wait_s": 0.0
+        }
+      ],
+      "vorlauf_s": 2.0,
+      "nachlauf_s": 5.0,
+      "max_dauer_s": 600.0,
+      "umgebung": {
+        "HOLD_BASE_MODE": "",
+        "SIM_LOCKSTEP": "",
+        "G1_HANDS": "rubber",
+        "G1_ENV": "",
+        "G1_EVAL_SIM_TIME": ""
+      }
+    },
+    "aufruf": "v7_gelenkwinkel_aufzeichnen.py --posen Neben Box --nachlauf 5"
+  },
+  "schritte_soll": [
+    {
+      "pose": "Neben Box",
+      "wait_s": 0.0
+    }
+  ],
+  "posen": {
+    "Neben Box": {
+      "left_arm": [
+        0.26706820152076993,
+        0.7798852981953659,
+        0.06636090216036282,
+        -0.2490085992782718,
+        0.8063001005090931,
+        0.022402355712907863,
+        -0.02707140989513468
+      ],
+      "right_arm": [
+        0.26705847581612924,
+        -0.7805124971790861,
+        -0.06662923248357303,
+        -0.2479526418409972,
+        -0.8056549147914044,
+        0.02163436624577165,
+        0.026459893975577783
+      ],
+      "left_hand": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "right_hand": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    }
+  },
+  "schritte": [
+    {
+      "pose": "Neben Box",
+      "t_goto": 1.114027,
+      "t_accepted": 1.124328,
+      "t_executing": 1.215757,
+      "t_ende": 2.980732,
+      "zustand": "cancelled",
+      "grund": "DISABLE"
+    }
+  ],
+  "erreicht": 0,
+  "anzahl_schritte": 1,
+  "ende": {
+    "event": "beendet",
+    "text": ""
+  },
+  "n_ist": 6979,
+  "n_soll": 1198,
+  "ist_rate_hz": 874.9543456394908,
+  "soll_rate_hz": 150.19652892077792,
+  "dateien": [
+    "ereignisse.csv",
+    "ist.csv",
+    "soll.csv",
+    "summary.json"
+  ]
+}

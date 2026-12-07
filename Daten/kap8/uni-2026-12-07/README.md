@@ -15,3 +15,10 @@ Auswertung `v8_real/` (`v8_real_auswerten.py`, Stand 65aaaa0), Zeiten ab Ankunft
 Alle 11 Läufe `in_bewegung = 1` (0,45–0,53 rad/s vorher). Dazu kommen die zwei Läufe vom 04.12. (Ordner uni-2026-12-04).
 
 Code-Stand am Roboter nicht mitgeschrieben (`summary.json`: commit unbekannt). Auswertung mit BA-Stable `6d519dc`.
+
+## Handy (Bluetooth), 11:52–11:54
+
+5 weitere Läufe (11-52-49 bis 11-54-18), ausgelöst über die Handy-Seite. Auswertung `v8_real_handy/`:
+kp = 0 nach 113 ms Median (95–130), Zielbewegung endet nach 120 ms (95–133), Nachlauf 8,8 mm (6,8–10,1),
+Absacken 152 mm … 248 mm. Die Zeit vom Druck am Handy bis zur Not-Halt-Nachricht fehlt noch: Das Zeitprotokoll
+`data/eval/v8_handy/<start>/empfang.csv` war nicht im Upload.
