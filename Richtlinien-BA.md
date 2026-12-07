@@ -348,6 +348,9 @@ die Funde nummeriert in einem Bild je Abbildung. Die Werte in Klammern sind die 
 - **Bündige Kanten:** Kanten, die übereinanderliegen sollen, sind genau bündig. Ein Versatz zwischen 1 und 4 pt wirkt
   wie ein Fehler: entweder bündig oder deutlich versetzt.
 - **Luft:** Text klebt nicht an fremden Kästen (mindestens 1,5 pt Abstand).
+- **Trenner mittig (Nils, 07.12.2026):** Ein Trenner zwischen Teilbildern (`ba trenner`) hat zur nächsten Kante bzw.
+  zum nächsten Inhalt links und rechts (oben und unten) denselben Abstand (höchstens 1 pt verschieden). Anlass: Abb.
+  „Verteilung der Prozesse“, Trenner 0,3 cm aus der Mitte.
 
 Kurze Formelzeichen an Geometrie (z. B. $P$, $C$) meldet das Skript nur als Warnung. Fotos und eingebundene
 Rastergrafiken werden nicht vermessen. Das Skript ersetzt das Ansehen nicht: Gewollte Abweichungen (z. B. absichtlich

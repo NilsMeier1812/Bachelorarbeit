@@ -80,6 +80,7 @@ class Fig:
         c = page.crop(region, strict=False)
         self.boxes, self.lines, self.texts = [], [], []
         self.gestrichelt = set()
+        self.formen = []   # Hüllboxen aller Formen (auch nicht rechteckige, z. B. Rahmen mit Aussparung)
         self.masken = []   # gefüllte Flächen: verdecken Linien, die dahinter laufen
         self.bilder = len(c.images)
         for o in list(c.curves) + list(c.rects):
@@ -87,6 +88,7 @@ class Fig:
             w, h = bb[2] - bb[0], bb[3] - bb[1]
             pts = o.get("pts") or [(bb[0], bb[1]), (bb[2], bb[1]), (bb[2], bb[3]), (bb[0], bb[3]), (bb[0], bb[1])]
             closed = o.get("object_type") == "rect" or (abs(pts[0][0] - pts[-1][0]) < 0.5 and abs(pts[0][1] - pts[-1][1]) < 0.5)
+            self.formen.append(bb)
             if closed and o.get("fill"):
                 self.masken.append(bb)
             weiss = o.get("non_stroking_color") in (1, 1.0, (1,), (1.0,), (1, 1, 1), (1.0, 1.0, 1.0), [1], [1.0])
@@ -102,6 +104,20 @@ class Fig:
                 self.lines.append([(float(x), float(y)) for x, y in pts])
         for o in c.lines:
             self.lines.append([(float(x), float(y)) for x, y in o["pts"]])
+        # Kandidaten für Trenner zwischen Teilbildern (ba trenner): gerade, lange, senkrechte oder waagerechte Strecken
+        self.gerade = []
+        for o in list(c.lines) + [o for o in c.curves if len(o.get("pts") or []) == 2]:
+            col = o.get("stroking_color")
+            # nur in der Trennerfarbe baHellgrau (RGB 217/217/217), sonst sind es Achsen, Pfeile, Hilfslinien
+            if not (isinstance(col, (tuple, list)) and len(col) == 3 and all(abs(v - 0.851) < 0.02 for v in col)):
+                continue
+            ln = [(float(x), float(y)) for x, y in o["pts"]]
+            if True:
+                (x0, y0), (x1, y1) = ln
+                if abs(x0 - x1) < 0.5 and abs(y1 - y0) > 40:
+                    self.gerade.append(("senkrecht", (x0 + x1) / 2, min(y0, y1), max(y0, y1)))
+                elif abs(y0 - y1) < 0.5 and abs(x1 - x0) > 40:
+                    self.gerade.append(("waagerecht", (y0 + y1) / 2, min(x0, x1), max(x0, x1)))
         # x_tolerance klein, sonst klebt pdfplumber Wörter ohne Leerzeichen zusammen; gedrehte Schrift auslassen
         c = c.filter(lambda o: o.get("object_type") != "char" or o.get("upright", True))
         words = c.extract_words(extra_attrs=["size"], x_tolerance=1.5, keep_blank_chars=False, use_text_flow=False)
@@ -257,6 +273,35 @@ def pruefen(f):
                 if GLEICH < d < BUENDIG:
                     out.append(("WARNUNG", union([a, b]), f"{name} Kanten zweier Kästen um {d:.1f} pt versetzt (bündig oder deutlich versetzt)"))
                     break
+    # W8 Trenner zwischen Teilbildern mittig: gleicher Abstand zur nächsten Kante links und rechts (bzw. oben/unten).
+    # Trenner = lange gerade Linie, die keinen Kasten berührt und links wie rechts Inhalt hat.
+    for lage, pos, a, e in f.gerade:
+        if lage == "senkrecht":
+            lb = (pos - 0.3, a, pos + 0.3, e)
+            spanne = lambda o: o[1] < e and o[3] > a
+            vor = lambda o: o[2] <= pos - 0.3
+            nach = lambda o: o[0] >= pos + 0.3
+            abst_v, abst_n = (lambda o: pos - o[2]), (lambda o: o[0] - pos)
+            namen = ("links", "rechts")
+        else:
+            lb = (a, pos - 0.3, e, pos + 0.3)
+            spanne = lambda o: o[0] < e and o[2] > a
+            vor = lambda o: o[3] <= pos - 0.3
+            nach = lambda o: o[1] >= pos + 0.3
+            abst_v, abst_n = (lambda o: pos - o[3]), (lambda o: o[1] - pos)
+            namen = ("oben", "unten")
+        if any(inter(lb, b, -0.01) for b in B):
+            continue   # Achse, Gitterlinie oder Verbindung an einem Kasten, kein Trenner
+        objekte = f.formen + [t[0] for t in T] + [union([(x, y, x, y) for x, y in ln]) for ln in f.lines]
+        objekte = [o for o in objekte if not inter(o, lb, -0.01)]   # der Trenner selbst und Linien, die ihn kreuzen
+        objekte = [o for o in objekte if spanne(o)]
+        v = [abst_v(o) for o in objekte if vor(o)]
+        n = [abst_n(o) for o in objekte if nach(o)]
+        if not v or not n:
+            continue
+        dv, dn = min(v), min(n)
+        if abs(dv - dn) > GLEICH:
+            out.append(("WARNUNG", lb, f"Trenner nicht mittig zwischen den Teilbildern ({namen[0]} {dv:.1f} pt, {namen[1]} {dn:.1f} pt)"))
     # W7 Text klebt an fremdem Kasten oder an einer Linie
     for tb, tx in T:
         for b in B:
