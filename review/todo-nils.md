@@ -14,6 +14,10 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
       Verwendung im Text einmal ausgeschrieben bzw. erläutert** wird (ganze Arbeit, Kap. 1–8 und Anhang). Erst prüfen,
       wenn alle Kapitel fertig sind, nicht vorher (Text ändert sich noch).
 
+## Titelseite – Coverbild
+
+- [ ] T1: Foto des echten G1 für das Coverbild (Idee: links echtes Foto, rechts derselbe Roboter in MuJoCo, weich überblendet). Querformat, ganzer Roboter von Kopf bis Fuß, frontal bis leicht schräg von vorne, möglichst ruhiger Hintergrund, Roboter steht eher links im Bild. Am besten in der Winkpose (`beispiele/arm_winken`), dann passt es zur Sim-Seite. Originaldatei (nicht über Messenger komprimiert). Danach erzeugt `python3 scripts/titelbild.py --foto <datei>` das fertige Bild. Bis dahin steht auf der Titelseite nur das Sim-Rendering.
+
 ## Kapitel 1 – Einleitung
 
 Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum Bearbeiten:
