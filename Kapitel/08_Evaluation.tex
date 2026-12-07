@@ -287,7 +287,7 @@ Tabelle~\ref{tab:fortbewegung} stellt Simulation und Roboter nebeneinander.
     \centering
     \caption[Folge der Sollgeschwindigkeit in Simulation und am Roboter]{Verhältnis aus erreichter und vorgegebener Geschwindigkeit (V5), Mittelwert und Spannweite. Simulation mit Ersatzregler je Policy, Roboter mit Onboard-Regler.}
     \label{tab:fortbewegung}
-    \begin{tabularx}{\textwidth}{Lrrrr}
+    \begin{tabularx}{\textwidth}{Lrrr}
         \toprule
         \tabkopf{Regler} & \tabkopf{vorwärts} & \tabkopf{seitlich} & \tabkopf{Drehung} & \tabkopf{Stöße gehalten}\\
         \midrule
@@ -396,7 +396,7 @@ Die Zeitmessungen laufen zehnmal an der Attrappe \pruefen{V8 an der Attrappe ste
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
 % DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
 Die Reaktion des Not-Halts (K5.3) ist zusätzlich am Roboter gemessen.
-Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und dreimal am Handy.
+Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Handy.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
 Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommen der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt, und der größte Weg der Hand nach dem Not-Halt.
@@ -408,7 +408,7 @@ In einem Messmodus schreiben Handy und Rechner zu jeder Nachricht Zeitstempel mi
 Den Versatz der beiden Uhren grenzen die vielen Nachrichten der Verbindung ein, denn jede trifft am Rechner nach dem Senden und vor der Bestätigung am Handy ein.
 So lässt sich die Zeit vom Druck bis zur Not-Halt-Nachricht in drei Teile zerlegen: das Warten am Handy, den Weg über Bluetooth und die Verarbeitung im Rechner.
 Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
-Von fünf Drücken am Handy sind drei zusätzlich mit den Gelenkwinkeln aufgezeichnet.
+% Handy: 5 Drücke im Zeitprotokoll, 3 davon mit V7-Aufzeichnung (README Daten/kap8/uni-2026-12-07). Nils 07.12.: n nicht im Text nennen.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
 \paragraph*{Ergebnisse}
@@ -438,7 +438,7 @@ Tabelle~\ref{tab:sicherheit} stellt die Ergebnisse den Zielwerten aus Abschnitt~
 
 \pruefen{Ergebnisse V8 an der Attrappe in zwei bis drei Sätzen, inkl. Anzahl Testfunktionen am Mess-Stand}
 
-Bei allen 14 aufgezeichneten Auslösungen war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
+Alle Auslösungen kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
 
 \begin{table}[htbp]
@@ -446,13 +446,13 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
     \centering
     \caption[Not-Halt am realen G1 je Auslöser]{Not-Halt am realen G1 während einer geplanten Armfahrt (V8), Median und in Klammern kleinster und größter Wert. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
     \label{tab:nothalt_real}
-    \begin{tabularx}{\textwidth}{Lrrrr}
+    \begin{tabularx}{\textwidth}{Lrrr}
         \toprule
-        \tabkopf{Auslöser} & \tabkopf{$n$} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm} & \tabkopf{Weg danach in mm}\\
+        \tabkopf{Auslöser} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm} & \tabkopf{Weg danach in mm}\\
         \midrule
-        Controller & 5 & 103 (80--128) & 7,8 (7,4--8,9) & 167 (108--256)\\
-        Bedienoberfläche & 6 & 121 (111--138) & 8,9 (7,0--10,2) & 210 (98--272)\\
-        Handy & 3 & 135 (84--151) & 11,2 (9,2--12,6) & 213 (165--241)\\
+        Controller & 103 (80--128) & 7,8 (7,4--8,9) & 167 (108--256)\\
+        Bedienoberfläche & 121 (111--138) & 8,9 (7,0--10,2) & 210 (98--272)\\
+        Handy & 135 (84--151) & 11,2 (9,2--12,6) & 213 (165--241)\\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -460,7 +460,7 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
 Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Handy.
-Den Zielwert von 100\,ms aus K5.3 unterschreiten nur 2 der 14 Auslösungen.
+Den Zielwert von 100\,ms aus K5.3 unterschreiten nur zwei Auslösungen.
 Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
 Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
 % t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
@@ -475,7 +475,7 @@ Beim Handy kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} ne
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy_auswertung/druecke.csv (5 Drücke, Handy-Seite v13).
 
-Vom Druck am Handy bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
+Bei allen fünf Drücken am Handy kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
 Davon wartet der Befehl 78 bis 124\,ms auf dem Handy, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
@@ -503,7 +503,7 @@ Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die al
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
 Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht, der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
 Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
-Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und 14 aufgezeichnete Auslösungen und bilden die Streuung über viele Fahrten nur grob ab.
+Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösungen je Weg und bilden die Streuung über viele Fahrten nur grob ab.
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), die Ergebnisse belegen deshalb ihre Wirkung, nicht die Erfüllung einer Norm.
 Die Attrappe zeigt die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
 
