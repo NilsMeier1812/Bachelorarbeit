@@ -10,8 +10,9 @@
 
 % ---------------------- Kapiteleinleitung -----------------------------
 Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in einer Umgebung aus mehreren Containern.
-Darin bildet MuJoCo den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
+Darin bildet eine MuJoCo-Modell den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
 Die Abschnitte folgen dem Weg eines Befehls, von der Bereitstellung über die Simulation und die Funktionsknoten bis zu den Bedienwegen.
+%Dieser satz ist super schwer zu lesen. Evlt noch bisschen aufweiten und dafür zwei Sätze
 Was nicht ausdrücklich als nur in der Simulation oder nur im Realbetrieb gültig gekennzeichnet ist, gilt in beiden Betriebsarten.
 % Tabelle mit Quelltextdatein braucht man eigentlich überhaupt nicht
 % DB: Gliederung nach review/kap7-entwurf/plan-kap7.md §1.1 und §2; keine Sachaussage über Code.
@@ -22,7 +23,7 @@ Was nicht ausdrücklich als nur in der Simulation oder nur im Realbetrieb gülti
 % ======================================================================
 Die Software verteilt sich auf drei Container: einen für die Physiksimulation und je einen Steuerungs-Container für Simulation und Realbetrieb.
 Ein Startmenü nimmt sie ohne Terminal in Betrieb.
-Jeder Container entsteht aus einem eigenen Container-Abbild (Image), und die Container-Profile aus Abschnitt~\ref{sec:container_profile} legen fest, welche Container starten.
+Jeder Container entsteht aus einem eigenen Container-Abbild, und die Container-Profile aus Abschnitt~\ref{sec:container_profile} legen fest, welche Container starten.
 Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 % DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50 (kein onnxruntime) @b58d319
 
@@ -56,6 +57,10 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 %beim bild ist die mittellinie nicht symetrisch zwischen den host boxen. info auch an "wiederkehrende aufgaben" damit das prüfskript verbessert wird und fragen warum das nichtr gesehen wurde
 
+
+%In der Abb bitte noch bei den beiden DDS linien (Funktionsknoten weg) noch "Domain 1/Domain 0" drüber schreiben? dann macht der satz in der abbildungsbeschreibung mehr sinn. Zum G1 hin nicht. nur die zwei horizontalen. Außerdem bitte bei Real die Host PC box noch unten leicht breiter, dass das padding links zum container gleichgroß ist wie rechts
+%Außerdem der Pfeil vom Startmenü ist ein anderer als sonst in der Arbeit. mach den bitte auch schwarz wie in den anderen grafiken
+
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
@@ -76,7 +81,7 @@ Die Bedienschritte beschreibt Anhang~\ref{anh:dokumentation}.
 
 Beendet werden die Container von einem Wächter auf dem Host, den die Bedienoberfläche dazu auffordern kann.
 Im Realbetrieb stoppt der Wächter zuerst den Steuerungs-Container, damit die laufenden Prozesse am Roboter sauber enden.
-Dazu gibt der Armregler die Arme an den Onboard-Regler zurück, sodass sie beim Beenden nicht springen.
+Dazu gibt der Armregler die Arme an den Onboard-Regler zurück, sodass sie beim Beenden nicht ruckartig die Position wechseln.
 Erst danach entfernt der Wächter den Container.
 % DB: g1pilot/docker/sim_shutdown_watcher.sh:1-31 (kill + down); g1pilot/docker/real_shutdown_watcher.sh:1-39 (stop mit SIGTERM, dann down); g1pilot/docker-compose.yml:248-261 (exec, stop_grace_period 20s);
 %     g1pilot/start.sh:485-495 @c50a8bf
@@ -85,9 +90,9 @@ Erst danach entfernt der Wächter den Container.
 \section{Simulationsumgebung}
 \label{sec:simulationsumgebung}
 % ======================================================================
-Die Simulation ersetzt den realen Roboter durch MuJoCo und kommuniziert mit den Funktionsknoten über dieselben Nachrichten wie der Roboter.
+Die Simulation ersetzt den realen Roboter durch ein MuJoCo-Modell und kommuniziert mit den Funktionsknoten über dieselben Nachrichten wie der Roboter.
 Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit A2 bis A4.
-Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, eingestellt auf den G1.
+Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, konfiguriert für den G1.
 Alles in diesem Abschnitt gilt nur in der Simulation.
 % DB: unitree_mujoco/simulate_python/unitree_mujoco.py:1-23, :118-131; unitree_mujoco/simulate_python/config.py:3 (ROBOT = "g1") @b58d319
 
@@ -95,7 +100,7 @@ Alles in diesem Abschnitt gilt nur in der Simulation.
 \label{sec:bridge}
 Die Kopplungsschicht bildet die Nachrichten des realen Roboters nach.
 Für die Funktionsknoten macht es damit keinen Unterschied, ob die Simulation oder der Roboter antwortet.
-Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll \cite{UnitreeMujoco}\ev{UnitreeMujoco.01} und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
+Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt.
 Wie dort empfohlen, läuft er auf Domain~1 über die Loopback-Schnittstelle \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}.
 Neu sind ein zweiter Befehlsweg für die Arme, das Halten und Aufstellen des Roboters, Zusatzgrößen für den Ersatzregler und ein eigener Kanal für die Finger der simulierten Hände (Abschnitt~\ref{sec:haende}).
 % DB: unitree_mujoco/simulate_python/config.py:51-52 (DOMAIN_ID 1, lo); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:100-110, :238-257 (rt/lowcmd, rt/arm_sdk, rt/inspire/*);
@@ -123,6 +128,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
   \label{fig:bridge}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%ZN.west ist nach oben verschoben. also der Pfeil aus Zn.west
 
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der IMU.
 % DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:487-557 (PublishLowState) @b58d319; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :184-207, :554-557) liest kein Knoten (grep 02.12.), daher nicht im Text
@@ -135,7 +141,7 @@ Wechselt der Ersatzregler ins Stehen, stellt sie den Roboter mit beiden Füßen 
 
 \phantomsection\label{sec:zeitschritt}%
 Die Simulation rechnet mit einem Physikschritt von 1\,ms.
-Dieser kleine Schritt ist nötig, weil der Dämpfungsanteil des PD-Reglers außerhalb des Simulators entsteht.
+Diese Schrittgröße ist nötig, weil der Dämpfungsanteil des PD-Reglers außerhalb des Simulators entsteht.
 MuJoCo integriert ihn deshalb nicht implizit, wie es der Simulator für die Geschwindigkeitsrückführung eigener Aktuatoren vorsieht \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.05}.
 % DB: unitree_mujoco/simulate_python/config.py:61-67 (SIMULATE_DT 0.001, Begründung im Kommentar, VIEWER_DT 0.02); unitree_mujoco/simulate_python/unitree_mujoco.py:111 @b58d319
 
@@ -349,7 +355,7 @@ Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) ein
   \label{fig:regelkette}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
+%Die Grafik nimmt auch zu viel Platz weg... Entfernen möchte ich sie nicht, aber mir fällt auch nichts gutes ein um sie kompakter zu machen. hast du eine Idee?
 Die Kette in Abbildung~\ref{fig:regelkette} begrenzt zuerst die Geschwindigkeit der Gelenke, glättet das Ziel, begrenzt dann das Tempo von Hand und Ellbogen und prüft es zuletzt auf Kollision (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und den Schleppfehler, also den Abstand zwischen Soll- und Istwinkel.
 Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer Schwerkraftvorsteuerung, die die Bibliothek Pinocchio aus dem Starrkörpermodell berechnet \cite{Carpentier2019}\ev{Carpentier2019.01}.
@@ -432,7 +438,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-trichter}
-  \caption[Trichter des Bahnplaners]{Verlangter Abstand des Bahnplaners mit $C = 5$\,cm in der Bahnmitte und $R = 15$\,cm Trichterradius. a) Schematische Bahn einer Handkugel (grün), das Band zeigt Kugelradius plus verlangten Abstand. b) Berechneter verlangter Abstand für zwei Werte am Endpunkt, keine Messwerte.}
+  \caption[Trichter des Bahnplaners]{Visualisierung des Bahnplaners. Verlangter Abstand des Bahnplaners mit $C$ = 5\,cm in der Bahnmitte und $R$ = 15\,cm Trichterradius. a) Schematische Bahn einer Handkugel (grün), das Band zeigt Kugelradius plus verlangten Abstand. b) Berechneter verlangter Abstand für zwei Werte am Endpunkt, keine Messwerte.}
   \label{fig:trichter}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -605,6 +611,7 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%Abbildung leider viel zu groß. nimmt aktuell eine komplette Seite ein. Evtl muss man die leider vereinfachen, zb Schutzmechanismen zusammen in einen Block "Schutzmechanismen". Ich weiß aber nicht wie gut mann die komprimieren kann. Die Bildunterschrift muss aufjedenfall weniger. Auch Fremdes Programm(DDS) kann hier weg. Nimmt viel platz weg und ist hier eigentlich nicht die aussage der abbildung
 
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Themen (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
