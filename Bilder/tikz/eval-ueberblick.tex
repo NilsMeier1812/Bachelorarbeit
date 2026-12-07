@@ -2,6 +2,7 @@
 % Eigene Darstellung (Art E). Keine Quelle in der Caption.
 % Basis: Versuchsplan Kap. 5 (review/plan-kap5.md, Abschnitt 7.2; Branch claude/project-thread-95lh4v, tab:versuchsplan)
 %   mit den Vorschlägen P3/P5 aus dem Kap.-5-Dokument (23.11.): V10 entfällt, V6 geht in V7 auf.
+%   07.12. (Nils): V5 und V2 gestrichen, V9 als Zählung (Analyse).
 %   Durchgezogen = fest geplant, gestrichelt = Kann-Versuch (Ergänzung am Roboter).
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/eval-ueberblick} in einer figure-Umgebung. Nicht skalieren.
 \begin{tikzpicture}[ba]
@@ -16,37 +17,33 @@
   }
   % Spaltenköpfe und Linien
   \foreach \x/\t in {4.6/Analyse, 7.8/Attrappe, 11.0/Simulation, 14.2/Roboter}
-    \node[kopf] at (\x,6.75) {\t};
-  \draw[ba normal, baGrau] (0,6.45) -- (15.8,6.45);
-  \foreach \y in {4.65, 2.25, 0.6}
+    \node[kopf] at (\x,5.85) {\t};
+  \draw[ba normal, baGrau] (0,5.55) -- (15.8,5.55);
+  \foreach \y in {4.45, 2.75, 1.65}
     \draw[ba trenner] (0,\y) -- (15.8,\y);
   % Zeilenköpfe
-  \node[zeile] at (0,5.475) {F1 Einheitliche\\Ausführung (A2)};
-  \node[zeile] at (0,3.45) {F2 Abbildungsgüte\\(A3, A4)};
-  \node[zeile] at (0,1.425) {F3 Sichere Bedienung\\(A5, A6)};
-  \node[zeile] at (0,0.15) {F4 Aufgaben und\\Modularität (A1, A7)};
+  \node[zeile] at (0,5.0) {F1 Einheitliche\\Ausführung (A2)};
+  \node[zeile] at (0,3.6) {F2 Abbildungsgüte\\(A3, A4)};
+  \node[zeile] at (0,2.2) {F3 Sichere\\Bedienung (A5, A6)};
+  \node[zeile] at (0,1.1) {F4 Aufgaben und\\Modularität (A1, A7)};
   % F1
-  \node[v] at (4.6,5.475) {V1 Code};
-  \node[v, ba block hervor] at (14.2,5.9) {V2 Funktionen};
-  \node[v] at (14.2,5.1) {V3 Werbevideo};
+  \node[v] at (4.6,5.0) {V1 Code};
+  \node[v] at (14.2,5.0) {V3 Werbevideo};
   % F2
-  \node[v] at (11.0,4.2) {V4 Echtzeit};
-  \node[v] at (11.0,3.45) {V5 Gehen};
-  \node[vk] at (14.2,3.45) {V5 Gehen};
-  \node[vb] at (12.6,2.7) {V7 Arme in Simulation und am Roboter};
+  \node[v] at (11.0,3.95) {V4 Echtzeit};
+  \node[vb] at (12.6,3.25) {V7 Arme in Simulation und am Roboter};
   % F3
-  \node[v] at (7.8,1.8) {V8 Schutz};
-  \node[vk] at (14.2,1.8) {V8 Schutz};
-  \node[v] at (11.0,1.05) {V9 Aufwand};
-  \node[vk] at (14.2,1.05) {V9 Aufwand};
+  \node[v] at (7.8,2.2) {V8 Schutz};
+  \node[vk] at (14.2,2.2) {V8 Schutz};
+  \node[v] at (4.6,2.2) {V9 Aufwand};
   % F4
-  \node[v] at (4.6,0.15) {Aufbau};
-  \node[vb] at (12.6,0.15) {V11 Neue Aufgabe};
+  \node[v] at (4.6,1.1) {Aufbau};
+  \node[vb] at (12.6,1.1) {V11 Neue Aufgabe};
   % Legende
-  \node[v, minimum width=8mm, minimum height=4mm] at (3.4,-0.9) {};
-  \node[font=\footnotesize, anchor=west] at (3.9,-0.9) {fest geplant};
-  \node[vk, minimum width=8mm, minimum height=4mm] at (6.6,-0.9) {};
-  \node[font=\footnotesize, anchor=west] at (7.1,-0.9) {Ergänzung};
-  \node[v, ba block hervor, minimum width=8mm, minimum height=4mm] at (9.6,-0.9) {};
-  \node[font=\footnotesize, anchor=west] at (10.1,-0.9) {Schlüsselversuch am Roboter};
+  \node[v, minimum width=8mm, minimum height=4mm] at (3.4,0.0) {};
+  \node[font=\footnotesize, anchor=west] at (3.9,0.0) {fest geplant};
+  \node[vk, minimum width=8mm, minimum height=4mm] at (6.6,0.0) {};
+  \node[font=\footnotesize, anchor=west] at (7.1,0.0) {Ergänzung};
+  \node[v, ba block hervor, minimum width=8mm, minimum height=4mm] at (9.6,0.0) {};
+  \node[font=\footnotesize, anchor=west] at (10.1,0.0) {Schlüsselversuch am Roboter};
 \end{tikzpicture}

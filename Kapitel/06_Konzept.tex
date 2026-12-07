@@ -54,30 +54,30 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
 
         \textbf{A1} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.}}\\\cline{2-4}
         & K1.1 Abdeckung der Grundfähigkeiten (Anzahl) $\rightarrow$~\textbf{vollständig}. K1.2 geänderte Zeilen Programmcode für eine Beispielaufgabe (Anzahl) $\rightarrow$~\textbf{0}. K1.3 Zeit für das Einrichten der Beispielaufgabe, ohne Zielwert &
-        Demonstration, Analyse & F4\newline V2, V11\newline \ref{sec:eval_aufgaben}, \ref{sec:eval_realtests}\\\hline
+        Demonstration, Analyse & F4\newline V11\newline \ref{sec:eval_aufgaben}\\\hline
         \textbf{A2} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration.}}\\\cline{2-4}
         & K2.1 geänderte Zeilen Programmcode beim Wechsel (Anzahl) $\rightarrow$~\textbf{0}. K2.2 Stellen mit unterschiedlichem Verhalten (Anzahl, Art, Begründung) $\rightarrow$~\textbf{vollständig erfasst und begründet}. K2.3 Funktionen mit derselben Bedienung in Simulation und Realbetrieb (Anteil) $\rightarrow$~\textbf{alle außer den in Abschnitt~\ref{sec:sim_real_schalter} ausgewiesenen} &
-        Analyse (K2.1, K2.2), Demonstration (K2.3) & F1\newline V1, V2, V3\newline \ref{sec:eval_code}, \ref{sec:eval_realtests}, \ref{sec:eval_video}\\\hline
+        Analyse (K2.1, K2.2), Demonstration (K2.3) & F1\newline V1, V3\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
         \textbf{A3} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit.}}\\\cline{2-4}
         & K3.1 Echtzeitfaktor: simulierte Zeit je verstrichener Zeit (Verhältnis) $\rightarrow$~\textbf{im Mittel mindestens 0,95}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A3
         K3.2 Takttreue: erreichte Rate je Sollrate (\%), Streuung der Zykluszeit (ms) $\rightarrow$~\textbf{mindestens 95\,\% der Sollrate} % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A3
         &
         Messung & F2\newline V4\newline \ref{sec:eval_echtzeit}\\\hline
-        \textbf{A4} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz. Die Abweichungen der Fortbewegung sind benannt.}}\\\cline{2-4}
-        & K4.1 Abweichung der Gelenkwinkel der Arme über der Zeit (Grad), ohne Zielwert. K4.2 Abweichung der Handposition am Ende jeder Bewegung (cm) $\rightarrow$~\textbf{höchstens 2\,cm}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A4
-        K4.3 erreichte je vorgegebener Geschwindigkeit in Simulation und Realbetrieb (Verhältnis), ohne Zielwert &
-        Messung & F2\newline V5, V7\newline \ref{sec:eval_fortbewegung}, \ref{sec:eval_manipulation}\\\hline
+        \textbf{A4} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz.}}\\\cline{2-4}
+        & K4.1 Abweichung der Gelenkwinkel der Arme über der Zeit (Grad), ohne Zielwert. K4.2 Abweichung der Handposition am Ende jeder Bewegung (cm) $\rightarrow$~\textbf{höchstens 2\,cm}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A4. K4.3 (Fortbewegung) mit V5 gestrichen (Nils, 07.12.)
+        &
+        Messung & F2\newline V7\newline \ref{sec:eval_manipulation}\\\hline
         \textbf{A5} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz.}}\\\cline{2-4}
         & K5.1 größte Geschwindigkeit der Hand im Realbetrieb (mm/s) $\rightarrow$~\textbf{höchstens 250\,mm/s}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
         K5.2 Not-Halt auslösbar je Kombination aus Bedienweg und Betriebszustand (Anteil) $\rightarrow$~\textbf{alle}. K5.3 Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (ms) $\rightarrow$~\textbf{höchstens 100\,ms}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
         K5.4 Zeit vom Ausfall eines Bedienwegs oder der Verbindung bis zum Halt der Bewegung (s) $\rightarrow$~\textbf{höchstens 1\,s}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
         K5.5 bestandene sicherheitsrelevante Tests (Anteil) $\rightarrow$~\textbf{alle bestanden, keiner übersprungen}. K5.6 Roboter bleibt nach Not-Halt der Arme stehen (ja/nein) $\rightarrow$~\textbf{bleibt stehen} &
-        Messung (K5.1, K5.3, K5.4), Test (K5.2, K5.5), Demonstration (K5.6) & F3\newline V2, V8\newline \ref{sec:eval_sicherheit}, \ref{sec:eval_realtests}\\\hline
+        Messung (K5.1, K5.3, K5.4), Test (K5.2, K5.5), Demonstration (K5.6) & F3\newline V8\newline \ref{sec:eval_sicherheit}\\\hline
         \textbf{A6} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus.}}\\\cline{2-4}
-        & K6.1 Zeit (min) und Schritte der Inbetriebnahme vom frisch eingerichteten PC bis zur ersten Bewegung in der Simulation $\rightarrow$~\textbf{höchstens 60\,min einschließlich Installation}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A6
+        & K6.1 Schritte der Inbetriebnahme vom frisch eingerichteten PC bis zur ersten Bewegung in der Simulation (Anzahl), ohne Zielwert. % 07.12. (Nils): V9 als Zählung, Zeit und Zielwert 60 min entfallen
         K6.2 Bedienhandlungen vom Start bis zur ersten Arm- und Gehbewegung (Anzahl) $\rightarrow$~\textbf{je höchstens 5}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A6
         K6.3 Grundfähigkeiten nach dem Start ohne Programmierung und Befehlszeile ausführbar (ja/nein) $\rightarrow$~\textbf{ja} &
-        Messung (K6.1, K6.2), Demonstration (K6.3) & F3\newline V9\newline \ref{sec:eval_bedienaufwand}\\\hline
+        Analyse & F3\newline V9\newline \ref{sec:eval_bedienaufwand}\\\hline
         % A7 neu (P3, Nils 25.11.): lösungsneutral, Nachweis nur per Analyse des Aufbaus, kein eigener Versuch
         % (Betreuerin 23.11., Richtlinien §12). Abgleich in Kap. 8: tab:abgleich, Kriterium „Funktionen in getrennten
         % Einheiten mit dokumentierten Schnittstellen“, Abschnitt sec:eval_modular.
@@ -117,7 +117,6 @@ Der Zielwert von 2\,cm ist eine Setzung: Ein in der Simulation eingelerntes Grei
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Für die Fortbewegung ist kein Zielwert gesetzt, weil die Implementierung des Onboard-Reglers nicht quelloffen ist \cite{Hu2026}\ev{Hu2026.02}. K4.3 stellt nur das Verhältnis von erreichter zu vorgegebener Geschwindigkeit in beiden Betriebsarten nebeneinander.
 
 % --- F3 -> A5 (Art S; Orientierung an Rechtsrahmen und Normen, Art T)
 F3 führt zu A5 und A6.

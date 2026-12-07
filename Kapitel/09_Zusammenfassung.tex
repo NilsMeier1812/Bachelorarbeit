@@ -37,13 +37,13 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
 
 % F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
 Zu F1 ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
-Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand \pruefen{Bestätigung durch Code-Vergleich und Realtests (V1, V2) aus Abschnitt~\ref{sec:eval_f1} einsetzen}.
+Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand \pruefen{Bestätigung durch Code-Vergleich (V1) aus Abschnitt~\ref{sec:eval_f1} einsetzen}.
 Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen, in der Simulation ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 % F2. Basis: Kap. 5 (A3, A4 mit K3.1, K3.2, K4.1, K4.2), Kap. 8.2 (noch Gerüst).
 Zu F2 bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach A3 und der Abweichung zwischen Simulation und Roboter nach A4.
 \pruefen{Ergebnis Echtzeitfaktor und Takttreue auf dem Referenz-PC (V4, Abschnitt~\ref{sec:eval_echtzeit}) einsetzen}
-\pruefen{Ergebnis Abweichung der Handposition (K4.2, Zielwert höchstens 2\,cm) und der Fortbewegung (V5 bis V7, Abschnitte~\ref{sec:eval_fortbewegung} und~\ref{sec:eval_manipulation}) einsetzen}
+\pruefen{Ergebnis Abweichung der Handposition (K4.2, Zielwert höchstens 2\,cm, V7, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
