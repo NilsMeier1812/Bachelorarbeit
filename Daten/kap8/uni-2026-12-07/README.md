@@ -23,4 +23,4 @@ kp = 0 nach 113 ms Median (95–130), Zielbewegung endet nach 120 ms (95–133),
 Absacken 152 mm … 248 mm. Die Zeit vom Druck am Handy bis zur Not-Halt-Nachricht fehlt noch: Das Zeitprotokoll
 `data/eval/v8_handy/<start>/empfang.csv` war nicht im Upload.
 Handy-seitige Zeiten derselben 5 Drücke: `v8_handy_screenshot/` (vom Bildschirmfoto abgeschrieben, Foto liegt bei).
-Klick bis Sendebeginn 282–663 ms, Schreiben 60–180 ms, also PC hat den Befehl spätestens 341–843 ms nach dem Klick.
+Klick bis Sendebeginn 282–663 ms, Schreiben 60–180 ms, also PC hat den Befehl spätestens 401–843 ms (Median 561 ms) nach dem Klick.
