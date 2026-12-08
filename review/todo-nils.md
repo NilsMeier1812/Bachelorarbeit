@@ -16,6 +16,8 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - [ ] **⚠️ WICHTIG – Wortabweichungen (Nils, 08.12.2026):** Gleiche Dinge durchgängig mit einem Wort benennen, z. B. Handy
       vs. Smartphone. Erst eine Liste der Abweichungen erstellen, Nils einigt sich auf je ein Wort, dann ganze Arbeit angleichen
       (Begriffsregeln als Zeile in `scripts/stil-begriffe.txt`).
+      Auch kleine Schreibabweichungen flaggen: Bindestrich/Leerzeichen/Zusammenschreibung (z. B. „3D-Druck“ vs. „3D Druck“),
+      Groß-/Kleinschreibung und Zusammensetzungen (z. B. „Profil real“ vs. „Profil Real“ vs. „Real“).
 - [ ] **⚠️ WICHTIG – Quellen prüfen (Nils, 08.12.2026):** (1) Gründlich prüfen, dass alle Quellen existieren (Zotero-Eintrag,
       Metadaten, PDF vorhanden und richtig). (2) Gegenprüfen, dass das Exzerpierte (`evidence/`) wirklich in der Quelle vorkommt,
       und danach die Sätze im Text gegen die Belege prüfen. (3) Quellen reduzieren: Steht der Inhalt einer Quelle dort nur
