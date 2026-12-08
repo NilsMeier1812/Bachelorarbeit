@@ -25,3 +25,15 @@ belege:
   kernaussage: Integrierte Navigation mit MOLA-Odometrie und Pfadplaner.
   quelle: exzerpt
   kommentar: Kap. 4.4/7.7
+- id: HucebotG1Pilot.05
+  seite: '3'
+  zitat: We prepare two docker images to build and run the package. One is for building in the teleoperation station, and the other is for running in the robot.
+  kernaussage: Zwei Docker-Images, eines für die Teleoperationsstation, eines für den Roboter.
+  quelle: exzerpt
+  kommentar: Kap. 7 tab:abgleich (Ausgangsstand A7), 08.12.2026
+- id: HucebotG1Pilot.06
+  seite: '4'
+  zitat: 'You can launch the bringup robot with the following command: ros2 launch g1pilot bringup_launcher.launch.py'
+  kernaussage: Gestartet wird über einen ros2-launch-Befehl.
+  quelle: exzerpt
+  kommentar: Kap. 7 sec:eval_bedienaufwand (Ausgangsstand Start über Befehlszeile), 08.12.2026

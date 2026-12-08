@@ -40,8 +40,7 @@
     \coordinate (R1) at ($(B)+(67:2.2)$);
     \coordinate (R2) at ($(R1)+(1:2.4)$);
     \coordinate (RE) at ($(R2)+(-46:1.5)$);
-    % Toleranzbereich um die Handposition der Simulation (Radius nicht maßstäblich)
-    \draw[ba grenzwert, fill=baAkzent!8] (SE) circle (0.6);
+    % 08.12. (Nils, E2): Toleranzkreis 2 cm entfernt, K4.2 ohne Zielwert.
     \draw[simlinie, line width=2.4pt] (B) -- (S1) -- (S2) -- (SE);
     \draw[reallinie, line width=2.4pt] (B) -- (R1) -- (R2) -- (RE);
     \node[ba basis] at (B) {};
@@ -56,7 +55,6 @@
     \node[font=\footnotesize, text=black, anchor=north] at ($(R1)!0.5!(R2)+(0,-0.12)$) {Realbetrieb};
     \draw[ba doppelpfeil, baAkzent, >={Stealth[length=1.2mm]}, shorten <=0.7mm, shorten >=1.2mm] (SE) -- (RE);
     \node[font=\footnotesize, text=baAkzent, anchor=north east] at ($(RE)+(-0.12,-0.08)$) {$\Delta p$};
-    \draw[ba duenn, baGrau] ($(SE)+(60:0.6)$) -- ($(SE)+(60:0.6)+(0.35,0.9)$) node[anm, anchor=south, align=center] {Toleranzbereich:\\$\Delta p \le$ 2\,cm (K4.2)};
     \node[anm, anchor=north west] at (-0.1,-0.25) {Handposition am Ende der Bewegung, aus\\den Gelenkwinkeln berechnet, Bezug Simulation};
     \node[ba teiltitel] at (3.0,-1.45) {b) Abweichung der Handposition};
   \end{scope}

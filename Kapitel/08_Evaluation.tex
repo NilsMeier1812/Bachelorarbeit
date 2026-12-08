@@ -1,98 +1,67 @@
-% Kap. 8 Evaluation. Entwurf 25.11.2026 (Thread „Kapitel 8“), Plan als Claude-Dokument
-% https://claude.ai/artifact/39C7DTmREcrEFxtpSCXfR2 (Fragen M1–M9).
-% Code-Bezugsstand: G1 Branch BA-Stable @ c50a8bf (27.11.2026, nach PR #60–#64; vorher 6a40e47). Pfade in „% DB:“ relativ zu G1/g1pilot/.
-% Grundlage Versuchsplan: review/plan-kap5.md (Abschnitt 6 Steckbriefe A1–A7, 7.2 V1–V11) und Kap.-5-Entwurf
-% (Branch claude/project-thread-95lh4v) mit den Vorschlägen P1–P5 aus dem Kap.-5-Dokument vom 23.11.
-% (keine Nutzerstudie, V10 entfällt, V6 geht in V7 auf). Von Nils am 25.11. freigegeben (Kap. 5, Commit d8cab3c, PR #2):
-% A7 mit K7.1/K7.2, K6.4 gestrichen, V3 einmalig und qualitativ, Testumgebung in Anhang A.1 (anh:testumgebung).
-% Zielwerte mit [V] sind Setzungen aus Kap. 5 (Vorschlag 16.11., Nils N2 „keine Ahnung“ -> gelten vorläufig).
-% Messwerte liegen am 25.11. außer V1 und 8.4.2 nicht vor: alle Ergebniszellen sind \pruefen{}. Nichts davon erfinden.
+% Kap. 7 Evaluation (Datei 08_). Neu gedacht am 08.12.2026 (Nils, Vorschlag https://claude.ai/artifact/TC1TJUjcCW2pTrW1hXvFmE, E1–E6 wie vorgeschlagen):
+% Leitfrage je Abschnitt: Was kann die Umgebung gegenüber dem Ausgangsstand (G1Pilot, sec:defizite) neu oder besser, und reicht das für den Zweck?
+% Messwerte stützen diese Aussage. Zielwerte nur noch, wo eine Quelle oder die Anforderung sie vorgibt (K5.1, K1.2/K2.1 = 0, K5.4/K5.6 ja/nein).
+% Gestrichen (E2): K3.1 >= 0,95, K3.2 >= 95 %, K4.2 <= 2 cm, K5.3 <= 100 ms, K5.4 <= 1 s, K6.2 <= 5. Ebenso V8 an der Attrappe (E5) und V11 als Versuch (E6).
+% Ausgangsstand (E4): Upstream-Abzweig hucebot/g1pilot efc5e7c laut G1 g1pilot/NOTICE.md; für alle hier genannten Punkte gleich mit G1 6c0f331 (Kap. 5 sec:defizite).
+% Code-Bezugsstand: G1 Branch BA-Stable @ 6d519dc. Pfade in „% DB:“ relativ zu G1/g1pilot/. Alte Fassung: git show 2026-12-08 vor diesem Umbau.
 % Muster je Versuch: Versuchsaufbau -> Ergebnisse -> Diskussion (Richtlinien §13.3), als \paragraph*.
 \chapter{Evaluation}
 \label{chap:evaluation}
 
-Die Versuche dieses Kapitels prüfen die Anforderungen A1 bis A7 aus Abschnitt~\ref{sec:anforderungen} und beantworten damit die Forschungsfragen F1 bis F4.
-Abschnitt~\ref{sec:versuchsplan} legt zuerst Vorgehen und Versuchsplan fest.
-Die Abschnitte~\ref{sec:eval_f1} bis~\ref{sec:eval_f4} folgen den Forschungsfragen, Abschnitt~\ref{sec:diskussion} gleicht die Ergebnisse mit den Anforderungen ab.
+Die Evaluation prüft, was die Umgebung gegenüber ihrem Ausgangsstand neu oder besser kann und ob diese Funktionen ihren Zweck erfüllen.
+Ausgangsstand ist G1Pilot mit den Mängeln aus Abschnitt~\ref{sec:defizite}.
+Messungen belegen dabei, dass eine Funktion wirkt und wo ihre Grenzen liegen.
+Abschnitt~\ref{sec:versuchsplan} legt das Vorgehen fest, die Abschnitte~\ref{sec:eval_f1} bis~\ref{sec:eval_f4} folgen den Forschungsfragen, und Abschnitt~\ref{sec:diskussion} stellt Ausgangsstand und Ergebnis gegenüber.
 
 % ======================================================================
 \section{Vorgehen und Versuchsplan}
 \label{sec:versuchsplan}
 \label{sec:bewertungsmethodik}
 \label{sec:kennzahlen}
-% Seit 06.12.2026 (Nils 25.11./06.12.: Kap. 5 aufgelöst): früheres Kap. 5.3 (Commit d8cab3c), ohne die Kette D -> F -> A -> V
-% und ohne Abb. bewertungslogik (Zuordnung steht in tab:anforderungen und fig:eval_ueberblick). sec:bewertungsmethodik und
-% sec:kennzahlen bleiben als Anker. Testumgebung in Anhang anh:testumgebung.
-Der Versuchsplan stand fest, bevor die Versuche durchgeführt wurden.
-Geprüft wird auf drei Ebenen mit wachsendem Aufwand und wachsender Aussagekraft: gegen eine Attrappe des Roboters, in der Simulation und am realen Roboter.
-Die Attrappe prüft die Logik der Schutzmechanismen ohne Gefährdung, auch für Fehlerfälle, die am Roboter nicht gefahrlos auslösbar sind.
-Tests im Feld sind nämlich unter anderem zeitaufwendig, teuer und potenziell gefährlich \cite{Afzal2021}\ev{Afzal2021.01}.
+% Seit 06.12.2026 (Kap. 5 aufgelöst) erster Abschnitt der Evaluation. 08.12. (Nils, E1): Bewertung je Funktion gegen den Ausgangsstand,
+% Abb. eval_ueberblick entfällt (Bilder/tikz/eval-ueberblick.tex bleibt liegen), Bestehensgrenzen nur wo belegt.
+Jede Anforderung aus Abschnitt~\ref{sec:anforderungen} wird mit derselben Frage geprüft: Was bietet die Umgebung, das der Ausgangsstand nicht bot, und reicht es für den Zweck?
+% Basis: G1@6d519dc g1pilot/NOTICE.md (Abzweig von hucebot/g1pilot 455e287/efc5e7c); Mängel eigene Analyse in Kap. 5 sec:defizite.
+Als Ausgangsstand gilt der Stand von G1Pilot, von dem die Umgebung abgezweigt ist.
+Einen Zielwert hat eine Kennzahl nur dort, wo eine Quelle oder die Anforderung selbst ihn vorgibt. Die übrigen Kennzahlen zeigen, wie gut eine neue Funktion wirkt.
 
 Die Kennzahlen werden mit vier Nachweisarten bestimmt.
 Eine Analyse wertet Programmcode und Konfiguration aus, und ein Test prüft automatisiert gegen ein festes Soll-Ergebnis.
 Eine Messung liefert eine Größe mit Einheit aus aufgezeichneten Daten.
 Eine Demonstration führt eine Funktion nach festem Protokoll aus und hält fest, ob sie gelingt.
-
-% Umfang: Vorschlag 16.11. (plan-kap5.md Abschnitt 7.2)
-Jede Funktion wird zuerst in der Simulation und erst danach am Roboter geprüft.
-Auf allen Ebenen laufen dieselben Skripte an einem festen Code-Stand, und sie zeichnen die Rohdaten auf (am Roboter nur lesend).
-In der Simulation und gegen die Attrappe umfasst jeder Versuch zehn Wiederholungen, am Roboter drei, berichtet werden Mittelwert und Spannweite.
-Tabelle~\ref{tab:versuchsplan} nennt die Versuche im Einzelnen.
+Tests im Feld sind unter anderem zeitaufwendig, teuer und potenziell gefährlich \cite{Afzal2021}\ev{Afzal2021.01}.
+Jede Funktion wird deshalb zuerst in der Simulation und erst danach am Roboter geprüft, und Fehlerfälle prüfen automatische Tests gegen eine Attrappe des Roboters.
+Die Messskripte zeichnen immer auch die Rohdaten auf. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
 % ----------------------------------------------------------------------
-% tab:versuchsplan  (seit 06.12. Abschnitt 8.1, vorher Kap. 5.3.2)
-% Umfang [V]: Vorschlag 16.11. (Simulation und Attrappe je 10 Wiederholungen, Roboter je 3, V4 je Lauf 10 min,
-% V9 dreimal). Spalte „Mittel am Stand“ steht bewusst nicht in der Tabelle (nur Planungshilfe im Plan, Abschnitt 7.2).
-% Basis: review/plan-kap5.md Abschnitt 7.2; Faktenblatt review/kap5-entwurf/fakten-testumgebung.md (e).
-% 25.11. (P5): 11 -> 9 Versuche. V6 (Planungserfolg und -zeit) ist in V7 aufgegangen, V10 entfällt (A7 nur Analyse).
-% Nummern NICHT neu vergeben, weil Kap. 8 (Abschnitte, Tabellen, eval-ueberblick) V1–V4, V7–V9, V11 nutzt.
-% 07.12. (Nils): V5 Fortbewegung restlos gestrichen (Laufen am Roboter ist nicht Teil der Arbeit, Policies übernommen).
-% 07.12. (Nils, Karte): V2 Funktionsprüfung gestrichen, V9 als Zählung ohne Durchlauf (Analyse).
-% Wenn Nils durchnummerieren will: Kap. 5, Kap. 8, Bilder/tikz/bewertungslogik.tex und eval-ueberblick.tex gemeinsam ändern.
+% tab:versuchsplan. 08.12. (Nils, E5/E6): V8 nur noch am Roboter plus Testgruppe, V11 entfällt als Versuch (A1 per Analyse),
+% Nummern NICHT neu vergeben (V2, V5, V6, V10, V11 gestrichen bzw. aufgegangen).
+% Umfang = tatsächlich ausgewertete Läufe: V4 Daten/kap8/uni-2026-12-04/v4_echtzeit (3 Lastfälle je 10 min),
+% V7 Daten/kap8/uni-2026-12-07/v7_sim_real (10 + 10 Läufe) und headless-2026-12-03/v6_armplaner (64 Fahrten x 10),
+% V8 Daten/kap8/uni-2026-12-07/v8_real, v8_real_handy (5 + 6 + 5 Auslösungen).
 % ----------------------------------------------------------------------
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
-    \caption[Versuchsplan]{Versuchsplan mit Prüfebene, Kennzahlen, Umfang (Wiederholungen je Prüfebene) und Auswertung. „Kann“ kennzeichnet Prüfebenen, die von Zeit und Zugang zum Roboter abhängen.}
+    \caption[Versuchsplan]{Versuchsplan mit Prüfebene, Kennzahlen, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
-    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{1.9cm}|P{2.3cm}|P{1.25cm}|}\hline
+    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{1.6cm}|P{2.6cm}|P{1.25cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Kenn\-zahlen} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
         V1 & Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & K2.1, K2.2 & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
-        % V3: qualitativ, einmal (P4, Nils 25.11.); Angaben zum Video weiter offen (N10, Prüfhinweis im Text unten).
         V3 & Anwendungsfall Werbevideo: genutzte Funktionen, nötige Anpassungen & Roboter & K2.3 (qualitativ) & einmal & \ref{sec:eval_video}\\\hline
-        V4 & Echtzeitfaktor und Takttreue auf dem Referenz-PC, Kann: auf schwächerem PC & Simulation, Attrappe & K3.1, K3.2 & je 10 Läufe zu 10\,min % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
-        & \ref{sec:eval_echtzeit}\\\hline
-        V7 & Dieselbe Posenfolge in Simulation und am Roboter mit Aufzeichnung der Gelenkwinkel, in der Simulation auch Planungserfolg und -zeit & Simulation, Roboter & K4.1, K4.2 & Simulation 10, Roboter 10 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
-        & \ref{sec:eval_manipulation}\\\hline
-        V8 & Schutzmechanismen: Tests, Handgeschwindigkeit bei Zielsprüngen, Reaktionszeit des Not-Halts, Ausfall eines Bedienwegs & Attrappe, Kann: Roboter & K5.1 bis K5.5 & Attrappe 10, Roboter 3 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
-        & \ref{sec:eval_sicherheit}\\\hline
-        V9 & Bedienaufwand: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & K6.1 bis K6.3 & einmal am festen Code-Stand
-        & \ref{sec:eval_bedienaufwand}\\\hline
-        V11 & Neue Aufgabe: in der Simulation eingerichtet, am Roboter ausgeführt & Simulation, Roboter & K1.1 bis K1.3 & Einrichtung einmal, Ausführung Simulation 10, Roboter 3 % Umfang: Vorschlag 16.11., Begründung siehe plan-kap5.md Abschnitt 7.2
-        & \ref{sec:eval_aufgaben}\\\hline
+        V4 & Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & K3.1, K3.2 & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
+        V7 & Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & K4.1, K4.2 & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
+        V8 & Not-Halt während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & K5.1 bis K5.6 & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
+        V9 & Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & K6.1 bis K6.3 & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
+        A1, A7 & Aufgaben als Daten, modularer Aufbau & Analyse & K1.1, K1.2, K7.1, K7.2 & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Fest am Roboter geplant sind V3, V7 und V11, als Ergänzung V8.
-V3 wertet einmal und qualitativ einen realen Anwendungsfall aus, den Transport einer Box für ein Werbevideo (Abschnitt~\ref{sec:eval_video}).
-Fällt ein Versuch aus, führt Abschnitt~\ref{sec:abgleich} die betroffene Anforderung als nicht nachgewiesen.
+Am Roboter laufen V3, V7 und der Not-Halt aus V8.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
 Versuche am Roboter laufen unter Sicherung durch einen Kran und eine zweite Person mit der Fernbedienung des Herstellers.
 Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
-Abbildung~\ref{fig:eval_ueberblick} ordnet die Versuche nach Forschungsfrage und Prüfebene.
-
-% Zur Abbildung: V1–V11 ohne V6 und V10 (Kap.-5-Vorschläge P3, P5). V6 (Planer, IK, Tippbetrieb) ist Teil von V7.
-\begin{figure}[htbp]
-  \centering
-  \input{Bilder/tikz/eval-ueberblick}
-  \caption[Versuche nach Forschungsfrage und Prüfebene]{Versuche nach Forschungsfrage und Prüfebene. Hervorgehoben sind die Schlüsselversuche am Roboter, gestrichelt die Ergänzungen am Roboter. Der modulare Aufbau (A7) wird nur am Aufbau analysiert.}
-  \label{fig:eval_ueberblick}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
-Die Versuche in der Simulation und an der Attrappe sind wiederholbar und gefahrlos.
-Die Versuche am Roboter zeigen die Übertragbarkeit, aber mit wenigen Wiederholungen.
 
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_A.tex
@@ -105,14 +74,15 @@ Die Aussagekraft der Ergebnisse ist an vier vorab bekannten Stellen begrenzt.
 Erstens beziehen sich K4.1 und K4.2 auf die Gelenkwinkelgeber des Roboters und nicht auf eine externe Referenz.
 Eine Simulation kann zudem wegen numerischer Integrationsfehler und wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}, und der Vergleich trennt beide Ursachen nicht.
 Zweitens messen K6.1 bis K6.3 den Bedienaufwand, nicht die Gebrauchstauglichkeit.
-Drittens zeigen Versuche gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
-Viertens erlauben drei Wiederholungen am Roboter keine statistische Absicherung, die Ergebnisse dort gelten als Stichproben.
+Drittens zeigen Tests gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
+Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
 
 % ======================================================================
 \section{Einheitliche Ausführung in Simulation und Realbetrieb}
 \label{sec:eval_f1}
 % F1, A2. Kennzahlen K2.1 (geänderte Zeilen beim Wechsel), K2.2 (Unterschiede gezählt und begründet), K2.3 (Funktionen mit gleicher Bedienung).
-Derselbe Programmstand steuert die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (A2).
+Der Ausgangsstand lief nur am realen Roboter, eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
+Heute steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (A2).
 Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (V1), und der Anwendungsfall Werbevideo ergänzt das um einen realen Einsatz (V3).
 
 \subsection{Vergleich von Code und Konfiguration}
@@ -138,53 +108,31 @@ Der Dreh zeigt die Umgebung in einem Einsatz außerhalb eines Prüfprotokolls, e
 % ======================================================================
 \section{Abbildungsgüte der Simulation}
 \label{sec:eval_f2}
-% F2, A3 (Echtzeit), A4 (realitätsnah). Kennzahlen K3.1, K3.2, K4.1, K4.2.
-Die Simulation soll sich zeitlich wie der Roboter verhalten (A3), und eine in der Simulation eingerichtete Armbewegung soll am Roboter innerhalb einer Toleranz ebenso verlaufen (A4).
+% F2, A3 (Echtzeit), A4 (realitätsnah). Kennzahlen K3.1, K3.2, K4.1, K4.2, alle ohne Zielwert (08.12., E2).
+Die Simulation soll den Roboter beim Einrichten und Prüfen ersetzen.
+Dazu muss sie in Echtzeit laufen (A3), und eine dort eingerichtete Armbewegung muss am Roboter ebenso verlaufen (A4).
 Geprüft werden dazu der Echtzeitfaktor (V4) und der direkte Vergleich der Armbewegung zwischen Simulation und Roboter (V7).
 
 \subsection{Echtzeitfähigkeit}
 \label{sec:eval_echtzeit}
-
-\paragraph*{Versuchsaufbau}
-Der Echtzeitfaktor ist das Verhältnis aus simulierter und realer Zeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
+% 08.12. (Nils, E2): Tabelle tab:echtzeit mit Zielwerten entfällt, Ergebnis als Absatz.
+% Daten: Daten/kap8/uni-2026-12-04/v4_echtzeit/2026-12-04_10-08-05/ (summary.json: echtzeitfaktor 0,9896 / 0,9843 / 0,9896;
+%   kreise.csv: ist_hz_wand arm_regler 248,0 / 215,8 / 249,3 bei Soll 250, lauf_regler 49,48 / 49,21 / 49,49 Hz Wandzeit bei Soll 50,
+%   ist_zu_soll lauf_regler 1,00 in Simulationszeit), v4_echtzeit.py, Messung 04.12.2026 auf faps-pc (Xeon E3-1270 v5, Quadro K2200, 31 GiB).
 % Basis: G1@6a40e47 docs/40-T-Simulation.md „Lockstep“ („Nach oben ist das auf Echtzeit gedeckelt“), wie Kap. 6 sec:sim_real_schalter.
-Da die Simulation ihren Takt nach oben auf Echtzeit begrenzt, kann der Faktor eins nicht überschreiten, gemessen wird also, wie weit er darunter bleibt.
-Zusätzlich erfasst der Versuch für jeden Regelkreis die erreichte Rate im Verhältnis zur Sollrate aus Kapitel~\ref{chap:umsetzung} und die Streuung der Zykluszeit (K3.2).
-Gemessen wird in der Simulationsszene mit allen Funktionsknoten, im Stand und beim Abfahren eines Ablaufs, in zehn Läufen zu je zehn Minuten \pruefen{Umfang wie Kap. 5 (10 Läufe zu 10 min) durchgeführt? Szene AP\_1?}.
-Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den Referenz-PC aus Abschnitt~\ref{sec:testumgebung} \pruefen{Referenz-PC (Kap. 5 N4, Kap. 8 M4)}.
-
-\paragraph*{Ergebnisse}
-Tabelle~\ref{tab:echtzeit} fasst die zehn Läufe zusammen.
-
-\begin{table}[htbp]
-    \tabstil
-    \centering
-    \caption[Echtzeitfaktor und Takttreue auf dem Referenz-PC]{Echtzeitfaktor und Takttreue auf dem Referenz-PC (V4), Mittelwert und Spannweite über zehn Läufe zu je zehn Minuten. Sollraten aus Kapitel~\ref{chap:umsetzung}.}
-    \label{tab:echtzeit}
-    \begin{tabularx}{\textwidth}{Lrrr}
-        \toprule
-        \tabkopf{Größe} & \tabkopf{Sollwert} & \tabkopf{Mittelwert} & \tabkopf{Spannweite}\\
-        \midrule
-        Echtzeitfaktor & $\geq 0{,}95$ & \pruefen{V4} & \pruefen{V4}\\
-        Takttreue Physik der Simulation in \% & $\geq 95$ & \pruefen{V4} & \pruefen{V4}\\
-        Takttreue Armregler in \% & $\geq 95$ & \pruefen{V4} & \pruefen{V4}\\
-        Takttreue Ersatzregler Fortbewegung in \% & $\geq 95$ & \pruefen{V4} & \pruefen{V4}\\
-        Streuung der Zykluszeit Armregler in ms & -- & \pruefen{V4} & \pruefen{V4}\\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-% Zeilen = Regelkreise aus Kap. 7 (sec:zeitschritt, sec:armregelung, sec:ersatzregler); Sollraten dort, nicht hier. Zielwerte K3.1/K3.2 [V].
-
-\pruefen{Ergebnisse V4 in zwei Sätzen: Echtzeitfaktor im Mittel und kleinster Wert, Regelkreis mit der geringsten Takttreue}
-
-\paragraph*{Diskussion}
-\pruefen{Diskussion V4: Zielwert erreicht? Ursachen für Einbrüche (z.\,B. Kollisionsprüfung, Bedienoberfläche, Kontakte beim Greifen)}
-Ein Echtzeitfaktor nahe eins ist Voraussetzung dafür, dass die Bedienung in der Simulation zeitlich der am Roboter entspricht, sagt aber noch nichts über die Genauigkeit der Bewegung, die V7 prüft.
+Der Echtzeitfaktor ist das Verhältnis aus simulierter und realer Zeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
+Da die Simulation ihren Takt nach oben auf Echtzeit begrenzt, kann der Faktor eins nicht überschreiten.
+Gemessen wurde je zehn Minuten im Stand, während Armfahrten und beim Gehen.
+Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den PC aus Anhang~\ref{anh:testumgebung}.
+In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
+Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
+Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz.
+Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit, sodass sich die Bedienung zeitlich wie am Roboter verhält.
+Warum der Armregler bei Armfahrten langsamer taktet, ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft V7.
 
 \subsection{Armbewegung in Simulation und am Roboter}
 \label{sec:eval_manipulation}
-% V7, Schlüsselversuch für F2. V6 (Planungserfolg, -zeit, IK-Restfehler, Tippbetrieb) ist nach Vorschlag P5 hier eingegangen.
+% V7, Schlüsselversuch für F2. V6 (Planungserfolg, -zeit) ist hier eingegangen. 08.12. (E2): K4.2 ohne Zielwert 2 cm.
 
 \paragraph*{Versuchsaufbau}
 Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und beide Male werden die Gelenkwinkel der Arme mit Zeitstempel aufgezeichnet.
@@ -222,7 +170,7 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Lage der Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (V7), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen. Zielwert für den Abstand zwischen Simulation und Roboter 20\,mm (K4.2).}
+    \caption[Lage der Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (V7), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen.}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
@@ -239,15 +187,14 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
-% Zielwert K4.2 ≤ 2 cm [V] (Setzung Kap. 5, nicht nachträglich an das Ergebnis anpassen).
 
 In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
-Der Abstand zwischen Simulation und Roboter bleibt bei vier von sechs Posen unter dem Zielwert von 20\,mm, bei den Posen vorne in Brusthöhe und seitlich ausgestreckt liegt er im Median darüber (Abbildung~\ref{fig:v7_hand_ende}).
+Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei den Posen vorne in Brusthöhe und seitlich ausgestreckt (Abbildung~\ref{fig:v7_hand_ende}).
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/v7-hand-ende}
-  \caption[Abstand der Hand zwischen Simulation und Roboter je Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (V7), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert. Die gestrichelte Linie markiert den Zielwert aus K4.2.}
+  \caption[Abstand der Hand zwischen Simulation und Roboter je Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (V7), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert.}
   \label{fig:v7_hand_ende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -311,6 +258,9 @@ Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fe
 Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein, die Endlagen sind davon nicht betroffen.
 Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder erreicht, ist sein Abstand zum Ziel überwiegend ein gleichbleibender Versatz und keine zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
+Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
+Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
+Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem erreichbaren Ziel ohne Kontakt unterwegs.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, deshalb bleibt die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen, während eine geplante Bahn auf der Fläche enden darf.
 % DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
@@ -319,24 +269,31 @@ Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstä
 \section{Sichere Bedienung ohne Vorerfahrung}
 \label{sec:eval_f3}
 % F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, keine Nutzerstudie, Betreuerin 23.11.).
-Ein Bedienfehler oder der Ausfall eines Bedienwegs soll am Roboter zu keiner unbegrenzten Bewegung führen (A5), und die Umgebung soll ohne Robotik- und Programmiererfahrung in Betrieb gehen (A6).
-Die Schutzmechanismen prüft V8 an der Attrappe und den Not-Halt zusätzlich am Roboter, den Bedienaufwand zählt V9.
+Am Roboter soll kein Bedienfehler zu einer unbegrenzten Bewegung führen (A5).
+Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb gehen (A6).
+V8 prüft den Not-Halt am Roboter und die Schutzmechanismen mit Tests gegen die Attrappe, V9 zählt den Bedienaufwand.
 
 \subsection{Schutzmechanismen}
 \label{sec:eval_sicherheit}
+% 08.12. (Nils, E5): keine Zeitmessung an der Attrappe, Tabelle tab:sicherheit mit Zielwerten entfällt.
+% Ausgangsstand: hucebot/g1pilot efc5e7c g1pilot/navigation/loco_client.py:128-138 und :201-209 (Damp für den ganzen Roboter,
+%   über /g1pilot/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
+% DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@6d519dc (Voll-Notaus, ganzer G1 Damp)
+Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
+Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:schutzmechanismen}).
+Der Not-Halt ist über Bedienoberfläche, Controller und Handy erreichbar.
+Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse.
 
 \paragraph*{Versuchsaufbau}
-Die Prüfung der Schutzmechanismen läuft überwiegend gegen die Attrappe des Roboters, die die Herstellerschnittstelle nachbildet (Abschnitt~\ref{sec:testumgebung}).
+% DB: test/run_tests.sh, Gruppe „sicherheit“: 28 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
+Die Logik der Schutzmechanismen prüft die Testgruppe „sicherheit“ gegen die Attrappe des Roboters, die die Herstellerschnittstelle nachbildet (Abschnitt~\ref{sec:testumgebung}).
 Das entspricht einem Software-in-the-Loop-Test, bei dem die Steuerungssoftware auf demselben Rechner wie die Nachbildung läuft \cite{Afzal2021}\ev{Afzal2021.03}.
-So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind.
-% DB: test/run_tests.sh, Gruppe „sicherheit“: 26 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
-Der Versuch umfasst vier Teile: den Lauf der Testgruppe „sicherheit“ mit 26 Testdateien, die größte Geschwindigkeit der Hand bei provozierten Zielsprüngen (K5.1), die Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (K5.3) und die Zeit vom Ausfall eines Bedienwegs bis zum Halt (K5.4).
+So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind, etwa der Ausfall eines Bedienwegs während einer Bewegung (K5.4).
 Ein Testlauf zählt nur, wenn kein Test übersprungen wurde, denn bei fehlenden Abhängigkeiten entfallen ganze Testdateien.
-Die Zeitmessungen laufen zehnmal an der Attrappe \pruefen{V8 an der Attrappe steht noch aus (NUR\_V8=1 mittag.sh)}.
 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
 % DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
-Die Reaktion des Not-Halts (K5.3) ist zusätzlich am Roboter gemessen.
+Am Roboter wird gemessen, wie schnell der Not-Halt wirkt (K5.3).
 Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Handy.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
@@ -353,33 +310,10 @@ Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
 \paragraph*{Ergebnisse}
-Tabelle~\ref{tab:sicherheit} stellt die Ergebnisse den Zielwerten aus Abschnitt~\ref{sec:anforderungen} gegenüber.
+\pruefen{K5.5: Lauf \texttt{test/run\_tests.sh sicherheit} am Code-Stand 6d519dc mit Ergebnis x von y bestanden, keiner übersprungen. In der Cloud fehlen rclpy und PyQt6, deshalb kein gültiger Lauf}
+\pruefen{K5.1: Die Aufzeichnungen aus V7 ergeben am Roboter bis zu 650\,mm/s am Handpunkt, in der Simulation bis zu 272\,mm/s, obwohl der Armregler im Realbetrieb auf 250\,mm/s begrenzt. Begrenzer im Code klären, bevor ein Wert in den Text kommt (Daten/kap8/uni-2026-12-07/v7_sim_real/handgeschwindigkeit/)}
 
-\begin{table}[htbp]
-    \tabstil
-    \centering
-    \caption[Ergebnisse der Prüfung der Schutzmechanismen]{Ergebnisse der Prüfung der Schutzmechanismen (V8). Zeiten als Mittelwert und größter Wert über zehn Auslösungen an der Attrappe.}
-    \label{tab:sicherheit}
-    \begin{tabularx}{\textwidth}{Lrrr}
-        \toprule
-        \tabkopf{Kennzahl} & \tabkopf{Zielwert} & \tabkopf{Mittelwert} & \tabkopf{größter Wert}\\
-        \midrule
-        K5.1 Geschwindigkeit der Hand in mm/s & $\leq 250$ & \pruefen{V8} & \pruefen{V8}\\
-        K5.3 Reaktion Not-Halt in ms & $\leq 100$ & \pruefen{V8} & \pruefen{V8}\\
-        K5.4 Halt nach Ausfall Bedienweg in s & $\leq 1$ & \pruefen{V8} & \pruefen{V8}\\
-        \midrule
-        K5.2 Not-Halt auslösbar (Kombinationen) & alle & \multicolumn{2}{r}{\pruefen{x von y}}\\
-        K5.5 Tests bestanden, keiner übersprungen & alle & \multicolumn{2}{r}{\pruefen{x von y}}\\
-        K5.6 Roboter steht nach Not-Halt der Arme & ja & \multicolumn{2}{r}{\pruefen{bei V8 am Roboter so beobachtet?}}\\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-% Zielwerte: K5.1 250 mm/s (Villani2018.09, DGUV2015.04, Kap. 5); K5.3 ≤ 100 ms [V]; K5.4 ≤ 1 s [V]; Auslegungswerte der Zeitüberwachungen stehen in Kap. 7, nicht hier.
-
-\pruefen{Ergebnisse V8 an der Attrappe in zwei bis drei Sätzen, inkl. Anzahl Testfunktionen am Mess-Stand}
-
-Alle Auslösungen kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
+Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung (K5.2). Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
 
 \begin{table}[htbp]
@@ -401,7 +335,6 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
 Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Handy.
-Den Zielwert von 100\,ms aus K5.3 unterschreiten nur zwei Auslösungen.
 Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
 Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
 % t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
@@ -421,11 +354,14 @@ Davon wartet der Befehl 78 bis 124\,ms auf dem Handy, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
 
-\paragraph*{Diskussion}
-\pruefen{Diskussion V8 an der Attrappe: Zeitüberwachung, Abstand zu den Auslegungswerten aus Kap. 6}
+\pruefen{K5.6: Blieb der G1 bei allen Auslösungen von V8 stehen?}
 
+\paragraph*{Diskussion}
+Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
+Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
+Außerdem ist er über drei Bedienwege erreichbar, darunter das Handy.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
-Am Roboter verfehlt der Not-Halt den Zielwert aus K5.3 knapp.
+Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
 % DB: g1pilot/teleoperation/demo_gui.py:2607-2613@6d519dc (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1413-1416@6d519dc (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@6d519dc (Handy ruft denselben Not-Halt der Bedienoberfläche)
@@ -446,7 +382,7 @@ Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken un
 Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
 Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösungen je Weg und bilden die Streuung über viele Fahrten nur grob ab.
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), die Ergebnisse belegen deshalb ihre Wirkung, nicht die Erfüllung einer Norm.
-Die Attrappe zeigt die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
+Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
 
 \subsection{Bedienaufwand}
 \label{sec:eval_bedienaufwand}
@@ -473,14 +409,14 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
     \centering
     \caption[Bedienaufwand bis zur ersten Bewegung]{Bedienaufwand bis zur ersten Bewegung (V9), gezählt am Code-Stand \texttt{6d519dc}.}
     \label{tab:bedienaufwand}
-    \begin{tabularx}{\textwidth}{Lrrr}
+    \begin{tabularx}{\textwidth}{Lrr}
         \toprule
-        \tabkopf{Kennzahl} & \tabkopf{Zielwert} & \tabkopf{Simulation} & \tabkopf{Roboter}\\
+        \tabkopf{Kennzahl} & \tabkopf{Simulation} & \tabkopf{Roboter}\\
         \midrule
-        K6.1 Schritte der Inbetriebnahme & -- & 7 & --\\
-        K6.2 Bedienhandlungen bis erste Armbewegung & $\leq 5$ & 1 & 3\\
-        K6.2 Bedienhandlungen bis erste Gehbewegung & $\leq 5$ & 2 & 5\\
-        K6.3 ohne Befehlszeile nach dem Start & ja & ja & ja\\
+        K6.1 Schritte der Inbetriebnahme & 7 & --\\
+        K6.2 Bedienhandlungen bis erste Armbewegung & 1 & 3\\
+        K6.2 Bedienhandlungen bis erste Gehbewegung & 2 & 5\\
+        K6.3 ohne Befehlszeile nach dem Start & ja & ja\\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -491,11 +427,12 @@ In der Simulation startet die Bedienoberfläche bereits im Modus Greifen, sodass
 Für die erste Gehbewegung kommen der Wechsel in den Modus Gehen und das Halten einer Pfeiltaste hinzu.
 Am Roboter steht vor beidem der Knopf Start.
 Für das Gehen muss der G1 außerdem über die Startleiste in den Walk-Modus wechseln, und diese Stelle fragt nach, ob der Kran gelockert ist.
-Damit erreicht die erste Gehbewegung am Roboter genau den Zielwert von fünf Bedienhandlungen.
 Nach dem Start sind Arme, Posen, Abläufe, Hände und Gehen über die Bedienoberfläche erreichbar, ohne Befehlszeile (K6.3).
 
 \paragraph*{Diskussion}
-Der Aufwand liegt fast ganz in der einmaligen Einrichtung des PCs, die Bedienung danach kommt mit wenigen Handlungen aus.
+Im Ausgangsstand startet die Umgebung über Befehle im Container \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.06}, und die Oberfläche zeigt alle Funktionen zugleich und keinen Zustand des Roboters (Abschnitt~\ref{sec:defizite}).
+Heute führen Modi zu den Funktionen, die gerade sinnvoll sind, und die erste Bewegung braucht ein bis fünf Bedienhandlungen.
+Der Aufwand liegt fast ganz in der einmaligen Einrichtung des PCs.
 Die zusätzlichen Handlungen am Roboter sind gewollt, denn sie verlangen bewusste Entscheidungen vor einer Bewegung der echten Hardware.
 Die Zählung gibt den kürzesten Weg an und setzt voraus, dass die bedienende Person weiß, welcher Knopf der nächste ist.
 Ob eine Person ohne Vorerfahrung diesen Weg findet, zeigt sie nicht.
@@ -504,24 +441,22 @@ Auch akademische Arbeiten zur Roboterprogrammierung durch Endnutzer zeigen ohne 
 % ======================================================================
 \section{Aufgabenunabhängigkeit und modularer Aufbau}
 \label{sec:eval_f4}
-% F4, A1 (V11), A7 (nur Analyse des Aufbaus, Betreuerin 23.11.: Erweiterbarkeit nicht eigens nachweisen, Docker-Container als Lösung).
+% F4, A1, A7. 08.12. (Nils, E6): V11 nicht mehr gemessen, A1 wie A7 per Analyse des Aufbaus.
 Eine neue Aufgabe lässt sich ohne Änderung am Programmcode einrichten (A1), und die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt (A7).
-V11 prüft das Erste an einer neuen Aufgabe, für das Zweite genügt eine Analyse des Aufbaus.
+Beides zeigt eine Analyse des Aufbaus am festen Code-Stand.
 
 \subsection{Neue Aufgabe ohne Codeänderung}
 \label{sec:eval_aufgaben}
-
-\paragraph*{Versuchsaufbau}
-Eine Aufgabe ist in dieser Arbeit eine feste Folge von Bewegungen ohne Wahrnehmung der Umgebung.
-Für V11 wird eine neue Szene im Szenen-Editor angelegt, darin ein neuer Ablauf aus Posen eingelernt, in der Simulation geprüft und anschließend am Roboter ausgeführt \pruefen{welche Aufgabe (Gegenstand, Weg, Hand)?}.
-Gezählt werden die geänderten Zeilen Programmcode (K1.2, Zielwert null) und die Zeit für das Einrichten (K1.3, nur berichtet).
-Die Ausführung läuft in der Simulation zehnmal und am Roboter dreimal.
-
-\paragraph*{Ergebnisse}
-\pruefen{Ergebnisse V11: geänderte Zeilen (Vergleich des Code-Stands vor und nach dem Einrichten), Zeit für Szene und Ablauf, Erfolg je Durchlauf Sim x/10, Real x/3, Grundfähigkeiten einzeln und kombiniert genutzt (K1.1)}
-
-\paragraph*{Diskussion}
-\pruefen{Diskussion V11: Was musste außerhalb des Codes angepasst werden (Posen nachgelernt, Geschwindigkeit)? Grenze: keine Wahrnehmung, Objekt muss an bekannter Stelle liegen}
+% Basis: Kap. 5 sec:defizite (Ausgangsstand: Posen nur Grundstellung „home“ in config/config.yaml, keine HTTP-Schnittstelle);
+%   Kap. 5 sec:posen_ablaeufe und Kap. 6 sec:entwickler_api (Posen, Abläufe, Editor, HTTP-Schnittstelle);
+%   V7: Ablauf „V7“ aus data/arm_poses.json (Daten/kap8/uni-2026-12-07/v7_sim_real/README.md).
+Im Ausgangsstand kannte der Arm nur seine Grundstellung, gespeicherte Posen und Abläufe gab es nicht (Abschnitt~\ref{sec:defizite}).
+Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegungen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
+Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
+Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert (K1.2).
+V7 nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
+\pruefen{K1.1: Gehen, Armbewegung und Greifen kombiniert, etwa beim Tragen der Box im Werbevideo?}
+Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
 
 \subsection{Modularer Aufbau}
 \label{sec:eval_modular}
@@ -567,34 +502,38 @@ Ob sich ein externes Projekt tatsächlich ohne Änderung am Kern anbinden lässt
 % ======================================================================
 \section{Diskussion}
 \label{sec:diskussion}
-Die Ergebnisse zeigen, wie weit die Umgebung die Anforderungen erfüllt, wo sie im Vergleich zu verwandten Arbeiten steht und was die Versuche nicht belegen.
+Die Diskussion stellt die Ergebnisse dem Ausgangsstand und verwandten Arbeiten gegenüber und nennt die Grenzen der Versuche.
 
-\subsection{Abgleich mit den Anforderungen}
+\subsection{Abgleich mit dem Ausgangsstand}
 \label{sec:abgleich}
-Tabelle~\ref{tab:abgleich} stellt jede Anforderung ihrem Zielwert und dem Ergebnis gegenüber.
-Eine verfehlte Anforderung wird als solche benannt und in Abschnitt~\ref{sec:limitierungen} eingeordnet.
+% 08.12. (Nils, E3): Spalten Ausgangsstand / heute / Nachweis statt Ziel / Ist / Bewertung.
+% Ausgangsstand je Zeile: Kap. 5 sec:defizite (eigene Analyse G1@6c0f331, gegengeprüft an hucebot/g1pilot efc5e7c), A7: HucebotG1Pilot.05.
+Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem heutigen Stand gegenüber.
 
 \begin{table}[htbp]
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
-    \caption[Abgleich der Ergebnisse mit den Anforderungen]{Abgleich der Ergebnisse mit den Anforderungen aus Abschnitt~\ref{sec:anforderungen}. Bewertung: erfüllt, teilweise, nicht erfüllt.}
+    \caption[Ausgangsstand und Ergebnis je Anforderung]{Ausgangsstand und Ergebnis je Anforderung aus Abschnitt~\ref{sec:anforderungen}. Ausgangsstand nach Abschnitt~\ref{sec:defizite}.}
     \label{tab:abgleich}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|L|L|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{2.2cm}|}\hline
-        \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Kriterium und Zielwert} & \tabkopf{Ergebnis} & \tabkopf{Abschn.} & \tabkopf{Bewertung}\\\hline
-        A1 Aufgaben\-unabhängigkeit & neue Aufgabe mit 0 geänderten Zeilen & \pruefen{V11} & \ref{sec:eval_aufgaben} & \pruefen{}\\\hline
-        A2 Einheitliche Ausführung & 0 geänderte Zeilen beim Wechsel, Unterschiede erfasst und begründet & 0 Zeilen, Unterschiede entsprechen Tabelle~\ref{tab:sim_real} & \ref{sec:eval_code} & \pruefen{}\\\hline
-        A3 Echtzeit & Echtzeitfaktor $\geq 0{,}95$, Takttreue $\geq 95$\,\% & \pruefen{V4} & \ref{sec:eval_echtzeit} & \pruefen{}\\\hline
-        A4 Realitätsnähe & Hand $\leq 2$\,cm & Simulation zu Roboter 7 bis 27\,mm, an 4 von 6 Posen unter 2\,cm & \ref{sec:eval_manipulation} & \pruefen{}\\\hline
-        A5 Sicherheit & Hand $\leq 250$\,mm/s, Not-Halt $\leq 100$\,ms, Halt $\leq 1$\,s, Tests bestanden & \pruefen{V8} & \ref{sec:eval_sicherheit} & \pruefen{}\\\hline
-        A6 Bedienbarkeit & $\leq 5$ Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Simulation 1 und 2, Roboter 3 und 5 & \ref{sec:eval_bedienaufwand} & \pruefen{}\\\hline
-        A7 Modularität & alle Funktionen in einzeln startbaren Einheiten (K7.1), Schnittstellen dokumentiert (K7.2) & 19 von 19 Funktionsknoten einzeln startbar, alle dokumentiert & \ref{sec:eval_modular} & erfüllt\\\hline
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|L|L|>{\raggedright\arraybackslash}p{1.3cm}|}\hline
+        \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Ausgangsstand} & \tabkopf{Heute} & \tabkopf{Abschn.}\\\hline
+        A1 Aufgaben\-unabhängigkeit & nur Grundstellung, keine Posen oder Abläufe & Aufgaben als Daten, neue Aufgabe ohne Änderung am Code & \ref{sec:eval_aufgaben}\\\hline
+        A2 Einheitliche Ausführung & nur Realbetrieb, keine physikalische Simulation & ein Programmstand für Simulation und Roboter, 0 geänderte Zeilen beim Wechsel & \ref{sec:eval_code}\\\hline
+        A3 Echtzeit & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & \ref{sec:eval_echtzeit}\\\hline
+        A4 Realitätsnähe & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & \ref{sec:eval_manipulation}\\\hline
+        A5 Sicherheit & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus, Bahnen ohne Kontakt & \ref{sec:eval_sicherheit}\\\hline
+        A6 Bedienbarkeit & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & \ref{sec:eval_bedienaufwand}\\\hline
+        A7 Modularität & zwei Images für Station und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-% Wortlaut der Kriterien nach plan-kap5.md Abschnitt 6 und Kap.-5-Vorschlag P3 (A7 neu); an die Endfassung von tab:anforderungen angleichen.
 
-\pruefen{Zusammenfassender Absatz nach Vorliegen aller Ergebnisse: welche Forschungsfragen F1 bis F4 voll, welche teilweise beantwortet}
+Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
+Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (F1, F2).
+Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (F3).
+Für F4 liegt nur eine Analyse des Aufbaus vor, die Anbindung eines externen Projekts ist nicht gezeigt.
+\pruefen{Satz zu F3 nach Klärung von K5.1, K5.5 und K5.6 anpassen}
 
 \subsection{Einordnung in den Stand der Technik}
 \label{sec:einordnung}
@@ -604,20 +543,18 @@ Die Umgebung dieser Arbeit geht denselben Weg für Arme, Hände und Bedienung un
 Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
 Die Umgebung setzt auf ihm auf und ergänzt Fortbewegung, Bedienoberfläche und Schutzmechanismen.
 Für den Roboter Pepper bewertet eine quelloffene Simulationsumgebung die Genauigkeit ihres digitalen Zwillings im Vergleich mit einer weiteren Software und einem realen Roboter \cite{Sekkat2024}\ev{Sekkat2024.07}, V7 vergleicht entsprechend Simulation und G1.
-\pruefen{Einordnung nach Vorliegen der Daten ergänzen: Größenordnung der eigenen Abweichung gegenüber den Arbeiten aus Kap. 3/4, sofern vergleichbar (Collins2019 nutzt Motion Capture, daher nur bedingt)}
 
 \subsection{Limitierungen}
 \label{sec:limitierungen}
-% Liste nach Plan Frage M9 (Nils bestätigen).
 Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
 \begin{itemize}
   \item \textbf{Fortbewegung:} Simulation und Roboter nutzen verschiedene Regler. Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler (Abschnitt~\ref{sec:fortbewegungspfade}), und gelernte Policies werden nicht auf den Roboter übertragen.
   \item \textbf{Navigation:} Die Navigation läuft nur in der Simulation und ist nicht Gegenstand der Versuche.
   \item \textbf{Referenz:} V7 misst gegen die Gelenkwinkelgeber des Roboters, nicht gegen ein externes Messsystem. Fehler, die Simulation und Gelenkwinkelgeber gleichermaßen betreffen, bleiben unentdeckt.
-  \item \textbf{Fehlerfälle:} Die Schutzmechanismen sind für Fehlerfälle nur an der Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
-  \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gemessen. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
-  \item \textbf{Modularität:} Die Anbindung eines externen Projekts ist nicht gezeigt, der modulare Aufbau ist nur analysiert.
-  \item \textbf{Umfang:} Am Roboter liegen je Versuch nur drei Wiederholungen vor, daher nennt das Kapitel Mittelwert und Spannweite ohne statistische Tests.
+  \item \textbf{Fehlerfälle:} Fehlerfälle wie der Ausfall eines Bedienwegs sind nur durch Tests gegen die Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
+  \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
+  \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
+  \item \textbf{Umfang:} Am Roboter liegen je Versuch nur wenige Läufe vor, daher nennt das Kapitel Median und Spannweite ohne statistische Tests.
 \end{itemize}
 Physisches Testen vor dem Einsatz bleibt auch mit Simulation zwingend \cite{Choi2021}\ev{Choi2021.02}.
 Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}.

@@ -24,10 +24,11 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
         \toprule
         \tabkopf{Merkmal} & \tabkopf{Wert}\\
         \midrule
-        Prozessor & \pruefen{Prozessor des Referenz-PCs von Nils}\\
-        Arbeitsspeicher & \pruefen{Arbeitsspeicher des Referenz-PCs von Nils}\\
-        Grafik & \pruefen{Grafikausstattung des Referenz-PCs von Nils}\\
-        Betriebssystem & \pruefen{Betriebssystem und Version des Referenz-PCs von Nils}\\
+        % Daten: Rechnerangaben der Messskripte (meta.rechner) in Daten/kap8/uni-2026-12-04/v4_echtzeit/2026-12-04_10-08-05/summary.json, PC faps-pc (08.12.2026 eingetragen)
+        Prozessor & Intel Xeon E3-1270 v5, 3,6\,GHz, 4 Kerne, 8 Threads\\
+        Arbeitsspeicher & 31,2\,GiB\\
+        Grafik & NVIDIA Quadro K2200 mit 4\,GB\\
+        Betriebssystem & Linux-Kernel 6.8, Container mit Ubuntu 22.04 \pruefen{Betriebssystem des PCs selbst}\\
         Container-Laufzeit & \pruefen{Version der Container-Laufzeit am Referenz-PC}\\
         % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:1, Dockerfile.real:7 (Basis-Image ros:humble ohne Prüfsumme)
         ROS-2-Version & ROS~2 Humble (Basis-Image über Tag, nicht auf eine Prüfsumme festgelegt). Paketstände nicht festgelegt \pruefen{Paketstände im Container auslesen und eintragen}\\

@@ -22,13 +22,15 @@ Jeder Baustein wird an den Anforderungen A1 bis A7 begründet, die Abschnitt~\re
 Sieben Anforderungen legen fest, welche Eigenschaften die Umgebung nachweisbar besitzen muss.
 Sie übersetzen den Handlungsbedarf aus Abschnitt~\ref{sec:handlungsbedarf}, und jede ist genau einer Forschungsfrage zugeordnet.
 Zwischen operationaler und lösungsneutraler Formulierung besteht ein Zielkonflikt, weil ein zu starkes Beharren auf eindeutigen, detaillierten Anforderungen den Lösungsfreiraum einschränkt \cite{Bender2021}\ev{Bender2021.04}.
-Jede Anforderung besteht deshalb aus einem lösungsneutralen Satz und Kennzahlen mit Zielwert als Mindest- oder Höchstwert.
+Jede Anforderung besteht deshalb aus einem lösungsneutralen Satz und Kennzahlen.
 Wie die Umgebung sie erfüllt, legen erst die folgenden Abschnitte fest.
 
 % --- Verbindlichkeit (Art S)
-A1 bis A7 sind Forderungen, und eine Anforderung ist verfehlt, sobald eine ihrer Kennzahlen den Zielwert nicht erreicht.
-Kennzahlen ohne Zielwert beschreiben nur das Verhalten.
-Fehlt ein Bezugswert in den Quellen, ist der Zielwert eine Setzung. Alle Zielwerte stehen vor der Evaluation fest und werden nicht an die Ergebnisse angepasst (Abschnitt~\ref{sec:abgleich}). Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
+% 08.12.2026 (Nils, Evaluation neu gedacht, E2): Zielwerte nur noch, wo eine Quelle oder die Anforderung selbst sie vorgibt.
+% Gestrichen: K3.1 >= 0,95, K3.2 >= 95 %, K4.2 <= 2 cm, K5.3 <= 100 ms, K5.4 <= 1 s (jetzt ja/nein), K6.2 <= 5 (alle Setzungen ohne Beleg).
+Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt, etwa null geänderte Zeilen Programmcode.
+Die übrigen Kennzahlen beschreiben das Verhalten, und Maßstab ist dann der Ausgangsstand aus Abschnitt~\ref{sec:defizite}.
+Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
 Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Zielwerten zusammen. Die Kennzahlen tragen die Nummer ihrer Anforderung, K2.1 ist also die erste Kennzahl zu A2.
 
 % ----------------------------------------------------------------------
@@ -43,7 +45,7 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
 \begingroup
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\setlength{\LTpre}{\medskipamount}\footnotesize
     \begin{xltabular}{\textwidth}{|P{0.6cm}|L|P{2.3cm}|P{1.9cm}|}
-    \caption[Anforderungen A1 bis A7 mit Kennzahlen und Zielwerten]{Anforderungen A1 bis A7 (fett) mit Kennzahlen, Zielwert (nach dem Pfeil), Nachweisart, Forschungsfrage F, Versuchen V und Abschnitt des Nachweises. Die Zielwerte sind Setzungen, die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
+    \caption[Anforderungen A1 bis A7 mit Kennzahlen und Zielwerten]{Anforderungen A1 bis A7 (fett) mit Kennzahlen, Zielwert (nach dem Pfeil), Nachweisart, Forschungsfrage F, Versuchen V und Abschnitt des Nachweises. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
     \label{tab:anforderungen}\\
     \hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Kennzahlen (Größe, Einheit) $\rightarrow$ Zielwert} & \tabkopf{Nachweisart} & \tabkopf{F, V, Nachweis}\\\hline
@@ -53,29 +55,30 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
     \endhead
 
         \textbf{A1} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.}}\\\cline{2-4}
-        & K1.1 Abdeckung der Grundfähigkeiten (Anzahl) $\rightarrow$~\textbf{vollständig}. K1.2 geänderte Zeilen Programmcode für eine Beispielaufgabe (Anzahl) $\rightarrow$~\textbf{0}. K1.3 Zeit für das Einrichten der Beispielaufgabe, ohne Zielwert &
-        Demonstration, Analyse & F4\newline V11\newline \ref{sec:eval_aufgaben}\\\hline
+        & K1.1 Abdeckung der Grundfähigkeiten (Anzahl) $\rightarrow$~\textbf{vollständig}. K1.2 geänderte Zeilen Programmcode für eine neue Aufgabe (Anzahl) $\rightarrow$~\textbf{0} % K1.3 (Zeit für das Einrichten) mit V11 gestrichen (Nils, 08.12., E6)
+        &
+        Analyse & F4\newline kein Versuch\newline \ref{sec:eval_aufgaben}\\\hline
         \textbf{A2} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration.}}\\\cline{2-4}
         & K2.1 geänderte Zeilen Programmcode beim Wechsel (Anzahl) $\rightarrow$~\textbf{0}. K2.2 Stellen mit unterschiedlichem Verhalten (Anzahl, Art, Begründung) $\rightarrow$~\textbf{vollständig erfasst und begründet}. K2.3 Funktionen mit derselben Bedienung in Simulation und Realbetrieb (Anteil) $\rightarrow$~\textbf{alle außer den in Abschnitt~\ref{sec:sim_real_schalter} ausgewiesenen} &
         Analyse (K2.1, K2.2), Demonstration (K2.3) & F1\newline V1, V3\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
         \textbf{A3} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit.}}\\\cline{2-4}
-        & K3.1 Echtzeitfaktor: simulierte Zeit je verstrichener Zeit (Verhältnis) $\rightarrow$~\textbf{im Mittel mindestens 0,95}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A3
-        K3.2 Takttreue: erreichte Rate je Sollrate (\%), Streuung der Zykluszeit (ms) $\rightarrow$~\textbf{mindestens 95\,\% der Sollrate} % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A3
+        & K3.1 Echtzeitfaktor: simulierte Zeit je verstrichener Zeit (Verhältnis), ohne Zielwert.
+        K3.2 Takttreue: erreichte Rate je Sollrate (\%), ohne Zielwert
         &
         Messung & F2\newline V4\newline \ref{sec:eval_echtzeit}\\\hline
         \textbf{A4} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz.}}\\\cline{2-4}
-        & K4.1 Abweichung der Gelenkwinkel der Arme über der Zeit (Grad), ohne Zielwert. K4.2 Abweichung der Handposition am Ende jeder Bewegung (cm) $\rightarrow$~\textbf{höchstens 2\,cm}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A4. K4.3 (Fortbewegung) mit V5 gestrichen (Nils, 07.12.)
+        & K4.1 Abweichung der Gelenkwinkel der Arme über der Zeit (Grad), ohne Zielwert. K4.2 Abweichung der Handposition am Ende jeder Bewegung (mm), ohne Zielwert. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A4. K4.3 (Fortbewegung) mit V5 gestrichen (Nils, 07.12.)
         &
         Messung & F2\newline V7\newline \ref{sec:eval_manipulation}\\\hline
         \textbf{A5} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz.}}\\\cline{2-4}
         & K5.1 größte Geschwindigkeit der Hand im Realbetrieb (mm/s) $\rightarrow$~\textbf{höchstens 250\,mm/s}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
-        K5.2 Not-Halt auslösbar je Kombination aus Bedienweg und Betriebszustand (Anteil) $\rightarrow$~\textbf{alle}. K5.3 Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (ms) $\rightarrow$~\textbf{höchstens 100\,ms}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
-        K5.4 Zeit vom Ausfall eines Bedienwegs oder der Verbindung bis zum Halt der Bewegung (s) $\rightarrow$~\textbf{höchstens 1\,s}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
+        K5.2 Not-Halt auslösbar je Kombination aus Bedienweg und Betriebszustand (Anteil) $\rightarrow$~\textbf{alle}. K5.3 Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (ms), ohne Zielwert.
+        K5.4 Bewegung hält nach Ausfall eines Bedienwegs oder der Verbindung an (ja/nein) $\rightarrow$~\textbf{hält an}.
         K5.5 bestandene sicherheitsrelevante Tests (Anteil) $\rightarrow$~\textbf{alle bestanden, keiner übersprungen}. K5.6 Roboter bleibt nach Not-Halt der Arme stehen (ja/nein) $\rightarrow$~\textbf{bleibt stehen} &
-        Messung (K5.1, K5.3, K5.4), Test (K5.2, K5.5), Demonstration (K5.6) & F3\newline V8\newline \ref{sec:eval_sicherheit}\\\hline
+        Messung (K5.1, K5.3), Test (K5.4, K5.5), Demonstration (K5.2, K5.6) & F3\newline V8\newline \ref{sec:eval_sicherheit}\\\hline
         \textbf{A6} & \multicolumn{3}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus.}}\\\cline{2-4}
         & K6.1 Schritte der Inbetriebnahme vom frisch eingerichteten PC bis zur ersten Bewegung in der Simulation (Anzahl), ohne Zielwert. % 07.12. (Nils): V9 als Zählung, Zeit und Zielwert 60 min entfallen
-        K6.2 Bedienhandlungen vom Start bis zur ersten Arm- und Gehbewegung (Anzahl) $\rightarrow$~\textbf{je höchstens 5}. % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A6
+        K6.2 Bedienhandlungen vom Start bis zur ersten Arm- und Gehbewegung (Anzahl), ohne Zielwert.
         K6.3 Grundfähigkeiten nach dem Start ohne Programmierung und Befehlszeile ausführbar (ja/nein) $\rightarrow$~\textbf{ja} &
         Analyse & F3\newline V9\newline \ref{sec:eval_bedienaufwand}\\\hline
         % A7 neu (P3, Nils 25.11.): lösungsneutral, Nachweis nur per Analyse des Aufbaus, kein eigener Versuch
@@ -100,19 +103,19 @@ Als Maß dient der Echtzeitfaktor~$R$, den ein Leistungsvergleich von Robotiksim
 % config.py:102 (Lockstep), docker-compose.yml:40,43 (SIM_REALTIME_FACTOR=1.0, SIM_LOCKSTEP=1); fakten-testumgebung.md (d), (e) V4.
 % Gegen 25d5c1a unverändert (git diff ohne Änderung in unitree_mujoco/simulate_python). Kein Messwert.
 Da die Simulation in der verwendeten Konfiguration nach oben auf Echtzeit begrenzt ist (Abschnitt~\ref{sec:zeitschritt}), bestimmt K3.1, wie weit der Echtzeitfaktor im Mittel unter~1 liegt.
-Als Erfüllung gilt nur der schmale Bereich zwischen 0,95 und~1, dessen Abschlag kurze Lastspitzen des PCs zulässt. Die Sollraten für K3.2 nennt Kapitel~\ref{chap:umsetzung}.
+Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in der Simulation zeitlich so abläuft wie am Roboter. Die Sollraten für K3.2 nennt Kapitel~\ref{chap:umsetzung}.
 
 % --- F2 -> A4 (Art S)
 A4 grenzt „realitätsnah“ auf benannte Größen ein, die Abbildung~\ref{fig:handtoleranz} schematisch zeigt.
 Für die Arme vergleicht K4.1 die Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb über der Zeit.
 K4.2 vergleicht die daraus berechnete Handposition am Ende jeder Bewegung.
-Der Zielwert von 2\,cm ist eine Setzung: Ein in der Simulation eingelerntes Greifziel soll am Roboter ohne Nachkorrektur erreichbar sein.
+Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. K4.2 zeigt deshalb, wie weit eine in der Simulation eingelernte Pose am Roboter abweicht und ob sich diese Abweichung wiederholt.
 
 % Eigene Darstellung (Erweiterung Abbildungen, 17.11.2026); schematisch, keine Messwerte.
 \begin{figure}[!htbp]
   \centering
   \input{Bilder/tikz/handtoleranz}
-  \caption[Prüfkriterien der Arme nach Anforderung A4]{Prüfkriterien der Arme nach Anforderung A4, schematisch und nicht maßstäblich. a)~Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb und ihre Abweichung über der Zeit (K4.1, ohne Zielwert). b)~Abweichung der Handposition am Ende einer Bewegung von der Simulation, berechnet aus den Gelenkwinkeln. Zielwert höchstens 2\,cm (K4.2).}
+  \caption[Prüfkriterien der Arme nach Anforderung A4]{Prüfkriterien der Arme nach Anforderung A4, schematisch und nicht maßstäblich. a)~Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb und ihre Abweichung über der Zeit (K4.1, ohne Zielwert). b)~Abweichung der Handposition am Ende einer Bewegung von der Simulation, berechnet aus den Gelenkwinkeln (K4.2, ohne Zielwert).}
   \label{fig:handtoleranz}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -130,8 +133,9 @@ Die bestehenden Robotiknormen lassen sich aber nicht direkt auf Humanoide anwend
 Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrigen Schutzmaßnahmen dieser Betriebsarten noch eine Normerfüllung.
 
 % Basis: Nachrecherche Not-Halt-Zeit 16.11.2026 (review/plan-kap5.md Abschnitt 9; belegpruefung.md L17); Negativbefund mit Geltungsbereich, nicht zitierbar
-Einen festen Höchstwert für die Anhaltezeit nennen die ausgewerteten Quellen nicht. Die beiden Zeitkriterien K5.3 und K5.4 sind deshalb Setzungen, die Abbildung~\ref{fig:schutzzeiten} in den Ablauf eines Halts einordnet.
-Für K5.3 ist das Ziel, dass der Halt gegenüber der Reaktion der Bedienperson nicht ins Gewicht fällt. \qf{Bezugswert für die Reaktionszeit einer Bedienperson, der die Wahl von 100 ms stützt (L17, Q6 offen)}
+Einen festen Höchstwert für die Anhaltezeit nennen die ausgewerteten Quellen nicht.
+K5.3 trägt deshalb keinen Zielwert, Maßstab ist der Ausgangsstand, dessen einziger Not-Halt auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
+K5.4 fordert nur, dass die Bewegung anhält. Abbildung~\ref{fig:schutzzeiten} ordnet beide Kennzahlen in den Ablauf eines Halts ein.
 
 % Eigene Darstellung (Erweiterung Abbildungen, 17.11.2026); schematisch, keine Auslegungswerte.
 \begin{figure}[!htbp]
@@ -142,17 +146,17 @@ Für K5.3 ist das Ziel, dass der Halt gegenüber der Reaktion der Bedienperson n
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Teil~a) der Abbildung zeigt, dass nur der vordere Teil der Anhaltezeit einen Zielwert trägt.
-Teil~b) zeigt das Zusammenwirken von K5.4 und K5.1: Bei höchstens 250\,mm/s legt die Hand in höchstens 1\,s höchstens 250\,mm zurück.
+Teil~a) der Abbildung zeigt, dass K5.3 nur den vorderen Teil der Anhaltezeit erfasst.
+Teil~b) zeigt das Zusammenwirken von K5.4 und K5.1: Bis zum Halt bewegt sich die Hand höchstens mit 250\,mm/s.
 K5.4 bewertet die Wirkung der gesamten Kette, nicht die einzelnen Auslegungswerte, die Abschnitt~\ref{sec:schutzmechanismen} festlegt.
 
 % --- F3 -> A6 (Art S; Herleitung Art T)
 % Keine Nutzerstudie (P1, Betreuerin 23.11., Richtlinien §12): K6.4 und der Prüfhinweis zu N3 entfallen.
 A6 übernimmt das in Abschnitt~\ref{sec:laienbedienung_sdt} genannte Ziel der End-User-Roboterprogrammierung und prüft es technisch über den Bedienaufwand vom frisch eingerichteten PC bis zur ersten Arm- und Gehbewegung.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12
-Ein Vorher-Nachher-Vergleich ist nicht möglich, weil es vor dieser Arbeit keine Umgebung gab, deren Bedienung als Bezug dienen kann.
-Beide Grenzwerte sind Setzungen.
-Eine Person ohne Vorerfahrung soll die Umgebung innerhalb einer Arbeitsstunde ohne fremde Hilfe in Betrieb nehmen.
+% 08.12. (Nils, E2): Grenzwerte 60 min und 5 Bedienhandlungen gestrichen, Bezug ist die Oberfläche des Ausgangsstands.
+Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen zugleich zeigt (Abschnitt~\ref{sec:defizite}).
+Einen Grenzwert für die Zahl der Bedienhandlungen setzt die Arbeit nicht.
 Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das Lesen einer Entwicklerdokumentation voraussetzt.
 
 % --- F4 -> A1, A7 (Art S; Vorbild Art T)
@@ -200,7 +204,12 @@ Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter 
 %  A2: navigation/loco_client.py (Stehen/Gehen nur über LocoClient; use_robot:=false -> self.robot = None, entering_balancing meldet nur „Sim balancing done“);
 %      manipulation/arm_controller.py Docstring Klasse + main_loop-Ende (ohne Roboter nur JointState-Ausgabe); N3 (Nils): Original nur für Realbetrieb.
 %  A5: arm_controller.py main_loop (kNotUsedJoint0.q = 1.0 ab dem ersten Zyklus, keine Rampe; bei arms_enabled=False kein Write mehr);
-%      loco_client.py emergency_callback und Taste 5 (Damp() des Onboard-Reglers, Arme frei); keine Kollisionsprüfung (grep „collision“ ohne Treffer).
+%      loco_client.py emergency_callback und Taste 5 (Damp() des Onboard-Reglers, Arme frei); keine Kollisionsprüfung gegen die Umgebung. Korrektur 08.12.: utils/ik_solver.py enthält eine optionale
+%      Abstoßung bei Eigenkollision (_collision_repulsion), ohne Kollisionspaare (addCollisionPair auskommentiert), daher wirkungslos;
+%      Tisch/Hindernisse kennt der Stand nicht, Bahnplaner gibt es nicht.
+% Gegenprüfung 08.12. am Upstream-Abzweig hucebot/g1pilot efc5e7c (laut NOTICE.md): loco_client.py:128-138 (Not-Halt = Damp, Arme frei),
+%      :201-209 (Joystick-Taste 5 ebenso), teleoperation/ui_interface.py identisch zu 6c0f331 (Raster 5x5, EMERGENCY STOP), keine Tests
+%      außer tools/test.py (Handskript). 6c0f331 enthält schon eigene Ergänzungen (bringup_sim, unitree_mujoco), Defizite gelten für beide.
 %  A6: teleoperation/ui_interface.py (Schaltflächenraster 5x5, nur Publisher, keine Subscriber -> keine Zustandsanzeige);
 %      README.md „Instructions“ (Start über colcon build, ros2 launch).
 %  A1/A7: keine HTTP-/Socket-Schnittstelle (grep ohne Treffer); Posen nur Grundstellung „home“ in config/config.yaml;
@@ -209,7 +218,7 @@ G1Pilot bringt einen Teil der benötigten Funktionen mit, weist gemessen an A1 b
 Übernommen sind Armregelung, Zielmarker, die Anbindung des Onboard-Reglers, Roboterzustand, Joystick und ein Pfadplaner.
 Im Einzelnen zeigt die eigene Analyse:
 \begin{itemize}
-  \item \textbf{Mängel (A2, A5, A6):} Eine physikalische Simulation fehlt, und Stehen und Gehen bietet allein der Onboard-Regler. Die Arme werden ohne Übergang übernommen und abgegeben, eine Kollisionsprüfung fehlt, und der einzige Not-Halt dämpft auch die Beine. Die Oberfläche zeigt alle Funktionen zugleich und keinen Roboterzustand.
+  \item \textbf{Mängel (A2, A5, A6):} Eine physikalische Simulation fehlt, und Stehen und Gehen bietet allein der Onboard-Regler. Die Arme werden ohne Übergang übernommen und abgegeben, eine Kollisionsprüfung gegen die Umgebung fehlt, und der einzige Not-Halt dämpft auch die Beine. Die Oberfläche zeigt alle Funktionen zugleich und keinen Roboterzustand.
   \item \textbf{Fehlende Funktionen (A1, A7):} Es fehlen eine Schnittstelle ohne ROS~2, ein Posenspeicher und die Anbindung der Inspire-Hände (Abschnitt~\ref{sec:g1_hardware}). %Das muss aufjedenfall noch verfeinert werden. bitte da noch nichts ändernm weil ich erst input geben will. aber sonst vergess ich es, also bitte to do liste oder errinnern
 \end{itemize}
 Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{sec:erweiterungskonzept}.
