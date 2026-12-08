@@ -31,9 +31,14 @@ ROMAN = re.compile(r"^[ivxlcdm]+$", re.I)
 def bauen():
     BUILD.mkdir(exist_ok=True)
     # biber läuft im Build-Ordner und fände zotero.bib dort nicht, deshalb --input-directory aufs Repo
-    r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode",
+    # -file-line-error: Fehler stehen als „./Datei.tex:Zeile: …“ im Log. max_print_line: keine Zeilenumbrüche mitten
+    # in Dateinamen, damit die Dateiklammern im Log sauber zählbar sind (log_auswerten).
+    import os
+    env = dict(os.environ, max_print_line="100000", error_line="254", half_error_line="238")
+    r = subprocess.run(["latexmk", "-pdf", "-interaction=nonstopmode", "-file-line-error",
                         "-e", f"$biber = 'biber --input-directory={ROOT} %O %S'",
-                        f"-outdir={BUILD}", "main.tex"], cwd=ROOT, capture_output=True, text=True, errors="replace")
+                        f"-outdir={BUILD}", "main.tex"], cwd=ROOT, capture_output=True, text=True, errors="replace",
+                        env=env)
     if not PDF.exists():
         print(r.stdout[-3000:])
         sys.exit("Build fehlgeschlagen, kein PDF")
@@ -44,35 +49,40 @@ def log_auswerten():
     """-> (fehler, overfull, undefiniert) aus main.log, mit Datei:Zeile soweit erkennbar."""
     log = (BUILD / "main.log").read_text(encoding="latin-1")
     fehler, overfull, undef = [], [], set()
-    # Zuordnung zur Datei: Abschnitt des Logs nach den Markern „chapter N.“, darin eine noch offene
-    # TikZ-Datei (Bilder/...), sonst die Kapiteldatei. Hinter „chapter without number“ = Literaturverzeichnis.
-    kapdatei = {}
-    for f in sorted((ROOT / "Kapitel").glob("*.tex")):
-        m = re.match(r"0?(\d+)_", f.name) or re.match(r"Anhang_([A-Z])", f.name)
-        if m:
-            kapdatei[m.group(1)] = f"Kapitel/{f.name}"
-    marker = [(m.start(), m.group(1)) for m in
-              re.finditer(r"^chapter (?:([0-9A-Z]+)\.|without number)$", log, re.M)]
-    opens = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"\(\./(Bilder/[^\s()]+\.tex)", log)]
+    # Zuordnung zur Datei über den Dateistapel im Log: „(./Kapitel/x.tex“ öffnet, die passende „)“ schließt.
+    # Früher über die Marker „chapter N.“ und die Dateinummer, das ging seit dem Wegfall von Kap. 5 schief
+    # (Datei 08_ ist Kap. 7), z. B. 08_Evaluation.tex:315 als 07_Umsetzung.tex:315 gemeldet (08.12.2026).
+    wechsel = []   # (Position im Log, Datei oben auf dem Stapel)
+    stapel = []
+    for m in re.finditer(r"\((\.?/[^\s()]+|/[^\s()]+)|\(|\)", log):
+        if m.group(0) == ")":
+            if stapel:
+                stapel.pop()
+        else:
+            stapel.append(m.group(1))
+        oben = next((d for d in reversed(stapel) if d), None)
+        wechsel.append((m.start(), oben))
+    starts = [w[0] for w in wechsel]
+    bm = [m.start() for m in re.finditer(r"^chapter without number$", log, re.M)]
+    bibpos = bm[-1] if bm else None
+    import bisect
 
     def datei_bei(pos, zeile=0):
-        kap = None
-        for p, nr in marker:
-            if p > pos:
-                break
-            kap = nr if nr else "bib"
-        if kap is None:
+        k = bisect.bisect_right(starts, pos) - 1
+        d = wechsel[k][1] if k >= 0 else None
+        if not d:
             return "main.tex (Vorspann)"
-        if kap == "bib":
+        # \printbibliography steht in main.tex: hinter dem Marker „chapter without number“ ist das das Verzeichnis
+        if d.endswith((".bbl", ".bcf")) or (d.endswith("main.tex") and bibpos is not None and pos > bibpos):
             return "Literaturverzeichnis (Eintrag in Zotero)"
-        for p, e, name in reversed(opens):
-            if p < pos:
-                if ")" not in log[e:pos]:
-                    return name
-                break
-        return kapdatei.get(kap, f"Kapitel {kap}")
-    for m in re.finditer(r"^! (.+?)\n(?:.*\n){0,6}?l\.(\d+)", log, re.M):
-        fehler.append(f"{datei_bei(m.start(), int(m.group(2)))}:{m.group(2)}: {m.group(1)}")
+        if d.endswith((".toc", ".lof", ".lot")):
+            return f"Verzeichnis ({Path(d).name})"
+        return d[2:] if d.startswith("./") else d
+    for m in re.finditer(r"^(?:\./)?([^\s:]+\.tex):(\d+): (.+)$", log, re.M):   # -file-line-error
+        fehler.append(f"{m.group(1)}:{m.group(2)}: {m.group(3)}")
+    if not fehler:   # Log ohne -file-line-error (älterer Build)
+        for m in re.finditer(r"^! (.+?)\n(?:.*\n){0,6}?l\.(\d+)", log, re.M):
+            fehler.append(f"{datei_bei(m.start(), int(m.group(2)))}:{m.group(2)}: {m.group(1)}")
     for m in re.finditer(r"^Overfull \\[hv]box \(([\d.]+)pt too \w+\) (?:in paragraph |detected )?at lines? (\d+)", log, re.M):
         if float(m.group(1)) >= 1.0:
             overfull.append(f"{datei_bei(m.start(), int(m.group(2)))}:{m.group(2)}: Overfull {m.group(1)} pt")
