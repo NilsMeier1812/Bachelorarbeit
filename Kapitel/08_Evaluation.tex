@@ -124,6 +124,9 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 Ein Skript sucht im Programmcode alle Stellen, an denen die Betriebsart ausgewertet wird.
 Alle diese Stellen lesen zur Laufzeit denselben Schalter, den Startskript und Container-Konfiguration setzen, sodass der Wechsel keinen Code ändert (K2.1).
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real} (K2.2).
+% DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @c50a8bf.
+In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
+Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten, ob eine Bewegung am Roboter der in der Simulation entspricht, prüft V7.
 
 \subsection{Anwendungsfall Werbevideo}
 \label{sec:eval_video}
