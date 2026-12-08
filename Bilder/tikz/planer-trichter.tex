@@ -1,4 +1,4 @@
-% Trichter des Armplaners: a) Skizze einer Handbahn über ein Hindernis mit dem Abstandsbedarf als Band,
+% Trichter des Armplaners (08.12., Nils: Teilbild b entfernt, Kernaussage „Abstand 0 am Endpunkt“ und „voll ab R“ in die Skizze): Skizze einer Handbahn über ein Hindernis mit dem Abstandsbedarf als Band,
 % b) Abstandsbedarf über dem Abstand zum näheren Endpunkt (Gleichung eq:abstandsbedarf).
 % Eigene Darstellung. a) schematisch, 1 cm in der Skizze = 10 cm; Band = Kugelradius + Bedarf b(a) mit
 %   C = 5 cm, R = 15 cm, Endwert 0; Koordinaten der Bandränder einmalig mit derselben Formel berechnet
@@ -33,31 +33,14 @@
     % Abstandsbedarf C in der Bahnmitte
     \draw[ba duenn, black, <->] (3.6,2.03) -- (3.6,2.52);
     \node[anchor=west] at (3.65,2.36) {$C$};
+    \node[anchor=south, font=\footnotesize] at (3.6,2.62) {voller Abstand $C$ ab $R$ vom Endpunkt};
     % Kugel der Hand an Start, Mitte, Ziel
     \foreach \p in {(0.8,0.18), (3.6,1.845), (6.4,0.18)}
       \fill[baGruen] \p circle (0.18);
     \node[anchor=north] at (0.8,-0.32) {Start};
+    % Kernaussage des früheren Teilbilds b): am Endpunkt verlangt der Planer keinen Abstand (Nils, 08.12.)
+    \node[anchor=east, font=\footnotesize, align=right] (NULL) at (-0.25,0.18) {Abstand 0\\am Endpunkt};
+    \draw[ba duenn, baGrau, ->] (NULL.east) -- (0.58,0.18);
     \node[anchor=north] at (6.4,-0.32) {Ziel};
-    \node[ba teiltitel, anchor=north west] at (0,-1.55) {a) Bahn einer Handkugel mit Trichtern};
-  \end{scope}
-  % Trennlinie
-  \draw[ba trenner] (7.55,-2.0) -- (7.55,3.0);
-  % ---------------- b) Abstandsbedarf ----------------
-  \begin{scope}[xshift=9.1cm, yshift=-0.3cm]
-    \begin{axis}[ba plot, scale only axis, width=6.3cm, height=2.9cm,
-        xmin=0, xmax=20, ymin=-2.5, ymax=6,
-        xtick={0,5,10,15,20}, ytick={-2,0,2,4,6},
-        xlabel={Abstand $a$ zum näheren Endpunkt in cm},
-        ylabel={Bedarf $b$ in cm},
-        legend pos=south east, legend style={font=\footnotesize}]
-      \addplot+[no markers] table[x=a_cm, y=b_f0_cm, col sep=comma] {Daten/planer-trichter.csv};
-      \addlegendentry{Endwert $f=0$}
-      \addplot+[no markers, dash pattern=on 4pt off 2pt] table[x=a_cm, y=b_fm2_cm, col sep=comma] {Daten/planer-trichter.csv};
-      \addlegendentry{Endwert $f=-2$\,cm}
-      \draw[ba hilfslinie] (axis cs:15,-2.5) -- (axis cs:15,6);
-      \node[anchor=south west, font=\footnotesize] at (axis cs:15,3.0) {$R$};
-      \node[anchor=south west, font=\footnotesize] at (axis cs:0.5,5.0) {$C$};
-    \end{axis}
-    \node[ba teiltitel, anchor=north west] at (-1.55,-1.25) {b) Abstandsbedarf über dem Abstand};
   \end{scope}
 \end{tikzpicture}
