@@ -676,8 +676,8 @@ Die vollständige Belegung zeigt \anh{controller}.
 
 Die Pose-Schnellwahl ordnet 16 Plätzen je eine Pose zu, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest.
 Er fordert die Pose auf demselben Weg wie die Bedienoberfläche an, sodass die Bahn geplant und geprüft wird.
-Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus von 2\,s bricht bei ausbleibenden Daten ab.
-% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:570-590,619-673,1233-1271; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @65aaaa0
+Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus von 1,5\,s bricht bei ausbleibenden Daten ab.
+% DB: Haltezeit Voll-Notaus 1,5 s: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:147-148,242 @6d519dc. g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:570-590,619-673,1233-1271; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @65aaaa0
 
 \subsection{Smartphone}
 \label{sec:smartphone}
