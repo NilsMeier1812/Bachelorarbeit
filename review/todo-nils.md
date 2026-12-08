@@ -13,6 +13,15 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - [ ] **⚠️ WICHTIG – Abkürzungen (Nils, 07.12.2026):** Ganz am Ende prüfen, dass **jede Abkürzung bei ihrer ersten
       Verwendung im Text einmal ausgeschrieben bzw. erläutert** wird (ganze Arbeit, Kap. 1–8 und Anhang). Erst prüfen,
       wenn alle Kapitel fertig sind, nicht vorher (Text ändert sich noch).
+- [ ] **⚠️ WICHTIG – Wortabweichungen (Nils, 08.12.2026):** Gleiche Dinge durchgängig mit einem Wort benennen, z. B. Handy
+      vs. Smartphone. Erst eine Liste der Abweichungen erstellen, Nils einigt sich auf je ein Wort, dann ganze Arbeit angleichen
+      (Begriffsregeln als Zeile in `scripts/stil-begriffe.txt`).
+- [ ] **⚠️ WICHTIG – Quellen prüfen (Nils, 08.12.2026):** (1) Gründlich prüfen, dass alle Quellen existieren (Zotero-Eintrag,
+      Metadaten, PDF vorhanden und richtig). (2) Gegenprüfen, dass das Exzerpierte (`evidence/`) wirklich in der Quelle vorkommt,
+      und danach die Sätze im Text gegen die Belege prüfen. (3) Quellen reduzieren: Steht der Inhalt einer Quelle dort nur
+      zitiert aus einer anderen, die ursprüngliche Quelle verwenden.
+- [ ] **⚠️ WICHTIG – Abstände zwischen Kapiteln (Nils, 08.12.2026):** Abstände zwischen den Kapiteln (Kapitelanfänge, Weißraum,
+      Seitenumbrüche, Abstände um Überschriften und Gleitobjekte) im fertigen PDF prüfen und angleichen.
 
 ## Titelseite – Coverbild
 
