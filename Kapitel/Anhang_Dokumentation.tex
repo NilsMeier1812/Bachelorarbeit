@@ -1,0 +1,316 @@
+% Anhang A: Auszüge aus der Dokumentation (Thread „Anhang stimmig aufbauen“, 08.12.2026, Gliederung von Nils freigegeben).
+% Grundlage ist die Dokumentation im Code-Repo G1, Branch BA-Stable @6d519dc (g1pilot/docs/, unitree_mujoco/scene_editor/README.md).
+% Nur die Teile, auf die der Haupttext verweist (Betreuerin 23.11.: nicht die ganze README). Befehle nur, wo sie zum Verständnis nötig sind.
+\chapter{Auszüge aus der Dokumentation}
+\label{anh:dokumentation}
+% DB: g1pilot/docs/0-Einstieg.md:1-17@6d519dc, g1pilot/docs/1-Bedienung.md:4-16@6d519dc
+Die Dokumentation der Umgebung liegt als Markdown-Dateien im Repository und lässt sich im Startmenü über einen eingebauten Betrachter öffnen.
+Zu jedem Thema gibt es eine Anleitung für die Bedienung und eine technische Beschreibung.
+Dieser Anhang gibt die Teile wieder, auf die der Haupttext verweist, in gekürzter Form und mit den Begriffen dieser Arbeit.
+Er gilt für den Code-Stand der Arbeit (Branch \texttt{BA-Stable}, Commit 6d519dc).
+
+% ----------------------------------------------------------------------
+\section{Inbetriebnahme}
+\label{anh:inbetriebnahme}
+% DB: g1pilot/docs/01-A-Installation.md:8-12,24-34@6d519dc (Voraussetzungen), :36-142@6d519dc (Schritte 1 bis 6, 5b)
+Tabelle~\ref{tab:anh_inbetriebnahme} gibt die Schritte der Installationsanleitung vom frisch eingerichteten Linux-PC bis zur laufenden Simulation wieder.
+Nach diesen Schritten zählt \vers{bedienaufwand} den Aufwand der Inbetriebnahme (Abschnitt~\ref{sec:eval_bedienaufwand}).
+Auf dem PC selbst werden nur Docker, Git und eine grafische Anzeige gebraucht, alles Weitere läuft in den Containern.
+Die Anleitung nennt als Voraussetzung Ubuntu 22.04 oder 24.04 bzw. Windows mit WSL2, mindestens 8\,GB Arbeitsspeicher und etwa 10\,GB freien Speicherplatz für die Images.
+Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie macht aber die Darstellung flüssiger.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Schritte der Inbetriebnahme bis zur laufenden Simulation]{Schritte der Inbetriebnahme vom frisch eingerichteten Linux-PC bis zur laufenden Simulation, nummeriert wie in der Installationsanleitung.}
+    \label{tab:anh_inbetriebnahme}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.4cm}|L|>{\raggedright\arraybackslash}p{4.6cm}|}\hline
+        \tabkopfzeile \tabkopf{Schritt} & \tabkopf{Tätigkeit} & \tabkopf{Befehl (Auszug)}\\\hline
+        1 & Pakete für Git, Anzeige, Startmenü und Python-Umgebungen auf dem PC installieren & \texttt{sudo apt install …}\\\hline
+        2 & Docker Engine mit Compose-Erweiterung aus dem Paketverzeichnis von Docker installieren & \texttt{sudo apt install docker-ce …}\\\hline
+        3 & Docker ohne Administratorrechte nutzbar machen und mit einem Testcontainer prüfen & \texttt{sudo usermod -aG docker \$USER}\\\hline
+        4 & Repository klonen & \texttt{git clone …/G1.git}\\\hline
+        5 & Images der Simulation bauen, beim ersten Mal etwa 8 Minuten & \texttt{make build-sim}\\\hline
+        5b & Python-Umgebung für Szenen-Generator und Szenen-Editor einmalig einrichten & \texttt{./setup.sh}\\\hline
+        6 & Simulation starten. Sie steht, sobald Simulationsfenster und Bedienoberfläche erscheinen & \texttt{make sim}\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% DB: g1pilot/docs/01-A-Installation.md:94-97,126-130@6d519dc
+Für den Realbetrieb wird in Schritt~5 zusätzlich das Image des Realbetriebs gebaut.
+Schritt~5b ist nötig, weil der Generator Hindernisse aus Dreiecksnetzen in konvexe Teilkörper zerlegt (Abschnitt~\ref{sec:szenen}).
+Fehlt diese Umgebung, baut er die Szene ohne Fehlermeldung mit nur einer konvexen Hülle je Netz.
+Nach der Inbetriebnahme genügt für jeden weiteren Start das Startmenü (\anh{startmenue}).
+
+% ----------------------------------------------------------------------
+\section{Startmenü und Netzwerk-Assistent}
+\label{anh:startmenue}
+% DB: g1pilot/docs/03-A-Startmenue.md:9-23@6d519dc (Aufruf, grafisch und Text), :25-35 (drei Karten), :37-45 (ein Fenster, letzte Auswahl gemerkt)
+Das Startmenü wird mit \texttt{./start.sh} aufgerufen und läuft auf dem PC, nicht im Container.
+Es bietet drei Karten an: Simulation, Echter Roboter und Umgebungen, also das Anlegen und Bearbeiten von Szenen.
+Ohne grafische Anzeige fragt ein Textmenü dieselben Punkte nacheinander ab.
+Beide Menüs sammeln nur die Auswahl und starten danach die Container mit den passenden Einstellungen.
+Die letzte Auswahl merkt sich das Menü, nur die Sicherheitsbestätigung des Realbetriebs nicht.
+Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~\ref{tab:anh_startmenue} die Optionen beider Betriebsarten.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox[c][5cm][c]{0.8\textwidth}{\centering Platzhalter Bildschirmfoto Startmenü, Seite Simulation}}
+    \caption[Startmenü, Seite Simulation]{Startmenü mit der Seite für die Simulation \pruefen{Bildschirmfoto liefert Nils}.}
+    \label{fig:anh_startmenue}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% DB: g1pilot/docs/03-A-Startmenue.md:48-57@6d519dc (Optionen beider Betriebsarten), g1pilot/docs/50-A-Echter-Roboter.md:164-181@6d519dc
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Optionen des Startmenüs je Betriebsart]{Optionen des Startmenüs je Betriebsart.}
+    \label{tab:anh_startmenue}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|L|L|}\hline
+        \tabkopfzeile \tabkopf{Option} & \tabkopf{Simulation} & \tabkopf{Echter Roboter}\\\hline
+        Umgebung bzw. Verbindung & Szene als Kachel mit Vorschaubild & Netzwerkkarte mit Live-Anzeige und Netzwerk-Assistent\\\hline
+        Lauf-Policy & eine von drei Policies (Abschnitt~\ref{sec:ersatzregler}) & entfällt, der Onboard-Regler läuft\\\hline
+        Hände & Rubber, Inspire oder eigenes Hand-Profil & montierte Hand, ohne Rückfall auf eine andere\\\hline
+        Ausstattung & Navigation, Controller, RViz & Ansteuerung der Inspire-Hände, Controller, RViz\\\hline
+        Grenzen & Tempo der Simulation & Geschwindigkeitsgrenzen beim Gehen\\\hline
+        Sicherheit & keine Abfrage & Bestätigung „Sicherheitshinweise gelesen, Bereich frei“ bei jedem Start\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% DB: g1pilot/docs/03-A-Startmenue.md:100-105@6d519dc (Live-Anzeige alle 3 s)
+Für den Realbetrieb prüft das Menü im Hintergrund alle 3\,s Adresse und Kabel der gewählten Netzwerkkarte, die Antwort des Roboters und bei eingeschalteten Inspire-Händen deren Schnittstelle.
+Grün bedeutet, dass der PC im Netz des Roboters ist und der Roboter antwortet. Orange nennt, was fehlt.
+% DB: g1pilot/docs/03-A-Startmenue.md:73-98@6d519dc (Netzwerk-Assistent)
+Der Netzwerk-Assistent gibt dem PC eine feste Adresse im Netz des Roboters.
+Nach Wahl von Netzwerkkarte und Adresse zeigt er den Befund, etwa ein fehlendes Kabel oder eine schon vergebene Adresse, und die Befehle, die er ausführen wird.
+Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
+
+% ----------------------------------------------------------------------
+\section{Namensvorsätze der Szenenobjekte}
+\label{anh:szenen}
+% DB: unitree_mujoco/scene_editor/README.md:13-31@6d519dc (Basis und Umgebung getrennt), :213-247 (Editor, Export), :305-309 (Generator beim Start)
+Eine Szene entsteht im Szenen-Editor, der im Browser läuft und Grundkörper sowie importierte Dreiecksnetze platziert.
+Gespeichert wird nur die Umgebung mit Hindernissen und Objekten. Roboter, Boden und Licht ergänzt der Generator beim Start (Abschnitt~\ref{sec:szenen}).
+Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie Tabelle~\ref{tab:anh_szenen} zeigt.
+
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:47-64,140-176,1004-1035,1052-1057@6d519dc, unitree_mujoco/scene_editor/README.md:42-98,411-419@6d519dc
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Namensvorsätze der Szenenobjekte und ihre Wirkung]{Namensvorsätze der Szenenobjekte und was der Generator daraus macht.}
+    \label{tab:anh_szenen}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Vorsatz} & \tabkopf{Bedeutung} & \tabkopf{Wirkung im Generator}\\\hline
+        \texttt{grasp\_<Name>} & Greifobjekt & wird ein frei beweglicher Körper. Nicht konvexe Netze erhalten zusätzlich eine Kollision aus Quadern, das Netz selbst dient nur der Darstellung\\\hline
+        \texttt{grasp\_<Name>\_\_<Teil>} & Anbauteil eines Greifobjekts & wird an den Körper des Greifobjekts gehängt und bewegt sich mit ihm\\\hline
+        \texttt{g1\_spawn} & Startpunkt des Roboters & wird entfernt. Position und Blickrichtung bestimmen, wo der Roboter startet und nach einem Zurücksetzen wieder steht\\\hline
+        \texttt{station\_<Name>} & Ziel der Navigation & wird entfernt und als Ziel mit Position und Richtung gespeichert, das die Bedienoberfläche als Knopf anbietet\\\hline
+        alle anderen & Hindernis & bleibt fest in der Szene. Netze werden in konvexe Teilkörper zerlegt, waagrechte Platten als exakter Quader angelegt\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:28-30@6d519dc (gleiche Konvention in scene_objects.py und scene_bridge.py)
+Dieselbe Namensregel lesen die Simulation und die Seite der Steuerung, sodass ein Greifobjekt in beiden als solches erkannt wird.
+Ohne \texttt{g1\_spawn} startet der Roboter im Ursprung der Szene.
+
+% ----------------------------------------------------------------------
+\section{Hand-Profil anlegen}
+\label{anh:handprofil}
+% DB: g1pilot/docs/25-A-Eigene-Haende.md:71-93@6d519dc (Aufruf und Schritte), :95-101 (Montage-Erkennung), :118-147 (Bearbeitungstool)
+Ein Hand-Profil entsteht aus einer einzelnen 3D-Datei der Hand (Abschnitt~\ref{sec:hand_profile}).
+Der Dialog „Neue Hand anlegen“ wird im Startmenü unter Hände über den Eintrag für eigene Hände geöffnet und führt in drei Schritten zum fertigen Profil:
+\begin{enumerate}
+    \item Datei wählen (STL, OBJ, PLY, OFF, GLB oder 3MF) und einen Namen vergeben.
+    \item Montage wählen. Der Dialog schätzt aus der Form, wo die Hand am Handgelenk sitzt und wo die Handfläche liegt, und zeigt bis zu vier Vorschläge als Bild mit Flansch und Greifpunkt. Einheit und Masse schätzt er aus Größe und Volumen, beide lassen sich ändern.
+    \item Vorschlag anklicken und anlegen. Der Dialog legt den Profilordner an, erzeugt Simulationsmodell, Kinematikmodell und Kollisionsteile und öffnet das Bearbeitungstool.
+\end{enumerate}
+Im Bearbeitungstool wird die Lage der Hand mit sechs Schiebern für Versatz und Drehung am Flansch fein eingestellt, die Wirkung ist sofort im Simulationsfenster zu sehen.
+% DB: g1pilot/docs/25-A-Eigene-Haende.md:53-61,165-208@6d519dc (vor dem ersten Realeinsatz, Felder von hand.yaml)
+Tabelle~\ref{tab:anh_handprofil} nennt die Felder des Profils.
+Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und Montage und Greifpunkt in der Simulation zu prüfen.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Felder eines Hand-Profils]{Felder eines Hand-Profils in der Datei \texttt{hand.yaml}.}
+    \label{tab:anh_handprofil}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Feld} & \tabkopf{Bedeutung}\\\hline
+        \texttt{name} & Anzeige in Startmenü und Bedienoberfläche\\\hline
+        \texttt{mesh}, \texttt{unit} & 3D-Datei im Profilordner und ihre Einheit (mm oder m)\\\hline
+        \texttt{mass\_kg} & Masse je Hand mit Adapter und Schrauben\\\hline
+        \texttt{mirror} & Spiegelung, wenn eine Datei für beide Seiten gilt\\\hline
+        \texttt{tcp} & Greifpunkt, auf den Kinematik, Posen und Planer zielen\\\hline
+        \texttt{collision.max\_hulls} & Anzahl konvexer Teile für die Kollision\\\hline
+        \texttt{mount.origin}, \texttt{mount.out}, \texttt{mount.palm} & Punkt der Datei auf der Flanschmitte, Richtung vom Flansch weg und Richtung zur Handfläche\\\hline
+        \texttt{mount.offset\_mm}, \texttt{mount.rotate\_deg} & Feinkorrektur aus dem Bearbeitungstool\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% ----------------------------------------------------------------------
+\section{Belegung des Controllers}
+\label{anh:controller}
+% DB: g1pilot/docs/11-A-Controller.md:3-10,39-65@6d519dc (Belegung), :58-59,87-114,253-275 (GEHEN), :218-251 (Schnellwahl), :403-434 (Xbox), :503-530 (Realbetrieb)
+Der Controller kennt zwei Modi, die wie die Modi der Bedienoberfläche heißen (Abschnitt~\ref{sec:controller}).
+Im Modus Greifen steuert er Arme und Hände, im Modus Gehen sperrt er die Arme und bewegt den Roboter, solange die Totmanntaste L2 gehalten wird.
+Abbildung~\ref{fig:anh_controller} zeigt die Belegung am PS4-Controller.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.8\textwidth}{\centering Platzhalter Grafik Belegung des PS4-Controllers}}
+    \caption[Belegung des PS4-Controllers]{Belegung des PS4-Controllers \pruefen{Grafik baut Nils selbst, Vorlage g1pilot/docs/images/ps4\_belegung.svg, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“}.}
+    \label{fig:anh_controller}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Tabelle~\ref{tab:anh_controller} listet die Belegung vollständig.
+Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Belegung des Controllers]{Belegung des Controllers, PS4-Tasten mit Xbox-Entsprechung in Klammern, wo sie abweicht.}
+    \label{tab:anh_controller}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Taste} & \tabkopf{Wirkung}\\\hline
+        \multicolumn{2}{|l|}{\textit{Immer wirksam, auch am gesperrten Controller}}\\\hline
+        PS (Xbox-Taste) & Not-Halt\\\hline
+        R1 + L1 + PS 1,5\,s halten & Voll-Notaus, vorzeitiges Loslassen bricht ab\\\hline
+        Options (Menu) & Controller sperren und entsperren\\\hline
+        \multicolumn{2}{|l|}{\textit{Moduswahl}}\\\hline
+        R2 drücken (RT) & Modus Greifen, Arme übernehmen\\\hline
+        L2 drücken (LT) & Modus Gehen, Arme am Controller gesperrt\\\hline
+        \multicolumn{2}{|l|}{\textit{Modus Greifen}}\\\hline
+        Steuerkreuz links, rechts, oben, unten & linke Hand, rechte Hand, beide parallel, beide gespiegelt. Zweimal oben koppelt beide Hände starr\\\hline
+        Dreieck (Y) & Umschalten zwischen Verschieben und Drehen\\\hline
+        Linker Stick & Verschieben vor, zurück, links, rechts bzw. Kippen und Schwenken\\\hline
+        Rechter Stick & Verschieben hoch und runter bzw. Rollen\\\hline
+        L1, R1 (LB, RB) & Tempo langsamer, schneller: 5, 15 oder 30\,cm/s\\\hline
+        Kreis (B), Viereck (X) & Hand öffnen, schließen (nur mit Inspire-Händen)\\\hline
+        Kreuz (A) & Stopp, auch einer geplanten Bewegung\\\hline
+        Share 1\,s halten (View) & Grundstellung, geplant um Hindernisse\\\hline
+        Steuerkreuz links oder rechts + Kreuz 2\,s halten & Arm der gedrückten Seite spiegelt den anderen Arm\\\hline
+        R2 halten + rechter Stick, + R3 & Hüfte drehen, Hüfte zur Mitte\\\hline
+        R2 halten + Steuerkreuz zweimal, R2 loslassen & Pose-Schnellwahl, 16 Plätze aus zwei Richtungen\\\hline
+        L3 & nächster Schritt eines schrittweise laufenden Ablaufs\\\hline
+        \multicolumn{2}{|l|}{\textit{Modus Gehen}}\\\hline
+        L2 halten + linker Stick & Gehen vor, zurück und seitlich\\\hline
+        L2 halten + rechter Stick & Drehen\\\hline
+        L1, R1 & Geh-Tempo: 35, 65 oder 100\,\% der Geschwindigkeitsgrenze\\\hline
+        L2 loslassen & sofortiger Stopp, Modus Gehen bleibt\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% DB: g1pilot/docs/11-A-Controller.md:49,517-518@6d519dc (Real Start Langsam, höchstens Normal), :106-111,513-516 (Beine nie umgeschaltet), :309-315 (kein Quittieren am Controller), :405-411,443-444 (Xbox)
+Am realen Roboter beginnt der Controller mit der langsamsten Stufe und erlaubt höchstens die mittlere.
+Gehen ist dort nur möglich, wenn der Roboter schon an der Bedienoberfläche in den Gehmodus geschaltet wurde.
+Einen Not-Halt kann der Controller absichtlich nicht quittieren.
+Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung nur über RViz und Vibration kommt.
+
+% ----------------------------------------------------------------------
+\section{Smartphone koppeln}
+\label{anh:smartphone}
+% DB: g1pilot/docs/12-A-Handy.md:21-27@6d519dc (Voraussetzungen), :29-55 (Einrichten und Koppeln), :57-79 (Bedienen, Zeitgrenzen), :107-119 (Rollen, Grenzen)
+Für das Smartphone (Abschnitt~\ref{sec:smartphone}) braucht es ein Android-Gerät mit dem Browser Chrome und am PC einen Bluetooth-Adapter mit \ac{BLE}.
+Die Anleitung empfiehlt einen eigenen Adapter für das Smartphone, damit es den Funk nicht mit dem Controller teilt.
+Gekoppelt wird einmalig in vier Schritten:
+\begin{enumerate}
+    \item Webseite öffnen. Das Fenster für das Smartphone in der Bedienoberfläche zeigt ihre Adresse als QR-Code. Zum Startbildschirm hinzugefügt, läuft die Seite danach ohne Netz.
+    \item In der Bedienoberfläche „Als Bediener koppeln“ oder „Nur Ansicht koppeln“ wählen. Sie zeigt einen 16-stelligen Kopplungscode, der 2 Minuten und nur einmal gilt.
+    \item Auf dem Smartphone Name und Code eingeben und in der Geräteauswahl des Browsers den Roboter wählen.
+    \item Für jede Sitzung danach „Mit G1 verbinden“ und zum Bedienen „Bedienen“ tippen, um die Steuerhoheit zu übernehmen.
+\end{enumerate}
+Abbildung~\ref{fig:anh_smartphone} zeigt die Seite auf dem Smartphone.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox[c][6cm][c]{0.4\textwidth}{\centering Platzhalter Bildschirmfoto Smartphone-Seite}}
+    \caption[Bedienseite auf dem Smartphone]{Bedienseite auf dem Smartphone \pruefen{Bildschirmfoto liefert Nils}.}
+    \label{fig:anh_smartphone}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Jede Aktion, die den Roboter bewegt oder umschaltet, wird mit einem Schieber bestätigt. Er muss dazu ganz nach rechts gezogen werden.
+Nur Hände öffnen und schließen, Stopp und Not-Halt genügen ein Tippen. Den Not-Halt gibt es auch ohne Steuerhoheit und in der Rolle Ansicht.
+Gehen und das Verfahren der Hand mit dem Stick bietet das Smartphone bewusst nicht an.
+Ist der angezeigte Zustand älter als 1,5\,s, sperrt die Seite alles außer dem Not-Halt.
+Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone die Steuerhoheit sofort ab.
+
+% ----------------------------------------------------------------------
+\section{Not-Halt und Voll-Notaus bedienen}
+\label{anh:nothaltbedienung}
+% DB: g1pilot/docs/51-A-Notaus.md:9-24@6d519dc (Stufen, Auslösen), :26-41 (Simulation), :47-51 (Quittieren), :53-75 (danach), g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:146-148@6d519dc (FULL_ESTOP_HOLD_S 1.5 für Controller und Bedienoberfläche)
+Not-Halt und Voll-Notaus (Abschnitt~\ref{sec:bedienoberflaeche}) lassen sich über drei Bedienwege auslösen, quittiert wird nur an Bedienoberfläche und Smartphone.
+Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Auslösen und Quittieren von Not-Halt und Voll-Notaus]{Auslösen und Quittieren von Not-Halt und Voll-Notaus je Bedienweg.}
+    \label{tab:anh_nothalt}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|L|L|L|}\hline
+        \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Not-Halt} & \tabkopf{Voll-Notaus} & \tabkopf{Quittieren}\\\hline
+        Bedienoberfläche & Knopf Not-Halt & Knopf Voll-Notaus 1,5\,s halten & Simulation: Modus wählen. Realbetrieb: Startknopf\\\hline
+        Controller & PS (Xbox-Taste) & R1 + L1 + PS 1,5\,s halten & nicht möglich\\\hline
+        Smartphone & Knopf Not-Halt, ein Tippen & nicht vorhanden & Startknopf, mit Steuerhoheit\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Der Not-Halt schaltet Arme und Hände kraftlos, die Arme sinken gedämpft ab.
+Am realen Roboter hält die Taille ihre Stellung, die Beine stoppen nur die Gehbewegung, und der Roboter bleibt stehen.
+Der Voll-Notaus schaltet den ganzen Roboter einschließlich der Beine weich, sodass er ohne Kran zusammensackt.
+Schon das Drücken des Voll-Notaus löst den Not-Halt aus. Wer vor Ablauf der 1,5\,s loslässt, bricht nur die Steigerung zum Voll-Notaus ab.
+Nach dem Quittieren übernimmt der Armregler am realen Roboter die kraftlosen Arme an ihrer gemessenen Stellung, fährt sie geplant in die Grundhaltung des Onboard-Reglers und gibt sie weich an ihn zurück.
+Nach einem Voll-Notaus bleibt der reale Roboter auch nach dem Quittieren gedämpft und wird über die Bedienoberfläche wieder aufgerichtet.
+Unabhängig von PC und Software bleibt die Fernbedienung des Herstellers übergeordnet.
+
+% ----------------------------------------------------------------------
+\section{Nachrichtenformat der Arm-API}
+\label{anh:armapi}
+% DB: g1pilot/docs/21-A-Arm-API.md:10-27@6d519dc (Zweck, Adresse, Voraussetzung), :46-55 (Endpunkte), :59-102 (Beispiele), :104-114 (Antwortcodes), :118-127 (Antwort)
+Die Arm-API (Abschnitt~\ref{sec:entwickler_api}) nimmt Befehle als HTTP-Anfrage mit JSON an, standardmäßig nur vom selben Rechner unter \texttt{http://localhost:8770}.
+Bewegungsbefehle nimmt sie nur an, wenn die Arme übernommen sind. Für sie gelten dieselben Prüfungen wie für die Bedienoberfläche.
+Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Endpunkte der Arm-API]{Endpunkte der Arm-API.}
+    \label{tab:anh_armapi}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Endpunkt} & \tabkopf{Wirkung}\\\hline
+        \texttt{GET /arm/health} & prüft, ob die Schnittstelle läuft\\\hline
+        \texttt{GET /arm/state} & Gelenkwinkel beider Arme und letzter Status\\\hline
+        \texttt{GET /arm/status/<id>} & Status eines Befehls\\\hline
+        \texttt{POST /arm/joints} & Arm auf sieben Gelenkwinkel je Seite in rad fahren\\\hline
+        \texttt{POST /arm/pose} & Hand auf eine kartesische Pose fahren, mit inverser Kinematik und Bahnplanung\\\hline
+        \texttt{POST /arm/save} & aktuelle Stellung als Pose speichern, ohne Bewegung\\\hline
+        \texttt{POST /arm/cancel} & laufende Bewegung abbrechen\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Ein Befehl für eine kartesische Pose der rechten Hand sieht so aus:
+\begin{verbatim}
+{"right": {"position": [0.35, -0.20, 0.10],
+           "rpy_deg": [0, 0, 0], "frame": "pelvis"},
+ "wait": 60}
+\end{verbatim}
+Die Position steht in Metern im Bezug des Beckens, die Orientierung als Roll-, Nick- und Gierwinkel in Grad oder als Quaternion.
+Mit \texttt{wait} wartet die Anfrage bis zu der angegebenen Zahl an Sekunden, höchstens 300\,s, auf das Ende der Bewegung.
+Die Antwort nennt eine Kennung, den Zustand (erreicht, gescheitert, abgelehnt oder abgebrochen) und bei einer Pose die verbleibende Abweichung:
+\begin{verbatim}
+{"id": "3f9a1c4e77b2", "state": "reached", "reason": "",
+ "detail": {"right": {"pos_err_m": 0.0012,
+                      "ori_err_deg": 0.4, "converged": true}}}
+\end{verbatim}
+Das Ergebnis zeigt auch der HTTP-Statuscode.
+Er lautet 200 für erreicht, 202 für angenommen und noch laufend und 400 für ein ungültiges Format.
+Abgelehnte Befehle, etwa im Not-Halt, erhalten 409, nicht erreichbare Ziele 422, und 504 bedeutet, dass der Armregler nicht antwortet.

@@ -1,0 +1,185 @@
+% Anhang D: Messreihen (Gliederung Nils, 08.12.2026, F5: nur die Reihen, auf die der Text sich stützt).
+% Tabellenzeilen erzeugt mit Daten/kap8/anhang_messreihen.py aus den Zip-Dateien in Daten/kap8/ (Werte nicht von Hand ändern, Skript neu laufen lassen).
+% Sim-Real-Vergleich (alt V7) steht schon je Pose im Text (tab:v7, tab:v7_wiederholung), deshalb hier nicht wiederholt.
+\chapter{Messreihen}
+\label{anh:messreihen}
+Die folgenden Tabellen ergänzen die Ergebnisse aus Kapitel~\ref{chap:evaluation} um Einzelwerte, die dort nur zusammengefasst stehen.
+Die Rohdaten liegen mit den Auswerteskripten im Repository der Arbeit.
+
+% ----------------------------------------------------------------------
+\section{Taktraten der Echtzeitmessung}
+\label{anh:messechtzeit}
+% Daten: Daten/kap8/uni-2026-12-04/v4_echtzeit.zip, v4_echtzeit/2026-12-04_10-08-05/ (kreise.csv, echtzeitfaktor.csv), PC faps-pc, je Fall 600 s
+% Stand: Echtzeitfaktor Mittel 0,990, kleinstes 1-s-Fenster 0,87, n=594
+% Armfahrten: Echtzeitfaktor Mittel 0,984, kleinstes 1-s-Fenster 0,96, n=593
+% Gehen: Echtzeitfaktor Mittel 0,990, kleinstes 1-s-Fenster 0,97, n=593
+Tabelle~\ref{tab:anh_echtzeit} ergänzt \vers{echtzeitmessung} (Abschnitt~\ref{sec:eval_echtzeit}) um Sollrate, gemessene Rate und Verteilung der Zyklusdauer der drei wichtigsten Regelkreise in jedem Lastfall.
+Der Echtzeitfaktor lag im Mittel über die zehn Minuten bei 0,990 im Stand, 0,984 bei Armfahrten und 0,990 beim Gehen.
+Das langsamste 1-s-Fenster erreichte 0,87 im Stand, 0,96 bei Armfahrten und 0,97 beim Gehen.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Taktraten und Zyklusdauern der Regelkreise je Lastfall]{Taktraten und Zyklusdauern der Regelkreise je Lastfall (\vers*{echtzeitmessung}), je zehn Minuten am Referenz-PC. Rate und Zyklusdauer in Rechnerzeit, $p_{50}$, $p_{95}$, $p_{99}$ als Perzentile.}
+    \label{tab:anh_echtzeit}
+    \begin{tabularx}{\textwidth}{llrrrrrr}
+        \toprule
+        \tabkopf{Lastfall} & \tabkopf{Regelkreis} & \multicolumn{2}{c}{\tabkopf{Rate in Hz}} & \multicolumn{4}{c}{\tabkopf{Zyklusdauer in ms}}\\
+        & & \tabkopf{Soll} & \tabkopf{Ist} & $p_{50}$ & $p_{95}$ & $p_{99}$ & \tabkopf{max.}\\
+        \midrule
+        Stand & Armregler & 250 & 248,0 & 3,9 & 6,9 & 8,7 & 25,6\\
+        Stand & Ersatzregler & 50 & 49,5 & 19,6 & 29,8 & 32,4 & 75,2\\
+        Stand & Simulationszustand & 50 & 49,5 & 19,7 & 29,3 & 31,5 & 53,4\\
+        \midrule
+        Armfahrten & Armregler & 250 & 215,8 & 4,4 & 8,1 & 10,0 & 16,2\\
+        Armfahrten & Ersatzregler & 50 & 49,2 & 19,9 & 30,3 & 34,5 & 45,4\\
+        Armfahrten & Simulationszustand & 50 & 49,2 & 20,1 & 30,0 & 33,1 & 40,8\\
+        \midrule
+        Gehen & Armregler & 250 & 249,3 & 3,9 & 6,8 & 8,6 & 14,9\\
+        Gehen & Ersatzregler & 50 & 49,5 & 19,6 & 29,6 & 32,2 & 37,1\\
+        Gehen & Simulationszustand & 50 & 49,5 & 19,7 & 29,3 & 31,4 & 36,5\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Ersatzregler und Simulationszustand folgen der Simulationszeit und laufen deshalb in Rechnerzeit um den Echtzeitfaktor langsamer als 50\,Hz.
+Der Armregler folgt der Rechnerzeit und verliert nur bei Armfahrten deutlich an Rate.
+
+% ----------------------------------------------------------------------
+\section{Messreihe des Bahnplaners}
+\label{anh:planer}
+% Daten: Daten/kap8/headless-2026-12-03.zip, headless-2026-12-03/v6_armplaner/ (faelle.csv, laeufe.csv, summary.json), v6_armplaner.py,
+%   G1 057dcbf (Branch auf b58d319, Planer bis 6d519dc unverändert, siehe 08_Evaluation.tex), ohne Roboter und Simulation, Kugelmodell, 10 Wiederholungen je Fall.
+% Gruppen und Erwartung: faelle.csv Spalten gruppe, erwartung (U1-U4 erwartet abgewiesen, alle übrigen erwartet erfolgreich).
+Tabelle~\ref{tab:anh_planer} listet alle 64 Fahrten der Messreihe ohne Roboter und Simulation aus Abschnitt~\ref{sec:eval_manipulation} mit je zehn Wiederholungen.
+Die Fälle F, T, H, N, A und B sind feste Fahrten frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und mit beiden Armen.
+Die Fälle U haben unerreichbare Ziele, die der Planer abweisen soll. Die Fälle Z verbinden zufällige Paare von Gelenkstellungen am Tisch.
+Der Abstand ist der kleinste Abstand im Kugelmodell des Planers in der Bahnmitte. Ohne Hindernis in der Nähe ist er nicht angegeben.
+
+{\tabstil
+\begin{xltabular}{\textwidth}{llrrrrL}
+    \caption[Messreihe des Bahnplaners]{Messreihe des Bahnplaners ohne Roboter und Simulation, je Fall zehn Wiederholungen. Planungszeit als Median und Maximum, Abstand als kleinster Wert der erfolgreichen Läufe.}
+    \label{tab:anh_planer}\\
+    \toprule
+    \tabkopf{Fall} & \tabkopf{Gruppe} & \tabkopf{Erfolg} & \multicolumn{2}{c}{\tabkopf{Planung in ms}} & \tabkopf{Abstand} & \tabkopf{Grund bei}\\
+    & & & \tabkopf{Median} & \tabkopf{max.} & \tabkopf{in cm} & \tabkopf{Misserfolg}\\
+    \midrule
+    \endfirsthead
+    \toprule
+    \tabkopf{Fall} & \tabkopf{Gruppe} & \tabkopf{Erfolg} & \multicolumn{2}{c}{\tabkopf{Planung in ms}} & \tabkopf{Abstand} & \tabkopf{Grund bei}\\
+    & & & \tabkopf{Median} & \tabkopf{max.} & \tabkopf{in cm} & \tabkopf{Misserfolg}\\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+        F1 & frei & 10/10 & 24 & 33 & -- & \\
+        F2 & frei & 10/10 & 25 & 28 & -- & \\
+        F3 & frei & 10/10 & 61 & 78 & -- & \\
+        F4 & frei & 10/10 & 15 & 16 & -- & \\
+        F5 & frei & 10/10 & 15 & 27 & -- & \\
+        F6 & frei & 10/10 & 22 & 27 & -- & \\
+        T1 & Tisch & 10/10 & 81 & 108 & 5,0 & \\
+        T2 & Tisch & 10/10 & 26 & 34 & 4,5 & \\
+        T3 & Tisch & 10/10 & 19 & 20 & 2,3 & \\
+        T4 & Tisch & 10/10 & 193 & 196 & 5,0 & \\
+        T5 & Tisch & 10/10 & 151 & 182 & 5,0 & \\
+        T6 & Tisch & 10/10 & 119 & 127 & 5,0 & \\
+        H1 & Hindernis & 10/10 & 2027 & 2201 & 2,8 & \\
+        H2 & Hindernis & 10/10 & 175 & 189 & 5,0 & \\
+        H3 & Hindernis & 10/10 & 210 & 213 & 4,9 & \\
+        H4 & Hindernis & 10/10 & 105 & 130 & 3,0 & \\
+        H5 & Hindernis & 10/10 & 140 & 171 & 4,8 & \\
+        N1 & nah am Tisch & 10/10 & 28 & 37 & 3,7 & \\
+        N2 & nah am Tisch & 10/10 & 144 & 149 & 5,9 & \\
+        N3 & nah am Tisch & 10/10 & 93 & 147 & 5,8 & \\
+        N4 & nah am Tisch & 10/10 & 341 & 457 & 5,1 & \\
+        A1 & Hand auf Tisch & 10/10 & 29 & 35 & 2,9 & \\
+        A2 & Hand auf Tisch & 10/10 & 116 & 146 & 6,2 & \\
+        A3 & Hand auf Tisch & 10/10 & 35 & 40 & 2,9 & \\
+        A4 & Hand auf Tisch & 10/10 & 144 & 149 & 6,3 & \\
+        B1 & beidarmig & 10/10 & 33 & 43 & -- & \\
+        B2 & beidarmig & 10/10 & 19 & 22 & -- & \\
+        B3 & beidarmig & 10/10 & 21 & 23 & -- & \\
+        B4 & beidarmig & 10/10 & 33 & 34 & -- & \\
+        B5 & beidarmig & 10/10 & 241 & 256 & 3,6 & \\
+        U1 & unerreichbar & 0/10 & 14 & 15 & -- & keine IK-Lösung\\
+        U2 & unerreichbar & 0/10 & 1 & 2 & -- & Ziel in Kollision\\
+        U3 & unerreichbar & 0/10 & 1 & 1 & -- & Ziel in Kollision\\
+        U4 & unerreichbar & 0/10 & 1 & 1 & -- & Ziel in Kollision\\
+        Z01 & Zufall & 10/10 & 50 & 58 & 19,4 & \\
+        Z02 & Zufall & 10/10 & 122 & 138 & 5,5 & \\
+        Z03 & Zufall & 10/10 & 669 & 1271 & 4,9 & \\
+        Z04 & Zufall & 10/10 & 78 & 82 & 29,7 & \\
+        Z05 & Zufall & 0/10 & 2528 & 2548 & -- & keine Bahn\\
+        Z06 & Zufall & 0/10 & 2522 & 2556 & -- & keine Bahn\\
+        Z07 & Zufall & 10/10 & 51 & 55 & 19,8 & \\
+        Z08 & Zufall & 10/10 & 162 & 234 & 18,4 & \\
+        Z09 & Zufall & 10/10 & 64 & 80 & 26,6 & \\
+        Z10 & Zufall & 10/10 & 209 & 223 & 4,8 & \\
+        Z11 & Zufall & 10/10 & 44 & 57 & 12,6 & \\
+        Z12 & Zufall & 10/10 & 115 & 140 & 10,1 & \\
+        Z13 & Zufall & 10/10 & 72 & 75 & 14,2 & \\
+        Z14 & Zufall & 10/10 & 31 & 31 & 18,0 & \\
+        Z15 & Zufall & 10/10 & 275 & 338 & 31,0 & \\
+        Z16 & Zufall & 10/10 & 167 & 231 & 4,7 & \\
+        Z17 & Zufall & 10/10 & 39 & 50 & 25,7 & \\
+        Z18 & Zufall & 10/10 & 50 & 61 & 11,6 & \\
+        Z19 & Zufall & 10/10 & 57 & 66 & 31,3 & \\
+        Z20 & Zufall & 10/10 & 191 & 226 & 26,8 & \\
+        Z21 & Zufall & 10/10 & 36 & 57 & 31,7 & \\
+        Z22 & Zufall & 10/10 & 511 & 547 & 4,9 & \\
+        Z23 & Zufall & 0/10 & 1 & 2 & -- & Ziel in Kollision\\
+        Z24 & Zufall & 10/10 & 69 & 78 & 15,0 & \\
+        Z25 & Zufall & 10/10 & 70 & 76 & 13,1 & \\
+        Z26 & Zufall & 10/10 & 193 & 226 & 21,0 & \\
+        Z27 & Zufall & 0/10 & 2523 & 2543 & -- & keine Bahn\\
+        Z28 & Zufall & 10/10 & 66 & 100 & 5,3 & \\
+        Z29 & Zufall & 10/10 & 43 & 56 & 30,5 & \\
+        Z30 & Zufall & 10/10 & 142 & 159 & 5,2 & \\
+\end{xltabular}}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Alle Fahrten mit erreichbarem Ziel gelangen in jeder Wiederholung, die vier unerreichbaren Ziele wies der Planer jedes Mal ab.
+Von den 30 zufälligen Paaren scheiterten vier in allen Wiederholungen, drei davon nach Ablauf des Zeitbudgets ohne Bahn und eines, weil das Ziel selbst in Kollision lag.
+Unter den gelungenen Fahrten dauerte die Planung beim Hindernis mitten im Weg (H1) am längsten, weil der Planer dort auf die stichprobenbasierte Suche ausweicht (Abschnitt~\ref{sec:bahnplaner}).
+
+% ----------------------------------------------------------------------
+\section{Einzelwerte der Not-Halt-Messung}
+\label{anh:messnothalt}
+% Daten: Daten/kap8/uni-2026-12-07/v8_real.zip, v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11, Zuordnung laut 08_Evaluation.tex),
+%   v8_real_handy.zip, v8_real_handy/nothalt_real.csv (Smartphone, 3 Auslösungen mit Aufzeichnung). Spalten t_antrieb_aus_ms, nachlauf_ziel_mm, absacken_mm, t_hand_ruhe_ms.
+Tabelle~\ref{tab:anh_nothalt_einzel} nennt die Einzelwerte der Auslösungen aus \vers{nothalt} am realen Roboter, die Tabelle~\ref{tab:nothalt_real} je Auslöser zusammenfasst.
+Vom Smartphone sind nur die drei Auslösungen enthalten, zu denen eine Aufzeichnung der Gelenkwinkel vorliegt.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Einzelwerte des Not-Halts am realen G1]{Einzelwerte des Not-Halts am realen G1 während einer geplanten Armfahrt (\vers*{nothalt}). Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
+    \label{tab:anh_nothalt_einzel}
+    \begin{tabularx}{\textwidth}{lr*{4}{>{\raggedleft\arraybackslash\hspace{0pt}}X}}
+        \toprule
+        \tabkopf{Auslöser} & \tabkopf{Nr.} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm} & \tabkopf{Weg danach in mm} & \tabkopf{Hand in Ruhe nach s}\\
+        \midrule
+        Controller & 1 & 128 & 7,7 & 127 & 1,6\\
+        Controller & 2 & 105 & 7,8 & 167 & 2,4\\
+        Controller & 3 & 80 & 8,7 & 196 & 4,5\\
+        Controller & 4 & 103 & 8,9 & 108 & --\\
+        Controller & 5 & 103 & 7,4 & 256 & 2,8\\
+        \midrule
+        Bedienoberfläche & 1 & 138 & 7,0 & 208 & 2,2\\
+        Bedienoberfläche & 2 & 119 & 10,2 & 268 & 2,9\\
+        Bedienoberfläche & 3 & 121 & 7,8 & 98 & 1,3\\
+        Bedienoberfläche & 4 & 121 & 10,0 & 272 & 4,3\\
+        Bedienoberfläche & 5 & 111 & 9,9 & 167 & 1,8\\
+        Bedienoberfläche & 6 & 127 & 7,3 & 211 & 2,6\\
+        \midrule
+        Smartphone & 1 & 151 & 11,2 & 165 & 1,9\\
+        Smartphone & 2 & 84 & 12,6 & 213 & 1,8\\
+        Smartphone & 3 & 135 & 9,2 & 241 & 2,6\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Bei der vierten Auslösung am Controller kam die Hand innerhalb der Aufzeichnung nicht zur Ruhe, die Zeit fehlt deshalb.
