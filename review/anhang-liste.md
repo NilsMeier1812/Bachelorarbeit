@@ -4,6 +4,10 @@ Was aus dem Haupttext in den Anhang wandert. Der Anhang enthält nur relevante T
 (Absprache Betreuerin 23.11.). Jedes Kapitel ergänzt nur seinen eigenen Abschnitt, je Punkt: was, Quelle im Repo,
 Verweis im Text (Label).
 
+**Seit 08.12.2026:** Verweise nur per `\anh{schluessel}`, im Anhang `\label{anh:schluessel}`, Anmeldung mit
+`\baAnhDef` in `ba-makros.tex`. Angemeldet: messreihen, testumgebung, auslegung, armregler, bedienwege (vorhanden),
+dokumentation, szenen, startmenue, handprofil, smartphone, controller, planer, betriebsart (geplant).
+
 ## Kapitel Umsetzung (chap:umsetzung)
 
 - [ ] Namensvorsätze der Szenenobjekte (grasp_, g1_spawn, station_) und was der Generator daraus macht
