@@ -226,6 +226,14 @@ Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) u
 - [ ] **M3 V1-Zählung** (60 Stellen in 10 Dateien, 7 Zweckgruppen) als Ergebnis übernehmen?
 - [ ] **M7–M9:** verfehlte Zielwerte offen benennen, Messreihen in Anhang B, Liste der Limitierungen in 8.5.3.
 
+**Nach dem Umbau vom 08.12. (E1–E6) offen**
+- [x] **M4 Referenz-PC:** Prozessor, Speicher, Grafik aus den Messdaten (faps-pc) in Anhang A eingetragen. Offen nur Betriebssystem des PCs und Docker-Version.
+- [x] **M11 Planer-Messreihe:** durch die Messreihe `Daten/kap8/headless-2026-12-03/v6_armplaner/` ersetzt.
+- [ ] **M12 Handgeschwindigkeit K5.1:** Die V7-Aufzeichnungen ergeben am Roboter bis 650 mm/s am Handpunkt (Soll-Befehl bis 430 mm/s), in der Simulation bis 272 mm/s, obwohl `ee_velocity_limit` real 0,25 m/s ist. Bitte im G1-Code klären (oder Agent beauftragen), dann kommt der Wert in 7.4.1. Daten: `Daten/kap8/uni-2026-12-07/v7_sim_real/handgeschwindigkeit/`.
+- [ ] **M13 Testlauf K5.5:** `test/run_tests.sh sicherheit` am Stand 6d519dc im Container laufen lassen und „x von y bestanden, 0 übersprungen“ melden (in der Cloud fehlen rclpy und PyQt6).
+- [ ] **M14 K5.6:** Blieb der G1 bei allen Not-Halt-Auslösungen (07.12.) stehen?
+- [ ] **M15 K1.1:** Wurden Gehen, Arme und Hände schon kombiniert genutzt, etwa beim Box-Tragen im Werbevideo?
+
 **Abhängigkeit:** Kap. 9 (Z-Punkte) übernimmt die Ergebnisse aus 8.1–8.5; V1 ist schon da (Abschnitt 8.1.1).
 
 ## Kapitel 9 – Zusammenfassung und Ausblick
