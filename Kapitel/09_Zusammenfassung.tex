@@ -28,8 +28,8 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
     \hline
     \tabkopfzeile \tabkopf{F} & \tabkopf{Antwort in Kurzform} & \tabkopf{Nachweis}\\\hline
     \frage*{einheitlich} & Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
-    \frage*{abbildungsguete} & \pruefen{Kernergebnis zu Echtzeit (\anf*{echtzeit}) und Abweichung Simulation zu Roboter (\anf*{uebertragbarkeit}) aus Kap.~8 einsetzen}. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
-    \frage*{bedienung} & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. \pruefen{Ergebnis zu \anf*{schutz} und \anf*{laienbedienung} aus Kap.~8 einsetzen} & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
+    \frage*{abbildungsguete} & \pruefen{Kernergebnis zu Echtzeit (\anf*{echtzeit}) und Abweichung Simulation zu Roboter (\anf*{uebertragbarkeit}) aus Kap.~\ref{chap:evaluation} einsetzen}. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
+    \frage*{bedienung} & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. \pruefen{Ergebnis zu \anf*{schutz} und \anf*{laienbedienung} aus Kap.~\ref{chap:evaluation} einsetzen} & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
     \frage*{modularitaet} & Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}\\\hline
   \end{tabularx}
 \end{table}
@@ -107,7 +107,7 @@ Alternativ ließe sich der Simulator randomisieren, sodass ein Modell im Trainin
 % 3 Navigation. Basis: Eingrenzung Kap. 1.2, Kap. 7 (sec:navigation, aus G1Pilot übernommen, nur Sim). Eigene Einschätzung, kein Beleg nötig.
 Die Navigation ist aus G1Pilot übernommen und läuft nur in der Simulation, ohne Wahrnehmung der Umgebung (Abschnitt~\ref{sec:navigation}).
 Für den Einsatz am realen G1 bräuchte sie eine Wahrnehmung von Hindernissen und der eigenen Lage, die sich über die ROS-2-Topics als weiteres Modul anbinden ließe, ohne die Bedienwege zu ändern.
-\pruefen{Sensorik des G1 für Navigation nennen, falls gewünscht, mit Beleg aus Kap.~2}
+\pruefen{Sensorik des G1 für Navigation nennen, falls gewünscht, mit Beleg aus Kap.~\ref{chap:humanoide}}
 
 % 4 Externes Projekt und Nutzerstudie. Basis: Kap. 5 (A7 konzeptionell), Betreuertreffen 23.11. (Nutzerstudie nur mit Vergleichsstand sinnvoll).
 Die Andockpunkte sind bisher nur konzeptionell erprobt.
