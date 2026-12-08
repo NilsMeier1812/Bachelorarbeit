@@ -16,12 +16,12 @@
 \DeclareRobustCommand{\acite}[1]{\cite{#1}}
 \DeclareRobustCommand{\qf}[1]{\textcolor{red}{[QUELLE FEHLT: #1]}}
 \DeclareRobustCommand{\pruefen}[1]{\textcolor{orange}{[PRÜFEN: #1]}}
-% Kein Zeilenumbruch zwischen Wort und Zitat: ein Leerzeichen vor \cite wird geschützt,
+% Kein Zeilenumbruch zwischen Wort und Zitat: ein Leerzeichen vor \cite wird geschützt (penalty10000 = ~),
 % damit „[n]“ nie allein am Zeilenanfang steht (Zitierweise 08.12.2026). Ohne Leerzeichen davor
 % (z. B. „(\cite{…})“) bleibt alles unverändert.
 \AtBeginDocument{%
   \NewCommandCopy\bacitebasis\cite
-  \DeclareRobustCommand{\cite}{\ifhmode\ifdim\lastskip>0pt\unskip\nobreakspace\fi\fi\bacitebasis}}
+  \DeclareRobustCommand{\cite}{\ifhmode\ifdim\lastskip>0pt\unskip\penalty10000\ \fi\fi\bacitebasis}}
 % ----------------------------------------------------------------------
 % Kennungen mit Stichwort und automatischer Nummer (Nils, 08.12.2026; CLAUDE.md „Kennungen“).
 % Anforderungen A, Versuche V und Forschungsfragen F werden nur über ihren Schlüssel angesprochen.
@@ -87,3 +87,8 @@
 \baKennDef{F}{abbildungsguete}{Abbildungsgüte}
 \baKennDef{F}{bedienung}{sichere Bedienung}
 \baKennDef{F}{modularitaet}{Modularität}
+% Blocksatz ohne überstehende Zeilen (08.12.2026): microtype darf Buchstaben minimal stauchen/dehnen und
+% Satzzeichen in den Rand hängen, \emergencystretch erlaubt im Notfall etwas weitere Wortabstände.
+% Ändert kein Layout der FAPS-Vorlage (Ränder, Schrift, Abstände bleiben).
+\RequirePackage[protrusion=true,expansion=true]{microtype}
+\setlength{\emergencystretch}{2em}
