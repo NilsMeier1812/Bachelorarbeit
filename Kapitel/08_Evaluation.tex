@@ -31,7 +31,7 @@ Eine Messung liefert eine Größe mit Einheit aus aufgezeichneten Daten.
 Eine Demonstration führt eine Funktion nach festem Protokoll aus und hält fest, ob sie gelingt.
 Tests im Feld sind unter anderem zeitaufwendig, teuer und potenziell gefährlich \cite{Afzal2021}\ev{Afzal2021.01}.
 Jede Funktion wird deshalb zuerst in der Simulation und erst danach am Roboter geprüft, und Fehlerfälle prüfen automatische Tests gegen eine Attrappe des Roboters.
-Die Messskripte zeichnen immer auch die Rohdaten auf. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
+Die Messskripte zeichnen immer auch die Rohdaten auf, Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
 % ----------------------------------------------------------------------
 % tab:versuchsplan. 08.12. (Nils, E5/E6): V8 nur noch am Roboter plus Testgruppe, V11 entfällt als Versuch (A1 per Analyse),
@@ -65,7 +65,7 @@ Versuche am Roboter laufen unter Sicherung durch einen Kran und eine zweite Pers
 Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
 
 \label{sec:testumgebung}
-% Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_A.tex
+% Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_Testumgebung.tex
 % (anh:testumgebung). Label sec:testumgebung zeigt auf diesen Absatz (Kap. 8 verweist mehrfach darauf).
 Alle Versuche beziehen sich auf einen festen Referenz-PC, feste Softwarestände und einen festen Roboter, die \anh{testumgebung} nennt.
 % Basis: G1@65aaaa0 g1pilot/test/test_arm_controller_real.py (FakeG1), test_loco_client_real.py (FakeLoco)
@@ -127,7 +127,7 @@ Gemessen wurde je zehn Minuten im Stand, während Armfahrten und beim Gehen.
 Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den PC aus \anh{testumgebung}.
 In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
 Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
-Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz.
+Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz (Einzelwerte in \anh{messechtzeit}).
 Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit, sodass sich die Bedienung zeitlich wie am Roboter verhält.
 Warum der Armregler bei Armfahrten langsamer taktet, ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
 
@@ -242,7 +242,7 @@ Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen
 %   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
-Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal.
+Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
 Alle 340 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
 Von 300 Fahrten zu zufälligen Zielen plant er 260.
 Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
@@ -315,7 +315,7 @@ Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht brau
 \pruefen{\kz{schutz}{1}: Die Aufzeichnungen aus \vers*{simreal} ergeben am Roboter bis zu 650\,mm/s am Handpunkt, in der Simulation bis zu 272\,mm/s, obwohl der Armregler im Realbetrieb auf 250\,mm/s begrenzt. Begrenzer im Code klären, bevor ein Wert in den Text kommt (\texttt{Daten/kap8/uni-2026-12-07/v7\_sim\_real.zip}, Ordner \texttt{handgeschwindigkeit/})}
 
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung (\kz{schutz}{2}). Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
-Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
+Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen, die Einzelwerte stehen in \anh{messnothalt}.
 
 \begin{table}[htbp]
     \tabstil
@@ -394,7 +394,7 @@ Der Bedienaufwand wird ohne Durchlauf mit Personen bestimmt, durch Zählen am fe
 Gezählt werden die Schritte der Installationsanleitung vom frisch eingerichteten PC bis zur laufenden Simulation (\kz{laienbedienung}{1}) und die Bedienhandlungen in der Bedienoberfläche von der gestarteten Umgebung bis zur ersten Arm- und zur ersten Gehbewegung (\kz{laienbedienung}{2}).
 Als Bedienhandlung zählt jeder Klick und jedes Halten einer Taste. Eine Rückfrage mit erneutem Tippen zählt doppelt.
 Am Roboter beginnt die Zählung mit dem G1 am Kran im gedämpften Zustand, das Lockern des Krans zählt nicht mit.
-Die Schrittfolge selbst steht im \anh{dokumentation} und nicht im Text.
+Die Schrittfolge selbst steht in \anh{inbetriebnahme} und nicht im Text.
 
 \paragraph*{Ergebnisse}
 Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlungen.

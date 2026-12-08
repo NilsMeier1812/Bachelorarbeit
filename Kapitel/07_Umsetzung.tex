@@ -649,7 +649,7 @@ Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, d
 Der Voll-Notaus wirkt dagegen auf den ganzen Roboter einschließlich der Beine (Abschnitt~\ref{sec:zustaende}) und ist deshalb ein Haltetaster.
 Schon das Drücken löst den normalen Not-Halt aus, erst das Halten über 1,5\,s löst den Voll-Notaus aus, sodass ein versehentliches Antippen den Roboter nicht fallen lässt.
 Quittiert wird real über den Startknopf und in der Simulation über die nächste Modusauswahl, und nach einem quittierten Voll-Notaus bleibt der reale Roboter gedämpft.
-Die Bedienschritte beschreibt \anh{dokumentation}.
+Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:153,1303-1321,1795-1810,2480-2559 @b58d319
 
 \subsection{Controller}
@@ -672,6 +672,8 @@ Seine drei Tempostufen entsprechen 35, 65 und 100\,\% der Geschwindigkeitsgrenze
 Den Modus der Beine schaltet der Controller am realen Roboter nie selbst um, das bleibt der Bedienoberfläche vorbehalten.
 % DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:6-21,30-47,215-232; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631 @65aaaa0
 
+Die vollständige Belegung zeigt \anh{controller}.
+
 Die Pose-Schnellwahl ordnet 16 Plätzen je eine Pose zu, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest.
 Er fordert die Pose auf demselben Weg wie die Bedienoberfläche an, sodass die Bahn geplant und geprüft wird.
 Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit des Voll-Notaus von 2\,s bricht bei ausbleibenden Daten ab.
@@ -679,7 +681,7 @@ Not-Halt und Voll-Notaus wirken auch am gesperrten Controller, und die Haltezeit
 
 \subsection{Smartphone}
 \label{sec:smartphone}
-Das Smartphone bedient die Umgebung über eine Webseite im Browser.
+Das Smartphone bedient die Umgebung über eine Webseite im Browser, das Koppeln beschreibt \anh{smartphone}.
 Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App nötig ist.
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen über das Attributprofil GATT kommunizieren \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
@@ -713,7 +715,7 @@ Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Thema wie Bedienoberfläche und
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @65aaaa0
 
 Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
-Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{dokumentation}) und prüft nur das Format, Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
+Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format, Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar, für einen Zugriff von außen muss eine Adresse freigegeben werden, ein Kennwort lässt sich zusätzlich setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @65aaaa0
 
