@@ -23,6 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from balib import kennungen_aufloesen  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT.parent / "ba-build"
 OUTDIR = BUILD / "lesefassung"
@@ -115,7 +116,7 @@ def norm_title(s):
 
 
 def vorbereiten(tex_path, labels, toc, bilder, warn):
-    t = strip_comments(Path(tex_path).read_text(encoding="utf-8"))
+    t = kennungen_aufloesen(strip_comments(Path(tex_path).read_text(encoding="utf-8")))
     eqs, tabs = [], []
 
     # Überschriften nummerieren (Reihenfolge und Titel wie im .toc, nur Einträge dieses Kapitels)

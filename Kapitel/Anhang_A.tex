@@ -54,7 +54,7 @@ Die Softwarestände legen die Container-Images der Umgebung fest (Abschnitt~\ref
 Die Versionen von MuJoCo und weiteren Python-Paketen sind darin nicht festgelegt und werden aus den gebauten Images ausgelesen \pruefen{installierte Versionen von MuJoCo, CycloneDDS und Pinocchio aus den gebauten Images ablesen und in tab:testumgebung eintragen}.
 % Basis: G1@65aaaa0 g1pilot/tools/eval/ (v1_code_vergleich.py, v4_echtzeit.py, v5_fortbewegung.py, v7_gelenkwinkel_aufzeichnen.py,
 % v7_auswerten.py, v8_nothalt.py, v8_real_auswerten.py, v8_handy_auswerten.py, protokoll.py)
-Die Messskripte für V1, V4, V7 und V8 sind Teil dieses Code-Stands.
+Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal} und \vers{nothalt} sind Teil dieses Code-Stands.
 
 % Basis: G1@65aaaa0, gezählt am 06.12.2026:
 %   Dateien: git ls-tree -r --name-only 65aaaa0 g1pilot/test/ | grep "/test_[^/]*\.py$" -> 62
@@ -65,7 +65,7 @@ Die Messskripte für V1, V4, V7 und V8 sind Teil dieses Code-Stands.
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
 Am Stand 65aaaa0 umfasst sie 800 Testfunktionen in 62 Dateien, davon die Gruppe „sicherheit“ 29 Dateien mit 505 Testfunktionen.
 Fehlen Abhängigkeiten, überspringt die Suite Tests ohne Fehlermeldung, und 44 der 62 Dateien setzen solche Abhängigkeiten voraus.
-Für K5.5 zählt deshalb nur ein Lauf ohne übersprungene Tests \pruefen{Testumgebung angeben (Image oder Python-Umgebung mit Version), in der die Suite für K5.5 läuft}.
+Für \kz{schutz}{5} zählt deshalb nur ein Lauf ohne übersprungene Tests \pruefen{Testumgebung angeben (Image oder Python-Umgebung mit Version), in der die Suite für \kz{schutz}{5} läuft}.
 
 % Basis: fakten-testumgebung.md (b); g1pilot/test/test_arm_controller_real.py (FakeG1, Stubs), test_loco_client_real.py (FakeLoco)
 Die Attrappe aus Abschnitt~\ref{sec:testumgebung} bildet für die Arme den Zustand und die Armschnittstelle des Roboters nach.

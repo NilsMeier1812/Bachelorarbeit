@@ -15,7 +15,7 @@
   \node[bh] (P) at (2.0,1.1) {Posenfolge\\{\footnotesize ein Ablauf aus gespeicherten Posen, eine Datei\par}};
   \node[bw] (S) at (7.6,2.2) {Simulation\\{\footnotesize Ablauf ausführen,\\Gelenkwinkel aufzeichnen\par}};
   \node[bw] (R) at (7.6,0.0) {Roboter\\{\footnotesize Ablauf ausführen,\\Gelenkwinkel aufzeichnen\par}};
-  \node[bh, text width=40mm, minimum width=44mm, minimum height=36mm] (V) at (13.4,1.1) {Vergleich\\[2pt]{\footnotesize zeitlich ausrichten\\[2pt]Gelenkwinkel: mittlere und\\größte Abweichung (K4.1)\\[2pt]Handlage am Ende jeder\\Pose über die Vorwärts-\\kinematik (K4.2)\par}};
+  \node[bh, text width=40mm, minimum width=44mm, minimum height=36mm] (V) at (13.4,1.1) {Vergleich\\[2pt]{\footnotesize zeitlich ausrichten\\[2pt]Gelenkwinkel: mittlere und\\größte Abweichung (\kz{uebertragbarkeit}{1})\\[2pt]Handlage am Ende jeder\\Pose über die Vorwärts-\\kinematik (\kz{uebertragbarkeit}{2})\par}};
   \draw[ba pfeil] (P.east) -- ++(0.6,0) |- (S.west);
   \draw[ba pfeil] (P.east) -- ++(0.6,0) |- (R.west);
   \draw[ba pfeil] (S.east) -- (S.east -| V.west);

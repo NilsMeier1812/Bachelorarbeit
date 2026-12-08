@@ -92,3 +92,49 @@ def evidence_files():
     if not EVID_DIR.exists():
         return []
     return sorted(p for p in EVID_DIR.glob("*.yaml") if not p.name.startswith("_"))
+
+
+# --- Kennungen A/V/F mit Stichwort (ba-makros.tex, Nils 08.12.2026) ---------------------------
+def kennungen():
+    """{(Art, Schlüssel): (Nummer, Stichwort)} in der Reihenfolge der \\baKennDef-Zeilen."""
+    nr, out = {}, {}
+    src = (ROOT / "ba-makros.tex").read_text(encoding="utf-8")
+    for m in re.finditer(r"^\\baKennDef\{([AVF])\}\{(\w+)\}\{([^}]*)\}", src, re.M):
+        art = m.group(1)
+        nr[art] = nr.get(art, 0) + 1
+        out[(art, m.group(2))] = (nr[art], m.group(3))
+    return out
+
+
+_KENN_RX = re.compile(r"\\(anf|vers|frage)(sw)?(\*|\+)?(?:\[(k)\])?\{(\w+)\}|\\kz\{(\w+)\}\{(\d+)\}|\\(chapter|section)\*?(?=[\[{])")
+_KENN_ART = {"anf": "A", "vers": "V", "frage": "F"}
+
+
+def kennungen_aufloesen(text, stichworte=True):
+    """Ersetzt \\anf, \\vers, \\frage, \\kz und die sw-Formen durch den Text, den LaTeX setzt
+    (Stichwort nur beim ersten Vorkommen je Abschnitt). Für Lesefassung, Stil- und Belegprüfung."""
+    kenn = kennungen()
+    gesehen = set()
+
+    def rep(m):
+        if m.group(8):
+            gesehen.clear()
+            return m.group(0)
+        if m.group(6):
+            n = kenn.get(("A", m.group(6)), ("?", ""))[0]
+            return f"K{n}.{m.group(7)}"
+        art = _KENN_ART[m.group(1)]
+        n, sw = kenn.get((art, m.group(5)), ("??", m.group(5)))
+        if m.group(2):
+            return sw
+        nummer = f"{art}{n}"
+        form = m.group(3)
+        if not stichworte or form == "*":
+            return nummer
+        if form == "+":
+            return f"{nummer} ({sw})"
+        if (art, m.group(5)) in gesehen:
+            return nummer
+        gesehen.add((art, m.group(5)))
+        return f"{nummer}: {sw}" if m.group(4) else f"{nummer} ({sw})"
+    return _KENN_RX.sub(rep, text)

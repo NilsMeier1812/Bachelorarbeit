@@ -6,14 +6,14 @@
 \chapter{Zusammenfassung und Ausblick}
 \label{chap:zusammenfassung}
 Mit dieser Arbeit liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft und die Personen ohne Vorerfahrung über eine Bedienoberfläche und Standard-Eingabegeräte bedienen.
-Abschnitt~\ref{sec:zusammenfassung} ordnet dieses Ergebnis den Forschungsfragen F1 bis F4 zu und nennt die Beiträge und Grenzen der Arbeit, Abschnitt~\ref{sec:ausblick} leitet aus den Grenzen Ansatzpunkte für weitere Arbeiten ab.
+Abschnitt~\ref{sec:zusammenfassung} ordnet dieses Ergebnis den Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} zu und nennt die Beiträge und Grenzen der Arbeit, Abschnitt~\ref{sec:ausblick} leitet aus den Grenzen Ansatzpunkte für weitere Arbeiten ab.
 
 \section{Zusammenfassung}
 \label{sec:zusammenfassung}
 % Basis: Kap. 1.2 (Ziel, Gerüst), Kap. 5.1 (D1–D4, PR #2), Kap. 6.1.3 (Eigenleistung, „etwa ein Zehntel“ aus NOTICE.md).
 Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den G1, die ohne Vorerfahrung nutzbar ist und jede Aufgabe erst in der Simulation und dann am realen Roboter ausführt (Abschnitt~\ref{sec:zielsetzung}).
 Der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} zeigt dafür vier Lücken der betrachteten Arbeiten: Die gemeinsame Ausführung in Simulation und Realbetrieb deckt jeweils nur einen Teil des Funktionsumfangs ab, die Aussagekraft der Simulation ist für eine Bedienumgebung als Ganzes nicht bewertet, Bedienkonzepte setzen Spezialhardware oder Vorwissen voraus, und die Werkzeuge sind jeweils auf einen Zweck zugeschnitten.
-Aus den Lücken folgen die Forschungsfragen F1 bis F4 und die Anforderungen A1 bis A7 mit Kennzahlen und Zielwerten (Abschnitt~\ref{sec:anforderungen}).
+Aus den Lücken folgen die Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} und die Anforderungen \anf*{aufgaben} bis \anf*{kapselung} mit Kennzahlen und Zielwerten (Abschnitt~\ref{sec:anforderungen}).
 
 Die Umgebung baut auf dem quelloffenen ROS-2-Paket G1Pilot auf, von dessen Programmzeilen nur noch etwa ein Zehntel übernommen ist (Abschnitt~\ref{sec:eigenleistung}).
 Sie besteht aus funktional getrennten Knoten, einer Simulation, die die Herstellerschnittstelle des Roboters nachbildet, einem Sicherheitskonzept mit gestuftem Halt, mehreren Bedienwegen mit gemeinsamem Bedienzustand und einem Aufbau aus Containern (Kapitel~\ref{chap:konzept} und~\ref{chap:umsetzung}).
@@ -22,46 +22,46 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
 % Tabelle: Kernantworten aus Kap. 6 (Konzept) und Kap. 8 (Nachweis, noch offen). Gitterstil (Text-Tabelle).
 \begin{table}[htbp]
   \tabstil
-  \caption[Forschungsfragen und ihre Antworten]{Forschungsfragen F1 bis F4 mit der Antwort der Arbeit in Kurzform und dem Abschnitt des Nachweises.}
+  \caption[Forschungsfragen und ihre Antworten]{Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} mit der Antwort der Arbeit in Kurzform und dem Abschnitt des Nachweises.}
   \label{tab:forschungsfragen}
   \begin{tabularx}{\textwidth}{|p{0.6cm}|L|p{2.6cm}|}
     \hline
     \tabkopfzeile \tabkopf{F} & \tabkopf{Antwort in Kurzform} & \tabkopf{Nachweis}\\\hline
-    F1 & Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
-    F2 & \pruefen{Kernergebnis zu Echtzeit (A3) und Abweichung Simulation zu Roboter (A4) aus Kap.~8 einsetzen}. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
-    F3 & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. \pruefen{Ergebnis zu A5 und A6 aus Kap.~8 einsetzen} & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
-    F4 & Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}\\\hline
+    \frage*{einheitlich} & Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
+    \frage*{abbildungsguete} & \pruefen{Kernergebnis zu Echtzeit (\anf*{echtzeit}) und Abweichung Simulation zu Roboter (\anf*{uebertragbarkeit}) aus Kap.~8 einsetzen}. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
+    \frage*{bedienung} & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. \pruefen{Ergebnis zu \anf*{schutz} und \anf*{laienbedienung} aus Kap.~8 einsetzen} & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
+    \frage*{modularitaet} & Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}\\\hline
   \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
-Zu F1 ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
-Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand \pruefen{Bestätigung durch Code-Vergleich (V1) aus Abschnitt~\ref{sec:eval_f1} einsetzen}.
+Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
+Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand \pruefen{Bestätigung durch Code-Vergleich (\vers*{codevergleich}) aus Abschnitt~\ref{sec:eval_f1} einsetzen}.
 Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen, in der Simulation ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 % F2. Basis: Kap. 5 (A3, A4 mit K3.1, K3.2, K4.1, K4.2), Kap. 8.2 (noch Gerüst).
-Zu F2 bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach A3 und der Abweichung zwischen Simulation und Roboter nach A4.
-\pruefen{Ergebnis Echtzeitfaktor und Takttreue auf dem Referenz-PC (V4, Abschnitt~\ref{sec:eval_echtzeit}) einsetzen}
-\pruefen{Ergebnis Abweichung der Handposition (K4.2, V7, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
+Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
+\pruefen{Ergebnis Echtzeitfaktor und Takttreue auf dem Referenz-PC (\vers*{echtzeitmessung}, Abschnitt~\ref{sec:eval_echtzeit}) einsetzen}
+\pruefen{Ergebnis Abweichung der Handposition (\kz{uebertragbarkeit}{2}, \vers*{simreal}, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
-Zu F3 verbindet die Umgebung ein Sicherheitskonzept mit einem Bedienkonzept.
+Zu \frage{bedienung} verbindet die Umgebung ein Sicherheitskonzept mit einem Bedienkonzept.
 Sie hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die letzte Stufe dämpft auch die Beine, weil Energieentzug beim balancierenden Humanoiden zu einem unkontrollierten Sturz führt, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03}.
 Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführt, und weil alle Bedienwege nur Ziele senden, gelten diese Mechanismen für jeden Bedienweg gleich (Abschnitte~\ref{sec:schutzmechanismen} und~\ref{sec:bedienwege_konzept}).
 Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
-\pruefen{Ergebnisse zu Not-Halt und Ausfall eines Bedienwegs (K5.2 bis K5.4, V8) und zum Bedienaufwand (K6.1, K6.2, V9) aus Abschnitt~\ref{sec:eval_f3} einsetzen}
+\pruefen{Ergebnisse zu Not-Halt und Ausfall eines Bedienwegs (\kz{schutz}{2} bis \kz{schutz}{4}, \vers*{nothalt}) und zum Bedienaufwand (\kz{laienbedienung}{1}, \kz{laienbedienung}{2}, \vers*{bedienaufwand}) aus Abschnitt~\ref{sec:eval_f3} einsetzen}
 
 % F4. Basis: Kap. 6.5 (Einstiegssatz, Andockpunkte 3 Ebenen + Daten, zwei Profile), Betreuertreffen 23.11. (Modularität als Entwurfsfrage,
 % Docker als Lösung, kein Nachweis), Kap. 5 (A7 bleibt konzeptionell, N5).
-Zu F4 beantwortet die Arbeit die Frage, wie sich Teile der Umgebung austauschen oder ergänzen lassen, ohne den Rest anzupassen, über ihren Aufbau.
+Zu \frage{modularitaet} beantwortet die Arbeit die Frage, wie sich Teile der Umgebung austauschen oder ergänzen lassen, ohne den Rest anzupassen, über ihren Aufbau.
 Externe Projekte docken auf drei Ebenen an, von der Arm-API über die ROS-2-Topics bis zur Herstellerschnittstelle, und je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abschnitt~\ref{sec:andockpunkte}).
 Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen (Abschnitt~\ref{sec:container_profile}).
-Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass A7 konzeptionell bleibt \pruefen{Wortlaut F1 bis F4 mit Kap.~1 abgleichen (neue Fassung nach Betreuertreffen, Frage E1 im Kap.-1-Plan, noch offen)}.
+Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass \anf*{kapselung} konzeptionell bleibt \pruefen{Wortlaut \frage*{einheitlich} bis \frage*{modularitaet} mit Kap.~1 abgleichen (neue Fassung nach Betreuertreffen, Frage E1 im Kap.-1-Plan, noch offen)}.
 
 % Abgleich: Kap. 8.4.1 (sec:abgleich, noch Gerüst).
-\pruefen{Abgleich A1 bis A7 aus Abschnitt~\ref{sec:abgleich}: Anzahl erfüllt, teilweise erfüllt, verfehlt, und die verfehlten Anforderungen mit Ursache nennen}
+\pruefen{Abgleich \anf*{aufgaben} bis \anf*{kapselung} aus Abschnitt~\ref{sec:abgleich}: Anzahl erfüllt, teilweise erfüllt, verfehlt, und die verfehlten Anforderungen mit Ursache nennen}
 
 % Beiträge: aus Kap. 6.1.3 (tab:eigenleistung, Stufen „erweitert“ und „neu“). Richtlinien §3: Beiträge ausdrücklich benennen.
 Die Beiträge der Arbeit sind:

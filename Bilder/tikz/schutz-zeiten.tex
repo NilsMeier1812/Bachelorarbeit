@@ -28,8 +28,8 @@
     \draw[mass, baGrau] (8.9,0.85) -- node[above, font=\footnotesize, text=black] {Bremszeit} (12.8,0.85);
     \draw[mass, baGrau] (1.5,1.65) -- node[above, font=\footnotesize, text=black] {Anhaltezeit} (12.8,1.65);
     % K5.3
-    \draw[mass, baAkzent, line width=1.2pt] (1.5,0.3) -- node[above, font=\footnotesize, text=baAkzent] {K5.3} (4.5,0.3);
-    \node[ba teiltitel] at (7.8,-1.15) {a) Not-Halt: K5.3 als vorderer Teil der Reaktionszeit};
+    \draw[mass, baAkzent, line width=1.2pt] (1.5,0.3) -- node[above, font=\footnotesize, text=baAkzent] {\kz{schutz}{3}} (4.5,0.3);
+    \node[ba teiltitel] at (7.8,-1.15) {a) Not-Halt: \kz{schutz}{3} als vorderer Teil der Reaktionszeit};
   \end{scope}
   % Trennlinie
   \draw[ba trenner] (0,-1.85) -- (15.4,-1.85);
@@ -40,9 +40,9 @@
     \node[ereignis, fill=baAkzent] (b1) at (8.9,0) {};
     \node[anm, anchor=north] at (2.0,-0.2) {Ausfall eines Bedienwegs\\oder der Verbindung};
     \node[anm, anchor=north, text=baAkzent] at (8.9,-0.2) {Halt der Bewegung};
-    \draw[mass, baAkzent, line width=1.2pt] (2.0,0.3) -- node[above, font=\footnotesize, text=baAkzent] {K5.4} (8.9,0.3);
+    \draw[mass, baAkzent, line width=1.2pt] (2.0,0.3) -- node[above, font=\footnotesize, text=baAkzent] {\kz{schutz}{4}} (8.9,0.3);
     \node[anm, anchor=west, align=left] at (9.4,0.75)
-      {Handgeschwindigkeit bis zum Halt\\\(\le\)\,250\,mm/s (K5.1)};
+      {Handgeschwindigkeit bis zum Halt\\\(\le\)\,250\,mm/s (\kz{schutz}{1})};
     \node[ba teiltitel] at (7.8,-1.15) {b) Ausfall eines Bedienwegs: Wirkung der gesamten Kette bis zum Halt};
   \end{scope}
 \end{tikzpicture}

@@ -453,6 +453,15 @@ IDs werden nie umnummeriert oder wiederverwendet. Ein falscher Beleg wird korrig
   Leerzeichen stehen, `ba-makros.tex` verhindert den Umbruch davor. Details: `Richtlinien-BA.md` §7.2.
 - Mehrere Quellen in getrennten Klammern (Richtlinien K4): `\cite{a}\ev{a.01} \cite{b}\ev{b.04}`.
 - Reine Verweise ohne Sachaussage (Abbildungsquelle, „vgl. weiterführend“): `\ev{*}` – wird gelistet.
+- **Kennungen A, V, F, K nur per Makro (Nils, 08.12.2026):** Anforderungen, Versuche und Forschungsfragen nie als
+  „A5“, „V7“, „F2“ tippen, sondern `\anf{schutz}`, `\vers{nothalt}`, `\frage{abbildungsguete}`, Kennzahlen als
+  `\kz{schutz}{3}` (= K5.3). Schlüssel, Stichworte und Reihenfolge stehen nur in `ba-makros.tex` (`\baKennDef`), die
+  Reihenfolge vergibt die Nummern lückenlos. Fällt ein Versuch weg, nur seine Zeile dort löschen, alle Verweise
+  nummerieren sich beim Bauen neu. Das Makro setzt beim ersten Vorkommen je Abschnitt (x.y) „A5 (Schutz)“, danach „A5“.
+  `\anf[k]{…}` in Klammern („(A5: Schutz)“), `\anf*{…}` nur Nummer (Pflicht in Tabellen, Captions, `\pruefen`, Bereichen
+  „\anf*{aufgaben} bis \anf*{kapselung}“ und wo der Satz das Thema schon nennt), `\anf+{…}` immer mit Stichwort (Tabellen),
+  `\anfsw{…}` nur das Stichwort. `\bastichwortefalse` schaltet alle Stichworte ab. Messskripte und Rohdaten tragen die
+  alten V-Nummern (v4_, v7_, v8_ = neu V3, V4, V5). `check.py`, `stil.py` und `lesefassung.py` lösen die Makros wie LaTeX auf.
 - `\qf{...}` = Quelle fehlt, `\pruefen{...}` = Nils muss etwas klären/liefern. Beide müssen vor
   Abgabe auf 0 sein.
 

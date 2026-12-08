@@ -87,7 +87,7 @@ Erst danach entfernt der Wächter den Container.
 \label{sec:simulationsumgebung}
 % ======================================================================
 Die Simulation ersetzt den realen Roboter durch ein MuJoCo-Modell und kommuniziert mit den Funktionsknoten über dieselben Nachrichten wie der Roboter.
-Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit A2 bis A4.
+Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit \anf*{programmstand} bis \anf*{uebertragbarkeit}.
 Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, konfiguriert für den G1.
 Alles in diesem Abschnitt gilt nur in der Simulation.
 % DB: unitree_mujoco/simulate_python/unitree_mujoco.py:1-23, :118-131; unitree_mujoco/simulate_python/config.py:3 (ROBOT = "g1") @65aaaa0
@@ -165,7 +165,7 @@ Trifft 0,2\,s lang kein Befehl ein, rechnet die Simulation trotzdem weiter, und 
 \subsection{Szenen und Arbeitsplatzmodelle}
 \label{sec:szenen}
 Eine Szene setzt sich aus dem Roboter und einer frei gestaltbaren Umgebung aus Objekten zusammen.
-Eine neue Arbeitsumgebung erfordert so keine Änderung am Programm (A1).
+Eine neue Arbeitsumgebung erfordert so keine Änderung am Programm (\anf*{aufgaben}).
 Damit sind Szenen einer der Andockpunkte aus Abschnitt~\ref{sec:andockpunkte}, denn ein anderes Projekt kann eigene Szenen als reine Daten mitbringen.
 Die Umgebung entsteht in einem grafischen Editor, der auf einem fremden Projekt aufbaut, einem Szeneneditor für MuJoCo im Browser \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:1-36, :96-138 (build_base), :880-971 (merge_environment, Boden/Licht verworfen); unitree_mujoco/scene_editor/README.md:5-8, :20-32 @65aaaa0
@@ -228,7 +228,7 @@ Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hinder
 \label{sec:fortbewegung_umsetzung}
 % Basis: Doku g1pilot/docs/30-T-Stehen-und-Gehen.md (nur Wegweiser); Code loco_sim.py, loco_client.py.
 Stehen und Gehen übernimmt in der Simulation ein eigener Ersatzregler und am realen Roboter der Onboard-Regler des Herstellers, beide über dieselben Bedienbefehle.
-Beide abonnieren dieselben ROS-2-Topics für Start, Stehen, Gehen, Not-Halt und die normierte Sollgeschwindigkeit, sodass die Bedienwege (Abschnitt~\ref{sec:bedienwege}) nicht zwischen Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:fortbewegungspfade}, A4).
+Beide abonnieren dieselben ROS-2-Topics für Start, Stehen, Gehen, Not-Halt und die normierte Sollgeschwindigkeit, sodass die Bedienwege (Abschnitt~\ref{sec:bedienwege}) nicht zwischen Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:fortbewegungspfade}, \anf[k]{uebertragbarkeit}).
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:305-316 @65aaaa0; g1pilot/g1pilot/navigation/loco_client.py:236-253 @65aaaa0
 
 \subsection{Ersatzregler in der Simulation}
@@ -290,7 +290,7 @@ Bei der Unitree-Policy parkt der Armregler die Arme vor dem Gehen in einer Gehpo
 \subsection{Anbindung des Onboard-Reglers}
 \label{sec:onboard_anbindung}
 % Basis: Doku 30-T "loco_client", 51-T, 50-A E.
-Am realen Roboter leitet eine dünne Anbindung dieselben Bedienbefehle wie beim Ersatzregler an den Onboard-Regler weiter (Abschnitt~\ref{sec:fortbewegungspfade}, A5).
+Am realen Roboter leitet eine dünne Anbindung dieselben Bedienbefehle wie beim Ersatzregler an den Onboard-Regler weiter (Abschnitt~\ref{sec:fortbewegungspfade}, \anf[k]{schutz}).
 Die Herstellerbibliothek ruft den Regler über Anfrage und Antwort auf \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Dass der Onboard-Regler den Unterkörper übernimmt, stammt aus G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}, dessen Grundgerüst der Anbindung zu etwa 20\,\% erhalten ist (Tabelle~\ref{tab:eigenleistung}).
 Eigen sind die Prüfung des Bodenkontakts, die Wege des Halts und der Abgleich der Betriebsart.

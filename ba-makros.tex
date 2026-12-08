@@ -22,3 +22,68 @@
 \AtBeginDocument{%
   \NewCommandCopy\bacitebasis\cite
   \DeclareRobustCommand{\cite}{\ifhmode\ifdim\lastskip>0pt\unskip\nobreakspace\fi\fi\bacitebasis}}
+% ----------------------------------------------------------------------
+% Kennungen mit Stichwort und automatischer Nummer (Nils, 08.12.2026; CLAUDE.md „Kennungen“).
+% Anforderungen A, Versuche V und Forschungsfragen F werden nur über ihren Schlüssel angesprochen.
+% Die Reihenfolge der \baKennDef-Zeilen vergibt die Nummern. Streichen oder Einfügen einer Zeile
+% nummeriert alle Verweise neu (lückenlos). Kennzahlen K hängen an der Nummer ihrer Anforderung.
+%   \anf{schutz}      A5 (Schutz) beim ersten Vorkommen im Abschnitt (x.y), danach A5
+%   \anf[k]{schutz}   in Klammern: A5: Schutz beim ersten Vorkommen, danach A5
+%   \anf*{schutz}     immer nur A5 (Tabellen, Captions, \pruefen, Bereiche „A1 bis A7“)
+%   \anf+{schutz}     immer A5 (Schutz), zählt nicht als Vorkommen (für Captions)
+%   \vers{…}, \frage{…} genauso, \kz{schutz}{3} = K5.3
+% Tabellen und Captions werden mehrfach gesetzt: dort nur * oder +.
+% \bastichwortefalse schaltet alle Stichworte ab (nur Nummern).
+\newif\ifbastichworte
+\bastichwortetrue
+\newcounter{baKennA}\newcounter{baKennV}\newcounter{baKennF}
+\newcommand{\baKennDef}[3]{% #1 Art (A, V, F), #2 Schlüssel, #3 Stichwort
+  \stepcounter{baKenn#1}%
+  \expandafter\xdef\csname baNr@#1@#2\endcsname{\arabic{baKenn#1}}%
+  \expandafter\gdef\csname baSw@#1@#2\endcsname{#3}}
+\newcommand{\baKennNr}[2]{%
+  \ifcsname baNr@#1@#2\endcsname #1\csname baNr@#1@#2\endcsname
+  \else\textcolor{red}{\textbf{#1??(#2)}}\PackageWarning{ba-makros}{Unbekannte Kennung #1 '#2'}\fi}
+\newcommand{\baKennSw}[2]{\ifcsname baSw@#1@#2\endcsname\csname baSw@#1@#2\endcsname\fi}
+\newcommand{\baKenn}[5]{% #1 Art, #2 Stern, #3 Plus, #4 Optionen (k), #5 Schlüssel
+  \baKennNr{#1}{#5}%
+  \ifbastichworte
+    \IfBooleanTF{#2}{}{%
+      \IfBooleanTF{#3}{\nobreakspace(\baKennSw{#1}{#5})}{%
+        \edef\baKennHier{\thechapter.\arabic{section}}%
+        \expandafter\ifx\csname baSeen@#1@#5\endcsname\baKennHier\else
+          \expandafter\global\expandafter\let\csname baSeen@#1@#5\endcsname\baKennHier
+          \def\baKennOpt{k}\def\baKennIst{#4}%
+          \ifx\baKennOpt\baKennIst :\nobreakspace\baKennSw{#1}{#5}%
+          \else\nobreakspace(\baKennSw{#1}{#5})\fi
+        \fi}}%
+  \fi}
+\NewDocumentCommand{\anf}{s t+ O{} m}{\baKenn{A}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand{\vers}{s t+ O{} m}{\baKenn{V}{#1}{#2}{#3}{#4}}
+\NewDocumentCommand{\frage}{s t+ O{} m}{\baKenn{F}{#1}{#2}{#3}{#4}}
+% \anfsw{schutz}, \verssw{…}, \fragesw{…}: nur das Stichwort (Tabellen)
+\NewDocumentCommand{\anfsw}{m}{\baKennSw{A}{#1}}
+\NewDocumentCommand{\verssw}{m}{\baKennSw{V}{#1}}
+\NewDocumentCommand{\fragesw}{m}{\baKennSw{F}{#1}}
+\NewDocumentCommand{\kz}{m m}{K\csname baNr@A@#1\endcsname.#2}
+% Anforderungen (Abschnitt sec:anforderungen, Tabelle tab:anforderungen)
+\baKennDef{A}{aufgaben}{Aufgaben ohne Code}
+\baKennDef{A}{programmstand}{ein Programmstand}
+\baKennDef{A}{echtzeit}{Echtzeit}
+\baKennDef{A}{uebertragbarkeit}{Übertragbarkeit der Arme}
+\baKennDef{A}{schutz}{Schutz}
+\baKennDef{A}{laienbedienung}{Laienbedienung}
+\baKennDef{A}{kapselung}{Kapselung}
+% Versuche (Abschnitt sec:versuchsplan). Bis 08.12. hießen sie V1, V3, V4, V7, V8, V9; die Messskripte
+% und Rohdaten tragen weiter die alten Nummern (v4_…, v7_…, v8_…).
+\baKennDef{V}{codevergleich}{Code-Vergleich}       % alt V1
+\baKennDef{V}{werbevideo}{Werbevideo}              % alt V3
+\baKennDef{V}{echtzeitmessung}{Echtzeitmessung}    % alt V4
+\baKennDef{V}{simreal}{Sim-Real-Vergleich}         % alt V7
+\baKennDef{V}{nothalt}{Not-Halt}                   % alt V8
+\baKennDef{V}{bedienaufwand}{Bedienaufwand}        % alt V9
+% Forschungsfragen (Abschnitt sec:zielsetzung), Stichworte = Titel der Evaluationsabschnitte
+\baKennDef{F}{einheitlich}{einheitliche Ausführung}
+\baKennDef{F}{abbildungsguete}{Abbildungsgüte}
+\baKennDef{F}{bedienung}{sichere Bedienung}
+\baKennDef{F}{modularitaet}{Modularität}

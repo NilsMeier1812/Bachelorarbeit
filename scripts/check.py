@@ -17,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from balib import (CHAPTER_DIR, MAIN_TEX, MAP_PATH, ROOT, evidence_files,  # noqa: E402
                    bib_key_counts, load_bib_keys, load_evidence_file, load_map_keys, load_pages,
-                   norm)
+                   kennungen_aufloesen, norm)
 
 try:
     from rapidfuzz import fuzz as _rf
@@ -236,7 +236,7 @@ def check_tex(rep, bib, latex_bib, renamed, index, files, pairs_out=None):
             rel = f.relative_to(ROOT)
         except ValueError:
             rel = f
-        text = strip_comments(f.read_text(encoding="utf-8"))
+        text = kennungen_aufloesen(strip_comments(f.read_text(encoding="utf-8")))  # \anf{…} usw. wie im PDF
         consumed = set()
         for m in CITE_RE.finditer(text):
             where = f"{rel}:{lineno(text, m.start())}"

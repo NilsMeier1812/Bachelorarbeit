@@ -28,6 +28,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from balib import kennungen_aufloesen  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CHAPTER_DIR = ROOT / "Kapitel"
 BEGRIFFE = Path(__file__).resolve().parent / "stil-begriffe.txt"
@@ -115,7 +118,7 @@ def snippet(raw, pos, n=50):
 
 
 def check_file(f, begriffe):
-    raw = f.read_text(encoding="utf-8")
+    raw = kennungen_aufloesen(f.read_text(encoding="utf-8"))  # \anf{…} usw. wie im PDF
     p = prose(raw)
     out = []   # (zeile, regel, meldung, pos)
 

@@ -14,11 +14,11 @@
   \node[font=\small\bfseries, anchor=south west, inner xsep=0pt] at (1.4,7.8) {Grenze dieser Arbeit};
   \node[font=\small\bfseries, anchor=south west, inner xsep=0pt] at (9.0,7.8) {Ansatz für weitere Arbeiten};
   \foreach \y/\f/\g/\a in {
-     7.0/{F1, F2}/{Lauf-Policies laufen nur im Ersatzregler der Simulation}/{Transfer einer Lauf-Policy auf den realen G1 über dieselbe Herstellerschnittstelle},
-     5.4/{F2, A4}/{Abweichungen zwischen Simulation und Roboter benannt, nicht ausgeglichen}/{Abgleich der Simulation mit Realdaten aus den Messungen dieser Arbeit},
-     3.8/{A1}/{Navigation nur in der Simulation, ohne Wahrnehmung der Umgebung}/{Navigation mit Wahrnehmung am realen G1},
-     2.2/{F4, A7}/{kein externes Projekt angebunden}/{Folgeprojekt über die Andockpunkte, danach Vergleich zweier Fassungen},
-     0.6/{F3, A5}/{Schutzmechanismen ohne Nachweis einer Normerfüllung}/{Sicherheitsnachweis für den Realbetrieb eines balancierenden Humanoiden}%
+     7.0/{\frage*{einheitlich}, \frage*{abbildungsguete}}/{Lauf-Policies laufen nur im Ersatzregler der Simulation}/{Transfer einer Lauf-Policy auf den realen G1 über dieselbe Herstellerschnittstelle},
+     5.4/{\frage*{abbildungsguete}, \anf*{uebertragbarkeit}}/{Abweichungen zwischen Simulation und Roboter benannt, nicht ausgeglichen}/{Abgleich der Simulation mit Realdaten aus den Messungen dieser Arbeit},
+     3.8/{\anf*{aufgaben}}/{Navigation nur in der Simulation, ohne Wahrnehmung der Umgebung}/{Navigation mit Wahrnehmung am realen G1},
+     2.2/{\frage*{modularitaet}, \anf*{kapselung}}/{kein externes Projekt angebunden}/{Folgeprojekt über die Andockpunkte, danach Vergleich zweier Fassungen},
+     0.6/{\frage*{bedienung}, \anf*{schutz}}/{Schutzmechanismen ohne Nachweis einer Normerfüllung}/{Sicherheitsnachweis für den Realbetrieb eines balancierenden Humanoiden}%
   }{
     \node[bezug] at (0,\y) {\f};
     \node[grenze] (G) at (1.4,\y) {\g};
