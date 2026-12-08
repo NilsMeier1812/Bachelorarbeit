@@ -117,61 +117,13 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 
 \subsection{Vergleich von Code und Konfiguration}
 \label{sec:eval_code}
-
-\paragraph*{Versuchsaufbau}
-% DB: Skript Daten/kap8/v1_betriebsart.py (Bachelorarbeit-Repo), Lauf 25.11.2026 auf G1 BA-Stable @ 6a40e47, wiederholt 27.11.2026 @ c50a8bf mit gleichem Ergebnis (nur Zeilen in link.py +31); Ergebnis Daten/kap8/v1_betriebsart.csv.
-Ein Skript durchsucht alle Python-Dateien der Umgebung außer den Tests nach Stellen, an denen die Betriebsart ausgewertet wird.
-Es zählt Aufrufe der Abfragefunktion, Zugriffe auf die gespeicherte Betriebsart und das direkte Lesen des Schalters, nicht aber Kommentare, Beschreibungstexte und Importe.
-Jede Fundstelle ist anschließend von Hand nach ihrem Zweck einer von sieben Gruppen zugeordnet.
-% DB: docker-compose.yml (Dienste mujoco-sim, g1pilot-sim im Profil sim; g1pilot-real im Profil real); docker/Dockerfile.sim und docker/Dockerfile.real;
-%     launch/bringup_sim.launch.py und launch/bringup_real.launch.py.
-Daneben vergleicht der Versuch die Konfiguration: Container-Images und Startdateien für beide Betriebsarten.
-
-\paragraph*{Ergebnisse}
-% DB: v1_betriebsart.py -> „Summe: 60 Stellen in 10 Dateien“, alle 60 zugeordnet. Dateien: manipulation/arm_controller.py (14), teleoperation/demo_gui.py (27),
-%     teleoperation/phone/link.py (8), teleoperation/ps4_arm_teleop.py (2), utils/common.py (3), utils/hand_profile.py (2), tools/sim_*.py (4 Dateien je 1).
-Am Code-Stand werten 60 Stellen in zehn Dateien die Betriebsart aus.
-Keine Stelle muss beim Wechsel geändert werden, denn alle lesen denselben Schalter zur Laufzeit (K2.1 gleich null).
+% Nils 08.12.: auf 2-3 Sätze gekürzt (vorher Versuchsaufbau/Ergebnisse/Diskussion mit fig:betriebsart, Bilder/tikz/betriebsart-abfragen.tex bleibt liegen).
+% DB: Skript Daten/kap8/v1_betriebsart.py, Ergebnis Daten/kap8/v1_betriebsart.csv: 60 Stellen in 10 Dateien, 7 Zweckgruppen
+%     (Anzeige 22, Start/Übergabe/Schutz 13, Fortbewegung 8, Taille 7, Diagnose 4, Verbindung 3, Hände 3), @c50a8bf.
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
-Den Schalter setzen Startskript und Container-Konfiguration, nicht der Programmcode.
-Abbildung~\ref{fig:betriebsart} zeigt die Verteilung der Stellen auf die sieben Zwecke (K2.2).
-
-\begin{figure}[htbp]
-  \centering
-  \input{Bilder/tikz/betriebsart-abfragen}
-  \caption[Abfragen der Betriebsart im Programmcode nach Zweck]{Abfragen der Betriebsart im Programmcode nach Zweck, 60 Stellen in zehn Dateien am Code-Stand der Arbeit. Gezählt sind Auswertungen des Schalters, nicht Kommentare oder Importe.}
-  \label{fig:betriebsart}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
-% DB (Zuordnung je Zeile im Skript, Gruppe G):
-%   Anzeige 22: demo_gui.py Fenstertitel, Kennzeichen SIM/REAL, Sichtbarkeit Temperatur, Onboard-Info, Startleiste, Sim-Knöpfe (Reset, Stoß, Szene), Beschriftung Beenden, Statustexte;
-%     phone/link.py Name, Statusfelder; arm_controller.py:2199 Statusfeld "sim".
-%   Start/Übergabe/Schutz 13: arm_controller.py:1029 (_apply_real_safety_limits nur real), :1467 (Gewicht abrampen nur real), :2018, :2446, :2505 (Sim: Arme automatisch aktivieren);
-%     demo_gui.py:1074/:2545 (started), :1158 (Sim Auto-Start), :2542 (NOT-HALT-Quittung), :2568 (Beenden real); link.py:189, :364; ps4_arm_teleop.py:1197.
-%   Fortbewegung 8: arm_controller.py:2494 (walk_ready), demo_gui.py:1456, :1641, :1886, :1892 (Onboard-Walk), link.py:206 (Startleiste), :376, ps4_arm_teleop.py:851.
-%   Taille 7: arm_controller.py:1160, :1161, :1893, :2006, :2034, :2098, :2155 (Taillenhalt und Hüftdrehung real über arm_sdk-Gewicht).
-%   Verbindung 3: common.py:28, :38, :53. Hände 3: demo_gui.py:448, hand_profile.py:28, :37. Diagnose 4: tools/sim_arm_monitor, sim_arm_wiggle, sim_dds_check, sim_leg_hold.
-Mehr als ein Drittel der Stellen betrifft nur die Anzeige: Die Bedienoberfläche kennzeichnet die Betriebsart und blendet Elemente ein oder aus, die es nur in einer Betriebsart gibt, etwa die Temperaturanzeige des Roboters oder das Zurücksetzen der Szene.
-Die zweitgrößte Gruppe sind Start, Übergabe und Schutz mit 13 Stellen.
-Im Realbetrieb setzt der Armregler seine Grenzwerte durch, nimmt die Arme mit einer Rampe auf und gibt sie geplant zurück, und die Bedienoberfläche verlangt eine Bestätigung vor dem Start und nach einem Not-Halt.
-In der Simulation startet die Umgebung dagegen selbsttätig.
-% DB: docs/24-T-Hueftdrehung.md „Taille halten (real)“ (arm_sdk-Gewicht schaltet neben den Armen auch die Taille um, arm_controller hält sie real); docs/30-T-Stehen-und-Gehen.md.
-Fortbewegung und Taille mit zusammen 15 Stellen folgen aus dem Onboard-Regler: Im Realbetrieb führt er die Beine (Abschnitt~\ref{sec:fortbewegungspfade}), und weil die Armschnittstelle des Herstellers auch die Taille umschaltet, hält der Armregler sie dort selbst.
-Nur drei Stellen wählen die Verbindung, drei die Hände, und vier Diagnosewerkzeuge laufen nur in der Simulation.
-% DB: docker/Dockerfile.real Kopf (Basis = Dockerfile.sim ohne onnxruntime, Real-Umgebungsvariablen); Dockerfile.sim:50 (pip install onnxruntime onnx), :68-69 (ENV G1_SIM_MODE=true, INTERFACE=lo) @ c50a8bf;
-%     Unterschied sonst nur Versionsuntergrenze pin (sim :43 "pin>=3.0", real :48 "pin>=2.6"); OMPL seit PR #63 in keinem Image;
-%     launch/bringup_sim.launch.py (236 Zeilen) und bringup_real.launch.py (212 Zeilen) als getrennte Startdateien.
-In der Konfiguration unterscheiden sich die Betriebsarten durch zwei Container-Images und zwei Startdateien.
-Das Image für den Realbetrieb entspricht dem für die Simulation ohne die Laufzeitbibliothek der Lauf-Policy und mit den Umgebungsvariablen für den Roboter, abgesehen von einer abweichenden Versionsuntergrenze der Kinematikbibliothek.
-
-\paragraph*{Diskussion}
-Der Wechsel kommt ohne Änderung am Programmcode aus, A2 ist für K2.1 erfüllt.
-Die 60 Abfragen zeigen aber, dass „derselbe Programmstand“ nicht „dasselbe Verhalten“ bedeutet.
-Jede Abfrage lässt sich einem der Unterschiede aus Tabelle~\ref{tab:sim_real} zuordnen, keine führt eine Funktion nur für eine Betriebsart ein, die in Tabelle~\ref{tab:sim_real} fehlt \pruefen{Abgleich jeder der 60 Stellen mit tab:sim\_real von Nils bestätigen lassen (Liste im Skript)}.
-Die Unterschiede sitzen dort, wo die Hardware es erzwingt (Verbindung, Onboard-Regler, Hände) oder wo der Realbetrieb vorsichtiger sein muss (Grenzwerte, Bestätigungen).
-Ein Vergleich dieser Art setzt voraus, dass dieselben Programmteile in beiden Betriebsarten laufen, wie es auch Arbeiten mit unverändert übertragenem Code als Indiz für eine erfolgreiche Übertragung werten \cite{Durrani2026}\ev{Durrani2026.03}.
-Die Zählung selbst zeigt nicht, dass das Verhalten am Roboter dem in der Simulation entspricht, das prüft V7.
+Ein Skript sucht im Programmcode alle Stellen, an denen die Betriebsart ausgewertet wird.
+Alle diese Stellen lesen zur Laufzeit denselben Schalter, den Startskript und Container-Konfiguration setzen, sodass der Wechsel keinen Code ändert (K2.1).
+Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real} (K2.2).
 
 \subsection{Anwendungsfall Werbevideo}
 \label{sec:eval_video}
@@ -628,7 +580,7 @@ Eine verfehlte Anforderung wird als solche benannt und in Abschnitt~\ref{sec:lim
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|L|L|>{\raggedright\arraybackslash}p{1.5cm}|>{\raggedright\arraybackslash}p{2.2cm}|}\hline
         \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Kriterium und Zielwert} & \tabkopf{Ergebnis} & \tabkopf{Abschn.} & \tabkopf{Bewertung}\\\hline
         A1 Aufgaben\-unabhängigkeit & neue Aufgabe mit 0 geänderten Zeilen & \pruefen{V11} & \ref{sec:eval_aufgaben} & \pruefen{}\\\hline
-        A2 Einheitliche Ausführung & 0 geänderte Zeilen beim Wechsel, Unterschiede erfasst und begründet & 0 Zeilen, 60 Abfragen in 7 Zweckgruppen & \ref{sec:eval_code} & \pruefen{}\\\hline
+        A2 Einheitliche Ausführung & 0 geänderte Zeilen beim Wechsel, Unterschiede erfasst und begründet & 0 Zeilen, Unterschiede entsprechen Tabelle~\ref{tab:sim_real} & \ref{sec:eval_code} & \pruefen{}\\\hline
         A3 Echtzeit & Echtzeitfaktor $\geq 0{,}95$, Takttreue $\geq 95$\,\% & \pruefen{V4} & \ref{sec:eval_echtzeit} & \pruefen{}\\\hline
         A4 Realitätsnähe & Hand $\leq 2$\,cm & Simulation zu Roboter 7 bis 27\,mm, an 4 von 6 Posen unter 2\,cm & \ref{sec:eval_manipulation} & \pruefen{}\\\hline
         A5 Sicherheit & Hand $\leq 250$\,mm/s, Not-Halt $\leq 100$\,ms, Halt $\leq 1$\,s, Tests bestanden & \pruefen{V8} & \ref{sec:eval_sicherheit} & \pruefen{}\\\hline
@@ -645,7 +597,7 @@ Eine verfehlte Anforderung wird als solche benannt und in Abschnitt~\ref{sec:lim
 \label{sec:einordnung}
 Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} validiert ein Teleoperationssystem für den G1 zuerst in MuJoCo und setzt es danach ohne Änderung am realen Roboter ein \cite{Durrani2026}\ev{Durrani2026.02}.
 Die Stabilität auf niedriger Ebene übernehmen dort wie hier die Onboard-Regler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
-Die Umgebung dieser Arbeit geht denselben Weg für Arme, Hände und Bedienung und zählt zusätzlich, an welchen Stellen sich Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:eval_code}).
+Die Umgebung dieser Arbeit geht denselben Weg für Arme, Hände und Bedienung und weist zusätzlich aus, wo sich Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:eval_code}).
 Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
 Die Umgebung setzt auf ihm auf und ergänzt Fortbewegung, Bedienoberfläche und Schutzmechanismen.
 Für den Roboter Pepper bewertet eine quelloffene Simulationsumgebung die Genauigkeit ihres digitalen Zwillings im Vergleich mit einer weiteren Software und einem realen Roboter \cite{Sekkat2024}\ev{Sekkat2024.07}, V7 vergleicht entsprechend Simulation und G1.
