@@ -473,7 +473,8 @@ Overleaf bricht ab und legt einen Branch `overleaf-<datum>` an (zweimal am 08.12
 - **Neue Rohdaten nur als Zip, eine Datei je Messung** (z. B. `Daten/kap8/v7_wiederholbarkeit_2026-12-08.zip`), nicht als
   Hunderte Einzeldateien. Was LaTeX einliest (Plot-CSVs, kleine Tabellen) bleibt als einzelne Datei.
 - Ein Commit auf `main` ändert deutlich unter 300 Dateien (Richtwert höchstens 200).
-- Die vorhandenen Ordner unter `Daten/kap8/` (Stand 08.12.) bleiben unverändert liegen.
+- Seit 08.12. liegen alle bisherigen Rohdaten-Ordner unter `Daten/kap8/` als Zip (`<ordner>.zip`, Inhalt unverändert,
+  Hinweise in `Daten/kap8/README.md`). Nils hat das Overleaf-Projekt danach neu aus GitHub angelegt.
 - Taucht trotzdem ein Branch `overleaf-<datum>` auf: per Diff prüfen, ob er echte Änderungen von Nils enthält
   (gegen den letzten Stand, den Overleaf vollständig hatte). Enthält er nur den unvollständigen Import, `git merge -s ours`.
 
