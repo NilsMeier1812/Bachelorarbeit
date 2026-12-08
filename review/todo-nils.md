@@ -22,6 +22,8 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
       Metadaten, PDF vorhanden und richtig). (2) Gegenprüfen, dass das Exzerpierte (`evidence/`) wirklich in der Quelle vorkommt,
       und danach die Sätze im Text gegen die Belege prüfen. (3) Quellen reduzieren: Steht der Inhalt einer Quelle dort nur
       zitiert aus einer anderen, die ursprüngliche Quelle verwenden.
+      (4) Die Quellen im Repo aufräumen: In `evidence/*.yaml` stehen sehr viele Kommentare (YAML-Kommentare und `kommentar:`-Felder,
+      z. B. Arbeitsnotizen), die vor der Abgabe bereinigt werden. Zitate, Seiten, `kernaussage` und IDs bleiben unverändert.
 - [ ] **⚠️ WICHTIG – Abstände zwischen Kapiteln (Nils, 08.12.2026):** Abstände zwischen den Kapiteln (Kapitelanfänge, Weißraum,
       Seitenumbrüche, Abstände um Überschriften und Gleitobjekte) im fertigen PDF prüfen und angleichen.
 
