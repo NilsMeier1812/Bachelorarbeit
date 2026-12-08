@@ -368,6 +368,14 @@ versetzte Ebenen) bleiben, wenn sie beim Ansehen begründet sind.
 ### 7.2 Platzierung [CS 1.7.1, LF 5.2.3]
 - Beleg für **einen Satz**: am Satzende **vor** dem Punkt: `… Seilroboter~\cite{x}.`
 - Beleg für **ganzen Absatz** (nur diese eine Quelle): am Absatzende **nach** dem Punkt: `… Satz. \cite{x}`
+- **Projektregel (Betreuerin, 08.12.2026):** Vor dem Punkt = Satzquelle, hinter dem Punkt = Absatzquelle.
+  Hat ein Absatz nur eine einzige Quelle, steht sie einmal hinter dem letzten Punkt. Haben zwei oder mehr direkt
+  aufeinanderfolgende Sätze dieselbe Quelle, reicht der Vermerk beim letzten davon. Ziel: das PDF sieht ruhig aus.
+- **Umsetzung im LaTeX:** Intern behält jeder Satz seinen Beleg (besser prüfbar). Im PDF unsichtbare Satzbelege heißen
+  `\icite{x}\ev{x.NN}`, die Absatzquelle `\acite{x}`. Nicht von Hand verteilen: `python3 scripts/zitierweise.py --fix`
+  setzt die Form, `check.py` meldet Fehler (unsichtbarer Beleg ohne sichtbaren Vermerk) und Zusammenfassbares (Warnung).
+  Konservativ: Ein Satz ohne Zitat unterbricht eine Folge, ein Absatz mit unbelegtem Satz bekommt keine Absatzquelle,
+  Zitate mitten im Satz, mit Seitenangabe und in Listen, Tabellen, Captions und Absätzen mit Formeln bleiben sichtbar.
 
 ### 7.3 Zitatarten [LF 5.2.2–5.2.4]
 - **Direkt**: buchstaben-/zeichengetreu, in Anführungszeichen (LaTeX `\enquote{}`), Quelle direkt danach; fremdsprachig im Original lassen; eigene Einfügungen `[ ]`, Auslassungen `[…]`, Fehler `[sic!]`, eigene Hervorhebung `[Hervorhebung durch verfassende Person]`; > 3 Zeilen: eingerückter Block, kursiv, ohne Anführungszeichen. Selten verwenden.

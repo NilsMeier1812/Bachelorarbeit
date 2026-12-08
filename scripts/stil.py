@@ -34,7 +34,7 @@ BEGRIFFE = Path(__file__).resolve().parent / "stil-begriffe.txt"
 
 ENV_SKIP = r"(?:tikzpicture|equation\*?|align\*?|gather\*?|multline\*?|displaymath|math|verbatim|lstlisting|minted|axis)"
 CMD_ARG_SKIP = r"(?:qf|pruefen|texttt|url|href|lstinline|label|ref|autoref|cref|Cref|eqref|pageref|nameref|input|include|" \
-               r"includegraphics|cite|parencite|textcite|ev|begin|end|usetikzlibrary|tikzset|pgfplotsset|" \
+               r"includegraphics|cite|icite|acite|parencite|textcite|ev|begin|end|usetikzlibrary|tikzset|pgfplotsset|" \
                r"addbibresource|newcommand|renewcommand|setlength|hypersetup|SI|si|num|qty|unit|ang|" \
                r"definecolor|colorlet|path|draw|node|tabkopf|hline|cline|multicolumn|column\w*|" \
                r"captionsetup|setcounter|addtocounter|vspace|hspace|rule)"

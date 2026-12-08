@@ -2,10 +2,23 @@
 % \ev{id}       Beleg-ID direkt nach dem Zitat, z. B. \cite{Tobin2017}\ev{Tobin2017.03}
 % \qf{...}      Quelle fehlt   (muss vor Abgabe 0 sein)
 % \pruefen{...} Nils muss etwas klären oder liefern (muss vor Abgabe 0 sein)
+% Zitierweise im PDF (Betreuerin, 08.12.2026; Richtlinien-BA §7.2, CLAUDE.md):
+% \icite{key}\ev{id}  interner Satzbeleg, im PDF unsichtbar. Sichtbar ist die Quelle am letzten Satz
+%                     derselben Quelle (\cite vor dem Punkt) oder als Absatzquelle.
+% \acite{key}        Absatzquelle: einmal hinter dem letzten Punkt eines Absatzes mit nur dieser Quelle.
+% Setzen und prüfen per Skript: python3 scripts/zitierweise.py [--fix], check.py prüft mit.
 \RequirePackage{xcolor}
 \newif\ifbelegeanzeigen
 \belegeanzeigenfalse   % \belegeanzeigentrue für Entwurf mit sichtbaren Beleg-IDs
 % robust, damit \ev auch in \caption und Überschriften funktioniert
 \DeclareRobustCommand{\ev}[1]{\ifbelegeanzeigen\textsuperscript{\tiny\color{gray}\texttt{\detokenize{#1}}}\fi}
+\DeclareRobustCommand{\icite}[2][]{\ifbelegeanzeigen{\color{gray}\cite{#2}}\else\unskip\fi}
+\DeclareRobustCommand{\acite}[1]{\cite{#1}}
 \DeclareRobustCommand{\qf}[1]{\textcolor{red}{[QUELLE FEHLT: #1]}}
 \DeclareRobustCommand{\pruefen}[1]{\textcolor{orange}{[PRÜFEN: #1]}}
+% Kein Zeilenumbruch zwischen Wort und Zitat: ein Leerzeichen vor \cite wird geschützt,
+% damit „[n]“ nie allein am Zeilenanfang steht (Zitierweise 08.12.2026). Ohne Leerzeichen davor
+% (z. B. „(\cite{…})“) bleibt alles unverändert.
+\AtBeginDocument{%
+  \NewCommandCopy\bacitebasis\cite
+  \DeclareRobustCommand{\cite}{\ifhmode\ifdim\lastskip>0pt\unskip\nobreakspace\fi\fi\bacitebasis}}

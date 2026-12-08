@@ -123,6 +123,7 @@ und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nil
 | Bauen, Kapitel-PDF, Seiten gegen Budget, Overfull-Boxen | `python3 scripts/build.py --kapitel N [--ablage kapN]` | latexmk, Seiten zählen, PDF ausschneiden, Log lesen |
 | Abbildungen im 12pt-PDF ansehen, Reihenfolge prüfen | `python3 scripts/abbildungen.py --kapitel N` bzw. `--reihenfolge` (nach `build.py`) | Seiten suchen und rendern |
 | Grafik-Layout prüfen (Überlappung, Text über Rand/Linie, Innenabstand, Titel mittig, gleiche Größen/Abstände, bündige Kanten) | `python3 scripts/grafikcheck.py --kapitel N` bzw. `--label fig:x` (nach `build.py`) | Abstände im Bild schätzen |
+| Satz- und Absatzquellen im PDF setzen (nach jeder Textarbeit) | `python3 scripts/zitierweise.py --fix` | `\icite`/`\acite` von Hand verteilen |
 | Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
 | Nils' Korrekturen im Dokument zurückholen | Tab als Markdown exportieren, `python3 scripts/lesefassung.py Kapitel/<datei>.tex --diff <export>.md` | ganzes Dokument neu lesen |
 
@@ -443,6 +444,13 @@ IDs werden nie umnummeriert oder wiederverwendet. Ein falscher Beleg wird korrig
 - Zitieren: `\cite{key}\ev{key.03}` – vor dem Satzpunkt, für einen ganzen Absatz nach dem Punkt
   (Richtlinien-BA §7.2). Die Seite steht im Beleg; im Text ist sie laut Richtlinien nicht nötig.
   Optional sichtbar: `\cite[S.~34]{key}\ev{key.03}` – dann prüft `check.py`, dass sie zum Beleg passt.
+- **Zitierweise im PDF (Betreuerin, 08.12.2026):** Satzquelle vor dem Punkt, Absatzquelle einmal hinter dem letzten
+  Punkt, wenn der Absatz nur eine Quelle hat. Bei direkt aufeinanderfolgenden Sätzen mit derselben Quelle nur beim letzten.
+  Beim Schreiben weiter **jeden Satz** mit `\cite{key}\ev{key.NN}` belegen. Danach `python3 scripts/zitierweise.py --fix`:
+  Es macht verdeckte Satzbelege zu `\icite{key}\ev{…}` (im PDF unsichtbar, für `check.py` ein normaler Beleg) und setzt
+  `\acite{key}` (Absatzquelle, ohne `\ev`). Neue Sätze in so einem Absatz einfach mit `\cite` schreiben und das Skript
+  erneut laufen lassen. `check.py` meldet `\icite` ohne sichtbaren Vermerk als Fehler. Vor `\cite` darf ein normales
+  Leerzeichen stehen, `ba-makros.tex` verhindert den Umbruch davor. Details: `Richtlinien-BA.md` §7.2.
 - Mehrere Quellen in getrennten Klammern (Richtlinien K4): `\cite{a}\ev{a.01} \cite{b}\ev{b.04}`.
 - Reine Verweise ohne Sachaussage (Abbildungsquelle, „vgl. weiterführend“): `\ev{*}` – wird gelistet.
 - `\qf{...}` = Quelle fehlt, `\pruefen{...}` = Nils muss etwas klären/liefern. Beide müssen vor

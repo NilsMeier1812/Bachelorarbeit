@@ -29,11 +29,12 @@ FUZZY_ABWEICHUNG = 85  # 85–97 %: Stelle gefunden, aber Wortlaut verändert (F
 MIN_QUOTE_LEN = 25  # kürzere Zitate sind zu unspezifisch (Warnung)
 
 CITE_RE = re.compile(
-    r"\\(?P<cmd>[Cc]ite|[Pp]arencite|[Tt]extcite|[Aa]utocite|[Ff]ootcite|[Ss]martcite|"
+    r"\\(?P<cmd>[Cc]ite|icite|[Pp]arencite|[Tt]extcite|[Aa]utocite|[Ff]ootcite|[Ss]martcite|"
     r"[Ff]ootcitetext|citep|citet|citealp|citealt)\*?"
     r"(?P<opts>(?:\s*\[[^\]]*\]){0,2})\s*\{(?P<keys>[^}]+)\}")
 EV_AFTER_RE = re.compile(r"\s*\\ev\{([^}]*)\}")
 EV_RE = re.compile(r"\\ev\{([^}]*)\}")
+ACITE_RE = re.compile(r"\\acite\{([^}]*)\}")
 MARK_RE = re.compile(r"\\(qf|pruefen)\{([^}]*)\}")
 
 
@@ -217,6 +218,7 @@ def sentence_around(text, start, end):
 
 def detex(s):
     s = EV_RE.sub("", s)
+    s = ACITE_RE.sub("", s)
     s = re.sub(r"\\(?:sub)*section\*?\{[^}]*\}", "", s)
     s = s.replace("\\percent", "%")
     s = CITE_RE.sub(lambda m: f"[{m.group('keys')}{(' ' + m.group('opts').strip()) if m.group('opts').strip() else ''}]", s)
@@ -285,6 +287,10 @@ def check_tex(rep, bib, latex_bib, renamed, index, files, pairs_out=None):
                     "belege": [{"id": b["id"], "seite": b.get("seite"), "zitat": b.get("zitat"),
                                 "kernaussage": b.get("kernaussage")} for b in belege],
                 })
+        for ac in ACITE_RE.finditer(text):
+            for k in (x.strip() for x in ac.group(1).split(",")):
+                if k not in bib:
+                    rep.err(f"{rel}:{lineno(text, ac.start())}", f"\\acite: Citekey '{k}' nicht freigegeben")
         for ev in EV_RE.finditer(text):
             if ev.start(1) not in consumed:
                 rep.err(f"{rel}:{lineno(text, ev.start())}", f"\\ev{{{ev.group(1)}}} ohne Zitat davor")
@@ -327,6 +333,20 @@ def main():
     renamed = {}
     index = check_evidence(rep, bib, not args.no_text, renamed)
     check_tex(rep, bib, latex_bib, renamed, index, tex_files(args.file), args.pairs)
+    # Zitierweise im PDF (Satz-/Absatzquelle, Betreuerin 08.12.2026): Fehler = unsichtbarer Beleg ohne
+    # sichtbaren Vermerk; Hinweise = Vermerk, der wegfallen kann (python3 scripts/zitierweise.py --fix)
+    import zitierweise  # noqa: E402
+    for f in tex_files(args.file):
+        if f == MAIN_TEX:
+            continue
+        rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
+        fe, hi = zitierweise.befunde(f.read_text(encoding="utf-8"), rel)
+        for x in fe:
+            ort, _, msg = x.partition(": ")
+            rep.err(ort, "Zitierweise: " + msg)
+        if hi:
+            rep.warn(str(rel), f"Zitierweise: {len(hi)} Satzquellen können im PDF zusammengefasst werden, "
+                               "python3 scripts/zitierweise.py --fix")
     if not args.ohne_stil:
         import stil  # noqa: E402  (W2: mechanische Stilregeln, nur Warnungen/Hinweise)
         for f, regel, n, first in stil.run(args.file):

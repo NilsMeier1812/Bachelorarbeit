@@ -29,7 +29,7 @@ OUTDIR = BUILD / "lesefassung"
 
 # Makros, die das Skript selbst behandelt oder die pandoc sauber umsetzt
 BEKANNT = set("""
-cite ev qf pruefen ref autoref cref Cref nameref pageref eqref label caption centering raggedright arraybackslash
+cite icite acite ev qf pruefen ref autoref cref Cref nameref pageref eqref label caption centering raggedright arraybackslash
 textwidth linewidth tabstil tabkopf tabkopfzeile hline toprule midrule bottomrule cline multicolumn small footnotesize
 chapter section subsection subsubsection paragraph emph textbf textit texttt enquote item begin end input
 includegraphics fbox parbox formeleintrag phantomsection textsuperscript textsubscript url href footnote
@@ -233,7 +233,9 @@ def inline(t, labels):
     def cite(o, a):
         keys = ", ".join(k.strip() for k in a[0].split(","))
         return f"[{keys}{(', ' + o) if o else ''}]"
-    for c in ("cite", "parencite", "textcite"):
+    # \icite ist im PDF unsichtbar (Zitierweise 08.12.2026), \acite ist die sichtbare Absatzquelle
+    t = replace_cmd(t, "icite", lambda o, a: "")
+    for c in ("cite", "acite", "parencite", "textcite"):
         t = replace_cmd(t, c, cite)
 
     def ref(o, a):
