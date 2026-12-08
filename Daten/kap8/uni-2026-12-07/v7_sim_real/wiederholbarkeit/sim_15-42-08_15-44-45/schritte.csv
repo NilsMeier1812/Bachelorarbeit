@@ -1,0 +1,16 @@
+# werkzeug: v7_auswerten.py
+# versuch: v7_vergleich
+# zeitpunkt: 2026-12-08T08:32:28
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
+# betriebsart: offline (ohne Roboter und ohne Simulation)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1362", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"a": "/tmp/v7w/a/2026-12-07_15-42-08", "a_betriebsart": "Simulation", "a_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "ab_schritt": 1, "abgleich": "schritt", "b": "/tmp/v7w/a/2026-12-07_15-44-45", "b_betriebsart": "Simulation", "b_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "name_a": "A (Simulation)", "name_b": "B (Simulation)", "raster_hz": 100.0, "urdf": "description_files/urdf/g1_29dof_rubber.urdf"}
+# aufruf: v7_auswerten.py /tmp/v7w/a/2026-12-07_15-42-08 /tmp/v7w/a/2026-12-07_15-44-45 --no-plot --out /tmp/v7w/out/sim_15-42-08_15-44-45
+# datei: Abweichung Ist A - Ist B je Schritt (alle 14 Armgelenke); abw_beim_start = Unterschied der Ausgangslage
+schritt,pose,fensterlaenge_s,abw_mittel_rad,abw_max_rad,gelenk_max,abw_beim_start_rad
+1,5,0.66,0.0014419777513703222,0.014152388757327383,r_elbow,0.014149123887614468
+2,1,5.31,0.001525377681422185,0.028570359159083236,r_shoulder_pitch,0.0023929426633111884
+3,2,5.3,0.0022500425560313627,0.027903453130296685,r_shoulder_pitch,0.00036144180276032056
+4,3,5.28,0.002749314663014875,0.03298902627700506,r_shoulder_roll,0.0015712509229307559
+5,4,2.66,0.0023138853761163936,0.0359906638742607,r_elbow,0.0018808125978605483
+6,5,5.82,0.0008593044151294061,0.02961174236439451,r_elbow,0.00010010120016909485

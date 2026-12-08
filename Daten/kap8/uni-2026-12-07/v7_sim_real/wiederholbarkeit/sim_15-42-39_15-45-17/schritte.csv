@@ -1,0 +1,16 @@
+# werkzeug: v7_auswerten.py
+# versuch: v7_vergleich
+# zeitpunkt: 2026-12-08T08:33:00
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
+# betriebsart: offline (ohne Roboter und ohne Simulation)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1362", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"a": "/tmp/v7w/a/2026-12-07_15-42-39", "a_betriebsart": "Simulation", "a_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "ab_schritt": 1, "abgleich": "schritt", "b": "/tmp/v7w/a/2026-12-07_15-45-17", "b_betriebsart": "Simulation", "b_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "name_a": "A (Simulation)", "name_b": "B (Simulation)", "raster_hz": 100.0, "urdf": "description_files/urdf/g1_29dof_rubber.urdf"}
+# aufruf: v7_auswerten.py /tmp/v7w/a/2026-12-07_15-42-39 /tmp/v7w/a/2026-12-07_15-45-17 --no-plot --out /tmp/v7w/out/sim_15-42-39_15-45-17
+# datei: Abweichung Ist A - Ist B je Schritt (alle 14 Armgelenke); abw_beim_start = Unterschied der Ausgangslage
+schritt,pose,fensterlaenge_s,abw_mittel_rad,abw_max_rad,gelenk_max,abw_beim_start_rad
+1,5,0.68,7.623882694190331e-05,0.0005584283773546472,r_elbow,0.0005579590797424316
+2,1,5.4,0.002023679206099285,0.04000696825831623,r_shoulder_pitch,0.00033965854106610127
+3,2,5.3,0.0024673323378264903,0.04556823865481985,r_shoulder_pitch,0.0007881467524442076
+4,3,5.29,0.0018642294792783692,0.021590417354852565,r_shoulder_roll,0.0010473021275745342
+5,4,2.71,0.0022051336174721773,0.023922898470070286,r_elbow,0.0005887425916206029
+6,5,5.81,0.0014434101386785667,0.044856854317438855,r_elbow,0.0016338782367645716

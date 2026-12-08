@@ -1,0 +1,16 @@
+# werkzeug: v7_auswerten.py
+# versuch: v7_vergleich
+# zeitpunkt: 2026-12-08T08:33:03
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
+# betriebsart: offline (ohne Roboter und ohne Simulation)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1362", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"a": "/tmp/v7w/a/2026-12-07_15-42-39", "a_betriebsart": "Simulation", "a_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "ab_schritt": 1, "abgleich": "schritt", "b": "/tmp/v7w/a/2026-12-07_15-45-49", "b_betriebsart": "Simulation", "b_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "name_a": "A (Simulation)", "name_b": "B (Simulation)", "raster_hz": 100.0, "urdf": "description_files/urdf/g1_29dof_rubber.urdf"}
+# aufruf: v7_auswerten.py /tmp/v7w/a/2026-12-07_15-42-39 /tmp/v7w/a/2026-12-07_15-45-49 --no-plot --out /tmp/v7w/out/sim_15-42-39_15-45-49
+# datei: Abweichung Ist A - Ist B je Schritt (alle 14 Armgelenke); abw_beim_start = Unterschied der Ausgangslage
+schritt,pose,fensterlaenge_s,abw_mittel_rad,abw_max_rad,gelenk_max,abw_beim_start_rad
+1,5,0.68,2.4042002216774766e-05,0.00019605991148752278,r_elbow,0.00019365549087524414
+2,1,5.39,0.0003655745434511893,0.011651563364317052,r_shoulder_pitch,1.9719462153733325e-05
+3,2,5.3,0.0015426499966634001,0.027046095250281676,r_shoulder_pitch,1.1523074825436908e-05
+4,3,5.28,0.0010635568230775,0.01740587853264919,r_shoulder_roll,0.0004907621936748319
+5,4,2.7,0.001362789919061739,0.01943820279660763,r_elbow,0.0006987450080023772
+6,5,5.81,0.0016250634357991313,0.06948894779910447,r_elbow,0.0003347874286857566

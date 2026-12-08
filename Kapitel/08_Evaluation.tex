@@ -250,6 +250,7 @@ Die Posenfolge bewegt nur den rechten Arm.
 Sie führt von einer Startpose neben dem Körper über vier Posen zurück zur Startpose: vorne in Brusthöhe, seitlich ausgestreckt, vorne tief und nah vor dem Körper.
 An jeder Pose wartet der Ablauf 0,5\,s.
 Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in der Simulation wird mit jedem Lauf am Roboter verglichen.
+Für die Wiederholbarkeit werden außerdem die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
 Abgeglichen werden die Läufe am Beginn jeder Fahrt.
 Planungserfolg und Planungszeit bestimmt eine eigene Messreihe in der Simulation, die den Bahnplaner ohne die übrigen Knoten aufruft.
 Sie umfasst 83 Fahrten zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
@@ -301,6 +302,34 @@ Der Abstand zwischen Simulation und Roboter bleibt bei vier von sechs Posen unte
 Die größten Abweichungen von bis zu 42\,° treten mitten in einer Fahrt auf, weil die Fahrten unterschiedlich lange dauern.
 Zur Pose vorne in Brusthöhe braucht der Arm in der Simulation 4,7\,s, am Roboter 3,4\,s.
 
+Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
+
+\begin{table}[htbp]
+    \tabstil
+    \centering
+    \caption[Wiederholbarkeit der Posen in Simulation und am Roboter]{Wiederholbarkeit der Posen (V7): Abstand der rechten Hand zwischen zwei Läufen derselben Umgebung am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \label{tab:v7_wiederholung}
+    \begin{tabularx}{\textwidth}{Lrrrr}
+        \toprule
+        & \multicolumn{2}{r}{\tabkopf{Simulation in mm}} & \multicolumn{2}{r}{\tabkopf{Roboter in mm}}\\
+        \tabkopf{Pose} & \tabkopf{Median} & \tabkopf{Max.} & \tabkopf{Median} & \tabkopf{Max.}\\
+        \midrule
+        Start (neben dem Körper) & 0,1 & 2,6 & 2,6 & 5,2\\
+        1 vorne in Brusthöhe & 0,8 & 2,6 & 2,9 & 9,7\\
+        2 seitlich ausgestreckt & 0,8 & 1,8 & 2,9 & 6,9\\
+        3 vorne tief & 1,1 & 3,4 & 4,4 & 11,1\\
+        4 nah vor dem Körper & 0,8 & 2,4 & 1,4 & 4,3\\
+        Ende (Startpose) & 0,6 & 1,6 & 2,1 & 4,3\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/wiederholbarkeit/ (real_*: 45 Paare Roboter, sim_*: 45 Paare Simulation), hand_ende.csv Spalte abw_ab_mm, Seite right, v7_auswerten.py am 08.12.2026.
+
+Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 1,4 bis 4,4\,mm auseinander und höchstens 11,1\,mm.
+In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
+Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
+
 In der Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
 Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen um 1\,cm direkt an der Platte in 24 von 24.
 % DB: Bericht planer-studie-2026-11-26.md, Tabelle im Nachtrag (63/63, 24/24, Kontakt unterwegs 0).
@@ -323,6 +352,8 @@ Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft, nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
 Den Verlauf über der Zeit verfälschen die unterschiedlichen Fahrtdauern, die Endlagen sind davon nicht betroffen.
+Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder erreicht, ist sein Abstand zum Ziel überwiegend ein gleichbleibender Versatz und keine zufällige Streuung.
+Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, deshalb bleibt die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen, während eine geplante Bahn auf der Fläche enden darf.
 % DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
@@ -332,7 +363,7 @@ Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstä
 \label{sec:eval_f3}
 % F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, keine Nutzerstudie, Betreuerin 23.11.).
 Ein Bedienfehler oder der Ausfall eines Bedienwegs soll am Roboter zu keiner unbegrenzten Bewegung führen (A5), und die Umgebung soll ohne Robotik- und Programmiererfahrung in Betrieb gehen (A6).
-Die Schutzmechanismen prüft V8 an der Attrappe und den Not-Halt zusätzlich am Roboter, den Bedienaufwand misst V9 über Schritte und Zeiten.
+Die Schutzmechanismen prüft V8 an der Attrappe und den Not-Halt zusätzlich am Roboter, den Bedienaufwand zählt V9.
 
 \subsection{Schutzmechanismen}
 \label{sec:eval_sicherheit}

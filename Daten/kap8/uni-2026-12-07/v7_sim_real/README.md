@@ -27,3 +27,17 @@ Gelenkwinkel rechter Arm, mittlere Abweichung (Median über Paare): Schulter Pit
 Handgelenk Roll 1,5°, Pitch 1,6°, Yaw 1,8°; größter Einzelwert 42,2° (Ellbogen, mitten in einer Fahrt).
 Fahrtdauer (Median) Simulation / Roboter: Pose 1 4,72 / 3,43 s, Pose 2 4,72 / 4,51 s, Pose 3 4,72 / 4,28 s, Pose 4 2,01 / 2,75 s, Ende 2,84 / 5,09 s.
 Reglerverstärkung Arm: Roboter kp 60 / kd 1,5 (bringup_real.launch.py), Simulation kp 150 / kd 12 (arm_controller.py).
+
+## Wiederholbarkeit (ausgewertet 08.12.2026)
+
+`wiederholbarkeit/`: `v7_auswerten.py` für alle Paare innerhalb einer Umgebung, `real_<lauf>_<lauf>` (45 Paare Roboter)
+und `sim_<lauf>_<lauf>` (45 Paare Simulation). Abstand der rechten Hand am Ende jeder Pose (`hand_ende.csv`, `abw_ab_mm`), Median / Max in mm:
+
+| Pose | Simulation | Roboter |
+|---|---|---|
+| 5 Start | 0,1 / 2,6 | 2,6 / 5,2 |
+| 1 vorne Brusthöhe | 0,8 / 2,6 | 2,9 / 9,7 |
+| 2 seitlich | 0,8 / 1,8 | 2,9 / 6,9 |
+| 3 vorne tief | 1,1 / 3,4 | 4,4 / 11,1 |
+| 4 nah vor dem Körper | 0,8 / 2,4 | 1,4 / 4,3 |
+| 5 Ende | 0,6 / 1,6 | 2,1 / 4,3 |

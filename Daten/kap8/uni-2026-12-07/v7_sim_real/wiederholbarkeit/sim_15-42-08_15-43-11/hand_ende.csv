@@ -1,0 +1,16 @@
+# werkzeug: v7_auswerten.py
+# versuch: v7_vergleich
+# zeitpunkt: 2026-12-08T08:32:17
+# git: {"branch": "claude/project-thread-1fr226", "commit": "8fad11fc07012288a1d2c106527cb412385c602a", "geaendert": false, "quelle": "git"}
+# betriebsart: offline (ohne Roboter und ohne Simulation)
+# rechner: {"cpu": {"logische_kerne": 4, "modell": "Intel(R) Xeon(R) Processor @ 2.30GHz", "physische_kerne": 4}, "gpu": {"geraete": ["keine GPU gefunden (oder nicht sichtbar im Container)"], "quelle": "keine"}, "hostname": "vm", "os": {"container": false, "kernel": "6.18.44-fc-v1362", "name": "Ubuntu 24.04.5 LTS", "python": "3.13.18"}, "ram": {"gesamt_gib": 15.71}}
+# parameter: {"a": "/tmp/v7w/a/2026-12-07_15-42-08", "a_betriebsart": "Simulation", "a_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "ab_schritt": 1, "abgleich": "schritt", "b": "/tmp/v7w/a/2026-12-07_15-43-11", "b_betriebsart": "Simulation", "b_git": {"branch": "", "commit": "unbekannt", "geaendert": null, "quelle": "kein .git erreichbar und G1_EVAL_GIT_COMMIT nicht gesetzt"}, "name_a": "A (Simulation)", "name_b": "B (Simulation)", "raster_hz": 100.0, "urdf": "description_files/urdf/g1_29dof_rubber.urdf"}
+# aufruf: v7_auswerten.py /tmp/v7w/a/2026-12-07_15-42-08 /tmp/v7w/a/2026-12-07_15-43-11 --no-plot --out /tmp/v7w/out/sim_15-42-08_15-43-11
+# datei: TCP-Lage am Ende jeder Bewegung (Status reached), Becken-Rahmen [m]
+schritt,pose,seite,t_ende_a_s,t_ende_b_s,abw_ab_mm,a_zu_ziel_mm,b_zu_ziel_mm,a_x,a_y,a_z,b_x,b_y,b_z
+1,5,right,2.3936,2.185,2.4393837166740897,2.3460489058073772,0.10950008306402284,0.034586180890609275,-0.23526341544222912,-0.13949800690119063,0.03643024286758066,-0.2366229105829662,-0.13866027108091353
+2,1,right,7.7085,7.5763,1.7316535440974365,6.489376995885975,4.785094177976474,0.3904770706642764,-0.17409119636445866,0.2167404599635044,0.390620634907976,-0.17373042041516806,0.21842801856074767
+3,2,right,13.1924,12.8873,1.8011683455525118,3.46406322802538,5.260396743343814,0.09528884530278497,-0.5331625109667932,0.20732527836743,0.09583032724641502,-0.5325710254185795,0.20571247039374024
+4,3,right,18.4881,18.2758,0.5009149112660253,6.058343189604297,6.558636969521921,0.17041719271117145,-0.18367655594939963,-0.03952853864567691,0.17022212286790125,-0.18411136049944707,-0.03968283870346445
+5,4,right,21.1016,20.8703,1.4670079260231816,3.806850743309026,5.250808003025187,0.11090901178758714,-0.1366162776280007,0.05449612866026332,0.11209605942573234,-0.13727654793105623,0.05394198672294791
+6,5,right,24.596,24.4755,0.25320631397651255,1.9325530068780683,2.1836406145044474,0.037778027264583854,-0.2371949203842916,-0.13753330339736464,0.03797535671278588,-0.23729321282988222,-0.13740875171552264
