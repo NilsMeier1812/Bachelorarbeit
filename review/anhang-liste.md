@@ -5,26 +5,28 @@ Was aus dem Haupttext in den Anhang wandert. Der Anhang enthält nur relevante T
 Verweis im Text (Label).
 
 **Seit 08.12.2026:** Verweise nur per `\anh{schluessel}`, im Anhang `\label{anh:schluessel}`, Anmeldung mit
-`\baAnhDef` in `ba-makros.tex`. Angemeldet: messreihen, testumgebung, auslegung, armregler, bedienwege (vorhanden),
-dokumentation, szenen, startmenue, handprofil, smartphone, controller, planer, betriebsart (geplant).
+`\baAnhDef` in `ba-makros.tex`.
 
-## Kapitel Umsetzung (chap:umsetzung)
+## Gliederung (Nils, 08.12.2026, Doc https://claude.ai/artifact/6C5v8Gn7ERkZArXumqmEHq)
 
-- [ ] Namensvorsätze der Szenenobjekte (grasp_, g1_spawn, station_) und was der Generator daraus macht
-      (unitree_mujoco/scene_editor/README.md, build_env_scene.py) – Verweis aus sec:szenen
-- [ ] Startmenü: Ablauf Sim/Real, Live-Anzeige, Netzwerk-Assistent (g1pilot README) – Verweis aus sec:bereitstellung
-- [ ] Hand-Profil anlegen (Dialog „Neue Hand anlegen“) – Verweis aus sec:hand_profile
-- [ ] Smartphone koppeln (Kopplungscode, QR-Code zur Webseite) – Verweis aus sec:smartphone
-- [ ] Belegung des Controllers (PS4/Xbox) – Verweis aus sec:controller
-- [x] Zeitüberwachung der Bedienwege (bisher Tab. tab:bedienwege_umsetzung), jetzt Kapitel/Anhang_Bedienwege.tex, app:bedienwege (Nils, 01.12., W1) – Verweis aus sec:bedienwege
+Reihenfolge nach erstem Verweis im Haupttext. Weiches Maximum 20 Seiten (Stand 08.12.: 18 S.). Code-Bezug BA-Stable 6d519dc.
 
-## Kapitel Evaluation (chap:evaluation, Datei 08_Evaluation.tex)
+| Teil | Datei | Schlüssel | Verweis aus |
+|---|---|---|---|
+| A Auszüge aus der Dokumentation | Kapitel/Anhang_Dokumentation.tex | dokumentation | Konzept (Bedienkonzept, Bedienwege) |
+| A.1 Inbetriebnahme | | inbetriebnahme | Evaluation sec:eval_bedienaufwand |
+| A.2 Startmenü und Netzwerk-Assistent | | startmenue | Umsetzung sec:bereitstellung |
+| A.3 Namensvorsätze der Szenenobjekte | | szenen | Umsetzung sec:szenen |
+| A.4 Hand-Profil anlegen | | handprofil | Umsetzung sec:hand_profile |
+| A.5 Belegung des Controllers | | controller | Umsetzung sec:controller |
+| A.6 Smartphone koppeln | | smartphone | Umsetzung sec:smartphone |
+| A.7 Not-Halt und Voll-Notaus bedienen | | nothaltbedienung | Umsetzung sec:bedienoberflaeche |
+| A.8 Nachrichtenformat der Arm-API | | armapi | Umsetzung sec:entwickler_api |
+| B Auslegungswerte der Umsetzung | Kapitel/Anhang_Umsetzung.tex | auslegung, armregler, bedienwege | Umsetzung |
+| C Testumgebung der Versuche | Kapitel/Anhang_Testumgebung.tex (bis 08.12. Anhang_A.tex) | testumgebung | Evaluation sec:testumgebung, sec:eval_echtzeit |
+| D Messreihen | Kapitel/Anhang_Messreihen.tex | messreihen, messechtzeit, planer, messnothalt | Evaluation |
 
-- [ ] Vollständige Messreihen der Versuche (V4, V5, V7, V8, V9, V11) als Tabellen, im Text nur Mittelwert und Spannweite
-      (Daten/kap8/, sobald vorhanden; todo-nils M1/M8) – Verweis aus sec:eval_manipulation (tab:v7) und den übrigen sec:eval_*
-- [ ] Planer-Messreihe: Falltabelle aller 83 Fahrten (Erfolg, Planungszeit, Abstand) nach PR #62
-      (Daten/kap8/planer/, noch nicht im Repo; todo-nils M11) – Verweis aus sec:eval_manipulation
-- [ ] Zuordnung der 60 Betriebsart-Abfragen zu den sieben Gruppen (Datei:Zeile), optional
-      (Daten/kap8/v1_betriebsart.py, .csv) – Verweis aus sec:eval_code
-- [ ] Schrittfolge der Inbetriebnahme für V9 = Ausschnitt der README-Anleitung (gemeinsam mit Startmenü aus Umsetzung, nicht doppelt)
-      – Verweis aus sec:eval_bedienaufwand (heute \ref{anh:dokumentation})
+- Tabellen in D erzeugt `python3 Daten/kap8/anhang_messreihen.py` aus den Zip-Dateien, Werte nicht von Hand ändern.
+- Nicht aufgenommen (Nils F5): Zuordnung der Betriebsart-Abfragen, Sim-Real-Vergleich je Pose (steht schon im Text).
+- Offen bei Nils: Controller-Grafik (baut er selbst), Bildschirmfotos Startmenü und Smartphone-Seite, Angaben in C.
+- Neuer Anhang: Schlüssel mit `\baAnhDef` anmelden, hier eintragen, im Text mit `\anh{…}` verweisen.

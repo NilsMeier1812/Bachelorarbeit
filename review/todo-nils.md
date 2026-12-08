@@ -252,3 +252,11 @@ Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap.
 
 **Abhängigkeiten** (kein Material von dir nötig, nur Hinweis)
 - [ ] Ergebnisse Kap. 8 (V1–V9) und Abgleich A1–A7 in 8.4.1, siehe Kap. 5 „Durchführen“.
+
+## Anhang (Thread „Anhang stimmig aufbauen“, 08.12.2026)
+
+- [ ] **AN1 Controller-Grafik:** Platzhalter in Anhang A.5 (`fig:anh_controller`). Vorlage `g1pilot/docs/images/ps4_belegung.svg`, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“.
+- [ ] **AN2 Bildschirmfotos:** Startmenü, Seite Simulation (A.2, `fig:anh_startmenue`) und Bedienseite auf dem Smartphone (A.6, `fig:anh_smartphone`). Als PNG nach `Bilder/` oder in den Chat.
+- [ ] **AN3 Testumgebung (Anhang C):** Betriebssystem des PCs, Docker-Version, Versionen von MuJoCo, CycloneDDS, Pinocchio im Container, Roboter (Ausführung, Softwarestand), Hände (siehe Kap. 5, N4). Python im Container (3.10.12) ist eingetragen.
+- [ ] **AN4 Widerspruch Voll-Notaus am Controller:** Kap. 6 (sec:controller) nennt 2\,s Haltezeit, Code 6d519dc hat 1,5\,s für Controller und Bedienoberfläche. Anhang B.2 und A.7 stehen auf 1,5\,s, der Satz in Kap. 6 gehört zum Kapitel-Thread.
+
