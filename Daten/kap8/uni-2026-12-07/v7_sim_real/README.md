@@ -41,3 +41,11 @@ und `sim_<lauf>_<lauf>` (45 Paare Simulation). Abstand der rechten Hand am Ende 
 | 3 vorne tief | 1,1 / 3,4 | 4,4 / 11,1 |
 | 4 nah vor dem Körper | 0,8 / 2,4 | 1,4 / 4,3 |
 | 5 Ende | 0,6 / 1,6 | 2,1 / 4,3 |
+
+## Verlauf mit normierter Fahrtdauer (ausgewertet 08.12.2026, Wunsch Nils)
+
+`normiert/v7_normiert.py` (nutzt `Aufzeichnung` und Vorwärtskinematik aus G1 `g1pilot/tools/eval/v7_auswerten.py`):
+jede Fahrt vom Beginn (executing) bis `reached` auf 101 Phasenpunkte, Simulation gegen Roboter für alle 100 Paare.
+`paare_schritte.csv` je Paar und Fahrt, `summary.json` zusammengefasst. Ergebnis: Gelenke rechter Arm im Mittel 0,4–1,8°
+(Median über Paare je Gelenk), höchstens 11,3° (Ellbogen, Rückfahrt zur Startpose); größter Handabstand unterwegs je Fahrt
+im Median 19–46 mm (Fahrten 2–6), höchstens 61 mm. Ohne Normierung waren es bis 42,2°.

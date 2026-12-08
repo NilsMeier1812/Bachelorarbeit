@@ -251,7 +251,7 @@ Sie führt von einer Startpose neben dem Körper über vier Posen zurück zur St
 An jeder Pose wartet der Ablauf 0,5\,s.
 Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in der Simulation wird mit jedem Lauf am Roboter verglichen.
 Für die Wiederholbarkeit werden außerdem die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
-Abgeglichen werden die Läufe am Beginn jeder Fahrt.
+Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
 Planungserfolg und Planungszeit bestimmt eine eigene Messreihe in der Simulation, die den Bahnplaner ohne die übrigen Knoten aufruft.
 Sie umfasst 83 Fahrten zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
 Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
@@ -269,7 +269,7 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
     \centering
     \caption[Lage der Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (V7), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen. Zielwert für den Abstand zwischen Simulation und Roboter 20\,mm (K4.2).}
     \label{tab:v7}
-    \begin{tabularx}{\textwidth}{Lrrr}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
         \tabkopf{Pose} & \tabkopf{Simulation zu Ziel in mm} & \tabkopf{Roboter zu Ziel in mm} & \tabkopf{Simulation zu Roboter in mm}\\
         \midrule
@@ -297,10 +297,12 @@ Der Abstand zwischen Simulation und Roboter bleibt bei vier von sechs Posen unte
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-% Daten: v7_sim_real/vergleiche/*/gelenke.csv (r_*, abw_mittel_grad, abw_max_grad), schritte summary.json schrittdauer.
-Über die Fahrten hinweg weichen die Gelenkwinkel des rechten Arms im Mittel um 1,5 bis 6,0\,° ab, am meisten am Ellbogen.
-Die größten Abweichungen von bis zu 42\,° treten mitten in einer Fahrt auf, weil die Fahrten unterschiedlich lange dauern.
-Zur Pose vorne in Brusthöhe braucht der Arm in der Simulation 4,7\,s, am Roboter 3,4\,s.
+% Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
+%   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
+Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s.
+Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8\,° ab und höchstens um 11\,°, am meisten am Ellbogen.
+Ohne Normierung wären es bis zu 42\,°, weil ein Arm dann schon weiter ist als der andere.
+Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
 
 Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
 
@@ -351,7 +353,7 @@ Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstä
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft, nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
-Den Verlauf über der Zeit verfälschen die unterschiedlichen Fahrtdauern, die Endlagen sind davon nicht betroffen.
+Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein, die Endlagen sind davon nicht betroffen.
 Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder erreicht, ist sein Abstand zum Ziel überwiegend ein gleichbleibender Versatz und keine zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.

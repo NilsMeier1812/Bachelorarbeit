@@ -1,0 +1,82 @@
+{
+  "paare": 100,
+  "phasenpunkte": 101,
+  "je_schritt": {
+    "1": {
+      "hand_mittel_mm_median": 7.470000000000001,
+      "hand_max_mm_median": 7.49,
+      "hand_max_mm_max": 10.15,
+      "gelenk_max_grad_median": 0.8765000000000001,
+      "gelenk_max_grad_max": 1.682
+    },
+    "2": {
+      "hand_mittel_mm_median": 23.32,
+      "hand_max_mm_median": 46.375,
+      "hand_max_mm_max": 60.71,
+      "gelenk_max_grad_median": 5.150499999999999,
+      "gelenk_max_grad_max": 6.518
+    },
+    "3": {
+      "hand_mittel_mm_median": 22.55,
+      "hand_max_mm_median": 37.655,
+      "hand_max_mm_max": 42.64,
+      "gelenk_max_grad_median": 5.198499999999999,
+      "gelenk_max_grad_max": 6.003
+    },
+    "4": {
+      "hand_mittel_mm_median": 22.335,
+      "hand_max_mm_median": 42.805,
+      "hand_max_mm_max": 56.67,
+      "gelenk_max_grad_median": 5.4175,
+      "gelenk_max_grad_max": 6.663
+    },
+    "5": {
+      "hand_mittel_mm_median": 9.504999999999999,
+      "hand_max_mm_median": 19.355,
+      "hand_max_mm_max": 26.39,
+      "gelenk_max_grad_median": 6.083,
+      "gelenk_max_grad_max": 8.009
+    },
+    "6": {
+      "hand_mittel_mm_median": 18.270000000000003,
+      "hand_max_mm_median": 33.519999999999996,
+      "hand_max_mm_max": 37.7,
+      "gelenk_max_grad_median": 9.808,
+      "gelenk_max_grad_max": 11.299
+    }
+  },
+  "gelenke": {
+    "r_shoulder_pitch": {
+      "mittel_grad_median": 1.0755,
+      "max_grad_max": 6.518
+    },
+    "r_shoulder_roll": {
+      "mittel_grad_median": 1.7905,
+      "max_grad_max": 6.859
+    },
+    "r_shoulder_yaw": {
+      "mittel_grad_median": 0.907,
+      "max_grad_max": 4.719
+    },
+    "r_elbow": {
+      "mittel_grad_median": 1.71,
+      "max_grad_max": 11.299
+    },
+    "r_wrist_roll": {
+      "mittel_grad_median": 0.6975,
+      "max_grad_max": 6.121
+    },
+    "r_wrist_pitch": {
+      "mittel_grad_median": 0.48450000000000004,
+      "max_grad_max": 3.325
+    },
+    "r_wrist_yaw": {
+      "mittel_grad_median": 0.447,
+      "max_grad_max": 4.394
+    }
+  },
+  "gesamt": {
+    "gelenk_max_grad_max": 11.299,
+    "hand_max_mm_max": 60.71
+  }
+}
