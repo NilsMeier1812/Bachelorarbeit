@@ -448,6 +448,17 @@ IDs werden nie umnummeriert oder wiederverwendet. Ein falscher Beleg wird korrig
 - `\qf{...}` = Quelle fehlt, `\pruefen{...}` = Nils muss etwas klären/liefern. Beide müssen vor
   Abgabe auf 0 sein.
 
+### Messrohdaten im Repo (seit 08.12.2026, Nils)
+
+Overleaf übernimmt bei einem GitHub-Pull nur etwa 300 geänderte Dateien. Größere Commits kommen nur teilweise an,
+Overleaf bricht ab und legt einen Branch `overleaf-<datum>` an (zweimal am 08.12. passiert).
+- **Neue Rohdaten nur als Zip, eine Datei je Messung** (z. B. `Daten/kap8/v7_wiederholbarkeit_2026-12-08.zip`), nicht als
+  Hunderte Einzeldateien. Was LaTeX einliest (Plot-CSVs, kleine Tabellen) bleibt als einzelne Datei.
+- Ein Commit auf `main` ändert deutlich unter 300 Dateien (Richtwert höchstens 200).
+- Die vorhandenen Ordner unter `Daten/kap8/` (Stand 08.12.) bleiben unverändert liegen.
+- Taucht trotzdem ein Branch `overleaf-<datum>` auf: per Diff prüfen, ob er echte Änderungen von Nils enthält
+  (gegen den letzten Stand, den Overleaf vollständig hatte). Enthält er nur den unvollständigen Import, `git merge -s ours`.
+
 ### Grafiken, Diagramme, Tabellen (einheitlicher Stil, seit 09.11.2026)
 
 Alle Darstellungsobjekte nutzen `ba-grafik.tex` (in `main.tex` nach `FAPSGruen` eingebunden). Farben,
