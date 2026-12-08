@@ -134,7 +134,8 @@ Hinweise zum Gebrauch:
   ansehen, dann `--fix`, dann den Hash oben in dieser Datei eintragen.
 - **stil.py:** Funde sind Hinweise. Umformulieren ist Textarbeit des Modells. Neue Begriffsregeln von Nils als eine
   Zeile in `scripts/stil-begriffe.txt` eintragen. Die Eigenständigkeitserklärung wird nicht geprüft (vorgegebener Wortlaut).
-- **build.py:** Seitenzahlen sind Messwerte des Arbeits-PDFs (Füllstand der letzten Seite eingerechnet). Mit `--ablage`
+- **build.py:** Overfull-Boxen müssen 0 sein, auch unter 1 pt (Nils, 08.12.2026: „es darf absolut nichts überstehen“).
+  Kontrolle: `grep -c Overfull ../ba-build/main.log` = 0. Seitenzahlen sind Messwerte des Arbeits-PDFs (Füllstand der letzten Seite eingerechnet). Mit `--ablage`
   liegen Gesamt- und Kapitel-PDF datiert in `/mnt/project-files/<ordner>/`, zum Anhängen an die Antwort.
 - **abbildungen.py:** Die Bilder weiter selbst ansehen (Überlappungen, bündige Kanten, gleiche Höhen erkennt kein Skript).
   Bei Platzhaltern oder unsicherem Ausschnitt kommt die ganze Seite.
