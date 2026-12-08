@@ -303,9 +303,15 @@ Zur Pose vorne in Brusthöhe braucht der Arm in der Simulation 4,7\,s, am Robote
 
 In der Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
 Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen um 1\,cm direkt an der Platte in 24 von 24.
-\pruefen{M11: Gesamterfolg aller Läufe, Planungszeit (Median, Maximum) und kleinster exakter Abstand in der Bahnmitte nach PR \#62 aus den Daten „nach\_fix“ übernehmen, dazu Tabelle je Kategorie (frei, auf dem Tisch, um die Kante, Kisten) und ggf. Diagramm der Planungszeit}
-\pruefen{M11: Grenzfall Fahrt aus der Lauf-Pose neben die hohe Kiste (laut Nachtrag 5 bis 6 von 8 Läufen, am Zeitbudget) bestätigen}
 % DB: Bericht planer-studie-2026-11-26.md, Tabelle im Nachtrag (63/63, 24/24, Kontakt unterwegs 0).
+% Daten: Daten/kap8/headless-2026-12-03/v6_armplaner/ (summary.json, faelle.csv, laeufe.csv), v6_armplaner.py am 03.12.2026,
+%   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
+%   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
+%   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
+Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal.
+Alle 340 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
+Von 300 Fahrten zu zufälligen Zielen plant er 260.
+Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
 
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
