@@ -30,7 +30,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/container-inhalt}
-  \caption[Inhalt der drei Container]{Inhalt der drei Container und ihre Zuordnung zu den Profilen der Simulation und des Realbetriebs.}
+  \caption[Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung]{Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung. Zusätzlich ist die Zuordnung der Container zu den Profilen der Simulation und des Realbetriebs dargestellt.}
   \label{fig:container_inhalt}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -50,7 +50,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/verteilung-container}
-  \caption[Verteilung der Prozesse auf Host und Container]{Verteilung der Prozesse auf Host-PC und Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
+  \caption[Verteilung der Prozesse auf Host-PC und Docker-Container in Simulation und Realbetrieb]{Verteilung der Prozesse auf Host-PC und Docker-Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
   \label{fig:verteilung}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -119,7 +119,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bridge-signalfluss}
-  \caption[Signalfluss der Kopplungsschicht]{Signalfluss der Kopplungsschicht in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Die Momente entstehen in jedem Physikschritt, die Zustandsnachricht geht alle 2\,ms und im Gleichschritt einmal je Regelschritt hinaus.}
+  \caption[Signalfluss der Kopplungsschicht zwischen Herstellerschnittstelle und MuJoCo]{Signalfluss der Kopplungsschicht zwischen Herstellerschnittstelle und MuJoCo in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Die Momente entstehen in jedem Physikschritt, die Zustandsnachricht geht alle 2\,ms und im Gleichschritt einmal je Regelschritt hinaus.}
   % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:96-99, Lockstep :125-131, unitree_mujoco.py:242 @65aaaa0
   \label{fig:bridge}
 \end{figure}
@@ -152,7 +152,7 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/lockstep-zeitablauf}
-  \caption[Zeitablauf des Gleichschritt-Betriebs]{Zeitablauf des Gleichschritt-Betriebs über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
+  \caption[Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb]{Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
   \label{fig:lockstep}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -193,7 +193,7 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/konvexe-huelle}
-  \caption[Konvexe Hülle und Zerlegung]{Kollisionsform am Schnitt durch einen \ac{KLT}, schematisch. a) Netz für die Darstellung, b) konvexe Hülle ohne Zerlegung mit darin steckendem Objekt, c) Zerlegung in Quader, die Wände und Boden nachbilden.}
+  \caption[Kollisionsformen eines Kleinladungsträgers als Netz, konvexe Hülle und Quaderzerlegung]{Kollisionsformen eines \ac{KLT} als Netz, konvexe Hülle und Quaderzerlegung im Schnitt, schematisch. a) Netz für die Darstellung, b) konvexe Hülle ohne Zerlegung mit darin steckendem Objekt, c) Zerlegung in Quader, die Wände und Boden nachbilden.}
   \label{fig:konvexe_huelle}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -214,7 +214,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo und dasselbe Weltmo
   \centering
   \fbox{\parbox[c][4.5cm][c]{0.9\textwidth}{\centering Platzhalter: Beispielszene in MuJoCo (links) und dasselbe Weltmodell in der 3D-Anzeige (rechts)}}
   \pruefen{Bilder/kap7/szene-mujoco-rviz.png}
-  \caption[Beispielszene in Simulation und 3D-Anzeige]{Beispielszene mit Tisch und Kisten in der Simulation und als gemeinsames Weltmodell in der 3D-Anzeige. Feste Hindernisse und Greifobjekte stammen aus derselben Szene.}
+  \caption[Beispielszene mit Tisch und Kisten in Simulation und 3D-Anzeige]{Beispielszene mit Tisch und Kisten in Simulation und 3D-Anzeige. Die 3D-Anzeige zeigt dieselben Objekte als gemeinsames Weltmodell. Feste Hindernisse und Greifobjekte stammen aus derselben Szene.}
   \label{fig:szene}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -256,7 +256,7 @@ Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine b
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/ersatzregler-zustaende}
-  \caption[Zustände des Ersatzreglers]{Zustände des Ersatzreglers und ihre Übergänge, nur in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
+  \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -346,7 +346,7 @@ Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) ein
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/armregler-regelkette}
-  \caption[Regelkette des Armreglers]{Regelkette des Armreglers. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
+  \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
   \label{fig:regelkette}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -393,7 +393,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
     \fill[baHellblau, fill opacity=0.45, draw=baBlau, draw opacity=0.5] ($(A.south west)+(4.4,-0.45)$) circle (0.17);
     \node[anchor=west] at ($(A.south west)+(4.65,-0.45)$) {Kugel des Planers};
   \end{tikzpicture}
-  \caption[Kugelmodell der Hand]{Kugelsatz der linken Inspire-Hand für die Prüfung gegen Objekte der Szene. Die Kugeln umschließen die Kollisionsgeometrie der Hand und ragen deshalb über ihre Oberfläche hinaus.}
+  \caption[Kugelmodell der linken Inspire-Hand für die Kollisionsprüfung]{Kugelmodell der linken Inspire-Hand für die Prüfung gegen Objekte der Szene. Die Kugeln umschließen die Kollisionsgeometrie der Hand und ragen deshalb über ihre Oberfläche hinaus.}
   \label{fig:kugelmodell}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -432,7 +432,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-trichter}
-  \caption[Trichter des Bahnplaners]{Visualisierung des Bahnplaners an einer Handkugel (grün), schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $R$ = 15\,cm Trichterradius.}
+  \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $R$ = 15\,cm Trichterradius.}
   \label{fig:trichter}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -456,7 +456,7 @@ Alle Stufen teilen sich 2,5\,s Rechenzeit.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-rueckfallkette}
-  \caption[Rückfallkette des Bahnplaners]{Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand. Ist die gemeinsame Rechenzeit verbraucht, entfallen die übrigen Stufen, und ein Abbruch durch den Armregler beendet die Kette ohne Bahn.}
+  \caption[Stufen der Rückfallkette des Bahnplaners]{Stufen der Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand. Ist die gemeinsame Rechenzeit verbraucht, entfallen die übrigen Stufen, und ein Abbruch durch den Armregler beendet die Kette ohne Bahn.}
   % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @65aaaa0
   \label{fig:rueckfallkette}
 \end{figure}
@@ -521,7 +521,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
     \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Platzhalter: Haken am G1}}\\[1mm]
     {\small b) Haken als eigenes Hand-Profil}
   \end{minipage}
-  \caption[Handausführungen am G1]{Handausführungen am G1: a) Inspire-Hand, b) Haken als eigenes Hand-Profil.}
+  \caption[Austauschbare Handausführungen am G1: Inspire-Hand und Haken]{Austauschbare Handausführungen am G1: a) Inspire-Hand, b) Haken als eigenes Hand-Profil.}
   \label{fig:haende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -600,7 +600,7 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss der Bedienwege]{Signalfluss der Bedienwege. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
+  \caption[Signalfluss von den Bedienwegen über gemeinsame Befehlsthemen zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehlsthemen zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen, die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
   \label{fig:bedienwege_signal}
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
@@ -629,7 +629,7 @@ Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste wählt
   \centering
   \fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering Platzhalter: Bildschirmfoto der Bedienoberfläche im Modus Greifen mit beschrifteten Bereichen}}
   \pruefen{Bild von Nils: Bilder/kap7/demo-gui-gesamt.png, Bereiche beschriften}
-  \caption[Bedienoberfläche]{Bedienoberfläche im Modus Greifen mit den vier Bereichen.}
+  \caption[Bedienoberfläche der entwickelten Umgebung im Modus Greifen]{Bedienoberfläche der entwickelten Umgebung im Modus Greifen mit Kopfleiste, Arbeitsfläche, Seitenleiste und Statusleiste.}
   \label{fig:bedienoberflaeche}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -702,7 +702,7 @@ Abbildung~\ref{fig:api_ebenen} ordnet sie nach Tabelle~\ref{tab:andockpunkte} vo
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/api-ebenen}
-  \caption[Ebenen des Zugangs zu den Armen]{Ebenen des Zugangs zu den Armen. Je tiefer ein Programm ansetzt, desto weniger Schutzmechanismen liegen zwischen ihm und dem Roboter.}
+  \caption[Zugangsebenen eigener Programme zu den Armen des G1]{Zugangsebenen eigener Programme zu den Armen des G1. Je tiefer ein Programm ansetzt, desto weniger Schutzmechanismen liegen zwischen ihm und dem Roboter.}
   \label{fig:api_ebenen}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

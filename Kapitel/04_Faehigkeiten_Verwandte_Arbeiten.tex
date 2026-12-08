@@ -22,7 +22,7 @@ Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel ide
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/zmp-stuetzpolygon}
-  \caption[Druckpunkt und Stützpolygon am Fuß]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
+  \caption[Druckpunkt am Fuß im Inneren der Fußfläche und an der Fußspitze]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß im Inneren der Fußfläche und an der Fußspitze, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
   \label{fig:zmp}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -45,7 +45,7 @@ Tabelle~\ref{tab:policies} stellt die für diese Arbeit relevanten Policies nach
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption{Öffentlich verfügbare Lauf- und Ganzkörper-Policies für den Unitree G1 (Auswahl)}
+    \caption[Auswahl öffentlich verfügbarer Lauf- und Ganzkörper-Policies für den Unitree G1]{Auswahl öffentlich verfügbarer Lauf- und Ganzkörper-Policies für den Unitree G1.}
     \label{tab:policies}
     \begin{tabularx}{\textwidth}{|L|L|L|L|}\hline
         \tabkopfzeile \tabkopf{Quelle} & \tabkopf{Training} & \tabkopf{Ansteuerung} & \tabkopf{Bereitstellung}\\\hline
@@ -86,7 +86,7 @@ Abbildung~\ref{fig:ik} stellt beide Richtungen gegenüber.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/ik-vorwaerts-invers}
-  \caption[Vorwärts- und inverse Kinematik eines ebenen Arms]{Vorwärts- und inverse Kinematik eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Kucuk2006}\ev{*}. Die Vorwärtskinematik berechnet aus den Gelenkwinkeln $\theta_1$ bis $\theta_3$ die Lage $\vec{r}_\mathrm{E}$ des Endeffektors, die inverse Kinematik umgekehrt die Gelenkwinkel zu einer vorgegebenen Lage. Gesuchte Größen sind orange markiert.}
+  \caption[Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken]{Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Kucuk2006}\ev{*}. Die Vorwärtskinematik berechnet aus den Gelenkwinkeln $\theta_1$ bis $\theta_3$ die Lage $\vec{r}_\mathrm{E}$ des Endeffektors, die inverse Kinematik umgekehrt die Gelenkwinkel zu einer vorgegebenen Lage. Gesuchte Größen sind orange markiert.}
   \label{fig:ik}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -99,7 +99,7 @@ Analytische Lösungen sind zuverlässig und liefern eine globale Lösung \cite{A
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/ik-mehrdeutig}
-  \caption[Mehrdeutigkeit der inversen Kinematik]{Zwei Gelenkkonfigurationen eines ebenen Arms mit drei Drehgelenken, die dieselbe Zielposition $\vec{r}_\mathrm{E}$ erreichen, in Anlehnung an \cite{Aristidou2009}\ev{*}. Meist hat das IK-Problem mehr als eine Lösung \cite{Aristidou2009}\ev{Aristidou2009.12}.}
+  \caption[Zwei Lösungen der inversen Kinematik für dieselbe Zielposition]{Zwei Lösungen der inversen Kinematik für dieselbe Zielposition $\vec{r}_\mathrm{E}$ eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Aristidou2009}\ev{*}. Meist hat das IK-Problem mehr als eine Lösung \cite{Aristidou2009}\ev{Aristidou2009.12}.}
   \label{fig:ik-mehrdeutig}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -130,7 +130,7 @@ Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für st
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/huellkoerper}
-  \caption[Arten von Hüllkörpern]{Vier Arten von Hüllkörpern (blau) um denselben Körper (grün), in Anlehnung an \cite{LaValle2006}\ev{*}. Jede Art liegt meist enger an als die vorige, ist aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.}
+  \caption[Vier Arten von Hüllkörpern um denselben Körper]{Vier Arten von Hüllkörpern (blau) um denselben Körper (grün), in Anlehnung an \cite{LaValle2006}\ev{*}. Jede Art liegt meist enger an als die vorige, ist aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.}
   \label{fig:huellkoerper}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -153,7 +153,7 @@ Ursprünglich wurde das Verfahren für einen als 7-DoF-Kette modellierten mensch
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/rrt-connect}
-  \caption[Prinzip von RRT-Connect]{Prinzip von RRT-Connect, in Anlehnung an \cite{Kuffner2000}\ev{*}: Je ein Zufallsbaum an Start- und Zielkonfiguration \cite{Kuffner2000}\ev{Kuffner2000.01} wächst auf den anderen zu \cite{Kuffner2000}\ev{Kuffner2000.04}. Grau: Hindernisbereiche, orange: Verbindung der Bäume.}
+  \caption[Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect]{Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect, in Anlehnung an \cite{Kuffner2000}\ev{*}. Je ein Zufallsbaum an Start- und Zielkonfiguration \cite{Kuffner2000}\ev{Kuffner2000.01} wächst auf den anderen zu \cite{Kuffner2000}\ev{Kuffner2000.04}. Grau: Hindernisbereiche, orange: Verbindung der Bäume.}
   \label{fig:rrtconnect}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

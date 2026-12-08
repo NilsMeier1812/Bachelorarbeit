@@ -44,7 +44,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Tabelle~\ref{tab:versuchsp
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
-    \caption[Versuchsplan]{Versuchsplan mit Prüfebene, Kennzahlen, Umfang und Abschnitt der Auswertung.}
+    \caption[Versuchsplan der Evaluation mit Prüfebene, Kennzahlen und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Kennzahlen, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
     \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{1.6cm}|P{2.6cm}|P{1.25cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Kenn\-zahlen} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
@@ -141,7 +141,7 @@ Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Pos
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/v7-ablauf}
-  \caption[Ablauf des Vergleichs der Armbewegung]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
+  \caption[Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
   \label{fig:v7_ablauf}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -171,7 +171,7 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Lage der Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen.}
+    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen.}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
@@ -195,7 +195,7 @@ Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei de
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/v7-hand-ende}
-  \caption[Abstand der Hand zwischen Simulation und Roboter je Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (\vers*{simreal}), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert.}
+  \caption[Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (\vers*{simreal}), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert.}
   \label{fig:v7_hand_ende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -212,7 +212,7 @@ Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untere
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Wiederholbarkeit der Posen in Simulation und am Roboter]{Wiederholbarkeit der Posen (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen derselben Umgebung am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \caption[Wiederholbarkeit der Handlage je Pose in Simulation und am Roboter]{Wiederholbarkeit der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen derselben Umgebung am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
     \label{tab:v7_wiederholung}
     \begin{tabularx}{\textwidth}{Lrrrr}
         \toprule
@@ -320,7 +320,7 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen.
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Not-Halt am realen G1 je Auslöser]{Not-Halt am realen G1 während einer geplanten Armfahrt (\vers*{nothalt}), Median und in Klammern kleinster und größter Wert. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
+    \caption[Zeiten und Handwege des Not-Halts am realen G1 je Auslöser]{Zeiten und Handwege des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}), Median und in Klammern kleinster und größter Wert. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
     \label{tab:nothalt_real}
     \begin{tabularx}{\textwidth}{Lrrr}
         \toprule
@@ -344,7 +344,7 @@ Beim Handy kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} ne
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/nothalt-zeiten}
-  \caption[Zeitanteile des Not-Halts je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Handy beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
+  \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Handy beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
   \label{fig:nothalt_zeiten}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -408,7 +408,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Bedienaufwand bis zur ersten Bewegung]{Bedienaufwand bis zur ersten Bewegung (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}.}
+    \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}.}
     \label{tab:bedienaufwand}
     \begin{tabularx}{\textwidth}{Lrr}
         \toprule
@@ -468,7 +468,7 @@ Tabelle~\ref{tab:modular} fasst den Aufbau am Code-Stand zusammen.
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Modularer Aufbau am Code-Stand der Arbeit]{Modularer Aufbau am Code-Stand der Arbeit: Container und Profile sowie Andockpunkte für externe Projekte.}
+    \caption[Docker-Container, Profile und Andockpunkte des modularen Aufbaus]{Docker-Container, Profile und Andockpunkte des modularen Aufbaus am Code-Stand der Arbeit.}
     \label{tab:modular}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|L|>{\raggedright\arraybackslash}p{3.0cm}|}\hline
         \tabkopfzeile \tabkopf{Einheit} & \tabkopf{Inhalt} & \tabkopf{Profil bzw. Ebene}\\\hline
@@ -515,7 +515,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem he
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
-    \caption[Ausgangsstand und Ergebnis je Anforderung]{Ausgangsstand und Ergebnis je Anforderung aus Abschnitt~\ref{sec:anforderungen}. Ausgangsstand nach Abschnitt~\ref{sec:defizite}.}
+    \caption[Ausgangsstand und erreichtes Ergebnis je Anforderung]{Ausgangsstand und erreichtes Ergebnis je Anforderung aus Abschnitt~\ref{sec:anforderungen}. Ausgangsstand nach Abschnitt~\ref{sec:defizite}.}
     \label{tab:abgleich}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|L|L|>{\raggedright\arraybackslash}p{1.45cm}|}\hline
         \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Ausgangsstand} & \tabkopf{Heute} & \tabkopf{Abschn.}\\\hline

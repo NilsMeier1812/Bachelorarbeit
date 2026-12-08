@@ -115,7 +115,7 @@ Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. \kz{uebertragbarke
 \begin{figure}[!htbp]
   \centering
   \input{Bilder/tikz/handtoleranz}
-  \caption[Prüfkriterien der Arme nach Anforderung \anf*{uebertragbarkeit}]{Prüfkriterien der Arme nach Anforderung \anf*{uebertragbarkeit}, schematisch und nicht maßstäblich. a)~Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb und ihre Abweichung über der Zeit (\kz{uebertragbarkeit}{1}, ohne Zielwert). b)~Abweichung der Handposition am Ende einer Bewegung von der Simulation, berechnet aus den Gelenkwinkeln (\kz{uebertragbarkeit}{2}, ohne Zielwert).}
+  \caption[Kriterien für den Vergleich der Armbewegung in Simulation und Realbetrieb]{Kriterien für den Vergleich der Armbewegung in Simulation und Realbetrieb nach Anforderung \anf*{uebertragbarkeit}, schematisch und nicht maßstäblich. a)~Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb und ihre Abweichung über der Zeit (\kz{uebertragbarkeit}{1}, ohne Zielwert). b)~Abweichung der Handposition am Ende einer Bewegung von der Simulation, berechnet aus den Gelenkwinkeln (\kz{uebertragbarkeit}{2}, ohne Zielwert).}
   \label{fig:handtoleranz}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -141,7 +141,7 @@ Einen festen Höchstwert für die Anhaltezeit nennen die ausgewerteten Quellen n
 \begin{figure}[!htbp]
   \centering
   \input{Bilder/tikz/schutz-zeiten}
-  \caption[Zeitkriterien des Halts nach Anforderung \anf*{schutz}]{Zeitkriterien des Halts nach Anforderung \anf*{schutz}, schematisch und nicht maßstäblich. a)~Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}. \kz{schutz}{3} erfasst nur den Teil vor der Herstellerschnittstelle. b)~\kz{schutz}{4} bewertet die Kette vom Ausfall eines Bedienwegs bis zum Halt, mit \kz{schutz}{1} bleibt der Weg der Hand begrenzt.}
+  \caption[Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs]{Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs nach Anforderung \anf*{schutz}, schematisch und nicht maßstäblich. a)~Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}. \kz{schutz}{3} erfasst nur den Teil vor der Herstellerschnittstelle. b)~\kz{schutz}{4} bewertet die Kette vom Ausfall eines Bedienwegs bis zum Halt, mit \kz{schutz}{1} bleibt der Weg der Hand begrenzt.}
   \label{fig:schutzzeiten}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -241,7 +241,7 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Abgrenzung der Eigenleistung]{Abgrenzung der Eigenleistung nach Funktionsbereichen. Prozentangaben sind Näherungswerte der Herkunftsangabe im Paket je Programmdatei.}
+    \caption[Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich]{Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich. Prozentangaben sind Näherungswerte der Herkunftsangabe im Paket je Programmdatei.}
     \label{tab:eigenleistung}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{2.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Funktionsbereich} & \tabkopf{Stufe} & \tabkopf{Bemerkung}\\\hline
@@ -314,7 +314,7 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
-  \caption[Komponenten der Umgebung]{Komponenten der Umgebung. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -352,7 +352,7 @@ Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnitt
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/sim-real-umschaltung}
-  \caption[Umschaltung zwischen Simulation und Realbetrieb]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
+  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
   \label{fig:sim_real_schalter}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -461,7 +461,7 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/betriebszustaende}
-  \caption[Halt-Stufen der Umgebung]{Halt-Stufen der Umgebung im Realbetrieb mit Auslöser, Wirkung und Rückkehr in den Normalbetrieb. In der Simulation dämpfen Not-Halt und Voll-Notaus beide auch die Beine.}
+  \caption[Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr]{Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr in den Normalbetrieb. In der Simulation dämpfen Not-Halt und Voll-Notaus beide auch die Beine.}
   \label{fig:betriebszustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -484,7 +484,7 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Schutzmechanismen]{Schutzmechanismen nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
+    \caption[Schutzmechanismen der entwickelten Umgebung nach Wirkprinzip]{Schutzmechanismen der entwickelten Umgebung nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
     \label{tab:schutzmechanismen}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
     \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Wogegen} & \tabkopf{Sim/Real}\\\hline
@@ -597,7 +597,7 @@ Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/armuebergabe}
-  \caption[Übernahme und Rückgabe der Arme]{Schematischer Zeitverlauf der Übernahme und der Rückgabe der Arme am realen Roboter. Das Gewicht blendet zwischen dem Onboard-Regler und der eigenen Armregelung über. Die Verläufe sind qualitativ und enthalten keine Messwerte.}
+  \caption[Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1]{Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1, schematisch. Das Gewicht blendet zwischen dem Onboard-Regler und der eigenen Armregelung über. Die Verläufe sind qualitativ und enthalten keine Messwerte.}
   \label{fig:armuebergabe}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -650,7 +650,7 @@ Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränku
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Bedienwege mit Einsatz und Einschränkungen]{Bedienwege mit Einsatz und Einschränkungen. Alle Bedienwege senden nur Ziele, die Logik liegt in den Funktionsknoten, und alle stehen in Simulation und Realbetrieb zur Verfügung.}
+    \caption[Bedienwege der entwickelten Umgebung mit Einsatz und Einschränkungen]{Bedienwege der entwickelten Umgebung mit Einsatz und Einschränkungen. Alle Bedienwege senden nur Ziele, die Logik liegt in den Funktionsknoten, und alle stehen in Simulation und Realbetrieb zur Verfügung.}
     \label{tab:bedienwege}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Einsatz} & \tabkopf{Einschränkungen}\\\hline
@@ -714,7 +714,7 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/posen-ablaeufe}
-  \caption[Datenmodell der Posen und Abläufe]{Datenmodell der Posen und Abläufe. Posen und relative Bewegungen sind die Bausteine eines Ablaufs. Jeder Schritt der Ausführung durchläuft wie ein einzelnes Ziel die Planung und die Kollisionsprüfung der Armregelung.}
+  \caption[Datenmodell für Posen, relative Bewegungen und Abläufe]{Datenmodell für Posen, relative Bewegungen und Abläufe. Posen und relative Bewegungen sind die Bausteine eines Ablaufs. Jeder Schritt der Ausführung durchläuft wie ein einzelnes Ziel die Planung und die Kollisionsprüfung der Armregelung.}
   \label{fig:posen_ablaeufe}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -747,7 +747,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/andockpunkte-ebenen}
-  \caption[Ebenenmodell der Andockpunkte]{Ebenenmodell der Andockpunkte für externe Projekte. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen der Umgebung wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
+  \caption[Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen]{Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen der Umgebung wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
   \label{fig:andockpunkte}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -760,7 +760,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
-    \caption[Andockpunkte für externe Projekte]{Andockpunkte für externe Projekte, von der obersten zur untersten Ebene.}
+    \caption[Andockpunkte für externe Projekte von der obersten zur untersten Ebene]{Andockpunkte für externe Projekte von der obersten zur untersten Ebene.}
     \label{tab:andockpunkte}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
         \tabkopfzeile \tabkopf{Andockpunkt} & \tabkopf{Projekt liefert} & \tabkopf{Schutz wirkt} & \tabkopf{Sim/Real} & \tabkopf{Abschn.}\\\hline

@@ -103,7 +103,7 @@ Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/g1-kinematik}
-  \caption[Freiheitsgrade des Unitree G1]{Freiheitsgrade des Unitree G1, Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{Unitree2026}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
+  \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{Unitree2026}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
   \label{fig:g1_kinematik}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -139,7 +139,7 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander, die folge
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/g1-schnittstellen}
-  \caption[Zugriffsebenen der Herstellerschnittstelle des G1]{Zugriffsebenen der Herstellerschnittstelle des G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Laufregler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \cite{UnitreeSDK2PyG1}\ev{*} und \cite{Hu2026}\ev{Hu2026.02}.}
+  \caption[Zugriffsebenen der Herstellerschnittstelle des Unitree G1]{Zugriffsebenen der Herstellerschnittstelle des Unitree G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Laufregler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \cite{UnitreeSDK2PyG1}\ev{*} und \cite{Hu2026}\ev{Hu2026.02}.}
   \label{fig:g1_schnittstellen}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -179,7 +179,7 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Verwendete Zustände des Onboard-Reglers]{Verwendete Zustände des Onboard-Reglers mit Nummer und Bezeichnung.}
+    \caption[Genutzte Zustände des Onboard-Reglers im Unitree G1]{Genutzte Zustände des Onboard-Reglers im Unitree G1 mit Nummer und Bezeichnung.}
     \label{tab:g1_fsm}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Nummer} & \tabkopf{Bezeichnung} & \tabkopf{Verwendung in der Plattform}\\\hline
