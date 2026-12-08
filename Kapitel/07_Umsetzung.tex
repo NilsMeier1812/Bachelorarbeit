@@ -70,7 +70,7 @@ Für die Simulation baut es die gewählte Szene zusammen (Abschnitt~\ref{sec:sze
 Den Realbetrieb gibt es erst frei, wenn die bedienende Person bei jedem Start neu bestätigt, die Sicherheitshinweise gelesen zu haben und dass der Bereich frei ist.
 Auch danach bewegt sich der reale Roboter erst, wenn er an der Bedienoberfläche gestartet wird (Abschnitt~\ref{sec:bedienoberflaeche}).
 Die Simulation startet dagegen selbsttätig, weil dort keine weiteren Sicherheitsmechanismen nötig sind.
-Die Bedienschritte beschreibt Anhang~\ref{anh:dokumentation}.
+Die Bedienschritte beschreibt \anh{startmenue}.
 % DB: g1pilot/g1_gui.py:1-23; g1pilot/start_gui/views.py:131-260 (SimView), :423-471 (RealView), :423-425 („Die Bestaetigung wird NIE gemerkt“), :519-544, :631-636;
 %     g1pilot/start_gui/network.py:1-9, :26 (POLL_MS = 3000), :34-98; g1pilot/start_gui/netsetup.py:1-13; g1pilot/start_gui/core.py:290-295 (G1_REAL_CONFIRM);
 %     g1pilot/start.sh:390-398 (Szene bauen); g1pilot/g1pilot/teleoperation/sim_autostart.py (nur is_sim_mode) @c50a8bf
@@ -172,7 +172,7 @@ Die Umgebung entsteht in einem grafischen Editor, der auf einem fremden Projekt 
 
 Beim Start ergänzt ein Generator die gebaute Umgebung um den Roboter mit der gewählten Hand (Abschnitt~\ref{sec:haende}).
 Hinzu kommen Boden, Licht und die Schweiß-Zwangsbedingung, und aus allem zusammen schreibt der Generator eine Szene im Format MJCF (Abschnitt~\ref{sec:mujoco}).
-Ob ein Objekt Hindernis, Greifobjekt, Startpunkt des Roboters oder Station ist, legt ein Vorsatz in seinem Namen fest (Anhang~\ref{anh:dokumentation}).
+Ob ein Objekt Hindernis, Greifobjekt, Startpunkt des Roboters oder Station ist, legt ein Vorsatz in seinem Namen fest (\anh{szenen}).
 Greifobjekte macht der Generator zu frei beweglichen Körpern, die sich in alle Richtungen verschieben und drehen können \cite{Todorov2012}\ev{Todorov2012.22}, sodass sie fallen, rutschen und beim Greifen mitgenommen werden.
 Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) und haben keine Geometrie.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:47-58 (Präfixe grasp_, g1_spawn, station_), :140-172 (_wrap_grasp_geom, freejoint), :1004-1037 (extract_stations, extract_spawn);
@@ -356,7 +356,7 @@ Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer 
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:759-776,1148-1183,1433-1461,1463-1491,1601-1633,4111-4149 @65aaaa0, g1pilot/launch/bringup_real.launch.py:114-143 @65aaaa0, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @65aaaa0
 
 Der Realbetrieb ist vorsichtiger ausgelegt als die Simulation: Hand und Ellbogen bewegen sich höchstens mit 0,25 statt 0,5\,m/s, und die Arme sind weicher eingestellt.
-Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in Anhang~\ref{app:armregler} gegenüber.
+Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in \anh{armregler} gegenüber.
 Die Gewichtsrampe setzt das Übernehmen nach Abbildung~\ref{fig:armuebergabe} um und blendet im Realbetrieb über 2,0\,s vom Onboard-Regler zur eigenen Regelung über, in der Simulation fehlt der Onboard-Regler und das Gewicht springt.
 Weil das Überblendgewicht dem Onboard-Regler nach eigener Beobachtung auch die Taille entzieht (Abschnitt~\ref{sec:armuebergabe}) \qf{Herstellerdokumentation zur Wirkung des Überblendgewichts auf die Taille (E5)}, hält der Armregler sie im Realbetrieb selbst in ihrer Stellung, auch im Not-Halt, und erst der Voll-Notaus gibt sie frei.
 Im Not-Halt fällt die Steifigkeit der Arme auf null, nur eine Dämpfung bremst sie, und ein Einschaltbefehl wird bis zur Quittierung ignoriert.
@@ -579,7 +579,7 @@ Weil die Kollisionserkennung des Physikmodells mit der konvexen Hülle eines Net
 Das erzeugte Physikmodell nutzen die Simulation und das Schwerpunktmodell des Ersatzreglers.
 Das Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt nutzen inverse Kinematik, Kollisionsmodell (Abschnitt~\ref{sec:kollisionsmodell}), Selbstkollisionsprüfung, Schwerkraftvorsteuerung und Anzeige, in der Simulation wie am realen Roboter.
 Ein neues Profil wirkt so ohne Änderung am Code auf alle diese Teile.
-Die Bedienschritte zum Anlegen eines Profils stehen in Anhang~\ref{anh:dokumentation}.
+Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @65aaaa0
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:513-519,759-763, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @65aaaa0
 
@@ -611,7 +611,7 @@ Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie d
 Die Bedienwege überwachen, ob ihre Eingaben rechtzeitig eintreffen, damit ein Ausfall von Gerät oder Verbindung zum Halt führt.
 Am Controller stoppt das Gehen nach 0,3\,s und die Hand nach 0,5\,s ohne Daten.
 Das Smartphone verliert die Steuerhoheit nach 2\,s ohne Herzschlag, und ein Ablaufschritt der Bedienoberfläche ohne Antwort bricht nach 4\,s ab.
-Eingabegerät, Schnittstelle und die wichtigsten Zeitgrenzen je Bedienweg fasst Tabelle~\ref{tab:bedienwege_umsetzung} in Anhang~\ref{app:bedienwege} zusammen, den Funktionsumfang nennt Tabelle~\ref{tab:bedienwege}.
+Eingabegerät, Schnittstelle und die wichtigsten Zeitgrenzen je Bedienweg fasst Tabelle~\ref{tab:bedienwege_umsetzung} in \anh{bedienwege} zusammen, den Funktionsumfang nennt Tabelle~\ref{tab:bedienwege}.
 % DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:230; g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:899; g1pilot/g1pilot/teleoperation/phone/gateway.py:47-52; g1pilot/g1pilot/teleoperation/sequence_runner.py:46-48 @65aaaa0
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1174; g1pilot/g1pilot/teleoperation/phone/link.py:96-102,172-176; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631; g1pilot/g1pilot/teleoperation/ps4_walk.py:350-370; g1pilot/g1pilot/manipulation/arm_api.py:3-30 @65aaaa0
 
@@ -649,7 +649,7 @@ Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, d
 Der Voll-Notaus wirkt dagegen auf den ganzen Roboter einschließlich der Beine (Abschnitt~\ref{sec:zustaende}) und ist deshalb ein Haltetaster.
 Schon das Drücken löst den normalen Not-Halt aus, erst das Halten über 1,5\,s löst den Voll-Notaus aus, sodass ein versehentliches Antippen den Roboter nicht fallen lässt.
 Quittiert wird real über den Startknopf und in der Simulation über die nächste Modusauswahl, und nach einem quittierten Voll-Notaus bleibt der reale Roboter gedämpft.
-Die Bedienschritte beschreibt Anhang~\ref{anh:dokumentation}.
+Die Bedienschritte beschreibt \anh{dokumentation}.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:153,1303-1321,1795-1810,2480-2559 @b58d319
 
 \subsection{Controller}
@@ -713,7 +713,7 @@ Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Thema wie Bedienoberfläche und
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @65aaaa0
 
 Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
-Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (Anhang~\ref{anh:dokumentation}) und prüft nur das Format, Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
+Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{dokumentation}) und prüft nur das Format, Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar, für einen Zugriff von außen muss eine Adresse freigegeben werden, ein Kennwort lässt sich zusätzlich setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @65aaaa0
 

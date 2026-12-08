@@ -67,7 +67,7 @@ Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_A.tex
 % (anh:testumgebung). Label sec:testumgebung zeigt auf diesen Absatz (Kap. 8 verweist mehrfach darauf).
-Alle Versuche beziehen sich auf einen festen Referenz-PC, feste Softwarestände und einen festen Roboter, die Anhang~\ref{anh:testumgebung} nennt.
+Alle Versuche beziehen sich auf einen festen Referenz-PC, feste Softwarestände und einen festen Roboter, die \anh{testumgebung} nennt.
 % Basis: G1@65aaaa0 g1pilot/test/test_arm_controller_real.py (FakeG1), test_loco_client_real.py (FakeLoco)
 Die Attrappe ersetzt in den Tests nur die Bibliothek der Herstellerschnittstelle, die Programme des Realbetriebs laufen unverändert.
 
@@ -124,7 +124,7 @@ Geprüft werden dazu der Echtzeitfaktor (\vers*{echtzeitmessung}) und der direkt
 Der Echtzeitfaktor ist das Verhältnis aus simulierter und realer Zeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 Da die Simulation ihren Takt nach oben auf Echtzeit begrenzt, kann der Faktor eins nicht überschreiten.
 Gemessen wurde je zehn Minuten im Stand, während Armfahrten und beim Gehen.
-Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den PC aus Anhang~\ref{anh:testumgebung}.
+Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den PC aus \anh{testumgebung}.
 In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
 Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
 Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz.
@@ -394,7 +394,7 @@ Der Bedienaufwand wird ohne Durchlauf mit Personen bestimmt, durch Zählen am fe
 Gezählt werden die Schritte der Installationsanleitung vom frisch eingerichteten PC bis zur laufenden Simulation (\kz{laienbedienung}{1}) und die Bedienhandlungen in der Bedienoberfläche von der gestarteten Umgebung bis zur ersten Arm- und zur ersten Gehbewegung (\kz{laienbedienung}{2}).
 Als Bedienhandlung zählt jeder Klick und jedes Halten einer Taste. Eine Rückfrage mit erneutem Tippen zählt doppelt.
 Am Roboter beginnt die Zählung mit dem G1 am Kran im gedämpften Zustand, das Lockern des Krans zählt nicht mit.
-Die Schrittfolge selbst steht im Anhang~\ref{anh:dokumentation} und nicht im Text.
+Die Schrittfolge selbst steht im \anh{dokumentation} und nicht im Text.
 
 \paragraph*{Ergebnisse}
 Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlungen.

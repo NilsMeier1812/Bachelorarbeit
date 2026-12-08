@@ -333,6 +333,25 @@ def main():
     renamed = {}
     index = check_evidence(rep, bib, not args.no_text, renamed)
     check_tex(rep, bib, latex_bib, renamed, index, tex_files(args.file), args.pairs)
+    # Anhänge per Schlüssel (\anh{x} -> \label{anh:x}, Anmeldung mit \baAnhDef in ba-makros.tex)
+    angemeldet = set(re.findall(r"^\\baAnhDef\{(\w+)\}", (ROOT / "ba-makros.tex").read_text(encoding="utf-8"), re.M))
+    alle = [f for f in tex_files(None)]
+    labels = set()
+    for f in alle:
+        labels |= set(re.findall(r"\\label\{anh:(\w+)\}", strip_comments(f.read_text(encoding="utf-8"))))
+    for f in tex_files(args.file):
+        t = strip_comments(f.read_text(encoding="utf-8"))
+        rel = f.relative_to(ROOT) if f.is_relative_to(ROOT) else f
+        for m in re.finditer(r"\\anh\*?\{(\w+)\}", t):
+            ort = f"{rel}:{t.count(chr(10), 0, m.start()) + 1}"
+            if m.group(1) not in angemeldet:
+                rep.err(ort, f"\\anh{{{m.group(1)}}}: Anhang nicht mit \\baAnhDef in ba-makros.tex angemeldet")
+            elif m.group(1) not in labels:
+                rep.info("offen", f"{ort}: \\anh{{{m.group(1)}}} – Anhang fehlt noch (kein \\label{{anh:{m.group(1)}}})")
+        for m in re.finditer(r"\\label\{(?:app|anh):(\w+)\}", t):
+            if m.group(0).startswith("\\label{app:") or m.group(1) not in angemeldet:
+                rep.warn(f"{rel}:{t.count(chr(10), 0, m.start()) + 1}",
+                         f"Anhang-Label {m.group(0)}: als anh:<schlüssel> setzen und mit \\baAnhDef anmelden")
     # Zitierweise im PDF (Satz-/Absatzquelle, Betreuerin 08.12.2026): Fehler = unsichtbarer Beleg ohne
     # sichtbaren Vermerk; Hinweise = Vermerk, der wegfallen kann (python3 scripts/zitierweise.py --fix)
     import zitierweise  # noqa: E402

@@ -463,6 +463,11 @@ IDs werden nie umnummeriert oder wiederverwendet. Ein falscher Beleg wird korrig
   „\anf*{aufgaben} bis \anf*{kapselung}“ und wo der Satz das Thema schon nennt), `\anf+{…}` immer mit Stichwort (Tabellen),
   `\anfsw{…}` nur das Stichwort. `\bastichwortefalse` schaltet alle Stichworte ab. Messskripte und Rohdaten tragen die
   alten V-Nummern (v4_, v7_, v8_ = neu V3, V4, V5). `check.py`, `stil.py` und `lesefassung.py` lösen die Makros wie LaTeX auf.
+- **Anhänge nur per Schlüssel (Nils, 08.12.2026):** nie „Anhang~\ref{…}“ oder „Anhang B“ tippen, sondern `\anh{schluessel}`
+  („Anhang B.2“) bzw. `\anh*{schluessel}` (nur „B.2“). Im Anhang steht `\label{anh:schluessel}`, jeder Schlüssel ist in
+  `ba-makros.tex` mit `\baAnhDef{schluessel}{Kurztitel}` angemeldet (auch geplante Anhänge aus `review/anhang-liste.md`).
+  Fehlt der Anhang noch, steht im PDF orange „[Anhang fehlt: Kurztitel]“, `check.py` listet die Stelle unter „offen“.
+  Reihenfolge und Lage der Anhänge sind frei, alle Verweise ordnen sich beim Bauen neu zu.
 - `\qf{...}` = Quelle fehlt, `\pruefen{...}` = Nils muss etwas klären/liefern. Beide müssen vor
   Abgabe auf 0 sein.
 

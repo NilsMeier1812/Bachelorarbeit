@@ -137,4 +137,7 @@ def kennungen_aufloesen(text, stichworte=True):
             return nummer
         gesehen.add((art, m.group(5)))
         return f"{nummer}: {sw}" if m.group(4) else f"{nummer} ({sw})"
-    return _KENN_RX.sub(rep, text)
+    text = _KENN_RX.sub(rep, text)
+    # \anh{x} / \anh*{x} wie LaTeX: Verweis auf \label{anh:x} (fehlt der Anhang, setzt LaTeX einen Platzhalter)
+    return re.sub(r"\\anh(\*)?\{(\w+)\}",
+                  lambda m: ("" if m.group(1) else "Anhang~") + "\\ref{anh:" + m.group(2) + "}", text)

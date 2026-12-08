@@ -98,3 +98,33 @@
 \setcounter{biburlucpenalty}{8000}
 % Seitenzahlen ab 100 passen in Inhalts-, Abbildungs- und Tabellenverzeichnis (sonst 1,3 pt über dem Rand)
 \makeatletter\renewcommand*\@pnumwidth{2em}\makeatother
+% ----------------------------------------------------------------------
+% Verweise auf Anhänge per Schlüssel (Nils, 08.12.2026; CLAUDE.md „Anhänge“).
+%   \anh{messreihen}   „Anhang A.1“ bzw. „Anhang B“, Buchstabe und Nummer aus \label{anh:messreihen}
+%   \anh*{messreihen}  nur „A.1“ (z. B. „Anhang \anh*{a} und \anh*{b}“)
+% Gibt es den Anhang noch nicht, steht orange „[Anhang fehlt: Kurztitel]“ statt „??“. check.py listet diese Stellen.
+% Im Anhang selbst nur \label{anh:<schlüssel>} setzen. Reihenfolge und Lage der Anhänge sind frei,
+% alle Verweise ordnen sich beim Bauen neu zu. Neue Anhänge zuerst hier mit \baAnhDef anmelden.
+\newcommand{\baAnhDef}[2]{\expandafter\gdef\csname baAnh@#1\endcsname{#2}}
+\NewDocumentCommand{\anh}{s m}{%
+  \ifcsname baAnh@#2\endcsname\else\PackageWarning{ba-makros}{Unbekannter Anhang '#2'}\fi
+  \ifcsname r@anh:#2\endcsname
+    \IfBooleanF{#1}{Anhang~}\ref{anh:#2}%
+  \else
+    \textcolor{orange}{[\IfBooleanF{#1}{Anhang }fehlt: \ifcsname baAnh@#2\endcsname\csname baAnh@#2\endcsname\else\detokenize{#2}\fi]}%
+  \fi}
+% vorhanden
+\baAnhDef{messreihen}{Vollständige Messreihen}
+\baAnhDef{testumgebung}{Testumgebung der Versuche}
+\baAnhDef{auslegung}{Auslegungswerte der Umsetzung}
+\baAnhDef{armregler}{Auslegung des Armreglers}
+\baAnhDef{bedienwege}{Zeitüberwachung der Bedienwege}
+% geplant (review/anhang-liste.md)
+\baAnhDef{dokumentation}{Auszug aus der Dokumentation}
+\baAnhDef{szenen}{Namensvorsätze der Szenenobjekte}
+\baAnhDef{startmenue}{Startmenü und Netzwerk-Assistent}
+\baAnhDef{handprofil}{Hand-Profil anlegen}
+\baAnhDef{smartphone}{Smartphone koppeln}
+\baAnhDef{controller}{Belegung des Controllers}
+\baAnhDef{planer}{Messreihe des Armplaners}
+\baAnhDef{betriebsart}{Zuordnung der Betriebsart-Abfragen}
