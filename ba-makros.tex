@@ -91,4 +91,8 @@
 % Satzzeichen in den Rand hängen, \emergencystretch erlaubt im Notfall etwas weitere Wortabstände.
 % Ändert kein Layout der FAPS-Vorlage (Ränder, Schrift, Abstände bleiben).
 \RequirePackage[protrusion=true,expansion=true]{microtype}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{3em}
+% Lange URLs im Literaturverzeichnis dürfen auch nach Klein-/Großbuchstaben und Ziffern umbrechen (08.12.2026)
+\setcounter{biburlnumpenalty}{9000}
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
