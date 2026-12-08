@@ -96,7 +96,7 @@ Alles in diesem Abschnitt gilt nur in der Simulation.
 \label{sec:bridge}
 Die Kopplungsschicht bildet die Nachrichten des realen Roboters nach.
 Für die Funktionsknoten macht es damit keinen Unterschied, ob die Simulation oder der Roboter antwortet.
-Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt \cite{UnitreeMujoco}\ev{UnitreeMujoco.01,UnitreeMujoco.05}.
+Sie erweitert diesen Simulator, der mit dem SDK entwickelte Programme einbinden soll und Motorbefehle der Nachricht LowCmd sowie Motorzustände der Nachricht LowState unterstützt \icite{UnitreeMujoco}\ev{UnitreeMujoco.01,UnitreeMujoco.05}.
 Wie dort empfohlen, läuft er auf Domain~1 über die Loopback-Schnittstelle \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}.
 Neu sind ein zweiter Befehlsweg für die Arme, das Halten und Aufstellen des Roboters, Zusatzgrößen für den Ersatzregler und ein eigener Kanal für die Finger der simulierten Hände (Abschnitt~\ref{sec:haende}).
 % DB: unitree_mujoco/simulate_python/config.py:51-52 (DOMAIN_ID 1, lo); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:100-110, :238-257 (rt/lowcmd, rt/arm_sdk, rt/inspire/*);
