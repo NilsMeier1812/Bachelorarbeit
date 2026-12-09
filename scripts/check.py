@@ -202,7 +202,8 @@ def page_tokens(post):
 def tex_files(only=None):
     if only:
         return [Path(f).resolve() for f in only]
-    return [MAIN_TEX] + sorted(CHAPTER_DIR.rglob("*.tex"))
+    # ba-literatur.tex: offene Punkte im Literaturverzeichnis (\pruefen je Eintrag)
+    return [MAIN_TEX, ROOT / "ba-literatur.tex"] + sorted(CHAPTER_DIR.rglob("*.tex"))
 
 
 def lineno(text, pos):

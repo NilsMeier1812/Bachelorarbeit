@@ -34,6 +34,26 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
       Absatz mit dem ersten Verweis in 1.3. Fällt sie im fertigen PDF so zwischen zwei Seiten, dass Leerraum entsteht, darf sie
       innerhalb von 1.3 verschoben werden (z. B. zwischen die Absätze zu Kap. 2–4 und Kap. 5–8).
 
+## Literaturverzeichnis (Thread „Literaturverzeichnis abgabefertig machen“, 09.12.2026)
+
+Interne Zotero-Notizen (Feld *Extra*, z. B. „Freigabe Nils …“, „Vorschlag Claude …“) erscheinen nicht mehr im PDF:
+`ba-literatur.tex` blendet sie beim Bauen aus, `zotero.bib` bleibt unverändert. Format nach FAPS-Leitfaden 5.1/5.5.2
+(Nummern [n], DOI statt URL, „[Zugriff am: …]. Verfügbar unter: …“). Offene Punkte stehen orange im Verzeichnis.
+
+- [ ] **L1 Commit-Hash bei 7 GitHub-Quellen:** URL in Zotero auf den zitierten Stand setzen (`…/tree/<hash>`), Hash steht schon
+      am PDF im Quellen-Repo: UnitreeXRTeleop `817fb00`, UnitreeSDK2Py `814556d`, UnitreeMujoco `1eb6642`, HucebotG1Pilot `5346e52`,
+      UnitreeRLMjlab `1425b15`, NvidiaGR00TWBC `1e1ec4f`, GalbotOpenWBT `a0154ca`. Claude kann das nach deinem Okay selbst
+      eintragen. Danach Overleaf `zotero.bib` aktualisieren, die Markierung verschwindet von selbst.
+- [ ] **L2 Abrufdatum fehlt:** Inspire2024 (Handbuch beim Händler) und OMG2015 (DDS-Spezifikation) haben eine URL ohne
+      Zugriffsdatum. Datum in Zotero eintragen oder die URL entfernen.
+- [ ] **L3 Unvollständige Einträge:** Kucuk2006 (Buchtitel, Herausgeber, Seiten des Sammelbands fehlen), Aristidou2009
+      (als Bericht mit Institution und Berichtsnummer erfassen). Nach der Korrektur die Zeile in `ba-literatur.tex` löschen.
+- [ ] **L4 arXiv statt begutachteter Fassung:** Fu2024, Cheng2024, He2024 (CoRL 2024), Rudin2021 (CoRL 2021), Zhao2025 (SII 2026).
+      Entscheiden, ob die Konferenzfassung zitiert wird (neuer Zotero-Eintrag, Belegseiten prüfen) oder arXiv bleibt.
+      Danach die Zeile in `ba-literatur.tex` löschen.
+- [ ] L5 (optional, nicht markiert): Autorennamen aus GitHub-Kontennamen („kmammou“, „GalaxyGeneralRobotics (GALBOT,
+      Tsinghua)“, „coal-library“) ggf. durch die Organisation bzw. Person ersetzen.
+
 ## Titelseite – Coverbild
 
 - [x] T1: Foto des echten G1 für das Coverbild. Erledigt 07.12.: Nils hat das fertige Bild (Foto + MuJoCo) geliefert, liegt als Bilder/titelbild.jpg.

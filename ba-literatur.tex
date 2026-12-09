@@ -1,0 +1,117 @@
+% ba-literatur.tex – Literaturverzeichnis abgabefertig (Nils, 09.12.2026)
+%
+% zotero.bib kommt aus Zotero über Overleaf und wird nie von Hand geändert (CLAUDE.md, Regel 8).
+% Diese Datei bereinigt die Einträge deshalb erst beim Bauen (biber-Sourcemap) und passt die Ausgabe
+% an den FAPS-Leitfaden (Abschn. 5.1, 5.5.2) an:
+%   - interne Zotero-Notizen (Feld "Extra" -> note) und ISSN erscheinen nie im PDF,
+%   - DOI vor URL: Hat ein Eintrag eine DOI, entfallen URL und Abrufdatum,
+%   - Webquellen: "[Zugriff am: <Datum>]. Verfügbar unter: <URL>" wie im Leitfaden,
+%   - Nummern im Verzeichnis in eckigen Klammern wie im Text,
+%   - offene Punkte orange als [PRÜFEN: …] am Ende des Eintrags (check.py zählt sie mit).
+% Ändert Nils die Daten in Zotero, verschwinden die automatischen Markierungen (Commit-Hash, Abrufdatum)
+% von selbst. Die Markierungen je Eintrag (\baBibPruefen unten) nach der Klärung hier löschen.
+
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    % Interne Felder nie drucken
+    \map{
+      \step[fieldset=note, null]
+      \step[fieldset=annote, null]
+      \step[fieldset=annotation, null]
+      \step[fieldset=issn, null]
+      \step[fieldset=abstract, null]
+      \step[fieldset=keywords, null]
+    }
+    % DOI ist der dauerhafte Verweis: URL und Abrufdatum dann weglassen (Leitfaden 5.5.2)
+    \map[overwrite]{
+      \step[fieldsource=doi, final]
+      \step[fieldset=url, null]
+      \step[fieldset=urldate, null]
+    }
+    % "and" im Verlagsnamen ist kein Trenner zweier Verlage
+    \map[overwrite]{
+      \step[fieldsource=publisher,
+            match=\regexp{\A(Robotics:\s+Science\s+and\s+Systems\s+Foundation)\z},
+            replace=\regexp{\{$1\}}]
+    }
+    % Zwei ISBN ohne Trenner aus Zotero: nur die erste (Druckausgabe)
+    \map[overwrite]{
+      \step[fieldsource=isbn, match=\regexp{^(\S+)\s+\S+$}, replace={$1}]
+    }
+    % Seitenfeld mit Bandangabe aus IEEE-Export ("995--1001 vol.2")
+    \map[overwrite]{
+      \step[fieldsource=pages, match=\regexp{\s*vol\.\s*\d+$}, replace={}]
+    }
+    % GitHub-Quelle ohne Commit-Hash in der URL markieren (Betreuerin, 23.11.2026)
+    \map{
+      \step[fieldsource=url, match=\regexp{github\.com}, final]
+      \step[fieldsource=url, notmatch=\regexp{/(tree|blob)/[0-9a-fA-F]{7,40}}, final]
+      \step[fieldset=usera, fieldvalue={ohnehash}]
+    }
+    % Norm: Nummer, die der Overleaf-Export verliert (in Zotero: Nummer "DIN EN ISO 13850:2016-05")
+    \map[overwrite]{
+      \step[fieldsource=entrykey, match=\regexp{^DINENISO13850$}, final]
+      \step[typesource=misc, typetarget=book]
+      \step[fieldset=author, fieldvalue={DIN EN ISO 13850:2016-05}]
+      \step[fieldsource=author, match=\regexp{\A(.+)\z}, replace=\regexp{\{$1\}}]
+      \step[fieldset=urldate, null]
+    }
+    % Amtsblatt-Fundstelle der EU-Rechtsakte (stand in Zotero unter "Extra")
+    \map[overwrite]{
+      \step[fieldsource=entrykey, match=\regexp{^MRL2006$}, final]
+      \step[fieldset=note, fieldvalue={ABl. L 157 vom 9.6.2006, S.~24–86}]
+    }
+    \map[overwrite]{
+      \step[fieldsource=entrykey, match=\regexp{^MVO2023$}, final]
+      \step[fieldset=note, fieldvalue={ABl. L 165 vom 29.6.2023, S.~1–102}]
+    }
+    % Version des Handbuchs (stand in Zotero unter "Extra")
+    \map[overwrite]{
+      \step[fieldsource=entrykey, match=\regexp{^Inspire2024$}, final]
+      \step[fieldset=note, fieldvalue={Version V1.0.0}]
+    }
+  }
+}
+
+% Ausgabe wie im FAPS-Leitfaden: "[Zugriff am: 20. Oktober 2015]. Verfügbar unter: URL"
+% Monatsnamen beim Zugriffsdatum ausgeschrieben, wie im Leitfaden.
+\ExecuteBibliographyOptions{urldate=long}
+\DefineBibliographyStrings{ngerman}{%
+  urlseen = {Zugriff am:},
+  urlfrom = {Verfügbar unter},
+  january = {Januar}, february = {Februar}, march = {März}, april = {April},
+  may = {Mai}, june = {Juni}, july = {Juli}, august = {August},
+  september = {September}, october = {Oktober}, november = {November}, december = {Dezember},
+}
+\DefineBibliographyStrings{german}{%
+  urlseen = {Zugriff am:},
+  urlfrom = {Verfügbar unter},
+  january = {Januar}, february = {Februar}, march = {März}, april = {April},
+  may = {Mai}, june = {Juni}, july = {Juli}, august = {August},
+  september = {September}, october = {Oktober}, november = {November}, december = {Dezember},
+}
+% Nummern im Verzeichnis wie im Text: [1], [2], …
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+
+% Offene Punkte je Eintrag, orange am Ende des Eintrags. Nach der Klärung die Zeile löschen.
+\newcommand*{\baBibPruefen}[2]{\csdef{baBibPruefen@#1}{#2}}
+\renewbibmacro*{finentry}{%
+  \iffieldequalstr{usera}{ohnehash}
+    {\setunit{\addspace}\printtext{\pruefen{Commit-Hash des zitierten Stands fehlt in der URL}}}
+    {}%
+  \iffieldundef{url}{}{%
+    \iffieldundef{urlyear}
+      {\setunit{\addspace}\printtext{\pruefen{Abrufdatum fehlt}}}
+      {}}%
+  \ifcsdef{baBibPruefen@\thefield{entrykey}}
+    {\setunit{\addspace}\printtext{\csuse{baBibPruefen@\thefield{entrykey}}}}
+    {}%
+  \finentry}
+
+\baBibPruefen{Kucuk2006}{\pruefen{Eintrag unvollständig: Buchtitel, Herausgeber und Seiten des Sammelbands fehlen}}
+\baBibPruefen{Aristidou2009}{\pruefen{Eintragstyp und Angaben fehlen: als Bericht mit Institution und Berichtsnummer erfassen}}
+\baBibPruefen{Fu2024}{\pruefen{arXiv-Fassung, laut Projektseite CoRL 2024: begutachtete Fassung zitieren?}}
+\baBibPruefen{Cheng2024}{\pruefen{arXiv-Fassung, laut Projektseite CoRL 2024: begutachtete Fassung zitieren?}}
+\baBibPruefen{He2024}{\pruefen{arXiv-Fassung, erschienen in CoRL 2024 (PMLR Bd. 270): begutachtete Fassung zitieren?}}
+\baBibPruefen{Rudin2021}{\pruefen{arXiv-Fassung, erschienen in CoRL 2021 (PMLR): begutachtete Fassung zitieren?}}
+\baBibPruefen{Zhao2025}{\pruefen{arXiv-Fassung, laut arXiv angenommen für IEEE/SICE SII 2026: begutachtete Fassung zitieren?}}
