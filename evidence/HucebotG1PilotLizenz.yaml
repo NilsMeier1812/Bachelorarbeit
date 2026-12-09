@@ -1,0 +1,15 @@
+citekey: HucebotG1PilotLizenz
+zotero_key: H4JZQ8EC
+belege:
+- id: HucebotG1PilotLizenz.01
+  seite: '1'
+  zitat: 'Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:'
+  kernaussage: Weitergabe und Nutzung als Quell- und Binärcode, mit oder ohne Veränderung, sind unter Bedingungen erlaubt.
+  quelle: exzerpt
+  kommentar: Kap. 5.2.1 (Konzept), Bedeutung der BSD-3-Clause-Lizenz von G1Pilot
+- id: HucebotG1PilotLizenz.02
+  seite: '1'
+  zitat: 'Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.'
+  kernaussage: Bei Weitergabe des Quellcodes müssen Urheberrechtsvermerk, Bedingungen und Haftungsausschluss erhalten bleiben.
+  quelle: exzerpt
+  kommentar: Kap. 5.2.1 (Konzept), Bedingung der Lizenz

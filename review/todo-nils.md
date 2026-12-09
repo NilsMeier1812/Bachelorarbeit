@@ -122,7 +122,7 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 
 **Angaben und Material**
 - [ ] **K1 „Fehlende Funktionen“ in 5.2.2 verfeinern (dein Overleaf-Kommentar 03.12.):** dein Input, was dort stehen soll. Bis dahin bleibt der Punkt unverändert.
-- [ ] **K2 BSD-3-Clause erklären? (dein Overleaf-Kommentar 03.12., 5.2.1):** Frage im Thread, ob ich dafür den Lizenztext als Quelle anlege.
+- [x] **K2 BSD-3-Clause erklären:** *ja, Lizenztext als Quelle HucebotG1PilotLizenz direkt freigegeben (09.12.), Satz in 5.2.1 eingebaut.*
 - [ ] **N5 Liste der Lauf-Policies**, die du gefunden und verworfen hast, je Policy kurz: Herkunft, warum genommen
       oder nicht (Lizenz, lief in MuJoCo, Arme frei, …). Für 6.2.3 und `tab:policies` in 4.1 (zugesagt seit 09.11.).
 - [x] **N8 Unitree-Entwicklerdoku:** *erledigt (Betreuerin, 23.11.): die Unitree-Support-Website darf mit Abrufdatum
