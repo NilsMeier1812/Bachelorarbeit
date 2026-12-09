@@ -242,9 +242,9 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
         Armregelung, inverse Kinematik & erweitert & Original 20 bis 50\,\%, neu: Überblendung, Begrenzer.\\\hline
         Anbindung des Onboard-Reglers & erweitert & Original etwa 20\,\%, neu: Bodenkontakt, Halt-Wege.\\\hline
         Kollisionsmodell, Bahnplaner, Sicherheit & neu & Kugelmodell, Laufzeitprüfung, Bahnplaner, Halt-Stufen.\\\hline
-        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. \pruefen{Herkunft und Lizenz des Szenen-Editors ergänzen}\\\hline %https://github.com/markusgrotz/mujoco-scene-editor.git das ist der szenen editor
+        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. Szenen-Editor auf Basis eines fremden Editors \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.\\\hline % Szenen-Editor: github.com/markusgrotz/mujoco-scene-editor (Nils, 03.12.; Zotero MujocoSceneEditor)
         Ersatzregler Fortbewegung & neu & Standregler. Policies von Unitree und NVIDIA übernommen.\\\hline
-        Hände & neu & Inspire-Hände, Hand-Profile. \pruefen{Herkunft der Modbus-Referenzskripte klären}\\\hline %Die Hände kamen von einem anderen Studenten der auch eine Abschlussarbeit geschrieben hat. ich hab aber mit ihm und meiner Betreuerin geklärt, dass das nicht erwähnt werden muss und das einfach "meine Arbeit" ist
+        Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
         Bedienoberfläche, Controller, Smartphone & neu & Original: Basisklasse, Joystick, Umschalter (25 bis 80\,\%).\\\hline
         Posen, Abläufe, Arm-API & neu & Posenspeicher, Abläufe, Editor, HTTP-Schnittstelle.\\\hline
         Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 714 Tests. Von 29.200 Zeilen etwa ein Zehntel original.\\\hline
@@ -283,8 +283,7 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
 % arm_controller.py Grundgerüst ~20 %; ik_solver.py ~30 %; loco_client.py Grundgerüst ~20 %); Satz „Alle übrigen Dateien (u. a. Demo-GUI, Arm-Planer,
 % loco_sim mit Lauf-Policies, Inspire-Hände, PS4/Xbox-Teleop, Arm-API, Handy-Zugang, Tests, Doku) sind eigene Arbeit“; N3;
 % Tabelle „Weitere Fremdbestandteile“; g1pilot/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
-Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szenen-Editor und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \qf{WBC-AGILE: Zhao2026, Freigabe fehlt}. %freigabe ist da
-%https://github.com/markusgrotz/mujoco-scene-editor.git Szeneneditor
+Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szenen-Editor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 
 \section{Gesamtarchitektur}
 \label{sec:architektur}
