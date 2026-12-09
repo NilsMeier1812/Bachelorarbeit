@@ -272,7 +272,9 @@ Eine quelloffene Simulationsumgebung für Pepper auf Basis von ROS~2 \cite{Sekka
 Berkeley Humanoid Lite zeigt eine Übertragung der Lauf-Policy ohne Nachtraining von der Simulation auf einen quelloffenen, 3D-gedruckten Humanoiden \cite{Chi2025}\ev{Chi2025.02}.
 Eine reine MATLAB/Simulink-Simulation des G1 nutzt ein selbst erstelltes Robotermodell \icite{Yu2026}\ev{Yu2026.03}.
 Versuche am realen G1 zur Verifikation stehen dort noch aus \cite{Yu2026}\ev{Yu2026.04}.
-\qf{Trochez2026 (MATLAB/Simulink-Sim2Real-Framework für den G1, Zenodo) ist freigegeben, hat aber noch kein PDF}
+Ein weiteres Framework für den G1 verbindet MuJoCo und ROS~2 in MATLAB/Simulink \icite{Trochez2026}\ev{Trochez2026.03}.
+Es schaltet zwischen einem Simulations-Backend in MuJoCo und einem ROS-2-Backend für den realen Roboter um, wobei beide Backends kompatible Schnittstellen behalten \icite{Trochez2026}\ev{Trochez2026.01}.
+Gezeigt ist dies an einem Bewegungsbefehl für das Fußgelenk, der in der Simulation validiert und über denselben Ablauf am realen G1 ausgeführt wurde \cite{Trochez2026}\ev{Trochez2026.02}.
 \pruefen{Merkmalstabelle (Nils 10.11.: gewünscht, mit Textbezug): Merkmalsvergleich der Stacks (Tabelle aus review/plan-sdt-verwandte-arbeiten.md, Abschnitt 4) hier oder im Handlungsbedarf einfügen – jede Zelle braucht einen Beleg aus den README-PDFs}
 
 % ======================================================================

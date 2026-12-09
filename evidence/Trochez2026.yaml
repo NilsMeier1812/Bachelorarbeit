@@ -1,0 +1,21 @@
+citekey: Trochez2026
+zotero_key: ESIXJ2MQ
+belege:
+- id: Trochez2026.01
+  seite: '1'
+  zitat: 'The framework is organized around a modular Variant Subsystem that switches between a MuJoCo simulation backend and a ROS 2 real-robot backend while preserving compatible interfaces across both domains.'
+  kernaussage: Das Simulink-Framework schaltet über ein Variant Subsystem zwischen MuJoCo-Simulation und ROS-2-Anbindung des realen Roboters um, mit kompatiblen Schnittstellen.
+  quelle: exzerpt
+  kommentar: Kap. 4 (verwandte Arbeiten G1). PDF = Extended Abstract aus dem Zenodo-Record v1.3.2.
+- id: Trochez2026.02
+  seite: '1'
+  zitat: 'As a representative example, a standard ankle-motion command task was validated in simulation and executed on the real Unitree G1 through the same workflow.'
+  kernaussage: Als Beispiel wurde ein Knöchelbewegungsbefehl in der Simulation validiert und über denselben Ablauf am realen G1 ausgeführt.
+  quelle: exzerpt
+  kommentar: Kap. 4
+- id: Trochez2026.03
+  seite: '1'
+  zitat: 'This work presents a MATLAB/Simulink-based Sim2Real control framework for the Unitree G1 that integrates MuJoCo and ROS 2 into a unified and control-oriented workflow.'
+  kernaussage: Sim2Real-Steuerungsframework für den G1 in MATLAB/Simulink, das MuJoCo und ROS 2 in einem Ablauf verbindet.
+  quelle: exzerpt
+  kommentar: Kap. 4
