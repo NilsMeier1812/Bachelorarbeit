@@ -130,20 +130,20 @@
   ctl Tri/.style={aus}, ctl Circ/.style={aus}, ctl Sq/.style={aus}, ctl Dpad/.style={aus}]
 \baControllerKoerper[0.75]
 \end{scope}
-\node[kastenL] (bL2) at (-2.65,3.416) {\textbf{L2} (LT)\\ halten: gehen, loslassen: Stopp};
+\node[kastenL] (bOp) at (-2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
+\node[kastenL] (bL2) at ([yshift=-\abst]bOp.south east) {\textbf{L2} (LT)\\ halten: gehen, loslassen: Stopp};
 \node[kastenL] (bL1) at ([yshift=-\abst]bL2.south east) {\textbf{L1} (LB)\\ Geh-Tempo langsamer};
-\node[kastenR] (bOp) at (2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
-\node[kastenR] (bR2) at ([yshift=-\abst]bOp.south west) {\textbf{R2} (RT)\\ drücken: Modus Greifen};
-\node[kastenR] (bR1) at ([yshift=-\abst]bR2.south west) {\textbf{R1} (RB)\\ Geh-Tempo schneller};
-\node[kastenR] (bAk) at ([yshift=-\abst]bR1.south west) {\textbf{Kreuz} (A): Stopp};
-\node[kastenR] (bRs) at ([yshift=-\abst]bAk.south west) {\textbf{Rechter Stick}\\ mit L2: drehen};
-% Linker Stick auf Höhe des rechten, damit die Bezugslinie unter dem Steuerkreuz verläuft
-\node[kastenL] (bLs) at (bRs.north -| -2.65,0) {\textbf{Linker Stick}\\ mit L2: vor, zurück, seitlich};
+\node[kastenL] (bLs) at ([yshift=-\abst]bL1.south east) {\textbf{Linker Stick}\\ mit L2: vor, zurück, seitlich};
+% rechte Spalte zeilenweise oben bündig mit der linken
+\node[kastenR] (bR2) at (bOp.north -| 2.65,0) {\textbf{R2} (RT)\\ drücken: Modus Greifen};
+\node[kastenR] (bR1) at (bL2.north -| 2.65,0) {\textbf{R1} (RB)\\ Geh-Tempo schneller};
+\node[kastenR] (bAk) at (bL1.north -| 2.65,0) {\textbf{Kreuz} (A): Stopp};
+\node[kastenR] (bRs) at (bLs.north -| 2.65,0) {\textbf{Rechter Stick}\\ mit L2: drehen};
 \node[kasten, minimum width=28mm, text width=26mm, align=center, anchor=north] (bPs) at (0,-1.25) {\textbf{PS} (Xbox-Taste)\\ Not-Halt};
 \draw[ltg] ([yshift=-\zl]bL2.north east) -- (c-l2) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bL1.north east) -- (c-l1) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bLs.north east) -- (c-ls) node[pkt]{};
-\draw[ltg] ([yshift=-\zl]bOp.north west) -| (c-options) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bOp.north east) -| (c-options) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bR2.north west) -- (c-r2) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bR1.north west) -- (c-r1) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bAk.north west) -- (c-cross) node[pkt]{};
