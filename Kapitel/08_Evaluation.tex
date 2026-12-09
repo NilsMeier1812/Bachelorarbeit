@@ -32,7 +32,7 @@ Eine Demonstration führt eine Funktion nach festem Protokoll aus und hält fest
 % Nils 09.12.: Satz Afzal2021 (Tests im Feld) gestrichen, Versuche am Roboter liefen auch in der Sim, aber nicht zwingend vorher.
 Alle Versuche am Roboter liefen auch in der Simulation.
 Fehlerfälle, die sich am Roboter nicht gefahrlos auslösen lassen, prüfen automatische Tests gegen eine Attrappe des Roboters.
-Die Messskripte zeichnen immer auch die Rohdaten auf, Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
+Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
 % ----------------------------------------------------------------------
 % tab:versuchsplan. 08.12. (Nils, E5/E6): V8 nur noch am Roboter plus Testgruppe, V11 entfällt als Versuch (A1 per Analyse),
@@ -70,7 +70,7 @@ Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_Testumgebung.tex
 % (anh:testumgebung). Label sec:testumgebung zeigt auf diesen Absatz (Kap. 8 verweist mehrfach darauf).
-Alle Versuche nutzen denselben Referenz-PC, dieselben Softwarestände und denselben Roboter, \anh{testumgebung} nennt sie.
+Alle Versuche nutzen denselben Referenz-PC, dieselben Softwarestände und denselben Roboter (\anh{testumgebung}).
 % Basis: G1@65aaaa0 g1pilot/test/test_arm_controller_real.py (FakeG1), test_loco_client_real.py (FakeLoco)
 Die Attrappe ist ein Programm, das sich wie die Herstellerschnittstelle des G1 verhält, aber keinen Roboter ansteuert.
 In den Tests ersetzt sie nur diese Schnittstelle, die Programme des Realbetriebs laufen unverändert.
@@ -90,7 +90,7 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
 \section{Einheitliche Ausführung in Simulation und Realbetrieb}
 \label{sec:eval_f1}
 % F1, A2. Kennzahlen K2.1 (geänderte Zeilen beim Wechsel), K2.2 (Unterschiede gezählt und begründet), K2.3 (Funktionen mit gleicher Bedienung).
-Der Ausgangsstand von G1Pilot lief nur am realen Roboter, eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
+Der Ausgangsstand von G1Pilot lief nur am realen Roboter. Eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
 Heute steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (\anf*{programmstand}).
 Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Videodreh ergänzt das um einen realen Einsatz (\vers*{werbevideo}).
 
@@ -270,16 +270,16 @@ Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der A
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60 statt 150 wie in der Simulation.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
-Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft, nachgewiesen ist der Zusammenhang nicht.
+Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
-Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein, die Endlagen sind davon nicht betroffen.
+Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein. Die Endlagen sind davon nicht betroffen.
 Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder erreicht, ist sein Abstand zum Ziel überwiegend ein gleichbleibender Versatz und keine zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
 Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem erreichbaren Ziel ohne Kontakt unterwegs.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
-Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, deshalb bleibt die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen, während eine geplante Bahn auf der Fläche enden darf.
+Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
 % DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 % ======================================================================
@@ -336,7 +336,7 @@ Bei 99\,\% der Messpunkte liegt sie unter 230\,mm/s, einzelne kurze Spitzen erre
 Woher diese Spitzen über 250\,mm/s kommen, etwa aus dem Rauschen der Geschwindigkeitsmessung, ist nicht untersucht.
 
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
-Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen, die Einzelwerte stehen in \anh{messnothalt}.
+Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Einzelwerte stehen in \anh{messnothalt}.
 
 \begin{table}[htbp]
     \tabstil
@@ -391,7 +391,7 @@ Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachr
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
 % DB: g1pilot/teleoperation/demo_gui.py:2607-2613@6d519dc (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1413-1416@6d519dc (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@6d519dc (Handy ruft denselben Not-Halt der Bedienoberfläche)
 Bedienoberfläche und Handy schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
-Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist, belegt ist sie nicht.
+Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist. Belegt ist sie nicht.
 
 Beim Handy entfällt der größte Teil auf die Zeit vor dem Senden.
 % DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@6d519dc (TICK_MS = 50)
@@ -403,10 +403,10 @@ Insgesamt ist das Handy mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als
 Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die allen Bedienwegen übergeordnet ist (Abschnitt~\ref{sec:versuchsplan}).
 
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
-Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht, der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
+Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht. Der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
 Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
 Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösungen je Weg und bilden die Streuung über viele Fahrten nur grob ab.
-Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), die Ergebnisse belegen deshalb ihre Wirkung, nicht die Erfüllung einer Norm.
+Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), sodass die Ergebnisse ihre Wirkung belegen, nicht die Erfüllung einer Norm.
 Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
 
 \subsection{Bedienaufwand}
@@ -417,7 +417,7 @@ Der Bedienaufwand wird ohne Durchlauf mit Personen bestimmt, durch Zählen am fe
 % Betreuerin 23.11.: keine Nutzerstudie, kein Vorher-Vergleich (Richtlinien §12). Nils 07.12. (Karte): V9 als Zählung, kein Durchlauf.
 Gezählt werden die Schritte der Installationsanleitung vom frisch eingerichteten PC bis zur laufenden Simulation und die Bedienhandlungen in der Bedienoberfläche von der gestarteten Umgebung bis zur ersten Arm- und zur ersten Gehbewegung.
 Als Bedienhandlung zählt jeder Klick und jedes Halten einer Taste. Eine Rückfrage mit erneutem Tippen zählt doppelt.
-Am Roboter beginnt die Zählung mit dem G1 am Kran im gedämpften Zustand, das Lockern des Krans zählt nicht mit.
+Am Roboter beginnt die Zählung mit dem G1 am Kran im gedämpften Zustand. Das Lockern des Krans zählt nicht mit.
 Die Schrittfolge selbst steht in \anh{inbetriebnahme} und nicht im Text.
 
 \paragraph*{Ergebnisse}
@@ -478,7 +478,7 @@ Beides zeigt eine Analyse des Aufbaus am festen Code-Stand (\vers*{aufbau}).
 Im Ausgangsstand kannte der Arm nur seine Grundstellung, gespeicherte Posen und Abläufe gab es nicht (Abschnitt~\ref{sec:defizite}).
 Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegungen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
 Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
-Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert.
+Eine neue Aufgabe ist damit eine neue Folge in der Posendatei. Der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
 % Nils 09.12. (M15): kombiniert nacheinander ja (Box im Werbevideo), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
 Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Kiste beim Videodreh zeigt (Abschnitt~\ref{sec:eval_video}).
@@ -523,8 +523,8 @@ Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und d
 %     Arm-API: 21-T-Arm-API.md. Prüfskript-Logik: grep je Knotenname in g1pilot/docs (25.11.2026).
 
 Ein Docker-Image stellt die gesamte benötigte Software bereits installiert bereit und löst so das Problem der Abhängigkeiten \cite{Boettiger2015}\ev{Boettiger2015.06}.
-Die beiden Images der Umgebung sind gleich aufgebaut, dem Image für den Realbetrieb fehlt im Wesentlichen nur die Laufzeitbibliothek des Ersatzreglers.
-Ob sich ein externes Projekt tatsächlich ohne Änderung am Kern anbinden lässt, ist damit nicht gezeigt, dafür steht kein Projekt zur Verfügung (Abschnitt~\ref{sec:limitierungen}).
+Die beiden Images der Umgebung sind gleich aufgebaut. Dem Image für den Realbetrieb fehlt im Wesentlichen nur die Laufzeitbibliothek des Ersatzreglers.
+Ob sich ein externes Projekt tatsächlich ohne Änderung am Kern anbinden lässt, ist damit nicht gezeigt, weil dafür kein Projekt zur Verfügung steht (Abschnitt~\ref{sec:limitierungen}).
 
 % ======================================================================
 \section{Diskussion}
@@ -559,7 +559,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem he
 Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
-Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor, die Anbindung eines externen Projekts ist nicht gezeigt.
+Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
 \pruefen{Satz zu \frage*{bedienung} nach dem Lauf der Sicherheitstests anpassen}
 
 \subsection{Einordnung in den Stand der Technik}
