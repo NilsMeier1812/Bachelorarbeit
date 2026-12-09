@@ -87,23 +87,23 @@ Die Hemmnisse Nutzen und Erprobungsrisiko greift der Handlungsbedarf in Abschnit
 
 \section{Hardware des Unitree G1}
 \label{sec:g1_hardware}
-Der Unitree G1 ist ein Humanoide von etwa 1,3\,m Größe und wiegt mit Akku etwa 35\,kg \cite{Unitree2026}\ev{Unitree2026.01,Unitree2026.02}. 
+Der Unitree G1 ist ein Humanoide von etwa 1,3\,m Größe und wiegt mit Akku etwa 35\,kg \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.11}. 
 Bei den Freiheitsgraden ist zwischen dem Grundkörper und den Händen zu unterscheiden.
-Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \icite{Unitree2026}\ev{Unitree2026.03}.
-Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{Unitree2026}\ev{Unitree2026.03,Unitree2026.04}.
+Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.06} \cite{Unitree2026}\ev{Unitree2026.03}.
+Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.08,UnitreeG1Manual.12}.
 Mit beiden Optionen hat der Grundkörper 29 Freiheitsgrade.
 % DB: g1pilot/docs/25-T-Eigene-Haende.md:16-17 @65aaaa0 (Eigenleistung: Robotermodelle g1_29dof_*), Laborroboter = G1 EDU (Nils, 04.12.)
 Der in dieser Arbeit verwendete Roboter ist ein solcher G1 EDU mit 29 Freiheitsgraden.
 
 Zusätzlich zum Grundkörper bringen Hände weitere Freiheitsgrade mit.
-Unitree bietet für den G1 EDU optional die kraftgeregelte Dreifingerhand Dex3-1 mit sieben Freiheitsgraden an \cite{Unitree2026}\ev{Unitree2026.04}, mit drei im Daumen und je zwei in Zeige- und Mittelfinger \cite{Unitree2026}\ev{Unitree2026.15}.
-Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{Unitree2026}\ev{Unitree2026.03} setzt sich damit aus dem Grundkörper mit 29 Freiheitsgraden und zwei solchen Händen zusammen.
+Unitree bietet für den G1 EDU optional die kraftgeregelte Dreifingerhand Dex3-1 mit sieben Freiheitsgraden an \cite{Unitree2026}\ev{Unitree2026.04}, mit drei im Daumen und je zwei in Zeige- und Mittelfinger \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.09}.
+Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.07} setzt sich damit aus dem Grundkörper mit 29 Freiheitsgraden und zwei solchen Händen zusammen.
 Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/g1-kinematik}
-  \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{Unitree2026}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
+  \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{UnitreeG1Manual}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
   \label{fig:g1_kinematik}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -125,8 +125,8 @@ Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.
 Die maximale Armlast steigt von etwa 2 auf etwa 3\,kg \icite{Unitree2026}\ev{Unitree2026.06}.
 Die Armlast hängt dabei stark von der Armstellung ab \icite{Unitree2026}\ev{Unitree2026.11}.
-Die Gelenke haben große Bewegungsbereiche, das Knie etwa von 0 bis 165° und die Taille um die Hochachse ±155° \icite{Unitree2026}\ev{Unitree2026.14}.
-Der Akku reicht bei beiden Ausführungen für etwa 2\,h \cite{Unitree2026}\ev{Unitree2026.09}.
+Die Gelenke haben große Bewegungsbereiche, das Knie etwa von 0 bis 165° und die Taille um die Hochachse ±155° \cite{Unitree2026}\ev{Unitree2026.14}.
+Der Akku reicht für etwa 2\,h Betrieb \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.10}.
 
 Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}.
 Beim G1 liefert der Low-Level-Zustand neben den Gelenkwerten auch IMU-Daten und die Akkuspannung \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.05}. Eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.

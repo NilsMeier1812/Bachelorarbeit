@@ -411,6 +411,18 @@
     "titel": "Unitree G1: Humanoid agent AI avatar",
     "zotero_key": "G6NZPHNP"
   },
+  "UnitreeG1BatteryManual": {
+    "titel": "G1 Battery and Charger User Manual",
+    "zotero_key": "B36TF96Q"
+  },
+  "UnitreeG1Manual": {
+    "titel": "G1 User Manual",
+    "zotero_key": "BU7E2372"
+  },
+  "UnitreeG1RemoteManual": {
+    "titel": "G1 Remote Control User Manual",
+    "zotero_key": "Z4FCT2AB"
+  },
   "UnitreeMujoco": {
     "titel": "unitree_mujoco",
     "zotero_key": "IUWRXZV9"

@@ -1,0 +1,77 @@
+citekey: UnitreeG1Manual
+zotero_key: BU7E2372
+# G1 User Manual V1.6 (12.08.2026), von Nils am 09.12.2026 geliefert. PDF ohne Textebene, OCR (tesseract) ergänzt:
+# Zitate geben den OCR-Text wörtlich wieder, inklusive einzelner Erkennungsfehler (z. B. „offreedom“).
+belege:
+- id: UnitreeG1Manual.01
+  seite: '3'
+  zitat: 'The remote control commands are still valid when the high-level (application layer) is developed. At this time, if the high-level API commands and the remote control commands are sent to the robot, both commands will be executed by the robot.'
+  kernaussage: Bei eigener Software auf der Anwendungsebene bleiben Befehle der Fernbedienung gültig, der Roboter führt beide Befehlsquellen aus.
+  quelle: exzerpt
+  kommentar: Konzept (unabhängige Schutzebene, L23), Kap. 3
+- id: UnitreeG1Manual.02
+  seite: '13'
+  zitat: 'Emergency Stop: When G1 appears in an unexpected state, long-press L2 + B for over 5 seconds, G1 will enter damping mode and will slowly fall to the ground.'
+  kernaussage: Not-Halt an der Fernbedienung mit L2 und B länger als 5 s drücken, der G1 geht in den Dämpfungsmodus und sinkt langsam zu Boden.
+  quelle: exzerpt
+  kommentar: Konzept (L23), Kap. 3 Sicherheit
+- id: UnitreeG1Manual.03
+  seite: '3'
+  zitat: 'After the robot is turned on, if it needs to stand for a long time, please promptly hang it on a protective frame; when the robot is moving, please keep the area around the robot clear or use a protective rope to prevent it from accidentally tripping and hitting objects or people.'
+  kernaussage: Steht der eingeschaltete Roboter länger, soll er an einen Schutzrahmen gehängt werden; in Bewegung Umgebung freihalten oder Sicherungsseil nutzen.
+  quelle: exzerpt
+  kommentar: Kap. 3 Sicherheit
+- id: UnitreeG1Manual.04
+  seite: '3'
+  zitat: 'Remote control commands fail during low-level development.'
+  kernaussage: Bei Entwicklung auf der unteren Ebene wirken Befehle der Fernbedienung nicht.
+  quelle: exzerpt
+  kommentar: Konzept (L23), Einschränkung
+- id: UnitreeG1Manual.05
+  seite: '4'
+  zitat: 'lightweight materials such as aerospace-grade aluminum alloy and carbon fiber, weighing in at 35kg.'
+  kernaussage: Der G1 wiegt 35 kg.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware
+- id: UnitreeG1Manual.06
+  seite: '4'
+  zitat: 'G1 has 23 joint degrees of freedom, each leg possesses 6 while each arm has 5 degrees of freedom'
+  kernaussage: Der G1 hat 23 Gelenkfreiheitsgrade, je Bein 6 und je Arm 5.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware
+- id: UnitreeG1Manual.07
+  seite: '4'
+  zitat: 'G1-EDU enhances its extended attributes on the regular version, with an optional range of 23-43 degrees of freedom.'
+  kernaussage: Der G1-EDU bietet optional 23 bis 43 Freiheitsgrade.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware
+- id: UnitreeG1Manual.08
+  seite: '6'
+  zitat: '(Optional 2 additional waist degrees of freedom)'
+  kernaussage: Optional zwei zusätzliche Freiheitsgrade in der Taille (G1-EDU).
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware, Tabelle Specification Comparison
+- id: UnitreeG1Manual.09
+  seite: '7'
+  zitat: 'Total degrees of freedom: 7 Degrees of Freedom 1.Thumb with 3 Degrees of Freedom, 2.Index and Middle Finger with 2 Degrees of Freedom.'
+  kernaussage: Die Dex3-1 hat sieben Freiheitsgrade, drei im Daumen und je zwei in Zeige- und Mittelfinger.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware
+- id: UnitreeG1Manual.10
+  seite: '25'
+  zitat: "The robot's comprehensive running endurance is approximately 2 hours."
+  kernaussage: Die Laufzeit des Roboters beträgt etwa 2 Stunden.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware
+- id: UnitreeG1Manual.11
+  seite: '6'
+  zitat: '1320x450x200mm 1320x450x200mm 690x450x300mm 690x450x300mm Weight (With Battery) About 35kg About 35kg+'
+  kernaussage: Maße stehend 1320 x 450 x 200 mm, Gewicht mit Akku etwa 35 kg (G1-EDU etwas mehr).
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware, Tabelle Specification Comparison
+- id: UnitreeG1Manual.12
+  seite: '6'
+  zitat: '+2(Optional 2 additional wrist degrees offreedom)'
+  kernaussage: Optional zwei zusätzliche Freiheitsgrade im Handgelenk.
+  quelle: exzerpt
+  kommentar: Kap. 2 Hardware (OCR-Schreibung „offreedom“)
