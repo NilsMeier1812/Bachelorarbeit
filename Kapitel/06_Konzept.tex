@@ -13,7 +13,7 @@ Jeder Baustein wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} be
 % ======================================================================
 % Seit 06.12.2026 (Nils 25.11./06.12.: Kap. 5 aufgelöst, Datei 05 wird nicht mehr eingebunden): Anforderungen aus dem
 % früheren Kap. 5.2 (Commit d8cab3c, freigegeben 25.11. mit P1–P6), sprachlich an Richtlinien §4.2/§4.7 angepasst.
-% Labels sec:anforderungen, tab:anforderungen, fig:handtoleranz, fig:schutzzeiten unverändert.
+% Labels sec:anforderungen, tab:anforderungen, fig:schutzzeiten unverändert (fig:handtoleranz 09.12. gestrichen).
 % Hilfsdefinition für die Tabellen (vorher Kap. 5): linksbündige Spalte fester Breite mit Silbentrennung.
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
 \section{Anforderungen}
@@ -77,19 +77,12 @@ Da die Simulation in der verwendeten Konfiguration nach oben auf Echtzeit begren
 Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in der Simulation zeitlich so abläuft wie am Roboter. Die Sollraten für die Takttreue nennt Kapitel~\ref{chap:umsetzung}.
 
 % --- F2 -> A4 (Art S)
-\anf{uebertragbarkeit} grenzt „realitätsnah“ auf benannte Größen ein, die Abbildung~\ref{fig:handtoleranz} schematisch zeigt.
+\anf{uebertragbarkeit} grenzt „realitätsnah“ auf benannte Größen ein.
 Für die Arme werden die Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb über der Zeit verglichen.
 Eine zweite Kennzahl vergleicht die daraus berechnete Handposition am Ende jeder Bewegung.
 Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. Die Abweichung der Handposition zeigt deshalb, wie weit eine in der Simulation eingelernte Pose am Roboter abweicht und ob sich diese Abweichung wiederholt.
 
-% Eigene Darstellung (Erweiterung Abbildungen, 17.11.2026); schematisch, keine Messwerte.
-\begin{figure}[!htbp]
-  \centering
-  \input{Bilder/tikz/handtoleranz}
-  \caption[Kriterien für den Vergleich der Armbewegung in Simulation und Realbetrieb]{Kriterien für den Vergleich der Armbewegung in Simulation und Realbetrieb nach Anforderung \anf*{uebertragbarkeit}, schematisch und nicht maßstäblich. a)~Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb und ihre Abweichung über der Zeit (ohne Zielwert). b)~Abweichung der Handposition am Ende einer Bewegung von der Simulation, berechnet aus den Gelenkwinkeln (ohne Zielwert).}
-  \label{fig:handtoleranz}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Abbildung fig:handtoleranz (Bilder/tikz/handtoleranz.tex) am 09.12. gestrichen (Nils, Gutachten C5), Datei bleibt liegen.
 
 
 % --- F3 -> A5 (Art S; Orientierung an Rechtsrahmen und Normen, Art T)
@@ -205,6 +198,8 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
 Von den Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel  aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
 Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen ab und ordnet jeden Bereich einer der Stufen \emph{übernommen}, \emph{erweitert} (Grundgerüst aus G1Pilot) oder \emph{neu} zu.
+% Gutachten C11 (Nils 09.12. ja): Zählweise erklären. Regel aus der Zuordnung abgeleitet (Claude), von Nils mit den offenen Kommentaren in 5.2 zu bestätigen.
+Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Deren Anteil nennt die Bemerkung.
 
 % ----------------------------------------------------------------------
 % Tabelle 1: Abgrenzung der Eigenleistung (Abschnitt 6.1.3)
@@ -347,7 +342,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
         Armübergabe & ohne Rampe, keine Rückfahrt & Rampe, geplante Rückfahrt\\\hline
         Hände & simuliert nach Hand-Profil (Rubber, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
-        Start & selbsttätig in GREIFEN & Sicherheitsbestätigung, kein Selbststart\\\hline
+        Start & selbsttätig im Modus Greifen & Sicherheitsbestätigung, kein Selbststart\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
         Not-Halt quittieren & durch die nächste Modusauswahl & über den Startknopf (Abbildung~\ref{fig:betriebszustaende})\\\hline
     \end{tabularx}
@@ -399,6 +394,7 @@ Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler, nic
 % Code-/Doku-Stand 6.3: G1@6a40e47; Pfade in "% Basis:" relativ zu g1pilot/. Grenzwerte stehen nur in tab:schutzmechanismen.
 \section{Sicherheitskonzept}
 \label{sec:sicherheitskonzept}
+% OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A5 (Schutz) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 % [A5, F3]
 Das Sicherheitskonzept besteht aus Halt-Stufen, gestaffelten Schutzmechanismen und Regeln für die Übergabe der Arme.
 Nach \anf{schutz} soll keine Eingabe am realen Roboter eine Bewegung auslösen, die zu schnell ist oder den Roboter mit sich selbst kollidieren lässt. Dazu prüft die Umgebung jedes Ziel, bevor sie es ausführt.
@@ -438,6 +434,13 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
   \label{fig:betriebszustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% Nils 09.12. (Gutachten B9/C1/D3): Begriffe Not-Halt und Voll-Notaus behalten, aber einordnen; Rückbezug auf Normen und Humanoide (Kap. 3).
+Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}). Den Not-Halt im Sinne der Norm ersetzen sie nicht.
+In die Stoppkategorien aus Abschnitt~\ref{sec:sicherheit_grundlagen} lassen sie sich nur annähernd einordnen.
+Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \cite{DGUV2015}\ev{DGUV2015.10}.
+Kategorie~0 und~1 schalten die Energie ab \cite{DGUV2015}\ev{DGUV2015.10}, was beim balancierenden Zweibeiner zu einem unkontrollierten Sturz führt \cite{Ding2026}\ev{Ding2026.03}.
+Die Einteilung passt nicht genau, weil die meisten Robotiknormen feste oder statisch stabile Systeme voraussetzen \cite{Prather2025}\ev{Prather2025.01}.
 
 \subsection{Schutzmechanismen}
 \label{sec:schutzmechanismen}
@@ -595,6 +598,7 @@ Da das Gewicht beim G1 auch die Taille aus der Regelung des Onboard-Reglers nimm
 % Code-Stand 6.4: G1@6a40e47. Pfade in % Basis: relativ zu g1pilot/ bzw. Repo-Root.
 \section{Bedienkonzept}
 \label{sec:bedienkonzept}
+% OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A6 (Laienbedienung) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 Das Bedienkonzept verbindet die Bedienung ohne Vorerfahrung nach \anf{laienbedienung} mit dem sicheren Realbetrieb nach \anf{schutz}.
 Einzelne Bedienschritte stehen in \anh{dokumentation}.
 
@@ -605,7 +609,7 @@ Teleoperation mit Motion-Capture, VR-Brillen oder Exoskeletten ist dagegen teuer
 
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
 % docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
-Erstens trifft die bedienende Person jeweils nur eine Entscheidung: Von den Bedienmodi GEHEN und GREIFEN ist genau einer aktiv und nur dessen Funktionen sind sichtbar.
+Erstens trifft die bedienende Person jeweils nur eine Entscheidung: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv und nur dessen Funktionen sind sichtbar.
 \qf{Beleg zu Modusfehlern bzw. reduzierter Auswahl in Bedienoberflächen (Lücke Q4)}
 Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens lässt sich jede Bedienung vorher gefahrlos in der Simulation üben.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
@@ -617,7 +621,7 @@ Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Robote
 \label{sec:bedienwege_konzept}
 % Basis: G1@6a40e47 docs/10-T-Demo-GUI.md „Grundsatz“; docs/12-A-Handy.md (Kopf: „Der PC rechnet weiter alles“)
 Die Umgebung bietet mehrere Bedienwege an, die nur Ziele senden, sodass die Schutzmechanismen für alle gleich gelten. Als Schnittstellen sind sie das Mittel der Interaktion zwischen Nutzer und Roboter \cite{Darvish2023}\ev{Darvish2023.04}.
-Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränkungen \pruefen{Zielgruppe je Bedienweg (Spalte Einsatz) von Nils bestätigen}. Die einzelnen Bedienschritte stehen in \anh{dokumentation}.
+Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränkungen \pruefen{Zielgruppe je Bedienweg (Spalte Einsatz) von Nils bestätigen}. Der RViz-Marker ist ein Zielmarker in RViz, der 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}. Die einzelnen Bedienschritte stehen in \anh{dokumentation}.
 
 % ----------------------------------------------------------------------
 % Tabelle 5: Bedienwege (Abschnitt 6.4.2); ersetzt die Entwurfstabelle in Kapitel/07_Umsetzung.tex
@@ -706,6 +710,7 @@ Die Grenze sind feste Folgen ohne Verzweigungen oder Sensorbedingungen, deren Po
 % N10 (Nils, 16.11.): Bisher ist kein externes Projekt angebunden; 6.5.1 ist rein konzeptionell.
 \section{Modularer Aufbau}
 \label{sec:erweiterungskonzept}
+% OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A7 (Kapselung) gegen A5 (Schutz) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 % Umstrukturiert nach Betreuergespräch (Nils, 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen,
 % sondern als Frage „Wie wird die Umgebung modular?“ gestellt; Antwort sind Container-Profile und Andockpunkte.
 Die Umgebung ist auf zwei Wegen modular.

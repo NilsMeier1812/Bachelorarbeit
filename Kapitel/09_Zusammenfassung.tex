@@ -73,11 +73,10 @@ Die Beiträge der Arbeit sind:
   \item ein modularer Aufbau aus Container-Profilen und Andockpunkten, auf dem weitere Projekte aufsetzen können.
 \end{itemize}
 
-% Grenzen: Eingrenzung Kap. 1.2 (Gerüst: kein eigenes RL-Training, keine Real-Navigation, kein Policy-Transfer), Betreuertreffen 23.11. (keine Nutzerstudie),
+% Grenzen: Eingrenzung Kap. 1.2 (Gerüst: kein eigenes RL-Training, keine Real-Navigation, kein Policy-Transfer), Nutzerstudie nicht nennen (Nils 09.12.),
 % Kap. 8.4.3 (sec:limitierungen, Gerüst).
 Die Arbeit hat Grenzen, die sich aus ihrer Eingrenzung ergeben.
 Sie trainiert keine eigenen Lauf-Policies und überträgt keine Policy auf den realen Roboter. Die Navigation läuft nur in der Simulation, und die Schutzmechanismen orientieren sich am Rechtsrahmen, ohne dessen Erfüllung nachzuweisen.
-Eine Nutzerstudie entfällt, weil die Umgebung neu entsteht und kein früherer Stand zum Vergleich vorliegt.
 \pruefen{Weitere Limitierungen aus Abschnitt~\ref{sec:limitierungen} übernehmen, z.\,B. Umfang der Realversuche}
 
 \section{Ausblick}
@@ -96,7 +95,8 @@ Aus den Grenzen der Arbeit ergeben sich fünf Ansatzpunkte für weitere Arbeiten
 % 1 Policy-Transfer. Basis: UnitreeRLMjlab.03, He2025.11, Tong2024.06.
 Der naheliegende nächste Schritt ist der Transfer einer Lauf-Policy auf den realen G1.
 Die Umgebung nutzt veröffentlichte Lauf-Policies bisher nur im Ersatzregler der Simulation, obwohl Projekte wie Unitree RL Mjlab die Übertragung trainierter Policies auf reale Unitree-Roboter vorsehen \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.03}.
-Eine Arbeit berichtet für Sim-to-Real-Aufgaben um bis zu 52,7\,\% geringere Fehler beim Folgen von Bewegungen und setzt verschiedene agile Fähigkeiten auf dem G1 ein \cite{He2025}\ev{He2025.11}. Der sichere Übergang aus der Simulation in die reale Welt gilt jedoch weiterhin als Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
+% Satz He2025 (52,7 %) am 09.12. gestrichen (Nils, Gutachten C9).
+Der sichere Übergang aus der Simulation in die reale Welt gilt jedoch weiterhin als Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
 Eine Folgearbeit könnte eine Policy über dieselbe Herstellerschnittstelle am realen G1 erproben und dabei den gestuften Halt der Umgebung als Rückfallebene nutzen.
 
 % 2 Abgleich mit Realdaten. Basis: He2025.02, Tobin2017.05; Messdaten aus Kap. 8 (A4).
@@ -110,10 +110,9 @@ Die Navigation ist aus G1Pilot übernommen und läuft nur in der Simulation, ohn
 Für den Einsatz am realen G1 bräuchte sie eine Wahrnehmung von Hindernissen und der eigenen Lage, die sich über die ROS-2-Topics als weiteres Modul anbinden ließe, ohne die Bedienwege zu ändern.
 \pruefen{Sensorik des G1 für Navigation nennen, falls gewünscht, mit Beleg aus Kap.~\ref{chap:humanoide}}
 
-% 4 Externes Projekt und Nutzerstudie. Basis: Kap. 5 (A7 konzeptionell), Betreuertreffen 23.11. (Nutzerstudie nur mit Vergleichsstand sinnvoll).
+% 4 Externes Projekt. Basis: Kap. 5 (A7 konzeptionell). Nils 09.12. (Gutachten B8): Nutzerstudie nirgends nennen.
 Die Andockpunkte sind bisher nur konzeptionell erprobt.
 Ein erstes Folgeprojekt, etwa eine neue Aufgabe über die Arm-API, würde zeigen, ob die Ebenen aus Abschnitt~\ref{sec:andockpunkte} in der Praxis tragen.
-Liegt danach eine zweite Fassung der Umgebung vor, wird auch eine Nutzerstudie sinnvoll, weil sie dann den Gewinn an Bedienbarkeit gegenüber dieser Fassung messen kann.
 
 % 5 Sicherheitsnachweis. Basis: Ding2026.07, Ding2026.05, Tong2024.15.
 Schließlich ist offen, wie sich der Realbetrieb eines balancierenden Humanoiden sicherheitstechnisch nachweisen lässt.

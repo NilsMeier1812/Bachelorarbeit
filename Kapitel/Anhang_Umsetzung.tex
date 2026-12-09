@@ -10,7 +10,7 @@ Tabelle~\ref{tab:arm_auslegung} ergänzt Abschnitt~\ref{sec:regelkette} um die A
 \begin{table}[htbp]
   \tabstil
   \centering
-  \caption[Auslegungswerte des Armreglers in Simulation und Realbetrieb]{Auslegungswerte des Armreglers in Simulation und Realbetrieb. Die Obergrenze erzwingt der Regler im Realbetrieb auch gegen eine abweichende Einstellung. Steifigkeit in Nm/rad, Dämpfung in Nm\,s/rad.}
+  \caption[Auslegungswerte des Armreglers in Simulation und Realbetrieb]{Auslegungswerte des Armreglers in Simulation und Realbetrieb. Die Obergrenze erzwingt der Regler im Realbetrieb auch gegen eine abweichende Einstellung. Steifigkeit in N\,m/rad, Dämpfung in N\,m\,s/rad.}
   \label{tab:arm_auslegung}
   \begin{tabularx}{\textwidth}{L>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}}
     \toprule
@@ -45,11 +45,11 @@ Tabelle~\ref{tab:bedienwege_umsetzung} ergänzt Abschnitt~\ref{sec:bedienwege} u
     \label{tab:bedienwege_umsetzung}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.0cm}|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Eingabegerät und Transport} & \tabkopf{Schnittstelle zum System} & \tabkopf{Zeitüberwachung}\\\hline
-        Bedienober\-fläche & Bildschirm mit Maus oder Touch & Befehle und Ziele auf Themen & Fahrbefehl mit 30\,Hz, Voll-Notaus 1,5\,s halten, zweiter Tipp innerhalb von 4\,s, Ablaufschritt ohne Antwort nach 4\,s abgebrochen, Auto-Start (nur Simulation) alle 1,5\,s bis 120\,s.\\\hline
-        Controller & PS4- oder Xbox-Controller über USB oder Bluetooth & Thema mit fester Belegung und eigener Gehbefehlsweg & Gehen stoppt nach 0,3\,s, Hand nach 0,5\,s ohne Daten. Totmanntaste ab halbem Trigger, Voll-Notaus 1,5\,s halten, Schnellwahl 1,5\,s und 3\,s. Real zusätzlich Abschnitt~\ref{sec:onboard_anbindung}.\\\hline
+        Bedienober\-fläche & Bildschirm mit Maus oder Touch & Befehle und Ziele auf Topics & Fahrbefehl mit 30\,Hz, Voll-Notaus 1,5\,s halten, zweiter Tipp innerhalb von 4\,s, Ablaufschritt ohne Antwort nach 4\,s abgebrochen, Auto-Start (nur Simulation) alle 1,5\,s bis 120\,s.\\\hline
+        Controller & PS4- oder Xbox-Controller über USB oder Bluetooth & Topic mit fester Belegung und eigener Gehbefehlsweg & Gehen stoppt nach 0,3\,s, Hand nach 0,5\,s ohne Daten. Totmanntaste ab halbem Trigger, Voll-Notaus 1,5\,s halten, Schnellwahl 1,5\,s und 3\,s. Real zusätzlich Abschnitt~\ref{sec:onboard_anbindung}.\\\hline
         Smartphone & Browser über \ac{BLE} & Vermittlungs\-schicht ruft Funktionen der Bedienoberfläche auf & Herzschlag 5\,Hz, Steuerhoheit nach 2\,s ohne Herzschlag entzogen, Sitzung nach 4\,s beendet, Anzeige ab 1,5\,s gesperrt, Befehl höchstens 3\,s nach Status.\\\hline
-        RViz-Marker & Maus in RViz & Hand-Ziele auf dem Thema der Bedienoberfläche & Marker folgt nach 30\,s ohne Rückmeldung wieder der Hand.\\\hline
-        Arm-API & Fremdes Programm über HTTP, JSON, nur lokal & Format geprüft, Befehle auf dem Thema der Arme & Antwort innerhalb von 2\,s, Warten höchstens 300\,s.\\\hline
+        RViz-Marker & Maus in RViz & Hand-Ziele auf dem Topic der Bedienoberfläche & Marker folgt nach 30\,s ohne Rückmeldung wieder der Hand.\\\hline
+        Arm-API & Fremdes Programm über HTTP, JSON, nur lokal & Format geprüft, Befehle auf dem Topic der Arme & Antwort innerhalb von 2\,s, Warten höchstens 300\,s.\\\hline
         Direkter DDS-Zugang & Eigenes Programm mit Herstellerpaket & Hersteller\-schnittstelle, Simulation Domain~1 und \texttt{lo} & Keine.\\\hline
     \end{tabularx}
 \end{table}

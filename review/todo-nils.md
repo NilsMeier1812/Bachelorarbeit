@@ -299,7 +299,14 @@ Bewertung und Entscheidungen im Doc https://claude.ai/artifact/AiZiWYA38HbP9K535
 
 ## Gutachten (Thread „Zwei Gutachten auswerten und einarbeiten“, 09.12.2026)
 Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwortspalte je Punkt B1–B16, C1–C12, D1–D10).
-- [ ] B5: Grund, warum die Sim mit kp 150 / kd 12 statt der Realwerte 60 / 1,5 läuft (ein Satz für 7.3.2)
-- [ ] B12: Gründe für eigenen Bahnplaner statt MoveIt/OMPL und für G1Pilot als Basis (Stichpunkte, für 5.2.1/6.4.3; hängt mit den offenen Kommentaren in 5.2 zusammen)
-- [ ] B15: KI-Erklärung in der Eigenständigkeitserklärung ankreuzen (bei „Recherche“ muss die Nutzung in der Arbeit dokumentiert sein)
-- [ ] B16: siehe Anhang C, Versionen MuJoCo, CycloneDDS, Pinocchio aus den Images ablesen
+- [x] B5: Grund für kp 150 / kd 12 in der Sim → aus dem Code-Kommentar übernommen (Realwerte = Unitree-Beispiel unter der Obergrenze 80, MuJoCo braucht höhere Dämpfung), 7.3.2.
+- [x] B12: eigener Bahnplaner → 6.4.3 nennt jetzt „eigenes System, kein MoveIt“ mit der Leitidee aus der Doku (Hand darf auf Fläche starten/enden ohne Umweg). G1Pilot als Basis: Nils „gute Grundlage für genau das“, Text in 5.2 bleibt, bis die offenen Kommentare dort geklärt sind.
+- [x] B15: Beispielkreuz bei „Korrektur von Grammatik und Rechtschreibung“ gesetzt (`\XBox` statt `\Square`). **Bitte selbst ankreuzen, was wirklich zutrifft**, und das Beispiel ggf. zurücksetzen.
+- [ ] B16: Versionen aus den Images ablesen und in Anhang C bzw. die Limitierung „Softwarestände“ eintragen. Befehl im Ordner `G1/g1pilot` nach `make build`:
+  ```bash
+  docker run --rm g1pilot-mujoco:v1.0 sh -c "python3 -c 'import mujoco; print(\"MuJoCo\", mujoco.__version__)'; pip3 show cyclonedds | grep -E '^(Name|Version)'"
+  for img in g1pilot-sim:v1.1.0 g1pilot-real:v1.2.0; do echo "== $img"; docker run --rm --entrypoint bash $img -c "python3 -c 'import pinocchio; print(\"Pinocchio\", pinocchio.__version__)'; dpkg-query -W ros-humble-rmw-cyclonedds-cpp ros-humble-cyclonedds"; done
+  ```
+- [ ] C7 (Kap. 1): bei deiner Korrektur von Kap. 1 Kurzlabels der F, die zwei Teile von F3 und „kombiniert“ klären (Vermerk als Kommentar vor den Forschungsfragen).
+- [ ] C11 (5.2): Satz zur Zählweise der Stufen in Tab. 5.2 ergänzt, Regel von mir abgeleitet, bitte bestätigen.
+- [ ] C12 (5.4–5.6): je einen Halbsatz Rückbezug auf die Zielkonflikte aus 5.1 ergänzen (Vermerke als Kommentar unter den Überschriften).

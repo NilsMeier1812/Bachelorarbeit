@@ -23,7 +23,7 @@ Gilt etwas nur in einer der beiden Betriebsarten, ist es ausdrücklich gekennzei
 % ======================================================================
 Die Software verteilt sich auf drei Container: einen für die Physiksimulation und je einen Steuerungs-Container für Simulation und Realbetrieb.
 Ein Startmenü nimmt sie ohne Terminal in Betrieb.
-Jeder Container entsteht aus einem eigenen Container-Abbild, und die Container-Profile aus Abschnitt~\ref{sec:container_profile} legen fest, welche Container starten.
+Jeder Container entsteht aus einem eigenen Image, und die Container-Profile aus Abschnitt~\ref{sec:container_profile} legen fest, welche Container starten.
 Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 % DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50 (kein onnxruntime) @7fe95c5
 
@@ -128,7 +128,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der IMU.
 % DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:501-571 (PublishLowState) @7fe95c5; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :191-214, :568-571) liest kein Knoten (grep 02.12.), daher nicht im Text
 
-Die Kopplungsschicht hält den Roboter außerdem über eine Schweiß-Zwangsbedingung zwischen Rumpf und Welt fest \cite{MujocoDoku2026}\ev{MujocoDoku2026.03}, solange der Ersatzregler in Bereitschaft ist.
+Die Kopplungsschicht hält den Roboter außerdem über eine Schweiß-Zwangsbedingung fest, solange der Ersatzregler in Bereitschaft ist. Sie verschweißt Rumpf und Welt und unterdrückt alle Freiheitsgrade zwischen beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.03}.
 Dessen Zustand liest sie aus dem sonst ungenutzten Eintrag~29 des Befehlswegs der Fortbewegung.
 Wechselt der Ersatzregler ins Stehen, stellt sie den Roboter mit beiden Füßen auf den Boden in die kommandierte Standpose und löst die Zwangsbedingung.
 % DB: unitree_mujoco/simulate_python/config.py:134-188 (Startup-Hold, Managed-Weld, Pelvis-Höhe aus Beinpose); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:146-180, :309-391 (_set_weld, _reset_pose, _stance_height, _handle_managed_weld);
@@ -297,7 +297,7 @@ Eigen sind die Prüfung des Bodenkontakts, die Wege des Halts und der Abgleich d
 % DB: g1pilot/NOTICE.md:21; g1pilot/g1pilot/navigation/loco_client.py:16-21,153-154,179-186,205-216 @7fe95c5
 
 Das Gehen gibt die Anbindung nur frei, wenn der Roboter in der Vorbereitung steht, kein Not-Halt aktiv ist und beide Knie Last tragen.
-Die Last schätzt sie aus dem Motormoment am Knie: Es muss mindestens 10\,Nm betragen, und der Messwert darf höchstens 0,5\,s alt sein.
+Die Last schätzt sie aus dem Motormoment am Knie: Es muss mindestens 10\,N\,m betragen, und der Messwert darf höchstens 0,5\,s alt sein.
 Die Last am Knie dient als Kriterium, weil die gemeldete Betriebsart am Kran nicht zwischen hängend und stehend unterscheidet.
 Ohne Bodenkontakt kann der Onboard-Regler die Beine nicht auf den Boden bringen und bewegt sie unkontrolliert, wie ein Realtest am Kran gezeigt hat.
 % DB: g1pilot/g1pilot/navigation/ground_contact.py:3-22,27-79; g1pilot/g1pilot/navigation/loco_client.py:419-436,764-811 @7fe95c5; Beobachtung am Kran: Nils, Realtest 21.10.2026 (bestätigt 27.11.2026)
@@ -419,6 +419,9 @@ Für jede Bewegung zu einem festen Ziel berechnet der Bahnplaner eine Bahn, die 
 Im Regelfall darf sie nur an Start und Ziel nah an Objekte heranführen, weil die Hand dort oft auf einer Fläche liegt oder ein Objekt greift.
 Feste Ziele sind gespeicherte Posen und Abläufe (Abschnitt~\ref{sec:posen_ablaeufe}), Ziele über die Arm-Schnittstelle (Abschnitt~\ref{sec:entwickler_api}), Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:6-26 @7fe95c5, g1pilot/g1pilot/manipulation/arm_controller.py:1433-1436,2502,2624-2627,2990,3015,3119 @7fe95c5
+% DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md:356-360 („Eigenes System (kein MoveIt/OMPL)“, Leitidee). Nils 09.12. (Gutachten B12): Grund für den eigenen Planer nennen.
+Der Planer ist ein eigenes System und nutzt kein Framework wie MoveIt (Abschnitt~\ref{sec:bahnplanung_sdt}).
+Seine Leitidee ist, dass eine Hand auf einer Fläche starten und enden kann, ohne erst weit wegzufahren und zum Schluss auf einer Geraden zurückzukehren.
 
 % Leitidee Trichter.
 Der verlangte Abstand der Kugeln zu den Objekten ist deshalb in der Bahnmitte am größten und wird zu Start und Ziel hin kleiner, wie ein Trichter.
@@ -609,13 +612,13 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss von den Bedienwegen über gemeinsame Befehlsthemen zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehlsthemen zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehlsthemen. Die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
+  \caption[Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehls-Topics. Die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
   \label{fig:bedienwege_signal}
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Themen (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
+Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Topics (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
 Die Bedienwege überwachen, ob ihre Eingaben rechtzeitig eintreffen, damit ein Ausfall von Gerät oder Verbindung zum Halt führt.
 Am Controller stoppt das Gehen nach 0,3\,s und die Hand nach 0,5\,s ohne Daten.
@@ -715,7 +718,7 @@ Sie reichen vom Zielmarker in RViz über die Arm-Schnittstelle bis zum direkten 
 
 Auf der obersten Ebene setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
 RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein interaktiver Marker meldet eine von der bedienenden Person geänderte Pose an das Programm zurück \cite{Ros2VisualizationMsgs}\ev{Ros2VisualizationMsgs.01,Ros2VisualizationMsgs.02}.
-Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Thema wie Bedienoberfläche und Controller.
+Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Topic wie Bedienoberfläche und Controller.
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @7fe95c5
 
 Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.

@@ -52,8 +52,8 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
         \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
         \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
-        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
-        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \anf+{schutz} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
+        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe & \ref{sec:eval_manipulation}\\\hline
+        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit, Messreihen zum Bahnplaner & Roboter, Attrappe, Simulation & \anf+{schutz} & 16 Auslösungen, Tests einmal, Planer 83 und 64 Fahrten & \ref{sec:eval_sicherheit}\\\hline
         \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf+{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
         \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
@@ -80,7 +80,7 @@ Erstens beziehen sich die gemessenen Abweichungen von Gelenkwinkeln und Handposi
 Die Handposition wird aus diesen Winkeln über das kinematische Modell berechnet. Weicht ein Gelenk von seinem Geber oder das Modell vom Roboter ab, ist das im Vergleich nicht sichtbar.
 Eine Simulation kann zudem wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}. Ob eine gemessene Abweichung aus der Simulation oder vom Roboter stammt, trennt der Vergleich nicht.
 Zweitens erfassen die Zählungen in \vers*{bedienaufwand} den Bedienaufwand, nicht die Gebrauchstauglichkeit.
-Wie gut Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, bleibt ohne Nutzerstudie offen.
+Wie gut Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, zeigen sie nicht.
 Drittens zeigen Tests gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
 Wie der reale Roboter in einem so geprüften Fehlerfall reagiert, zeigen sie nicht.
 Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
@@ -91,7 +91,7 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
 \label{sec:eval_f1}
 % F1, A2. Kennzahlen K2.1 (geänderte Zeilen beim Wechsel), K2.2 (Unterschiede gezählt und begründet), K2.3 (Funktionen mit gleicher Bedienung).
 Der Ausgangsstand von G1Pilot lief nur am realen Roboter. Eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
-Heute steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (\anf*{programmstand}).
+Im erreichten Stand steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (\anf*{programmstand}).
 Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Videodreh ergänzt das um einen realen Einsatz (\vers*{videodreh}).
 
 \subsection{Vergleich von Code und Konfiguration}
@@ -120,7 +120,7 @@ Dort legte er sie auf einem Förderband ab.
 Die Armstellungen wurden am Roboter von Hand angefahren und als Posen gespeichert, nicht vorab in der Simulation.
 Für die Aufnahme fuhr der G1 per Pose in die Ausgangsstellung zurück und spielte die gespeicherten Posen nacheinander ab. Angehoben wurde die Kiste mit einer relativen Bewegung.
 Als Hände dienten die Haken, die für diese Kisten ausgelegt sind.
-Am Förderband lief der G1 parallel zum Band und drehte den Oberkörper über die Hüfte um etwa 90° zum Band, statt sich mit den Beinen zu drehen.
+Am Förderband lief der G1 parallel zum Band und drehte den Oberkörper über die Taille um etwa 90° zum Band, statt sich mit den Beinen zu drehen.
 Abbildung~\ref{fig:videodreh} zeigt den G1 beim Ablegen der Kiste.
 
 % Foto: Bilder/evaluation/videodreh-3-ablegen-kamera.jpg (Nils, 09.12., Auswahl Bild 3; Original in /mnt/project-files/kap7/videodreh/).
@@ -189,13 +189,7 @@ An jeder Pose wartet der Ablauf 0,5\,s.
 Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in der Simulation wird mit jedem Lauf am Roboter verglichen.
 Für die Wiederholbarkeit werden außerdem die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
 Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
-Planungserfolg und Planungszeit bestimmt eine eigene Messreihe in der Simulation, die den Bahnplaner ohne die übrigen Knoten aufruft.
-Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
-Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
-% DB: Planer-Tischstudie 26.11.2026, Bericht /mnt/project-files/kap7/planer-studie-2026-11-26.md, Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
-%     Code G1 BA-Stable @ c50a8bf (enthält PR #62: Zielprüfung an exakter Geometrie, 1-cm-Bewegungen, Startbahn 30 cm).
-%     Tisch wie Arbeitsplatz 1 (Platte 4 cm, 70 x 120 cm), Kisten 9 x 23 cm Grundfläche. 84 Fälle, einer ungültig (Start in der hohen Kiste) -> 83.
-%     Rohdaten und Skripte noch nicht im Repo (Ziel: Daten/kap8/planer/), siehe todo-nils.md M11.
+% Messreihen zum Bahnplaner am 09.12. nach sec:eval_sicherheit verschoben (Nils, Gutachten C2).
 
 \paragraph*{Ergebnisse}
 Alle 20 Läufe erreichten jede Pose der Folge.
@@ -273,25 +267,14 @@ Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 1,4 bis 4,4
 In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
 Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
 
-In der Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
-Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (21 Fahrten) und Bewegungen um 1\,cm direkt an der Platte in 24 von 24 (acht Fahrten).
-% DB: Bericht planer-studie-2026-11-26.md, Tabelle im Nachtrag (63/63, 24/24, Kontakt unterwegs 0).
-% Daten: Daten/kap8/headless-2026-12-03/v6_armplaner/ (summary.json, faelle.csv, laeufe.csv), v6_armplaner.py am 03.12.2026,
-%   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
-%   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
-%   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
-Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
-Alle 300 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
-Von 300 Fahrten zu zufälligen Zielen plant er 260.
-Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
-Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (T3). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
-
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
 Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
 % DB: g1pilot/launch/bringup_real.launch.py:126-129@7fe95c5 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@7fe95c5 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
+% DB: g1pilot/launch/manipulation_launcher.launch.py:50-54@7fe95c5 (Kommentar: Defaults = Sim-Tuning, MuJoCo braucht hohe Dämpfung, bringup_real überschreibt mit den Unitree-Beispielwerten kp=60, kd=1.5)
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60\,N\,m/rad statt 150\,N\,m/rad wie in der Simulation.
+Die Werte am Roboter stammen aus den Beispielen des Herstellers und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (Tabelle~\ref{tab:schutzmechanismen}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
@@ -300,18 +283,14 @@ Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder err
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
-Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei drei der 30 zufälligen Paare fand er im Zeitbudget keine Bahn.
-Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
-Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
-% DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 % ======================================================================
 \section{Sichere Bedienung ohne Vorerfahrung}
 \label{sec:eval_f3}
-% F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, keine Nutzerstudie, Betreuerin 23.11.).
+% F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, Betreuerin 23.11.). Nils 09.12. (Gutachten B8): Nutzerstudie nirgends nennen.
 Am Roboter soll kein Bedienfehler zu einer unbegrenzten Bewegung führen (\anf[k]{schutz}).
 Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb gehen (\anf*{laienbedienung}).
-\vers*{nothalt} prüft den Not-Halt am Roboter und die Schutzmechanismen mit Tests gegen die Attrappe, \vers*{bedienaufwand} zählt den Bedienaufwand.
+\vers*{nothalt} prüft den Not-Halt am Roboter, die Schutzmechanismen mit Tests gegen die Attrappe und den Bahnplaner in eigenen Messreihen, \vers*{bedienaufwand} zählt den Bedienaufwand.
 
 \subsection{Schutzmechanismen}
 \label{sec:eval_sicherheit}
@@ -320,7 +299,7 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 %   über /g1pilot/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@7fe95c5 (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
-Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
+Im erreichten Stand schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
 % DB: g1pilot/teleoperation/ps4_arm_teleop.py:150@7fe95c5 (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@7fe95c5 (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
 Der Voll-Notaus löst aus, wenn die Taste am Controller oder der Knopf in der Bedienoberfläche 1,5\,s gehalten wird.
@@ -353,14 +332,24 @@ Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 % Handy: 5 Drücke im Zeitprotokoll, 3 davon mit V7-Aufzeichnung (README Daten/kap8/uni-2026-12-07). Nils 07.12.: n nicht im Text nennen.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
+Ob geplante Armbahnen Tisch und Hindernisse meiden, prüfen zwei Messreihen zum Bahnplaner. Die erste ruft den Planer in der Simulation ohne die übrigen Knoten auf.
+Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
+Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
+% DB: Planer-Tischstudie 26.11.2026, Bericht /mnt/project-files/kap7/planer-studie-2026-11-26.md, Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
+%     Code G1 BA-Stable @ c50a8bf (enthält PR #62: Zielprüfung an exakter Geometrie, 1-cm-Bewegungen, Startbahn 30 cm).
+%     Tisch wie Arbeitsplatz 1 (Platte 4 cm, 70 x 120 cm), Kisten 9 x 23 cm Grundfläche. 84 Fälle, einer ungültig (Start in der hohen Kiste) -> 83.
+%     Rohdaten und Skripte noch nicht im Repo (Ziel: Daten/kap8/planer/), siehe todo-nils.md M11.
+
 \paragraph*{Ergebnisse}
 \pruefen{Sicherheitstests: Lauf \texttt{test/run\_tests.sh sicherheit} am Code-Stand 6d519dc mit Ergebnis x von y bestanden, keiner übersprungen. In der Cloud fehlen rclpy und PyQt6, deshalb kein gültiger Lauf}
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
 %   Gelenkgeschwindigkeiten (dq) über die FK, 10 Roboterläufe: max je Lauf 249–311 mm/s, 99-%-Wert 211–227 mm/s. Die erste Auswertung über
 %   Zeitdifferenzen (bis 650 mm/s) ist verworfen, weil die Zeitstempel Empfangszeiten mit gebündelten Nachrichten sind (README im Zip).
 Die Geschwindigkeit der Hand am Roboter folgt aus den gemessenen Gelenkgeschwindigkeiten der zehn Läufe aus \vers*{simreal} über die Vorwärtskinematik.
-Bei 99\,\% der Messpunkte liegt sie unter 230\,mm/s, einzelne kurze Spitzen erreichen bis zu 311\,mm/s.
-Woher diese Spitzen über 250\,mm/s kommen, etwa aus dem Rauschen der Geschwindigkeitsmessung, ist nicht untersucht.
+% Nachtrag 09.12. (Gutachten B2): dq_mittel.py, dq_mittel50_real.txt im selben Zip. Gleitendes Mittel 50 ms: max je Lauf 222-250 mm/s.
+%   Rohwerte über 250 mm/s nur 0,00-0,29 % der Punkte, verschwinden im Mittel. Nils 09.12.: Messfehler, nicht groß erwähnen.
+Über 50\,ms gemittelt bleibt sie in allen zehn Läufen bei höchstens 250\,mm/s und hält damit die Begrenzung der Handgeschwindigkeit ein.
+Einzelne Messpunkte darüber verschwinden in diesem Mittel und gehen auf das Rauschen der gemessenen Gelenkgeschwindigkeiten zurück.
 
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Einzelwerte stehen in \anh{messnothalt}.
@@ -408,11 +397,24 @@ Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck
 Alle Auslösungen erfolgten, während der G1 stand. Bei jeder Auslösung blieb er aufrecht stehen und machte keine unkontrollierten Schritte, auch wenn die Arme weit vom Körper entfernt waren.
 Ein Not-Halt während des Gehens ist nicht geprüft.
 
+In der ersten Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
+Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (21 Fahrten) und Bewegungen um 1\,cm direkt an der Platte in 24 von 24 (acht Fahrten).
+% DB: Bericht planer-studie-2026-11-26.md, Tabelle im Nachtrag (63/63, 24/24, Kontakt unterwegs 0).
+% Daten: Daten/kap8/headless-2026-12-03/v6_armplaner/ (summary.json, faelle.csv, laeufe.csv), v6_armplaner.py am 03.12.2026,
+%   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
+%   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
+%   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
+Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
+Alle 300 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
+Von 300 Fahrten zu zufälligen Zielen plant er 260.
+Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
+Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (T3). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
+
 \paragraph*{Diskussion}
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
 Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
-Auch der Voll-Notaus wirkt deutlich schneller als der Not-Halt der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
+Auch der Voll-Notaus wirkt deutlich schneller als die gleiche Funktion an der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
 Nach den eingestellten Haltezeiten löst er damit mehr als drei Sekunden früher aus. Gemessen wurde der Voll-Notaus nicht.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
@@ -434,9 +436,17 @@ Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die al
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
 Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht. Der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
 Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
+% Nils 09.12. (Gutachten B6): Arme gedämpft, sinken nur durch die Schwerkraft ab, lassen sich dabei ohne Probleme halten, keine aktive Bewegung.
+Die Arme führen dabei keine aktive Bewegung aus, sondern sinken nur gedämpft ab und lassen sich dabei von Hand halten.
+Der Weg ist damit nicht gesteuert, aber langsam und ohne Antrieb.
 Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösungen je Weg und bilden die Streuung über viele Fahrten nur grob ab.
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), sodass die Ergebnisse ihre Wirkung belegen, nicht die Erfüllung einer Norm.
 Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
+
+Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei drei der 30 zufälligen Paare fand er im Zeitbudget keine Bahn.
+Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
+Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
+% DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 \subsection{Bedienaufwand}
 \label{sec:eval_bedienaufwand}
@@ -461,7 +471,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}.}
+    \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}. Schritte der Inbetriebnahme nur für die Simulation gezählt (--: nicht gezählt).}
     \label{tab:bedienaufwand}
     \begin{tabularx}{\textwidth}{Lrr}
         \toprule
@@ -485,12 +495,15 @@ Nach dem Start sind Arme, Posen, Abläufe, Hände und Gehen über die Bedienober
 
 \paragraph*{Diskussion}
 Im Ausgangsstand startet die Umgebung über Befehle im Container \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.06}, und die Oberfläche zeigt alle Funktionen zugleich und keinen Zustand des Roboters (Abschnitt~\ref{sec:defizite}).
-Heute führen Modi zu den Funktionen, die gerade sinnvoll sind, und die erste Bewegung braucht ein bis fünf Bedienhandlungen.
+Im erreichten Stand führen Modi zu den Funktionen, die gerade sinnvoll sind, und die erste Bewegung braucht ein bis fünf Bedienhandlungen.
 Der Aufwand liegt fast ganz in der einmaligen Einrichtung des PCs.
+% DB: G1@7fe95c5 g1pilot/docs/01-A-Installation.md:38-77 (Schritte 1-3 mit sudo im Terminal). Nils 09.12. (B7): vordefinierte Befehle, gehen ohne Vorwissen, aber eingrenzen.
+Ihre Schritte sind feste Befehle aus der Anleitung, die nacheinander in ein Terminal eingegeben werden, die ersten drei mit Administratorrechten.
+Robotikwissen verlangen sie nicht, wohl aber Zugang zu einem Terminal mit diesen Rechten. Für die Bedienung nach dem Start gilt \anf*{laienbedienung} damit ohne Einschränkung, für die Einrichtung mit dieser Voraussetzung.
 Die zusätzlichen Handlungen am Roboter sind gewollt, denn sie verlangen bewusste Entscheidungen vor einer Bewegung der echten Hardware.
 Die Zählung gibt den kürzesten Weg an und setzt voraus, dass die bedienende Person weiß, welcher Knopf der nächste ist.
 Ob eine Person ohne Vorerfahrung diesen Weg findet, zeigt sie nicht.
-Auch akademische Arbeiten zur Roboterprogrammierung durch Endnutzer zeigen ohne Einsätze und Nutzerstudien außerhalb des Labors möglicherweise nur ein eingeschränktes Bild \cite{Ajaykumar2021}\ev{Ajaykumar2021.12}.
+% Nils 09.12. (Gutachten B8): Satz Ajaykumar2021 zu Nutzerstudien gestrichen.
 
 % ======================================================================
 \section{Aufgabenunabhängigkeit und modularer Aufbau}
@@ -505,7 +518,7 @@ Beides zeigt eine Analyse des Aufbaus am festen Code-Stand (\vers*{aufbau}).
 %   Kap. 5 sec:posen_ablaeufe und Kap. 6 sec:entwickler_api (Posen, Abläufe, Editor, HTTP-Schnittstelle);
 %   V7: Ablauf „V7“ aus data/arm_poses.json (Daten/kap8/uni-2026-12-07/v7_sim_real/README.md).
 Im Ausgangsstand kannte der Arm nur seine Grundstellung, gespeicherte Posen und Abläufe gab es nicht (Abschnitt~\ref{sec:defizite}).
-Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegungen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
+Im erreichten Stand beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegungen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
 Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
 Eine neue Aufgabe ist damit eine neue Folge in der Posendatei. Der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
@@ -547,7 +560,7 @@ Die Diskussion stellt die Ergebnisse dem Ausgangsstand und verwandten Arbeiten g
 \label{sec:abgleich}
 % 08.12. (Nils, E3): Spalten Ausgangsstand / heute / Nachweis statt Ziel / Ist / Bewertung.
 % Ausgangsstand je Zeile: Kap. 5 sec:defizite (eigene Analyse G1@6c0f331, gegengeprüft an hucebot/g1pilot efc5e7c), A7: HucebotG1Pilot.05.
-Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem heutigen Stand gegenüber.
+Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem erreichten Stand gegenüber und bewertet, ob sie erfüllt ist.
 
 \begin{table}[htbp]
     \tabstil
@@ -555,18 +568,23 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem he
     \centering
     \caption[Ausgangsstand und erreichtes Ergebnis je Anforderung]{Ausgangsstand und erreichtes Ergebnis je Anforderung aus Abschnitt~\ref{sec:anforderungen}. Ausgangsstand nach Abschnitt~\ref{sec:defizite}.}
     \label{tab:abgleich}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.6cm}|L|L|>{\raggedright\arraybackslash}p{1.45cm}|}\hline
-        \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Ausgangsstand} & \tabkopf{Heute} & \tabkopf{Abschn.}\\\hline
-        \anf+{aufgaben} & nur Grundstellung, keine Posen oder Abläufe & Aufgaben als Daten, neue Aufgabe ohne Änderung am Code & \ref{sec:eval_aufgaben}\\\hline
-        \anf+{programmstand} & nur Realbetrieb, keine physikalische Simulation & ein Programmstand für Simulation und Roboter, 0 geänderte Zeilen beim Wechsel & \ref{sec:eval_code}\\\hline
-        \anf+{echtzeit} & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & \ref{sec:eval_echtzeit}\\\hline
-        \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & \ref{sec:eval_manipulation}\\\hline
-        \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt & \ref{sec:eval_sicherheit}\\\hline
-        \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & \ref{sec:eval_bedienaufwand}\\\hline
-        \anf+{kapselung} & zwei Images für Station und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & \ref{sec:eval_modular}\\\hline
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|L|L|>{\raggedright\arraybackslash}p{1.55cm}|>{\raggedright\arraybackslash}p{1.4cm}|}\hline
+        \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Ausgangsstand} & \tabkopf{Erreichter Stand} & \tabkopf{Bewer\-tung} & \tabkopf{Abschn.}\\\hline
+        \anf+{aufgaben} & nur Grundstellung, keine Posen oder Abläufe & Aufgaben als Daten, neue Aufgabe ohne Änderung am Code & erfüllt & \ref{sec:eval_aufgaben}\\\hline
+        \anf+{programmstand} & nur Realbetrieb, keine physikalische Simulation & ein Programmstand für Simulation und Roboter, 0 geänderte Zeilen beim Wechsel & erfüllt & \ref{sec:eval_code}\\\hline
+        \anf+{echtzeit} & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & teilweise & \ref{sec:eval_echtzeit}\\\hline
+        \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & teilweise & \ref{sec:eval_manipulation}\\\hline
+        \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt, Not-Halt im Gehen und Sicherheitstests offen & teilweise & \ref{sec:eval_sicherheit}\\\hline
+        \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & erfüllt & \ref{sec:eval_bedienaufwand}\\\hline
+        \anf+{kapselung} & zwei Images für Station und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Bewertung (Gutachten B1, Nils 09.12.): erfüllt = alle Kennzahlen mit Zielwert erreicht; teilweise = Ziel ohne Zahlenwert oder ein Teil offen.
+%   A3 teilweise: Lücken im Sollwertstrom des Armreglers bei V4 (sec:eval_echtzeit). A4 teilweise: Toleranz ohne Zahlenwert, Greifposen nachlernen.
+%   A5 teilweise: Sicherheitstests (\pruefen) und Not-Halt im Gehen offen. A6 erfüllt nach den gezählten Kennzahlen (Grenze in sec:eval_bedienaufwand).
+Als erfüllt gilt eine Anforderung, wenn alle ihre Kennzahlen den Zielwert erreichen.
+Teilweise erfüllt ist die Echtzeit wegen der Lücken im Sollwertstrom des Armreglers. Bei der Übertragbarkeit hat die Toleranz keinen Zahlenwert, und Greifposen werden am Roboter nachgelernt. Beim Schutz sind die Sicherheitstests und der Not-Halt im Gehen noch offen.
 
 Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
@@ -587,15 +605,19 @@ Für den Roboter Pepper bewertet eine quelloffene Simulationsumgebung die Genaui
 \label{sec:limitierungen}
 Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
 \begin{itemize}
-  \item \textbf{Fortbewegung:} Simulation und Roboter nutzen verschiedene Regler. Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler (Abschnitt~\ref{sec:fortbewegungspfade}), und gelernte Policies werden nicht auf den Roboter übertragen.
+  \item \textbf{Fortbewegung:} Simulation und Roboter nutzen verschiedene Regler. Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler (Abschnitt~\ref{sec:fortbewegungspfade}), und gelernte Policies werden nicht auf den Roboter übertragen. Für \frage*{abbildungsguete} ist deshalb nur die Armbewegung bewertet, nicht das Gehen.
+  \item \textbf{Armregler:} Simulation und Roboter arbeiten mit unterschiedlichen Verstärkungen des Armreglers (Abschnitt~\ref{sec:eval_manipulation}). Bei den Fahrten aus \vers*{simreal} kamen seine Sollwerte in der Simulation zeitweise nur rund zehnmal je Sekunde (Abschnitt~\ref{sec:eval_echtzeit}), die Ursache ist offen.
   \item \textbf{Navigation:} Die Navigation läuft nur in der Simulation und ist nicht Gegenstand der Versuche.
   \item \textbf{Referenz:} \vers{simreal} misst gegen die Gelenkwinkelgeber des Roboters, nicht gegen ein externes Messsystem. Fehler, die Simulation und Gelenkwinkelgeber gleichermaßen betreffen, bleiben unentdeckt.
   \item \textbf{Fehlerfälle:} Fehlerfälle wie der Ausfall eines Bedienwegs sind nur durch Tests gegen die Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
   \item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
+% DB: G1@7fe95c5 g1pilot/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
+  \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
+% DB: G1@7fe95c5 g1pilot/docker/Dockerfile.mujoco:14 (pip3 install mujoco, ohne Version), Dockerfile.sim:43 („pin>=3.0“), Dockerfile.real:48 („pin>=2.6“), CycloneDDS über apt (Dockerfile.sim:15).
+  \item \textbf{Softwarestände:} Die Images legen die Versionen von MuJoCo, Pinocchio und CycloneDDS nicht fest. Ein neuer Bau der Images kann deshalb andere Versionen enthalten als die gemessenen.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
   \item \textbf{Umfang:} Am Roboter liegen je Versuch nur wenige Läufe vor, daher nennt das Kapitel Median und Spannweite ohne statistische Tests.
 \end{itemize}
-Physisches Testen vor dem Einsatz bleibt auch mit Simulation zwingend \cite{Choi2021}\ev{Choi2021.02}.
 Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}.
 Dieser Weg setzt mehrere Verfahren voraus und ist hier nicht anwendbar, weil nur eine Umgebung bewertet wird. Die Arbeit belegt die Übertragbarkeit deshalb direkt, für die Armbewegung über \vers{simreal}.

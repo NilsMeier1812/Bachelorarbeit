@@ -4,3 +4,7 @@
 # Neue Begriffsregel von Nils = eine neue Zeile hier, kein Thread muss sein Kapitel von Hand absuchen.
 \bDemo(?:-GUI|-Oberfl\w*|-Modus)?\b | „Bedienoberfläche“, Wort „Demo“ ganz raus | Nils 26.11.2026
 \bGamepads?\b | „Controller“ (beim ersten Auftreten: PS4- und Xbox-Controller) | Nils 26.11.2026
+\bPlattform\b | „Umgebung“ für das eigene System (Plattform nicht mehr verwenden) | Nils 09.12.2026 (Gutachten B13)
+\b(?:Befehls|ROS-2-)themen\b | „Topic(s)“ wie in Kap. 3 (ROS 2) | Nils 09.12.2026 (Gutachten B13)
+\bContainer-Abbild\w* | „Image“ | Nils 09.12.2026 (Gutachten B13)
+\bNm\b | „N\,m“ (Einheit mit Abstand) | Nils 09.12.2026 (Gutachten B13)
