@@ -312,7 +312,12 @@ Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht brau
 
 \paragraph*{Ergebnisse}
 \pruefen{\kz{schutz}{5}: Lauf \texttt{test/run\_tests.sh sicherheit} am Code-Stand 6d519dc mit Ergebnis x von y bestanden, keiner übersprungen. In der Cloud fehlen rclpy und PyQt6, deshalb kein gültiger Lauf}
-\pruefen{\kz{schutz}{1}: Die Aufzeichnungen aus \vers*{simreal} ergeben am Roboter bis zu 650\,mm/s am Handpunkt, in der Simulation bis zu 272\,mm/s, obwohl der Armregler im Realbetrieb auf 250\,mm/s begrenzt. Begrenzer im Code klären, bevor ein Wert in den Text kommt (\texttt{Daten/kap8/uni-2026-12-07/v7\_sim\_real.zip}, Ordner \texttt{handgeschwindigkeit/})}
+% Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
+%   Gelenkgeschwindigkeiten (dq) über die FK, 10 Roboterläufe: max je Lauf 249–311 mm/s, 99-%-Wert 211–227 mm/s. Die erste Auswertung über
+%   Zeitdifferenzen (bis 650 mm/s) ist verworfen, weil die Zeitstempel Empfangszeiten mit gebündelten Nachrichten sind (README im Zip).
+Die Geschwindigkeit der Hand am Roboter folgt aus den gemessenen Gelenkgeschwindigkeiten der zehn Läufe aus \vers*{simreal} über die Vorwärtskinematik (\kz{schutz}{1}).
+Bei 99\,\% der Messpunkte liegt sie unter 230\,mm/s, einzelne kurze Spitzen erreichen bis zu 311\,mm/s.
+Woher diese Spitzen über 250\,mm/s kommen, etwa aus dem Rauschen der Geschwindigkeitsmessung, ist nicht untersucht.
 
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung (\kz{schutz}{2}). Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen, die Einzelwerte stehen in \anh{messnothalt}.
@@ -534,7 +539,7 @@ Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor, die Anbindung eines externen Projekts ist nicht gezeigt.
-\pruefen{Satz zu \frage*{bedienung} nach Klärung von \kz{schutz}{1}, \kz{schutz}{5} und \kz{schutz}{6} anpassen}
+\pruefen{Satz zu \frage*{bedienung} nach Klärung von \kz{schutz}{5} und \kz{schutz}{6} anpassen}
 
 \subsection{Einordnung in den Stand der Technik}
 \label{sec:einordnung}
