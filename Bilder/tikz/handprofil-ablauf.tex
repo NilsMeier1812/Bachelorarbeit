@@ -1,47 +1,51 @@
-% Ablauf eines Hand-Profils (B7.11, fig:handprofil, Abschnitt sec:hand_profile). Nur Simulation.
-% Eigene Darstellung (Eigenleistung), keine Quelle in der Caption.
-% Datenbasis G1@6a40e47 (BA-Stable), Pfade relativ zur Repo-Wurzel:
-%   Profil: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:1-37 (Beschreibung + STL).
-%   Generator: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:154-190 (Abbildung, Gl. eq:handabbildung),
-%     :193-220 (konvexe Zerlegung), :222-236 (Trägheit), :71-83 (Prüfsumme), :437-441 (Prüfung beim Start),
-%     g1pilot/start.sh:341-353 (Neuerzeugen beim Start).
-%   Ausgaben: gen_hand_profile.py:319-371 (MJCF + Szene), :372-436 (URDF mit Kollisionsteilen und Werkzeugpunkt).
-%   Nutzer: Simulation (MJCF), g1pilot/g1pilot/navigation/loco_sim.py:331-345 (Schwerpunktmodell Ersatzregler),
-%     g1pilot/g1pilot/utils/ik_solver.py:237-238 (IK/Anzeige über URDF), g1pilot/g1pilot/manipulation/arm_geometry.py:36-46,370-400
-%     (Kugelmodell aus der Kollisionsgeometrie).
+% Ablauf eines Hand-Profils (fig:handprofil, Abschnitt sec:hand_profile), Simulation und realer G1.
+% Eigene Darstellung (Eigenleistung), keine Quelle in der Caption. Aktualisiert 09.12.2026 auf Stand 65aaaa0/6d519dc
+% (Hand-Profile seit b58d319 auch am realen Roboter, G1-Doku g1pilot/docs/25-A-Eigene-Haende.md:7,29-35 @6d519dc).
+% Datenbasis wie im Text von sec:hand_profile (DB-Kommentare dort, @65aaaa0):
+%   Profil: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:11-52 (Beschreibung + Netz).
+%   Generator: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:1-28,53,154-190 (Abbildung, Spiegelung),
+%     :193-236 (konvexe Zerlegung, Trägheit), :54-83,437-441 (Prüfsumme, Neuerzeugen), g1pilot/start.sh:153-209.
+%   Ausgaben: gen_hand_profile.py:242-298,319-436 (Physikmodell mit Szene, Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt).
+%   Nutzer: loco_sim.py:362-364 (Schwerpunktmodell Ersatzregler, nur Sim), ik_solver.py:96 (IK, Werkzeugpunkt),
+%     arm_controller.py:513-519,759-763 (Kollisionsmodell, Selbstkollision, Schwerkraftvorsteuerung),
+%     launch/robot_state_launcher.launch.py:25-27 (Anzeige).
 % Stil: ba-grafik.tex. Nicht skalieren.
 \begin{tikzpicture}[ba]
   \tikzset{
     hp/.style={ba block, text width=30mm, minimum height=10mm},
-    gen/.style={ba block hervor, text width=38mm, minimum height=27mm},
+    gen/.style={ba block hervor, text width=38mm, minimum height=34mm},
+    nu/.style={ba block, text width=30mm, minimum height=7mm, font=\footnotesize},
     sp/.style={font=\footnotesize, text=baGrau, anchor=south},
+    gl/.style={font=\scriptsize, text=baGrau},
   }
   % Spaltenköpfe
-  \node[sp] at (1.75,1.75) {Profil};
-  \node[sp] at (6.0,1.75) {Generator};
-  \node[sp] at (10.15,1.75) {Modelle};
-  \node[sp] at (14.25,1.75) {Nutzer};
+  \node[sp] at (1.75,3.0) {Profil};
+  \node[sp] at (6.0,3.0) {Generator};
+  \node[sp] at (10.15,3.0) {Modelle};
+  \node[sp] at (14.25,3.0) {Nutzer};
   % Profil
-  \node[hp] (BE) at (1.75,0.75) {Beschreibung\\(Montage, Masse)};
-  \node[hp] (NE) at (1.75,-0.75) {Netz der\\Handform};
+  \node[hp] (BE) at (1.75,0.8) {Beschreibung\\(Montage, Masse,\\Werkzeugpunkt)};
+  \node[hp] (NE) at (1.75,-1.0) {Netz der\\Handform};
   % Generator
-  \node[gen, align=left] (GE) at (6.0,0) {Abbildung in das\\Handgelenk\\(Gleichung~\ref{eq:handabbildung})\\[1mm]
+  \node[gen, align=left] (GE) at (6.0,0) {Abbildung in das\\Handgelenk, links\\gespiegelt\\[1mm]
     konvexe Zerlegung\\[1mm] Trägheit\\[1mm] Prüfsumme};
   % Modelle
-  \node[hp] (PM) at (10.15,0.75) {Physikmodell\\mit Szene};
-  \node[hp] (KM) at (10.15,-0.75) {Kinematikmodell\\mit Kollisions\-teilen};
-  % Nutzer
-  \node[hp, minimum height=7mm, font=\footnotesize] (U1) at (14.25,1.35) {Simulation};
-  \node[hp, minimum height=7mm, font=\footnotesize] (U2) at (14.25,0.45) {Schwerpunktmodell};
-  \node[hp, minimum height=7mm, font=\footnotesize] (U3) at (14.25,-0.45) {Kinematik, Anzeige};
-  \node[hp, minimum height=7mm, font=\footnotesize] (U4) at (14.25,-1.35) {Kollisionsmodell};
+  \node[hp] (PM) at (10.15,1.35) {Physikmodell\\mit Szene};
+  \node[hp] (KM) at (10.15,-1.35) {Kinematikmodell\\mit Kollisions\-teilen};
+  % Nutzer: nur Simulation
+  \node[nu] (U1) at (14.25,1.75) {Simulation};
+  \node[nu] (U2) at (14.25,0.95) {Schwerpunktmodell};
+  % Nutzer: Simulation und realer G1
+  \node[nu] (U3) at (14.25,-0.45) {Kinematik, Anzeige};
+  \node[nu] (U4) at (14.25,-1.3) {Kollisionsprüfung};
+  \node[nu] (U5) at (14.25,-2.3) {Schwerkraft\-vorsteuerung};
+  \node[ba gruppe, fit=(U1)(U2), inner ysep=4pt, label={[gl, anchor=south east]north east:nur Simulation}] (GS) {};
+  \node[ba gruppe, fit=(U3)(U5), inner ysep=4pt, label={[gl, anchor=north east]south east:Simulation und realer G1}] (GR) {};
   % Pfeile
   \draw[ba pfeil] (BE.east) -- (BE.east -| GE.west);
   \draw[ba pfeil] (NE.east) -- (NE.east -| GE.west);
   \draw[ba pfeil] (GE.east |- PM.west) -- (PM.west);
   \draw[ba pfeil] (GE.east |- KM.west) -- (KM.west);
-  \draw[ba pfeil] (PM.east) -- (U1.west);
-  \draw[ba pfeil] (PM.east) -- (U2.west);
-  \draw[ba pfeil] (KM.east) -- (U3.west);
-  \draw[ba pfeil] (KM.east) -- (U4.west);
+  \draw[ba pfeil] (PM.east) -- (PM.east -| GS.west);
+  \draw[ba pfeil] (KM.east) -- (KM.east -| GR.west);
 \end{tikzpicture}

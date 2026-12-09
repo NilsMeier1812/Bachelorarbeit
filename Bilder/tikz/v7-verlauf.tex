@@ -1,0 +1,19 @@
+% Gelenkwinkelverlauf der Fahrt zur Pose 1 in Simulation und am Roboter, Versuch Sim-Real-Vergleich (Kap. 7, sec:eval_manipulation).
+% Eigene Darstellung (Eigenleistung), ersetzt seit 09.12.2026 (Nils) das Balkendiagramm v7-hand-ende.tex.
+% Daten: Daten/kap8/v7_verlauf_pose1_sim.csv und _real.csv, erzeugt mit Daten/kap8/v7_verlauf_pose1.py aus
+%   Daten/kap8/uni-2026-12-07/v7_sim_real.zip (je 10 Läufe, Zeit ab Fahrtbeginn, 20 Hz, Läufe durch nan getrennt).
+% Stil: ba-grafik.tex (ba plot). Nicht skalieren.
+\begin{tikzpicture}[ba]
+  \foreach \spalte/\titel/\ylab/\ymin/\ymax/\dx in {schulter/{a) Schulter, Nickachse}/{Schulter in Grad}/-40/25/0,
+                                                ellbogen/{b) Ellbogen}/{Ellbogen in Grad}/20/55/8.3} {
+    \begin{axis}[ba plot, no markers, unbounded coords=jump, name=ax, at={(\dx cm,0)},
+        width=7.5cm, height=5.0cm, xmin=-0.3, xmax=5.4, ymin=\ymin, ymax=\ymax,
+        xlabel={Zeit ab Fahrtbeginn in s}, ylabel={\ylab},
+        legend pos=north east, legend cell align=left]
+      \addplot[baBlau, line width=0.5pt] table[x=t, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_sim.csv};
+      \addplot[baGruen, line width=0.6pt, dash pattern=on 3pt off 1.5pt] table[x=t, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_real.csv};
+      \legend{Simulation, Roboter}
+    \end{axis}
+    \node[ba teiltitel, anchor=north] at ([yshift=-1mm]ax.outer south) {\titel};
+  }
+\end{tikzpicture}
