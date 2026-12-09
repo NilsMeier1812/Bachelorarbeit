@@ -218,19 +218,24 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
 % Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
 
 In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
-Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei den Posen vorne in Brusthöhe und seitlich ausgestreckt (Abbildung~\ref{fig:v7_hand_ende}).
+Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei den Posen vorne in Brusthöhe und seitlich ausgestreckt.
 
-\begin{figure}[htbp]
-  \centering
-  \input{Bilder/tikz/v7-hand-ende}
-  \caption[Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose]{Abstand der rechten Hand zwischen Simulation und Roboter am Ende jeder Pose (\vers*{simreal}), Median über 100 Paare, Fehlerbalken vom kleinsten zum größten Wert.}
-  \label{fig:v7_hand_ende}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% 09.12. (Nils): Balkendiagramm v7-hand-ende (Werte wie Tabelle tab:v7) durch den Gelenkwinkelverlauf fig:v7_verlauf ersetzt.
 
 % Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
 %   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
-Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s.
+Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s (Abbildung~\ref{fig:v7_verlauf}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/v7-verlauf}
+  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
+  \label{fig:v7_verlauf}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+% Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
+Die Läufe einer Umgebung liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1\,° neben der Simulation.
 Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8\,° ab und höchstens um 11\,°, am meisten am Ellbogen.
 Ohne Normierung wären es bis zu 42\,°, weil ein Arm dann schon weiter ist als der andere.
 Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
