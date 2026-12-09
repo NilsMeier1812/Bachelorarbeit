@@ -310,6 +310,10 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@6d519dc (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:schutzmechanismen}).
+% DB: g1pilot/teleoperation/ps4_arm_teleop.py:148@6d519dc (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@6d519dc (Knopf „VOLL-NOTAUS 1,5 s halten“).
+% Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
+Der Voll-Notaus löst aus, wenn die Taste am Controller oder der Knopf in der Bedienoberfläche 1,5\,s gehalten wird.
+An der Fernbedienung des Herstellers müssen dafür L2 und B länger als 5\,s gedrückt werden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 Der Not-Halt ist über Bedienoberfläche, Controller und Smartphone erreichbar.
 Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse.
 
@@ -397,6 +401,8 @@ Ein Not-Halt während des Gehens ist nicht geprüft.
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
 Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
+Auch der Voll-Notaus wirkt deutlich schneller als der Not-Halt der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
+In einer unerwarteten Lage löst er damit mehr als drei Sekunden früher aus.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
@@ -544,7 +550,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem he
         \anf+{programmstand} & nur Realbetrieb, keine physikalische Simulation & ein Programmstand für Simulation und Roboter, 0 geänderte Zeilen beim Wechsel & \ref{sec:eval_code}\\\hline
         \anf+{echtzeit} & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & \ref{sec:eval_echtzeit}\\\hline
         \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & \ref{sec:eval_manipulation}\\\hline
-        \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus, Bahnen ohne Kontakt & \ref{sec:eval_sicherheit}\\\hline
+        \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt & \ref{sec:eval_sicherheit}\\\hline
         \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & \ref{sec:eval_bedienaufwand}\\\hline
         \anf+{kapselung} & zwei Images für Station und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
