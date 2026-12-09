@@ -30,6 +30,9 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - [ ] **⚠️ WICHTIG – Höchstens eine Abbildung oder Tabelle pro Seite (Betreuerin, über Nils 09.12.2026):** Im fertigen PDF
       prüfen, dass auf keiner Seite mehr als ein Gleitobjekt (Abbildung oder Tabelle) steht, sonst umstellen. Erst ganz am
       Ende prüfen, wenn sich nichts mehr verschiebt, jetzt nichts umbauen.
+- [ ] **Abb. 1.2 darf wandern (Nils, 09.12.2026):** Abb. 1.2 (Aufbau der Arbeit, `fig:aufbau`) steht jetzt direkt nach dem
+      Absatz mit dem ersten Verweis in 1.3. Fällt sie im fertigen PDF so zwischen zwei Seiten, dass Leerraum entsteht, darf sie
+      innerhalb von 1.3 verschoben werden (z. B. zwischen die Absätze zu Kap. 2–4 und Kap. 5–8).
 
 ## Titelseite – Coverbild
 

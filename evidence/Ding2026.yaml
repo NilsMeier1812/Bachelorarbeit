@@ -62,3 +62,9 @@ belege:
   kernaussage: Laut Autoren muss der aktive sichere Zustand von der Regelungsstrategie gehalten werden; deren Ausfall (Softwarefehler, Sensorausfall, Aktorsättigung oder Störung jenseits der Erholungsgrenze) während oder nach dem Stopp ist eine eigene Gefährdung, während ein Fail-passive-Zustand ohne Energie oder Rechenleistung bestehen bleibt.
   quelle: exzerpt
   kommentar: Kap. 3.4 (L20, L22); Analyse der Autoren; Bezug zum Unitree G1 EDU (Fallstudie)
+- id: Ding2026.11
+  seite: '1'
+  zitat: Humanoid robots are increasingly proposed for industrial tasks designed around the human body, and platforms such as the Unitree G1 EDU have made dynamic bipedal locomotion and dexterous manipulation broadly accessible.
+  kernaussage: Laut Autoren werden humanoide Roboter zunehmend für industrielle Aufgaben vorgeschlagen, die auf den menschlichen Körper ausgelegt sind; Plattformen wie der Unitree G1 EDU machen dynamisches zweibeiniges Gehen und geschickte Manipulation breit zugänglich.
+  quelle: exzerpt
+  kommentar: Kap. 1.1 (Nils 09.12., Ersatz für den Preprint-Satz)
