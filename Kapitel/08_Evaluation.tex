@@ -11,7 +11,7 @@
 Die Evaluation prüft, was die Umgebung gegenüber ihrem Ausgangsstand neu oder besser kann und ob diese Funktionen ihren Zweck erfüllen.
 Ausgangsstand ist G1Pilot mit den Mängeln aus Abschnitt~\ref{sec:defizite}.
 Messungen belegen dabei, dass eine Funktion wirkt und wo ihre Grenzen liegen.
-Abschnitt~\ref{sec:versuchsplan} legt das Vorgehen fest, die Abschnitte~\ref{sec:eval_f1} bis~\ref{sec:eval_f4} folgen den Forschungsfragen, und Abschnitt~\ref{sec:diskussion} stellt Ausgangsstand und Ergebnis gegenüber. %passt
+Abschnitt~\ref{sec:versuchsplan} legt das Vorgehen fest, die Abschnitte~\ref{sec:eval_f1} bis~\ref{sec:eval_f4} folgen den Forschungsfragen, und Abschnitt~\ref{sec:diskussion} stellt Ausgangsstand und Ergebnis gegenüber.
 
 % ======================================================================
 \section{Vorgehen und Versuchsplan}
@@ -29,8 +29,9 @@ Die Kennzahlen werden mit vier Nachweisarten bestimmt.
 Eine Analyse wertet Programmcode und Konfiguration aus, und ein Test prüft automatisiert gegen ein festes Soll-Ergebnis.
 Eine Messung liefert eine Größe mit Einheit aus aufgezeichneten Daten.
 Eine Demonstration führt eine Funktion nach festem Protokoll aus und hält fest, ob sie gelingt.
-Tests im Feld sind unter anderem zeitaufwendig, teuer und potenziell gefährlich \cite{Afzal2021}\ev{Afzal2021.01}. %"Tests im Feld" gefällt mir gar nicht. insgesamt glaube ich braucht man hier die wiederholung nicht, dass tests am echten roboter gefährlich sind. gefährlicher, ja... aber nicht zwangsläufig gefährlich. denke den satz streichen
-Jede Funktion wird deshalb zuerst in der Simulation und erst danach am Roboter geprüft, und Fehlerfälle prüfen automatische Tests gegen eine Attrappe des Roboters. %Stimmt das? ja alle roboter tests hab ich auch in der sim gemacht, aber nicht zwangsläufig vorher... auch hier unsicher
+% Nils 09.12.: Satz Afzal2021 (Tests im Feld) gestrichen, Versuche am Roboter liefen auch in der Sim, aber nicht zwingend vorher.
+Alle Versuche am Roboter liefen auch in der Simulation.
+Fehlerfälle, die sich am Roboter nicht gefahrlos auslösen lassen, prüfen automatische Tests gegen eine Attrappe des Roboters.
 Die Messskripte zeichnen immer auch die Rohdaten auf, Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
 % ----------------------------------------------------------------------
@@ -46,38 +47,44 @@ Die Messskripte zeichnen immer auch die Rohdaten auf, Einzelwerte stehen in \anh
     \centering
     \caption[Versuchsplan der Evaluation mit Prüfebene, Anforderung und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Anforderung, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
-    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{1.6cm}|P{2.6cm}|P{1.25cm}|}\hline
+    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.4cm}|P{1.25cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
-        \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf*{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
-        \vers*{werbevideo} & \textit{\verssw{werbevideo}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf*{programmstand} & einmal & \ref{sec:eval_video}\\\hline
-        \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf*{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
-        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \anf*{uebertragbarkeit} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
-        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \anf*{schutz} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
-        \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf*{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
-         & Aufgaben als Daten, modularer Aufbau & Analyse & \anf*{aufgaben}, \anf*{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
+        \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
+        \vers*{werbevideo} & \textit{\verssw{werbevideo}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
+        \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
+        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
+        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \anf+{schutz} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
+        \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf+{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
+        \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%In Tabelle bei Anforderungen immer den Stichpunkt hinter die A nummern. gerade in der tabelle ist das gut zu haben. platz dafür ist vertikal ja eh fast überall
-%"V7" ist ja nichtwirklich V7 gerade sondern einfach unbeschriftet. ich verstehe warum, weil es nicht wirklich ein versuch ist, aber ich würde es trotdzem einfach V7 nennen, damit es einheitlich ist
+% Nils 09.12.: in Tabellen A-Nummern mit Stichwort (\anf+), Analyse zu A1/A7 als eigener Versuch \vers{aufbau}.
 Am Roboter laufen \vers{werbevideo}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
-Versuche am Roboter laufen unter Sicherung durch einen Kran und eine zweite Person mit der Fernbedienung des Herstellers. % Beim Werbevideo ist er ganz ohne Kran unterwegs. nur bei den anderen tests
+% Nils 09.12.: Videodreh ohne Kran.
+Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem Kran, beim Videodreh läuft er frei.
+In allen Versuchen am Roboter hält eine zweite Person die Fernbedienung des Herstellers.
 Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
 
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_Testumgebung.tex
 % (anh:testumgebung). Label sec:testumgebung zeigt auf diesen Absatz (Kap. 8 verweist mehrfach darauf).
-Alle Versuche beziehen sich auf einen festen Referenz-PC, feste Softwarestände und einen festen Roboter, die \anh{testumgebung} nennt. %ich weiß was mit fester Roboter gemeint ist, aber das klingt einfach so, als wäre er nicht flüssig... hier evtl eine anderes wort? oder satz umstellen?
+Alle Versuche nutzen denselben Referenz-PC, dieselben Softwarestände und denselben Roboter, \anh{testumgebung} nennt sie.
 % Basis: G1@65aaaa0 g1pilot/test/test_arm_controller_real.py (FakeG1), test_loco_client_real.py (FakeLoco)
-Die Attrappe ersetzt in den Tests nur die Bibliothek der Herstellerschnittstelle, die Programme des Realbetriebs laufen unverändert. %Der satz ist nicht ganz verständlich wenn man noch nicht verstanden hat, was mit Attrappe gemeint ist
+Die Attrappe ist ein Programm, das sich wie die Herstellerschnittstelle des G1 verhält, aber keinen Roboter ansteuert.
+In den Tests ersetzt sie nur diese Schnittstelle, die Programme des Realbetriebs laufen unverändert.
 
 Die Aussagekraft der Ergebnisse ist an vier vorab bekannten Stellen begrenzt.
-Erstens beziehen sich die gemessenen Abweichungen von Gelenkwinkeln und Handposition auf die Gelenkwinkelgeber des Roboters und nicht auf eine externe Referenz. %hier noch einen zweiten satz der das bisschen erklärt was gemeint ist. 
-Eine Simulation kann zudem wegen numerischer Integrationsfehler und wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}, und der Vergleich trennt beide Ursachen nicht. %numerische Integrationfehler hier unerklärt.. entweder in einem nebensatz kurz erleutern, oder entfernen
-Zweitens erfassen die Zählungen in \vers*{bedienaufwand} den Bedienaufwand, nicht die Gebrauchstauglichkeit. %hier auch noch mindestens ein zweiter satz, sonst steht das zu alleine da
+Erstens beziehen sich die gemessenen Abweichungen von Gelenkwinkeln und Handposition auf die Gelenkwinkelgeber des Roboters und nicht auf eine externe Referenz.
+Die Handposition wird aus diesen Winkeln über das kinematische Modell berechnet. Weicht ein Gelenk von seinem Geber oder das Modell vom Roboter ab, ist das im Vergleich nicht sichtbar.
+Eine Simulation kann zudem wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}. Ob eine gemessene Abweichung aus der Simulation oder vom Roboter stammt, trennt der Vergleich nicht.
+Zweitens erfassen die Zählungen in \vers*{bedienaufwand} den Bedienaufwand, nicht die Gebrauchstauglichkeit.
+Wie gut Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, bleibt ohne Nutzerstudie offen.
 Drittens zeigen Tests gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
-Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung. %auch bei drittens und viertens immer noch einen satz. sowas wie "Das bedeutet..." " Das führt zu..." oder so ähnlich 
+Wie der reale Roboter in einem so geprüften Fehlerfall reagiert, zeigen sie nicht.
+Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
+Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größenordnung ihre Werte liegen, aber keine gesicherten Grenzen.
 
 % ======================================================================
 \section{Einheitliche Ausführung in Simulation und Realbetrieb}
@@ -85,7 +92,7 @@ Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohn
 % F1, A2. Kennzahlen K2.1 (geänderte Zeilen beim Wechsel), K2.2 (Unterschiede gezählt und begründet), K2.3 (Funktionen mit gleicher Bedienung).
 Der Ausgangsstand von G1Pilot lief nur am realen Roboter, eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
 Heute steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (\anf*{programmstand}).
-Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Werbevideo ergänzt das um einen realen Einsatz (\vers*{werbevideo}).
+Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Videodreh ergänzt das um einen realen Einsatz (\vers*{werbevideo}).
 
 \subsection{Vergleich von Code und Konfiguration}
 \label{sec:eval_code}
@@ -93,21 +100,27 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 % DB: Skript Daten/kap8/v1_betriebsart.py, Ergebnis Daten/kap8/v1_betriebsart.csv: 60 Stellen in 10 Dateien, 7 Zweckgruppen
 %     (Anzeige 22, Start/Übergabe/Schutz 13, Fortbewegung 8, Taille 7, Diagnose 4, Verbindung 3, Hände 3), @c50a8bf.
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
-Ein Skript sucht im Programmcode alle Stellen, an denen die Betriebsart ausgewertet wird. %Würde glaube ich weglassen, dass das per skript ausgewertet wird. Würde einfach einsteigen mit sowas wie "Die Wahl von real oder sim wird zentral über eine Konfiguration" oder so
-Alle diese Stellen lesen zur Laufzeit denselben Schalter, den Startskript und Container-Konfiguration setzen, sodass der Wechsel keinen Code ändert.
+Ob die Umgebung die Simulation oder den realen G1 steuert, legt ein einziger Schalter in der Konfiguration fest.
+Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programmcode, die die Betriebsart auswerten, lesen ihn zur Laufzeit. Der Wechsel ändert deshalb keinen Code.
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
 % DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @c50a8bf.
 In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
-Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten, ob eine Bewegung am Roboter der in der Simulation entspricht, prüft \vers{simreal}. %Satz trennen. Zwei völlig unterschiedliche aussagen in einem satz.
+Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten.
+Ob eine Bewegung am Roboter der in der Simulation entspricht, prüft \vers{simreal}.
 
-\subsection{Anwendungsfall Werbevideo}
+\subsection{Anwendungsfall Videodreh}
 \label{sec:eval_video}
 % V3, sparsam (Betreuerin 23.11.): ein Absatz, höchstens ein Standbild, kein Hauptnachweis. Angaben fehlen (Kap. 5 N10, Kap. 8 M5).
-% Ablauf laut Nils (09.12., Antwort M15 im Doc „Evaluation neu denken“): Box heben, Arme in der Position halten, gehen, Box ablegen.
-Für ein Werbevideo trug der G1 eine Box von einem Ort zum anderen. Er hob die Box an, hielt die Arme in dieser Stellung, ging zum Ziel und legte die Box dort ab \pruefen{N10/M5: wann gedreht, ob vorher in der Simulation eingerichtet, was für den Dreh angepasst werden musste}.
+% Ablauf laut Nils (09.12., Antworten M15 und Kommentar in Overleaf): Tisch -> Box aufnehmen -> in Versuchszelle laufen -> auf Fließband ablegen,
+% von Hand und mit gespeicherten Posen bedient, Haken-Hände (für KLT ausgelegt), Hüftdrehung ca. 90° nach links am Band.
+% Video wird bis zur Abgabe nicht fertig: nicht als Quelle angeben, keinen Hinweis darauf. Titelbild der Arbeit stammt vom Dreh.
+Bei einem Videodreh lief der G1 an einen Tisch, nahm dort eine Kiste auf und trug sie in eine Versuchszelle.
+Dort legte er sie auf einem Förderband ab.
+Bedient wurde er durchgehend von Hand und mit vorab gespeicherten Posen.
+Als Hände dienten die Haken, die für diese Kisten ausgelegt sind.
+Am Förderband lief der G1 parallel zum Band und drehte den Oberkörper über die Hüfte um etwa 90° zum Band, statt sich mit den Beinen zu drehen \pruefen{Posen vorher in der Simulation eingelernt? Was musste für den Dreh angepasst werden?}.
 Der Dreh zeigt die Umgebung in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
-\pruefen{M5/M6: Standbild aus dem Video als Abbildung, ggf. mit QR-Code auf das Video}
-%Hier fehlen dir einfach Infos: Aufgabe des Videos ist es mit dem Roboter an einen Tisch zu laufen, die box aufzunehmen, mit der box zusammen in eine Versuchszelle zu laufen und dort die Kiste auf ein Fließband abzulegen. Beim Video erstellen wurde der Roboter die ganze zeit von Hand bedient, bzw mit vorgespeicherten Posen. Als Hände wurden die Haken verwendet, weil die extra für die KLT boxen designed sind. Ebenfalls wurde die Hüftdrehung verwendet, weil es einfacher war quasi parallel an das Fließband zu laufen und dann den Oberkörper ca. 90° nach links rotieren. Video ist noch nicht fertig und wird auch nicht bis abgabe fertig. weder erwähnen, noch als quelle angeben. Titelbild der Arbeit ist allerdings von diesem Videodreh. Standbild geb ich dir noch, find ich gut.
+\pruefen{M5/M6: Standbild vom Dreh als Abbildung (Nils liefert)}
 
 % ======================================================================
 \section{Abbildungsgüte der Simulation}
@@ -455,7 +468,7 @@ Auch akademische Arbeiten zur Roboterprogrammierung durch Endnutzer zeigen ohne 
 \label{sec:eval_f4}
 % F4, A1, A7. 08.12. (Nils, E6): V11 nicht mehr gemessen, A1 wie A7 per Analyse des Aufbaus.
 Eine neue Aufgabe lässt sich ohne Änderung am Programmcode einrichten (\anf*{aufgaben}), und die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt (\anf*{kapselung}).
-Beides zeigt eine Analyse des Aufbaus am festen Code-Stand.
+Beides zeigt eine Analyse des Aufbaus am festen Code-Stand (\vers*{aufbau}).
 
 \subsection{Neue Aufgabe ohne Codeänderung}
 \label{sec:eval_aufgaben}
@@ -468,7 +481,7 @@ Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, u
 Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
 % Nils 09.12. (M15): kombiniert nacheinander ja (Box im Werbevideo), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
-Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Box im Werbevideo zeigt (Abschnitt~\ref{sec:eval_video}).
+Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Kiste beim Videodreh zeigt (Abschnitt~\ref{sec:eval_video}).
 Die Arme während des Gehens zu bewegen, bietet dagegen keiner der Bedienwege.
 Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
 
