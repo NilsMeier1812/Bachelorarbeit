@@ -262,7 +262,7 @@ Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine b
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Den selbsttätigen Übergang ins Dämpfen (Abbildung~\ref{fig:ersatzregler_zustaende}) löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}.
-Sie spricht an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60 Grad liegt.
+Sie spricht an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60° liegt.
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:159-162,644-652,826-830,864-870 @7fe95c5
 
 Im Zustand Stehen übernimmt der Standregler.
@@ -310,7 +310,7 @@ Diese Prüfungen und Grenzen gibt es nur im Realbetrieb. Die Simulation begrenzt
 % DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,187-190,198-201 @7fe95c5
 
 Halt-Befehle haben Vorrang vor laufenden Aufrufen.
-Der Not-Halt sendet die Geschwindigkeit null und dämpft die Beine nur, wenn das eingestellt ist.
+Der Not-Halt sendet die Geschwindigkeit null und dämpft die Beine nur, wenn das eingestellt ist. Voreingestellt ist das aus.
 Der Voll-Notaus wählt zuerst den Dämpfungszustand (Abbildung~\ref{fig:betriebszustaende}).
 Beide warten höchstens 0,5\,s auf einen laufenden Aufruf.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:88-92,116,163,264-277,383-397,438-524,538-573; g1pilot/launch/bringup_real.launch.py:196-197 @7fe95c5
@@ -436,7 +436,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/planer-trichter}
-  \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $R$ = 15\,cm Trichterradius.}
+  \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $r_\mathrm{T}$ = 15\,cm Trichterradius.}
   \label{fig:trichter}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -556,7 +556,7 @@ Sie bildet so die reale Hand nach, deren Greifkraft sich über Kraftschwellen ei
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:111-387 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/model.py:18-35 @7fe95c5
 
 Im Realbetrieb spricht die Anbindung die Hände über Modbus TCP an, das die Hand über IP-Adresse und Port steuert \cite{Inspire2024}\ev{Inspire2024.06}.
-Sie schreibt Sollwerte nur bei Änderung und liest die Istwerte mit 20\,Hz in einem eigenen Ablauf je Hand, damit eine langsame oder getrennte Verbindung den Takt der Anbindung nicht blockiert.
+Sie schreibt Sollwerte nur bei Änderung und liest die Istwerte mit 20\,Hz in einem eigenen Thread je Hand, damit eine langsame oder getrennte Verbindung den Takt der Anbindung nicht blockiert.
 Die Kraftgrenze wirkt dort in der Hand selbst.
 Ein Not-Halt schaltet in Simulation und Realbetrieb beide Hände ab, und die reale Hand bekommt dabei ihren gemessenen Winkel als Ziel, sodass sie stehen bleibt.
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:390-515 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:80-85,251-258 @7fe95c5

@@ -28,12 +28,12 @@
     % Trichterradius R um Start und Ziel
     \draw[ba hilfslinie] (0.8,0.18) ++(10:1.5) arc[start angle=10, end angle=125, radius=1.5];
     \draw[ba hilfslinie] (6.4,0.18) ++(55:1.5) arc[start angle=55, end angle=170, radius=1.5];
-    \draw[ba duenn, baGrau, ->] (0.8,0.18) -- ++(125:1.5) node[midway, below left=-1pt, text=black] {$R$};
-    \draw[ba duenn, baGrau, ->] (6.4,0.18) -- ++(55:1.5) node[midway, below right=-1pt, text=black] {$R$};
+    \draw[ba duenn, baGrau, ->] (0.8,0.18) -- ++(125:1.5) node[midway, below left=-1pt, text=black] {$r_\mathrm{T}$};
+    \draw[ba duenn, baGrau, ->] (6.4,0.18) -- ++(55:1.5) node[midway, below right=-1pt, text=black] {$r_\mathrm{T}$};
     % Abstandsbedarf C in der Bahnmitte
     \draw[ba duenn, black, <->] (3.6,2.03) -- (3.6,2.52);
     \node[anchor=west] at (3.65,2.36) {$C$};
-    \node[anchor=south, font=\footnotesize] at (3.6,2.62) {voller Abstand $C$ ab $R$ vom Endpunkt};
+    \node[anchor=south, font=\footnotesize] at (3.6,2.62) {voller Abstand $C$ ab $r_\mathrm{T}$ vom Endpunkt};
     % Kugel der Hand an Start, Mitte, Ziel
     \foreach \p in {(0.8,0.18), (3.6,1.845), (6.4,0.18)}
       \fill[baGruen] \p circle (0.18);

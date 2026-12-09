@@ -18,15 +18,15 @@ Tabelle~\ref{tab:arm_auslegung} ergänzt Abschnitt~\ref{sec:regelkette} um die A
     \midrule
     Gelenkgeschwindigkeit & 1,5\,rad/s & 1,5\,rad/s & höchstens 1,5\,rad/s\\
     Geschwindigkeit von Hand und Ellbogen & 0,5\,m/s & 0,25\,m/s & höchstens 0,25\,m/s\\
-    Anfahrrampe & aus & 3,0\,rad/s\textsuperscript{2} & \\
-    Schleppfehler & aus & 0,3\,rad & \\
+    Anfahrrampe & aus & 3,0\,rad/s\textsuperscript{2} & --\\
+    Schleppfehler & aus & 0,3\,rad & --\\
     Steifigkeit/Dämpfung Arm & 150/12 & 60/1,5 & 80/3\\
     Steifigkeit/Dämpfung Handgelenk & 40/4 & 40/1,5 & 50/3\\
     Steifigkeit/Dämpfung Taille & Ersatzregler & 150/4 & 250/6\\
-    Gewichtsrampe & 0\,s & 2,0\,s & unter 1,0\,s auf 2,0\,s\\
-    Rückgabe an den Onboard-Regler & entfällt & Toleranz 0,05\,rad, Zeitlimit 12\,s & \\
-    Rückkehr bei Programmende & entfällt & höchstens 2,5\,s mit höchstens 0,8\,rad/s & \\
-    Dämpfung im Not-Halt & 3,0 & 3,0 & \\
+    Gewichtsrampe & 0\,s & 2,0\,s & mindestens 1,0\,s, sonst 2,0\,s\\
+    Rückgabe an den Onboard-Regler & entfällt & Toleranz 0,05\,rad, Zeitlimit 12\,s & --\\
+    Rückkehr bei Programmende & entfällt & höchstens 2,5\,s mit höchstens 0,8\,rad/s & --\\
+    Dämpfung im Not-Halt & 3,0 & 3,0 & --\\
     \bottomrule
   \end{tabularx}
 \end{table}

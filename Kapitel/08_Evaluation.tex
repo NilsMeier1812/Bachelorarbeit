@@ -237,9 +237,9 @@ Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur P
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
-Die Läufe einer Umgebung liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1\,° neben der Simulation.
-Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8\,° ab und höchstens um 11\,°, am meisten am Ellbogen.
-Ohne Normierung wären es bis zu 42\,°, weil ein Arm dann schon weiter ist als der andere.
+Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1° neben der Simulation.
+Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8° ab und höchstens um 11°, am meisten am Ellbogen.
+Ohne Normierung wären es bis zu 42°, weil ein Arm dann schon weiter ist als der andere.
 Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
 
 Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
@@ -273,13 +273,13 @@ Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer 
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}.
 Hinzu kommen numerische Integrationsfehler und Modellfehler der Simulation \cite{Erez2015}\ev{Erez2015.13}.
-Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
+Nach Tabelle~\ref{tab:v7} trifft die Simulation die Ziele deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
 % DB: g1pilot/launch/bringup_real.launch.py:126-129@7fe95c5 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@7fe95c5 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
 % DB: g1pilot/launch/manipulation_launcher.launch.py:50-54@7fe95c5 (Kommentar: Defaults = Sim-Tuning, MuJoCo braucht hohe Dämpfung, bringup_real überschreibt mit den Unitree-Beispielwerten kp=60, kd=1.5)
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60\,N\,m/rad statt 150\,N\,m/rad wie in der Simulation.
-Die Werte am Roboter stammen aus den Beispielen des Herstellers und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (Tabelle~\ref{tab:schutzmechanismen}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
-Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
+Die Werte am Roboter stammen aus den Beispielen des Herstellers und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (\anh{armregler}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
+Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
 Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein. Die Endlagen sind davon nicht betroffen.
@@ -409,16 +409,16 @@ Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (2
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
 Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
-Alle 300 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
-Von 300 Fahrten zu zufälligen Zielen findet er für 260 eine Bahn.
+Für alle 300 Läufe mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
+Von 300 Läufen zu 30 zufälligen Zielen findet er für 260 eine Bahn.
 Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
-Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (T3). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
+Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (Fall T3, \anh*{planer}). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
 
 \paragraph*{Diskussion}
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
 Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
-Auch der Voll-Notaus wirkt deutlich schneller als die gleiche Funktion an der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
+Auch der Voll-Notaus ist ausgelegt, deutlich früher auszulösen als die gleiche Funktion an der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
 Nach den eingestellten Haltezeiten löst er damit mehr als drei Sekunden früher aus. Gemessen wurde der Voll-Notaus nicht.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
@@ -447,7 +447,7 @@ Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösung
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), sodass die Ergebnisse ihre Wirkung belegen, nicht die Erfüllung einer Norm.
 Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
 
-Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei drei der 30 zufälligen Paare fand er im Zeitbudget keine Bahn.
+Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei vier der 30 zufälligen Paare fand er keine Bahn, bei dreien im Zeitbudget nicht, bei einem lag das Ziel selbst in Kollision.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell.
 Die Hand bleibt dort etwa 1 bis 2\,cm über einer Fläche stehen, eine geplante Bahn darf dagegen auf der Fläche enden.
@@ -553,7 +553,7 @@ Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und d
 %     Arm-API: 21-T-Arm-API.md. Prüfskript-Logik: grep je Knotenname in g1pilot/docs (25.11.2026).
 
 Ein Image stellt die gesamte benötigte Software bereits installiert bereit und löst so das Problem der Abhängigkeiten \cite{Boettiger2015}\ev{Boettiger2015.06}.
-Die beiden Images der Umgebung sind gleich aufgebaut. Dem Image für den Realbetrieb fehlt im Wesentlichen nur die Laufzeitbibliothek des Ersatzreglers.
+Die Images für Simulation und Realbetrieb sind gleich aufgebaut. Dem Image für den Realbetrieb fehlt im Wesentlichen nur die Laufzeitbibliothek des Ersatzreglers.
 Ob sich ein externes Projekt tatsächlich ohne Änderung am Kern anbinden lässt, ist damit nicht gezeigt, weil dafür kein Projekt zur Verfügung steht (Abschnitt~\ref{sec:limitierungen}).
 
 % ======================================================================
@@ -581,7 +581,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem er
         \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & teilweise & \ref{sec:eval_manipulation}\\\hline
         \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt, Not-Halt im Gehen und Sicherheitstests offen & teilweise & \ref{sec:eval_sicherheit}\\\hline
         \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & erfüllt & \ref{sec:eval_bedienaufwand}\\\hline
-        \anf+{kapselung} & zwei Images für Station und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
+        \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -615,6 +615,8 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   \item \textbf{Navigation:} Die Navigation läuft nur in der Simulation und ist nicht Gegenstand der Versuche.
   \item \textbf{Referenz:} \vers{simreal} misst gegen die Gelenkwinkelgeber des Roboters, nicht gegen ein externes Messsystem. Fehler, die Simulation und Gelenkwinkelgeber gleichermaßen betreffen, bleiben unentdeckt.
   \item \textbf{Fehlerfälle:} Fehlerfälle wie der Ausfall eines Bedienwegs sind nur durch Tests gegen die Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
+  \item \textbf{Absinken der Arme:} Nach dem Not-Halt sinken die Arme gedämpft 98 bis 272\,mm ab. Der Raum darunter muss frei sein.
+  \item \textbf{Realbetrieb:} Die unabhängige Schutzebene am Roboter bilden eine zweite Person an der Fernbedienung des Herstellers und der Kran (Abschnitt~\ref{sec:schutzmechanismen}). Die Umgebung allein ersetzt sie nicht.
   \item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
 % DB: G1@7fe95c5 g1pilot/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.

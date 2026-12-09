@@ -7,7 +7,7 @@
 % Basis: Plan review/plan-kap6.md Abschnitt 5 „Kapiteleinleitung“; Grundsätze abgeleitet aus G1@6a40e47
 % g1pilot/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
 Die Umgebung ist nach drei Grundsätzen angelegt, die sich durch alle Bausteine ziehen \pruefen{Wortlaut der Entwurfsgrundsätze von Nils bestätigen (N2)}.
-Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die niemand umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
+Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die kein Bedienweg umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
 Jeder Baustein wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} begründet, die Abschnitt~\ref{sec:anforderungen} festlegt.
 
 % ======================================================================
@@ -31,7 +31,7 @@ Wie die Umgebung sie erfüllt, legen erst die folgenden Abschnitte fest.
 Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt, etwa null geänderte Zeilen Programmcode.
 Die übrigen Kennzahlen beschreiben das Verhalten, und Maßstab ist dann der Ausgangsstand aus Abschnitt~\ref{sec:defizite}.
 Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
-Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Zielwerten zusammen.
+Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und, wo sinnvoll, Zielwerten zusammen.
 
 % ----------------------------------------------------------------------
 % tab:anforderungen  (seit 06.12. erster Abschnitt des Konzepts, vorher Kap. 5.2) – enthält seit der Kürzung 17.11. auch den Inhalt von tab:kennzahlen
@@ -133,7 +133,7 @@ Vorbild für \anf{kapselung} ist das Designprinzip der Modularität in ROS~2 \ci
 Geprüft wird sie am Aufbau der Umgebung aus Abschnitt~\ref{sec:erweiterungskonzept}, nicht an einem angebundenen Projekt.
 
 % --- Randbedingungen und Zielkonflikte (Art S, Vorverweis auf Kap. 6)
-Als Randbedingung verwendet die Umgebung ausschließlich quelloffene Werkzeuge, damit Folgeprojekte sie weiterverwenden und ändern können.
+Als Randbedingung verwendet die Umgebung neben Firmware und Onboard-Regler des Herstellers ausschließlich quelloffene Werkzeuge, damit Folgeprojekte sie weiterverwenden und ändern können.
 Drei Paare von Anforderungen stehen zueinander in Konflikt.
 Die Begrenzung der Armbewegung nach \anf{schutz} schränkt die Bewegungen einer Aufgabe nach \anf{aufgaben} ein.
 Wenige Bedienhandlungen nach \anf{laienbedienung} stehen dem vollständigen Zugang zu allen Grundfähigkeiten nach \anf{aufgaben} entgegen.
@@ -419,7 +419,7 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 %        g1pilot/navigation/loco_client.py (_halt_legs: Geschwindigkeit 0 statt Damp; Damp nur mit estop_damp_legs, Default false)
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
-Stopp und Gehen stoppen beenden nur die laufende Bewegung und brauchen keine Quittierung.
+Die Funktionen „Stopp“ und „Gehen stoppen“ beenden nur die laufende Bewegung und brauchen keine Quittierung.
 Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
 Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt der Voll-Notaus.
@@ -615,7 +615,7 @@ Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens läss
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts von selbst, auch nicht nach einem quittierten Not-Halt oder einem abgebrochenen Ablauf.
+Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
