@@ -102,7 +102,8 @@ Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten, ob eine Bewegung
 \subsection{Anwendungsfall Werbevideo}
 \label{sec:eval_video}
 % V3, sparsam (Betreuerin 23.11.): ein Absatz, höchstens ein Standbild, kein Hauptnachweis. Angaben fehlen (Kap. 5 N10, Kap. 8 M5).
-Für ein Werbevideo trug der G1 eine Box von einem Ort zum anderen \pruefen{N10/M5: wann gedreht, ob vorher in der Simulation eingerichtet, welche Funktionen genutzt (Posen, Ablauf, Gehen, Hände), was für den Dreh angepasst werden musste}.
+% Ablauf laut Nils (09.12., Antwort M15 im Doc „Evaluation neu denken“): Box heben, Arme in der Position halten, gehen, Box ablegen.
+Für ein Werbevideo trug der G1 eine Box von einem Ort zum anderen. Er hob die Box an, hielt die Arme in dieser Stellung, ging zum Ziel und legte die Box dort ab \pruefen{N10/M5: wann gedreht, ob vorher in der Simulation eingerichtet, was für den Dreh angepasst werden musste}.
 Der Dreh zeigt die Umgebung in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
 \pruefen{M5/M6: Standbild aus dem Video als Abbildung, ggf. mit QR-Code auf das Video}
 
@@ -360,7 +361,9 @@ Davon wartet der Befehl 78 bis 124\,ms auf dem Handy, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
 
-\pruefen{Blieb der G1 bei allen Auslösungen von \vers*{nothalt} stehen?}
+% Nils 09.12. (M14): alle Not-Halt-Versuche im Stehen ausgelöst, nicht beim Gehen.
+Alle Auslösungen erfolgten, während der G1 stand. Ein Not-Halt während des Gehens ist nicht geprüft.
+\pruefen{Blieb der G1 bei allen Auslösungen aufrecht stehen, ohne Sturz oder Ausgleichsschritt?}
 
 \paragraph*{Diskussion}
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
@@ -461,7 +464,9 @@ Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegu
 Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
 Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
-\pruefen{Abdeckung der Grundfähigkeiten: Gehen, Armbewegung und Greifen kombiniert, etwa beim Tragen der Box im Werbevideo?}
+% Nils 09.12. (M15): kombiniert nacheinander ja (Box im Werbevideo), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
+Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Box im Werbevideo zeigt (Abschnitt~\ref{sec:eval_video}).
+Die Arme während des Gehens zu bewegen, bietet dagegen keiner der Bedienwege.
 Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
 
 \subsection{Modularer Aufbau}
@@ -539,7 +544,7 @@ Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor, die Anbindung eines externen Projekts ist nicht gezeigt.
-\pruefen{Satz zu \frage*{bedienung} nach Klärung der Sicherheitstests und des Stehenbleibens anpassen}
+\pruefen{Satz zu \frage*{bedienung} nach dem Lauf der Sicherheitstests anpassen}
 
 \subsection{Einordnung in den Stand der Technik}
 \label{sec:einordnung}
@@ -558,6 +563,7 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   \item \textbf{Navigation:} Die Navigation läuft nur in der Simulation und ist nicht Gegenstand der Versuche.
   \item \textbf{Referenz:} \vers{simreal} misst gegen die Gelenkwinkelgeber des Roboters, nicht gegen ein externes Messsystem. Fehler, die Simulation und Gelenkwinkelgeber gleichermaßen betreffen, bleiben unentdeckt.
   \item \textbf{Fehlerfälle:} Fehlerfälle wie der Ausfall eines Bedienwegs sind nur durch Tests gegen die Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
+  \item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
   \item \textbf{Umfang:} Am Roboter liegen je Versuch nur wenige Läufe vor, daher nennt das Kapitel Median und Spannweite ohne statistische Tests.
