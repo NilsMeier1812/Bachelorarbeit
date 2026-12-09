@@ -67,7 +67,7 @@ Abbildung~\ref{fig:sim2real} fasst Ursachen und Wege zusammen.
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @65aaaa0 (Eigenleistung: Umschaltung Sim/Real nur über DDS-Domain und Schnittstelle); review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
+% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @7fe95c5 (Eigenleistung: Umschaltung Sim/Real nur über DDS-Domain und Schnittstelle); review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
 Die vorliegende Arbeit trainiert und überträgt keine eigene Policy.
 Sie führt denselben Steuerungscode in der Simulation und am realen G1 aus und wechselt nur die Kommunikationsverbindung (Abschnitt~\ref{sec:sim_real_schalter}).
 Die beschriebenen Ursachen bestimmen deshalb, wie weit ein in der Simulation beobachtetes Verhalten auf den realen Roboter übertragbar ist.
@@ -121,7 +121,7 @@ Aktuatoren lassen sich als direkte Kraftvorgabe oder als Positions- bzw.\ Geschw
 MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
 Eigene Software bindet MuJoCo über Python-Bindings an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}.
 Für den G1 stellt Unitree in unitree\_mujoco MJCF-Dateien sowie einen C++- und einen Python-Simulator bereit \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}.
-% DB: unitree_mujoco/simulate_python/config.py:66 @65aaaa0 (Eigenleistung: 1 ms); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:312-314 @65aaaa0 (PD außerhalb des Simulators); unitree_mujoco/unitree_robots/g1/g1_29dof.xml:388 @65aaaa0 (motor-Aktuatoren)
+% DB: unitree_mujoco/simulate_python/config.py:66 @7fe95c5 (Eigenleistung: 1 ms); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:319-321 @7fe95c5 (PD außerhalb des Simulators); unitree_mujoco/unitree_robots/g1/g1_29dof.xml:388 @7fe95c5 (motor-Aktuatoren)
 Die Simulationsumgebung dieser Arbeit nutzt das Python-Binding mit einem Zeitschritt von 1\,ms.
 Die Körpergelenke steuert sie über \texttt{motor}-Aktuatoren mit einem PD-Regler außerhalb des Simulators an (Abschnitt~\ref{sec:bridge}).
 
@@ -157,7 +157,7 @@ Einen insgesamt besten Simulator gibt es nicht \cite{Sekkat2024}\ev{Sekkat2024.1
 % ======================================================================
 \section{Middleware und Bereitstellung}
 \label{sec:middleware}
-% DB: g1pilot/docker/Dockerfile.sim:1 @65aaaa0; g1pilot/docker/Dockerfile.real:7 @65aaaa0 (Eigenleistung: ROS 2 Humble in den Images); review/plan-kap3.md (Code-Befunde: DDS über das Unitree SDK, Docker Compose)
+% DB: g1pilot/docker/Dockerfile.sim:1 @7fe95c5; g1pilot/docker/Dockerfile.real:7 @7fe95c5 (Eigenleistung: ROS 2 Humble in den Images); review/plan-kap3.md (Code-Befunde: DDS über das Unitree SDK, Docker Compose)
 Simulation und realer G1 werden in dieser Arbeit über dieselbe DDS-basierte Schnittstelle angesprochen.
 Die gesamte Software läuft dabei in Containern.
 Beides beruht auf ROS~2, dem Data Distribution Service und Docker.
@@ -172,7 +172,7 @@ Topics sind das häufigste Muster und übertragen Nachrichten asynchron \icite{M
 Services folgen dem Anfrage-Antwort-Prinzip \icite{Macenski2022}\ev{Macenski2022.09}.
 Actions sind zielorientierte, asynchrone Schnittstellen mit periodischer Rückmeldung und Abbruchmöglichkeit \icite{Macenski2022}\ev{Macenski2022.10}.
 Unter der Client-Bibliothek liegt die Abstraktionsschicht rmw (ROS Middleware), deren Implementierungen ohne Codeänderung austauschbar sind \cite{Macenski2022}\ev{Macenski2022.11}.
-% DB: g1pilot/docker-compose.yml:95,184 @65aaaa0 (Eigenleistung: rmw_cyclonedds_cpp); review/plan-kap3.md (Code-Befunde: nur Topics)
+% DB: g1pilot/docker-compose.yml:95,184 @7fe95c5 (Eigenleistung: rmw_cyclonedds_cpp); review/plan-kap3.md (Code-Befunde: nur Topics)
 Die Arbeit nutzt ROS~2 Humble mit der Implementierung \texttt{rmw\_cyclonedds\_cpp} und ausschließlich Topics (Abschnitt~\ref{sec:komponenten}).
 
 \subsection{Data Distribution Service}
@@ -190,7 +190,7 @@ Auch das Unitree SDK kommuniziert über DDS und setzt in seiner Python-Schnittst
 Für die Low-Level-Kommunikation nutzt der G1 die Nachrichten LowCmd für Motorbefehle und LowState für Motorzustände \icite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 Der Simulator unitree\_mujoco verwendet die Domain~1 und empfiehlt, sie vom realen Roboter mit seiner Voreinstellung Domain~0 zu unterscheiden \icite{UnitreeMujoco}\ev{UnitreeMujoco.07}.
 Als Netzwerkschnittstelle der Simulation empfiehlt er das lokale Loopback \texttt{lo} \cite{UnitreeMujoco}\ev{UnitreeMujoco.08}.
-% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @65aaaa0 (Eigenleistung: Domain 1 mit lo in der Simulation, Domain 0 real)
+% DB: g1pilot/g1pilot/utils/common.py:21-23,43 @7fe95c5 (Eigenleistung: Domain 1 mit lo in der Simulation, Domain 0 real)
 Der Steuerungsprozess dieser Arbeit nutzt diese Trennung, wie Abbildung~\ref{fig:dds_domains} zeigt.
 
 \begin{figure}[htbp]
@@ -219,7 +219,7 @@ Die Isolation nutzt die Linux-Kernelfunktionen Namespaces und Control Groups \ci
 Anders als eine virtuelle Maschine teilt ein Docker-Image den Linux-Kernel mit dem Host \cite{Boettiger2015}\ev{Boettiger2015.07}.
 Für Docker wurde kein zusätzlicher Overhead für Scheduling und Ein- und Ausgabe gemessen \cite{Struhar2020}\ev{Struhar2020.06}.
 Docker erleichtert zudem die modulare Wiederverwendung, indem ein Container auf einem anderen aufbaut \cite{Boettiger2015}\ev{Boettiger2015.11}.
-% DB: g1pilot/docker-compose.yml:27,71,167 @65aaaa0 (Eigenleistung: Profile sim/real); g1pilot/docker/Dockerfile.mujoco:1 @65aaaa0; g1pilot/docker/Dockerfile.sim:1 @65aaaa0; g1pilot/docker/Dockerfile.real:7 @65aaaa0 (drei Images)
+% DB: g1pilot/docker-compose.yml:27,71,167 @7fe95c5 (Eigenleistung: Profile sim/real); g1pilot/docker/Dockerfile.mujoco:1 @7fe95c5; g1pilot/docker/Dockerfile.sim:1 @7fe95c5; g1pilot/docker/Dockerfile.real:7 @7fe95c5 (drei Images)
 Die Arbeit stellt ihre Software in drei Images bereit, die eine Compose-Datei mit den Profilen \texttt{sim} und \texttt{real} startet (Abschnitt~\ref{sec:bereitstellung}).
 
 % ======================================================================

@@ -92,7 +92,7 @@ Bei den Freiheitsgraden ist zwischen dem Grundkörper und den Händen zu untersc
 Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.06} \cite{Unitree2026}\ev{Unitree2026.03}.
 Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.08,UnitreeG1Manual.12}.
 Mit beiden Optionen hat der Grundkörper 29 Freiheitsgrade.
-% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-17 @65aaaa0 (Eigenleistung: Robotermodelle g1_29dof_*), Laborroboter = G1 EDU (Nils, 04.12.)
+% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-17 @7fe95c5 (Eigenleistung: Robotermodelle g1_29dof_*), Laborroboter = G1 EDU (Nils, 04.12.)
 Der in dieser Arbeit verwendete Roboter ist ein solcher G1 EDU mit 29 Freiheitsgraden.
 
 Zusätzlich zum Grundkörper bringen Hände weitere Freiheitsgrade mit.
@@ -109,12 +109,12 @@ Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 Schulter und Hüfte haben je drei Drehachsen, Knie und Ellbogen je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
 In Taille und Handgelenk hat die Grundausführung nur eine der drei Achsen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.21}.
-% DB: g1pilot/g1pilot/navigation/loco_client.py:28-41 @65aaaa0 (Eigenleistung: Onboard-Zustände; Damp = Voll-Notaus); g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (rt/arm_sdk)
+% DB: g1pilot/g1pilot/navigation/loco_client.py:28-41 @7fe95c5 (Eigenleistung: Onboard-Zustände; Damp = Voll-Notaus); g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (rt/arm_sdk)
 Die Beine führt der eingebaute Laufregler (Abschnitt~\ref{sec:g1_onboard}).
 Ausgenommen sind nur der gedämpfte und der momentfreie Zustand, etwa nach einem Voll-Notaus oder vor dem Aufstehen.
 Die beiden Arme mit je sieben Freiheitsgraden kann die Plattform übernehmen und dann selbst regeln (Abschnitt~\ref{sec:armuebergabe}).
 
-% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @65aaaa0 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
+% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @7fe95c5 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
 Die Plattform behandelt die Hand als austauschbares Endglied am Handgelenk.
 Ein Handwechsel ändert den Grundkörper daher nicht (Abschnitt~\ref{sec:hand_profile}).
 Neben den Händen von Unitree \qf{Beleg für die Rubber Hands von Unitree, z.\,B. Produktseite als PDF} lassen sich am G1 auch Hände anderer Hersteller betreiben, etwa von Inspire Robots oder BrainCo \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}.
@@ -158,7 +158,7 @@ Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms \cite{Unitre
 Bevor der Herstellercode auf die unterste Ebene schreibt, gibt er den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.06}.
 Die unterste Ebene setzt also voraus, dass der eingebaute Bewegungsregler abgeschaltet ist.
 Danach sind auch die Positions- und Geschwindigkeitsdaten des Laufdienstes am realen Roboter nicht mehr lesbar \cite{UnitreeMujoco}\ev{UnitreeMujoco.03}.
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1035 @65aaaa0 (Eigenleistung: schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (Eigenleistung: schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
 Am realen G1 schreibt die Plattform deshalb nicht auf diese Ebene, sondern nutzt nur Lauf-Dienst und arm\_sdk (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 \subsection{Onboard-Regler und Zustandsmaschine}
@@ -170,7 +170,7 @@ Eigene Software spricht den Laufregler über einen Client an.
 Dieser wählt einen Zustand der Zustandsmaschine über dessen Nummer an und übergibt Sollgeschwindigkeiten \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.13}.
 Tabelle~\ref{tab:g1_fsm} listet die Zustände, die die Plattform verwendet.
 Für die Zustände 0, 1 und 500 bietet der Client des Herstellers eigene Aufrufe wie Damp oder Start \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.12}.
-% DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @65aaaa0 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
+% DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @7fe95c5 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
 Für die Zustände 4 und 501 gibt es keinen solchen Aufruf.
 Die Plattform wählt sie direkt über ihre Nummer an.
 Dass sie wie in Tabelle~\ref{tab:g1_fsm} beschrieben wirken, ist am realen Roboter getestet.
@@ -201,5 +201,5 @@ Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linea
 Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Laufreglers verrechnet, beschreiben die Herstellerquellen nicht.
 
 Die Plattform nutzt die Schnittstelle für die Übergabe der Arme zwischen Laufregler und eigener Armregelung (Abschnitt~\ref{sec:armuebergabe}).
-% DB: g1pilot/g1pilot/manipulation/arm_controller.py:254 @65aaaa0 (Eigenleistung: waist_mode, Standard hold); g1pilot/g1pilot/manipulation/waist_hold.py:113-114 @65aaaa0 (hold = Taillenstellung beim Übernehmen)
+% DB: g1pilot/g1pilot/manipulation/arm_controller.py:269 @7fe95c5 (Eigenleistung: waist_mode, Standard hold); g1pilot/g1pilot/manipulation/waist_hold.py:113-114 @7fe95c5 (hold = Taillenstellung beim Übernehmen)
 Weil arm\_sdk auch die Taille umfasst, hält die Plattform beim Übernehmen der Arme zugleich die Taille, standardmäßig in der Stellung, die sie beim Übernehmen hatte.

@@ -1,10 +1,11 @@
 % Belegung des Controllers (PS4, Xbox in Klammern), eigene Darstellung, nicht maßstäblich.
-% Belegung geprüft gegen G1 BA-Stable @6d519dc:
-% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:634-817 (Tasten), :146-148 (Voll-Notaus 1,5 s); g1pilot/g1pilot/teleoperation/ps4_walk.py:150-204 (Gehen, Geh-Tempo); g1pilot/g1pilot/teleoperation/ps4_layout.py:13-16 (Xbox nach Position) @6d519dc
+% Belegung geprüft gegen G1 BA-Stable @7fe95c5:
+% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:676-857@7fe95c5 (Tasten), :148-150 (Voll-Notaus 1,5 s), g1pilot/g1pilot/teleoperation/ps4_walk.py:149-205 (Gehen, Geh-Tempo), g1pilot/g1pilot/teleoperation/ps4_layout.py:13-16 (Xbox nach Position)
 % Aufbau (Variante B, Nils 09.12.): a) Modus Greifen, b) Modus Gehen (Tasten ohne Wirkung grau), je mit den Kombinationen, die dort wirken.
 % Raster: Controller-Mitte (0,0) je Teilbild, Faktor 0,75; Kastenspalten 5,2 cm breit, Innenkante x = -2,65 bzw. +2,65,
 % Abstand der Kästen 2,5 mm, Bezugslinien an der ersten Zeile; Kombinationskästen außen wie die Spalten (5,2 cm, Mitten x = -5,25 / 5,25), mittlerer Kasten 4,9 cm.
 % Grün (baFlaeche): Taste, die den Modus wählt.
+% Geh-Tempo per L2 + Steuerkreuz am 09.12. entfernt (Nils, G1 PR #82), Steuerkreuz im Modus Gehen ohne Wirkung.
 % Ursprung = Mitte zwischen den Sticks. Benannte Koordinaten c-<teil> für Bezugslinien.
 \tikzset{
   ba taste/.style={draw=baGrau, ba normal, fill=white},
@@ -126,24 +127,23 @@
 % ======================= b) Modus Gehen =======================
 \begin{scope}[yshift=-11.6cm]
 \begin{scope}[ctl L2/.style={modus}, ctl Share/.style={aus}, ctl T/.style={aus},
-  ctl Tri/.style={aus}, ctl Circ/.style={aus}, ctl Sq/.style={aus}]
+  ctl Tri/.style={aus}, ctl Circ/.style={aus}, ctl Sq/.style={aus}, ctl Dpad/.style={aus}]
 \baControllerKoerper[0.75]
 \end{scope}
-\node[kastenL] (bL2) at (-2.65,3.416) {\textbf{L2} (LT)\\ halten: gehen, loslassen: Stopp};
+\node[kastenL] (bOp) at (-2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
+\node[kastenL] (bL2) at ([yshift=-\abst]bOp.south east) {\textbf{L2} (LT)\\ halten: gehen, loslassen: Stopp};
 \node[kastenL] (bL1) at ([yshift=-\abst]bL2.south east) {\textbf{L1} (LB)\\ Geh-Tempo langsamer};
-\node[kastenL] (bDp) at ([yshift=-\abst]bL1.south east) {\textbf{Steuerkreuz}\\ mit L2: $\uparrow$ und $\downarrow$ Geh-Tempo};
-\node[kastenL] (bLs) at ([yshift=-\abst]bDp.south east) {\textbf{Linker Stick}\\ mit L2: vor, zurück, seitlich};
-\node[kastenR] (bOp) at (2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
-\node[kastenR] (bR2) at ([yshift=-\abst]bOp.south west) {\textbf{R2} (RT)\\ drücken: Modus Greifen};
-\node[kastenR] (bR1) at ([yshift=-\abst]bR2.south west) {\textbf{R1} (RB)\\ Geh-Tempo schneller};
-\node[kastenR] (bAk) at ([yshift=-\abst]bR1.south west) {\textbf{Kreuz} (A): Stopp};
-\node[kastenR] (bRs) at ([yshift=-\abst]bAk.south west) {\textbf{Rechter Stick}\\ mit L2: drehen};
+\node[kastenL] (bLs) at ([yshift=-\abst]bL1.south east) {\textbf{Linker Stick}\\ mit L2: vor, zurück, seitlich};
+% rechte Spalte zeilenweise oben bündig mit der linken
+\node[kastenR] (bR2) at (bOp.north -| 2.65,0) {\textbf{R2} (RT)\\ drücken: Modus Greifen};
+\node[kastenR] (bR1) at (bL2.north -| 2.65,0) {\textbf{R1} (RB)\\ Geh-Tempo schneller};
+\node[kastenR] (bAk) at (bL1.north -| 2.65,0) {\textbf{Kreuz} (A): Stopp};
+\node[kastenR] (bRs) at (bLs.north -| 2.65,0) {\textbf{Rechter Stick}\\ mit L2: drehen};
 \node[kasten, minimum width=28mm, text width=26mm, align=center, anchor=north] (bPs) at (0,-1.25) {\textbf{PS} (Xbox-Taste)\\ Not-Halt};
 \draw[ltg] ([yshift=-\zl]bL2.north east) -- (c-l2) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bL1.north east) -- (c-l1) node[pkt]{};
-\draw[ltg] ([yshift=-\zl]bDp.north east) -- (c-dpad-l) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bLs.north east) -- (c-ls) node[pkt]{};
-\draw[ltg] ([yshift=-\zl]bOp.north west) -| (c-options) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bOp.north east) -| (c-options) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bR2.north west) -- (c-r2) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bR1.north west) -- (c-r1) node[pkt]{};
 \draw[ltg] ([yshift=-\zl]bAk.north west) -- (c-cross) node[pkt]{};
