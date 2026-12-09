@@ -43,7 +43,7 @@ Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler de
 % F2. Basis: Kap. 5 (A3, A4 mit K3.1, K3.2, K4.1, K4.2), Kap. 8.2 (noch Gerüst).
 Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
 \pruefen{Ergebnis Echtzeitfaktor und Takttreue auf dem Referenz-PC (\vers*{echtzeitmessung}, Abschnitt~\ref{sec:eval_echtzeit}) einsetzen}
-\pruefen{Ergebnis Abweichung der Handposition (\kz{uebertragbarkeit}{2}, \vers*{simreal}, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
+\pruefen{Ergebnis Abweichung der Handposition (\vers*{simreal}, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
@@ -51,7 +51,7 @@ Zu \frage{bedienung} verbindet die Umgebung ein Sicherheitskonzept mit einem Bed
 Sie hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die letzte Stufe dämpft auch die Beine, weil Energieentzug beim balancierenden Humanoiden zu einem unkontrollierten Sturz führt, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03}.
 Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführt, und weil alle Bedienwege nur Ziele senden, gelten diese Mechanismen für jeden Bedienweg gleich (Abschnitte~\ref{sec:schutzmechanismen} und~\ref{sec:bedienwege_konzept}).
 Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
-\pruefen{Ergebnisse zu Not-Halt und Ausfall eines Bedienwegs (\kz{schutz}{2} bis \kz{schutz}{4}, \vers*{nothalt}) und zum Bedienaufwand (\kz{laienbedienung}{1}, \kz{laienbedienung}{2}, \vers*{bedienaufwand}) aus Abschnitt~\ref{sec:eval_f3} einsetzen}
+\pruefen{Ergebnisse zu Not-Halt und Ausfall eines Bedienwegs (\vers*{nothalt}) und zum Bedienaufwand (\vers*{bedienaufwand}) aus Abschnitt~\ref{sec:eval_f3} einsetzen}
 
 % F4. Basis: Kap. 6.5 (Einstiegssatz, Andockpunkte 3 Ebenen + Daten, zwei Profile), Betreuertreffen 23.11. (Modularität als Entwurfsfrage,
 % Docker als Lösung, kein Nachweis), Kap. 5 (A7 bleibt konzeptionell, N5).

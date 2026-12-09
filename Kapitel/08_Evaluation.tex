@@ -44,17 +44,17 @@ Die Messskripte zeichnen immer auch die Rohdaten auf, Einzelwerte stehen in \anh
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
-    \caption[Versuchsplan der Evaluation mit Prüfebene, Kennzahlen und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Kennzahlen, Umfang und Abschnitt der Auswertung.}
+    \caption[Versuchsplan der Evaluation mit Prüfebene, Anforderung und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Anforderung, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
     \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{1.6cm}|P{2.6cm}|P{1.25cm}|}\hline
-        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Kenn\-zahlen} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
-        \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \kz{programmstand}{1}, \kz{programmstand}{2} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
-        \vers*{werbevideo} & \textit{\verssw{werbevideo}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \kz{programmstand}{3} (qualitativ) & einmal & \ref{sec:eval_video}\\\hline
-        \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \kz{echtzeit}{1}, \kz{echtzeit}{2} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
-        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \kz{uebertragbarkeit}{1}, \kz{uebertragbarkeit}{2} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
-        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \kz{schutz}{1} bis \kz{schutz}{6} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
-        \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \kz{laienbedienung}{1} bis \kz{laienbedienung}{3} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
-        \anf*{aufgaben}, \anf*{kapselung} & Aufgaben als Daten, modularer Aufbau & Analyse & \kz{aufgaben}{1}, \kz{aufgaben}{2}, \kz{kapselung}{1}, \kz{kapselung}{2} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
+        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
+        \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf*{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
+        \vers*{werbevideo} & \textit{\verssw{werbevideo}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf*{programmstand} & einmal & \ref{sec:eval_video}\\\hline
+        \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf*{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
+        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \anf*{uebertragbarkeit} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
+        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \anf*{schutz} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
+        \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf*{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
+         & Aufgaben als Daten, modularer Aufbau & Analyse & \anf*{aufgaben}, \anf*{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -72,9 +72,9 @@ Alle Versuche beziehen sich auf einen festen Referenz-PC, feste Softwarestände 
 Die Attrappe ersetzt in den Tests nur die Bibliothek der Herstellerschnittstelle, die Programme des Realbetriebs laufen unverändert.
 
 Die Aussagekraft der Ergebnisse ist an vier vorab bekannten Stellen begrenzt.
-Erstens beziehen sich \kz{uebertragbarkeit}{1} und \kz{uebertragbarkeit}{2} auf die Gelenkwinkelgeber des Roboters und nicht auf eine externe Referenz.
+Erstens beziehen sich die gemessenen Abweichungen von Gelenkwinkeln und Handposition auf die Gelenkwinkelgeber des Roboters und nicht auf eine externe Referenz.
 Eine Simulation kann zudem wegen numerischer Integrationsfehler und wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}, und der Vergleich trennt beide Ursachen nicht.
-Zweitens messen \kz{laienbedienung}{1} bis \kz{laienbedienung}{3} den Bedienaufwand, nicht die Gebrauchstauglichkeit.
+Zweitens erfassen die Zählungen in \vers*{bedienaufwand} den Bedienaufwand, nicht die Gebrauchstauglichkeit.
 Drittens zeigen Tests gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
 Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
 
@@ -93,8 +93,8 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 %     (Anzeige 22, Start/Übergabe/Schutz 13, Fortbewegung 8, Taille 7, Diagnose 4, Verbindung 3, Hände 3), @c50a8bf.
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
 Ein Skript sucht im Programmcode alle Stellen, an denen die Betriebsart ausgewertet wird.
-Alle diese Stellen lesen zur Laufzeit denselben Schalter, den Startskript und Container-Konfiguration setzen, sodass der Wechsel keinen Code ändert (\kz{programmstand}{1}).
-Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real} (\kz{programmstand}{2}).
+Alle diese Stellen lesen zur Laufzeit denselben Schalter, den Startskript und Container-Konfiguration setzen, sodass der Wechsel keinen Code ändert.
+Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
 % DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @c50a8bf.
 In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
 Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten, ob eine Bewegung am Roboter der in der Simulation entspricht, prüft \vers{simreal}.
@@ -148,7 +148,7 @@ Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Pos
 
 Die Literatur vergleicht Simulation und Realität, indem sie dieselbe Trajektorie in beiden Umgebungen abspielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}, oder über den euklidischen Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
 \vers{simreal} übernimmt beide Ideen, als Referenz dienen die Gelenkwinkelgeber des Roboters.
-Aus den Gelenkwinkeln berechnet die Vorwärtskinematik die Lage der Hand am Ende jeder Pose (\kz{uebertragbarkeit}{2}).
+Aus den Gelenkwinkeln berechnet die Vorwärtskinematik die Lage der Hand am Ende jeder Pose.
 % Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/ (README.md), Ablauf „V7“ aus data/arm_poses.json (Posen in summary.json jeder Aufzeichnung), Messung 07.12.2026.
 Die Posenfolge bewegt nur den rechten Arm.
 Sie führt von einer Startpose neben dem Körper über vier Posen zurück zur Startpose: vorne in Brusthöhe, seitlich ausgestreckt, vorne tief und nah vor dem Körper.
@@ -289,12 +289,12 @@ Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzun
 % DB: test/run_tests.sh, Gruppe „sicherheit“: 28 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
 Die Logik der Schutzmechanismen prüft die Testgruppe „sicherheit“ gegen die Attrappe des Roboters, die die Herstellerschnittstelle nachbildet (Abschnitt~\ref{sec:testumgebung}).
 Das entspricht einem Software-in-the-Loop-Test, bei dem die Steuerungssoftware auf demselben Rechner wie die Nachbildung läuft \cite{Afzal2021}\ev{Afzal2021.03}.
-So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind, etwa der Ausfall eines Bedienwegs während einer Bewegung (\kz{schutz}{4}).
+So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind, etwa der Ausfall eines Bedienwegs während einer Bewegung.
 Ein Testlauf zählt nur, wenn kein Test übersprungen wurde, denn bei fehlenden Abhängigkeiten entfallen ganze Testdateien.
 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
 % DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
-Am Roboter wird gemessen, wie schnell der Not-Halt wirkt (\kz{schutz}{3}).
+Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
 Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Handy.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
@@ -311,15 +311,15 @@ Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
 \paragraph*{Ergebnisse}
-\pruefen{\kz{schutz}{5}: Lauf \texttt{test/run\_tests.sh sicherheit} am Code-Stand 6d519dc mit Ergebnis x von y bestanden, keiner übersprungen. In der Cloud fehlen rclpy und PyQt6, deshalb kein gültiger Lauf}
+\pruefen{Sicherheitstests: Lauf \texttt{test/run\_tests.sh sicherheit} am Code-Stand 6d519dc mit Ergebnis x von y bestanden, keiner übersprungen. In der Cloud fehlen rclpy und PyQt6, deshalb kein gültiger Lauf}
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
 %   Gelenkgeschwindigkeiten (dq) über die FK, 10 Roboterläufe: max je Lauf 249–311 mm/s, 99-%-Wert 211–227 mm/s. Die erste Auswertung über
 %   Zeitdifferenzen (bis 650 mm/s) ist verworfen, weil die Zeitstempel Empfangszeiten mit gebündelten Nachrichten sind (README im Zip).
-Die Geschwindigkeit der Hand am Roboter folgt aus den gemessenen Gelenkgeschwindigkeiten der zehn Läufe aus \vers*{simreal} über die Vorwärtskinematik (\kz{schutz}{1}).
+Die Geschwindigkeit der Hand am Roboter folgt aus den gemessenen Gelenkgeschwindigkeiten der zehn Läufe aus \vers*{simreal} über die Vorwärtskinematik.
 Bei 99\,\% der Messpunkte liegt sie unter 230\,mm/s, einzelne kurze Spitzen erreichen bis zu 311\,mm/s.
 Woher diese Spitzen über 250\,mm/s kommen, etwa aus dem Rauschen der Geschwindigkeitsmessung, ist nicht untersucht.
 
-Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung (\kz{schutz}{2}). Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
+Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen, die Einzelwerte stehen in \anh{messnothalt}.
 
 \begin{table}[htbp]
@@ -360,7 +360,7 @@ Davon wartet der Befehl 78 bis 124\,ms auf dem Handy, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
 
-\pruefen{\kz{schutz}{6}: Blieb der G1 bei allen Auslösungen von \vers*{nothalt} stehen?}
+\pruefen{Blieb der G1 bei allen Auslösungen von \vers*{nothalt} stehen?}
 
 \paragraph*{Diskussion}
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
@@ -396,7 +396,7 @@ Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnit
 \paragraph*{Versuchsaufbau}
 Der Bedienaufwand wird ohne Durchlauf mit Personen bestimmt, durch Zählen am festen Code-Stand.
 % Betreuerin 23.11.: keine Nutzerstudie, kein Vorher-Vergleich (Richtlinien §12). Nils 07.12. (Karte): V9 als Zählung, kein Durchlauf.
-Gezählt werden die Schritte der Installationsanleitung vom frisch eingerichteten PC bis zur laufenden Simulation (\kz{laienbedienung}{1}) und die Bedienhandlungen in der Bedienoberfläche von der gestarteten Umgebung bis zur ersten Arm- und zur ersten Gehbewegung (\kz{laienbedienung}{2}).
+Gezählt werden die Schritte der Installationsanleitung vom frisch eingerichteten PC bis zur laufenden Simulation und die Bedienhandlungen in der Bedienoberfläche von der gestarteten Umgebung bis zur ersten Arm- und zur ersten Gehbewegung.
 Als Bedienhandlung zählt jeder Klick und jedes Halten einer Taste. Eine Rückfrage mit erneutem Tippen zählt doppelt.
 Am Roboter beginnt die Zählung mit dem G1 am Kran im gedämpften Zustand, das Lockern des Krans zählt nicht mit.
 Die Schrittfolge selbst steht in \anh{inbetriebnahme} und nicht im Text.
@@ -419,10 +419,10 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
         \toprule
         \tabkopf{Kennzahl} & \tabkopf{Simulation} & \tabkopf{Roboter}\\
         \midrule
-        \kz{laienbedienung}{1} Schritte der Inbetriebnahme & 7 & --\\
-        \kz{laienbedienung}{2} Bedienhandlungen bis erste Armbewegung & 1 & 3\\
-        \kz{laienbedienung}{2} Bedienhandlungen bis erste Gehbewegung & 2 & 5\\
-        \kz{laienbedienung}{3} ohne Befehlszeile nach dem Start & ja & ja\\
+        Schritte der Inbetriebnahme & 7 & --\\
+        Bedienhandlungen bis erste Armbewegung & 1 & 3\\
+        Bedienhandlungen bis erste Gehbewegung & 2 & 5\\
+        ohne Befehlszeile nach dem Start & ja & ja\\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -433,7 +433,7 @@ In der Simulation startet die Bedienoberfläche bereits im Modus Greifen, sodass
 Für die erste Gehbewegung kommen der Wechsel in den Modus Gehen und das Halten einer Pfeiltaste hinzu.
 Am Roboter steht vor beidem der Knopf Start.
 Für das Gehen muss der G1 außerdem über die Startleiste in den Walk-Modus wechseln, und diese Stelle fragt nach, ob der Kran gelockert ist.
-Nach dem Start sind Arme, Posen, Abläufe, Hände und Gehen über die Bedienoberfläche erreichbar, ohne Befehlszeile (\kz{laienbedienung}{3}).
+Nach dem Start sind Arme, Posen, Abläufe, Hände und Gehen über die Bedienoberfläche erreichbar, ohne Befehlszeile.
 
 \paragraph*{Diskussion}
 Im Ausgangsstand startet die Umgebung über Befehle im Container \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.06}, und die Oberfläche zeigt alle Funktionen zugleich und keinen Zustand des Roboters (Abschnitt~\ref{sec:defizite}).
@@ -459,9 +459,9 @@ Beides zeigt eine Analyse des Aufbaus am festen Code-Stand.
 Im Ausgangsstand kannte der Arm nur seine Grundstellung, gespeicherte Posen und Abläufe gab es nicht (Abschnitt~\ref{sec:defizite}).
 Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegungen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
 Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
-Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert (\kz{aufgaben}{2}).
+Eine neue Aufgabe ist damit eine neue Folge in der Posendatei, der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
-\pruefen{\kz{aufgaben}{1}: Gehen, Armbewegung und Greifen kombiniert, etwa beim Tragen der Box im Werbevideo?}
+\pruefen{Abdeckung der Grundfähigkeiten: Gehen, Armbewegung und Greifen kombiniert, etwa beim Tragen der Box im Werbevideo?}
 Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
 
 \subsection{Modularer Aufbau}
@@ -492,9 +492,9 @@ Tabelle~\ref{tab:modular} fasst den Aufbau am Code-Stand zusammen.
 %     Andockpunkte: Kap. 6 tab:andockpunkte (Stand 6a40e47). Zusatz-Compose-Dateien gpu/nvidia/ps4 als Überlagerungen nicht als eigene Einheit gezählt.
 Innerhalb des Containers der Umgebung ist jede Funktion ein eigener Knoten mit eigenem Startbefehl.
 Die Umgebung hat 19 solche Funktionsknoten und fünf Diagnosewerkzeuge, die sich einzeln oder über die Startdateien der Bereiche Zustand, Arme, Hände, Bedienung und Navigation starten lassen.
-Damit ist jede Funktion einer einzeln startbaren Einheit zugeordnet (\kz{kapselung}{1}).
-Die Dokumentation der Umgebung beschreibt alle 19 Funktionsknoten, 18 davon in einer gemeinsamen Übersicht der Knoten und Kanäle, den Knoten der Hände in einem eigenen Dokument (\kz{kapselung}{2}).
-Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und die Kanäle der Bedienwege, sind ebenfalls dort beschrieben \pruefen{\kz{kapselung}{2}: Dokumentation der Andockpunkte vollständig? Prüfkriterium „dokumentiert“ mit Kap.~5 abstimmen}.
+Damit ist jede Funktion einer einzeln startbaren Einheit zugeordnet.
+Die Dokumentation der Umgebung beschreibt alle 19 Funktionsknoten, 18 davon in einer gemeinsamen Übersicht der Knoten und Kanäle, den Knoten der Hände in einem eigenen Dokument.
+Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und die Kanäle der Bedienwege, sind ebenfalls dort beschrieben \pruefen{Dokumentation der Andockpunkte vollständig? Prüfkriterium „dokumentiert“ mit Kap.~5 abstimmen}.
 % DB: G1@b58d319 g1pilot/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
 %     sim_arm_wiggle, sim_goal_probe, sim_arm_monitor, sim_leg_hold; Alias nicht doppelt gezählt).
 %     Startdateien g1pilot/launch: robot_state_, manipulation_, hand_, teleoperation_, navigation_launcher.launch.py (+ bringup_sim/real).
@@ -539,7 +539,7 @@ Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor, die Anbindung eines externen Projekts ist nicht gezeigt.
-\pruefen{Satz zu \frage*{bedienung} nach Klärung von \kz{schutz}{5} und \kz{schutz}{6} anpassen}
+\pruefen{Satz zu \frage*{bedienung} nach Klärung der Sicherheitstests und des Stehenbleibens anpassen}
 
 \subsection{Einordnung in den Stand der Technik}
 \label{sec:einordnung}

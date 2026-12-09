@@ -26,12 +26,12 @@
 % Kennungen mit Stichwort und automatischer Nummer (Nils, 08.12.2026; CLAUDE.md „Kennungen“).
 % Anforderungen A, Versuche V und Forschungsfragen F werden nur über ihren Schlüssel angesprochen.
 % Die Reihenfolge der \baKennDef-Zeilen vergibt die Nummern. Streichen oder Einfügen einer Zeile
-% nummeriert alle Verweise neu (lückenlos). Kennzahlen K hängen an der Nummer ihrer Anforderung.
+% nummeriert alle Verweise neu (lückenlos). Kennzahlen tragen keine Nummer (K-Kennungen am 09.12.2026 gestrichen, Nils).
 %   \anf{schutz}      A5 (Schutz) beim ersten Vorkommen im Abschnitt (x.y), danach A5
 %   \anf[k]{schutz}   in Klammern: A5: Schutz beim ersten Vorkommen, danach A5
 %   \anf*{schutz}     immer nur A5 (Tabellen, Captions, \pruefen, Bereiche „A1 bis A7“)
 %   \anf+{schutz}     immer A5 (Schutz), zählt nicht als Vorkommen (für Captions)
-%   \vers{…}, \frage{…} genauso, \kz{schutz}{3} = K5.3
+%   \vers{…}, \frage{…} genauso
 % Tabellen und Captions werden mehrfach gesetzt: dort nur * oder +.
 % \bastichwortefalse schaltet alle Stichworte ab (nur Nummern).
 \newif\ifbastichworte
@@ -65,7 +65,6 @@
 \NewDocumentCommand{\anfsw}{m}{\baKennSw{A}{#1}}
 \NewDocumentCommand{\verssw}{m}{\baKennSw{V}{#1}}
 \NewDocumentCommand{\fragesw}{m}{\baKennSw{F}{#1}}
-\NewDocumentCommand{\kz}{m m}{K\csname baNr@A@#1\endcsname.#2}
 % Anforderungen (Abschnitt sec:anforderungen, Tabelle tab:anforderungen)
 \baKennDef{A}{aufgaben}{Aufgaben ohne Code}
 \baKennDef{A}{programmstand}{ein Programmstand}

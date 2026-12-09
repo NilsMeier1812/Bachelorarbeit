@@ -455,8 +455,8 @@ IDs werden nie umnummeriert oder wiederverwendet. Ein falscher Beleg wird korrig
 - Mehrere Quellen in getrennten Klammern (Richtlinien K4): `\cite{a}\ev{a.01} \cite{b}\ev{b.04}`.
 - Reine Verweise ohne Sachaussage (Abbildungsquelle, „vgl. weiterführend“): `\ev{*}` – wird gelistet.
 - **Kennungen A, V, F, K nur per Makro (Nils, 08.12.2026):** Anforderungen, Versuche und Forschungsfragen nie als
-  „A5“, „V7“, „F2“ tippen, sondern `\anf{schutz}`, `\vers{nothalt}`, `\frage{abbildungsguete}`, Kennzahlen als
-  `\kz{schutz}{3}` (= K5.3). Schlüssel, Stichworte und Reihenfolge stehen nur in `ba-makros.tex` (`\baKennDef`), die
+  „A5“, „V7“, „F2“ tippen, sondern `\anf{schutz}`, `\vers{nothalt}`, `\frage{abbildungsguete}`. Kennzahlen
+  tragen keine Nummer mehr, sie werden im Text mit ihrem Namen genannt (Nils, 09.12.2026, K-Kennungen gestrichen). Schlüssel, Stichworte und Reihenfolge stehen nur in `ba-makros.tex` (`\baKennDef`), die
   Reihenfolge vergibt die Nummern lückenlos. Fällt ein Versuch weg, nur seine Zeile dort löschen, alle Verweise
   nummerieren sich beim Bauen neu. Das Makro setzt beim ersten Vorkommen je Abschnitt (x.y) „A5 (Schutz)“, danach „A5“.
   `\anf[k]{…}` in Klammern („(A5: Schutz)“), `\anf*{…}` nur Nummer (Pflicht in Tabellen, Captions, `\pruefen`, Bereichen
