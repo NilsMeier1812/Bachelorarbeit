@@ -50,7 +50,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
     \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.4cm}|P{1.25cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
-        \vers*{werbevideo} & \textit{\verssw{werbevideo}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
+        \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
         \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
         \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit, Messreihen zum Bahnplaner & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe, Planer 64 Fahrten zu je 10 Läufen & \ref{sec:eval_manipulation}\\\hline
         \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit & Roboter, Attrappe & \anf+{schutz} & 16 Auslösungen, Tests einmal & \ref{sec:eval_sicherheit}\\\hline
@@ -60,7 +60,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Nils 09.12.: in Tabellen A-Nummern mit Stichwort (\anf+), Analyse zu A1/A7 als eigener Versuch \vers{aufbau}.
-Am Roboter laufen \vers{werbevideo}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
+Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
 % Nils 09.12.: Videodreh ohne Kran.
 Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem Kran, beim Videodreh läuft er frei.
@@ -92,7 +92,7 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
 % F1, A2. Kennzahlen K2.1 (geänderte Zeilen beim Wechsel), K2.2 (Unterschiede gezählt und begründet), K2.3 (Funktionen mit gleicher Bedienung).
 Der Ausgangsstand von G1Pilot lief nur am realen Roboter. Eine physikalische Simulation fehlte (Abschnitt~\ref{sec:defizite}).
 Heute steuert derselbe Programmstand die Simulation und den realen G1, und der Wechsel erfordert nur eine Änderung der Konfiguration (\anf*{programmstand}).
-Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Videodreh ergänzt das um einen realen Einsatz (\vers*{werbevideo}).
+Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheidet (\vers*{codevergleich}), und der Anwendungsfall Videodreh ergänzt das um einen realen Einsatz (\vers*{videodreh}).
 
 \subsection{Vergleich von Code und Konfiguration}
 \label{sec:eval_code}
@@ -482,7 +482,7 @@ Heute beschreibt die Umgebung eine Aufgabe als Daten aus Posen, relativen Bewegu
 Sie werden in der Bedienoberfläche eingelernt und im Editor zusammengestellt, und externe Programme rufen sie über die HTTP-Schnittstelle auf (Abschnitt~\ref{sec:entwickler_api}).
 Eine neue Aufgabe ist damit eine neue Folge in der Posendatei. Der Programmcode bleibt unverändert.
 \vers{simreal} nutzt genau diesen Weg: Die Posenfolge, die in der Simulation und am Roboter läuft, ist ein gespeicherter Ablauf.
-% Nils 09.12. (M15): kombiniert nacheinander ja (Box im Werbevideo), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
+% Nils 09.12. (M15): kombiniert nacheinander ja (Kiste beim Videodreh), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
 Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Kiste beim Videodreh zeigt (Abschnitt~\ref{sec:eval_video}).
 Die Arme während des Gehens zu bewegen, bietet dagegen keiner der Bedienwege.
 Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.

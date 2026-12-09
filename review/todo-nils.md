@@ -103,7 +103,7 @@ Plan: `review/plan-kap5.md`, bearbeitbar als Claude-Dokument https://claude.ai/a
 
 **Angaben und Material**
 - [ ] **N4 Referenz-PC:** nur Prozessor, Arbeitsspeicher, Grafikkarte, Betriebssystem des PCs, auf dem die Simulation läuft (kein Benchmark, kein zweiter PC).
-- [ ] **N10 Werbevideo** (Box von A nach B, Datenbasis V3): drei Sätze – wann gedreht, welche Funktionen genutzt, was angepasst werden musste.
+- [x] **N10 Videodreh** (Datenbasis V2): Ablauf von Nils am 09.12. geliefert, steht in 7.2.2.
 - [x] **N9 Realtests Oktober:** *nur „alle Funktionen funktionieren“, kein Protokoll* → V2 wird neu mit Protokoll gemacht.
 
 - [x] **PDFs Recherche Kap. 5:** *hochgeladen 16.11.* Claude hat die fünf Einträge mit Nils' Erlaubnis nach „Bachelorarbeit“ verschoben,
@@ -220,13 +220,13 @@ Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) u
 
 **Messdaten (am wichtigsten)**
 - [ ] **M1 Stand der Versuche:** je V2, V5, V7, V8, V9, V11 kurz: gemacht ja/nein, Datum, Ordner der Rohdaten. Auf BA-Stable (6a40e47) gibt es noch keine Messmittel und keine Daten (gleich Kap. 5 „Durchführen“, N11).
-- [ ] **V3 Werbevideo** (M5, gleich Kap. 5 N10): drei Sätze plus ein Standbild; M6: QR-Code auf das Video ja/nein.
+- [ ] **V2 Videodreh** (M5, gleich Kap. 5 N10): Ablauf steht im Text (Nils 09.12.). Offen nur das Standbild vom Dreh. M6 QR-Code entfällt (Video wird nicht fertig, nicht erwähnen).
 - [ ] **Referenz-PC** (M4): siehe Kap. 5, N4.
 
 **Entscheidungen**
 - [x] **M2 Gliederung 8.4** „Aufgabenunabhängigkeit und modularer Aufbau“ ohne Versuch mit externem Projekt. Erledigt: P3/P5 in Kap. 5 freigegeben (25.11.), 8.4.2 weist A7 jetzt über K7.1/K7.2 per Analyse nach.
 - [ ] **M11 Planer-Messreihe (Tischstudie 26.11.):** Rohdaten, Auswerteskripte und Tabellen „nach_fix“ (Stand nach PR #62) ins Repo, z. B. `Daten/kap8/planer/`, oder sagen, wo sie liegen. Gebraucht für Gesamterfolg, Planungszeit und Abstände in V7 (8.2.3). Der Bericht allein reicht nicht als Datenbasis.
-- [ ] **M10 Begriff Video:** „Werbevideo“ oder „Imagevideo“? Kap. 5 und 8 schreiben jetzt einheitlich „Werbevideo“, bei Wunsch auf „Imagevideo“ umstellen (beide Kapitel).
+- [x] **M10 Begriff Video:** Nils 09.12.: „Videodreh“, überall umgestellt. „Werbevideo“ oder „Imagevideo“? Kap. 5 und 8 schreiben jetzt einheitlich „Werbevideo“, bei Wunsch auf „Imagevideo“ umstellen (beide Kapitel).
 - [ ] **M3 V1-Zählung** (60 Stellen in 10 Dateien, 7 Zweckgruppen) als Ergebnis übernehmen?
 - [ ] **M7–M9:** verfehlte Zielwerte offen benennen, Messreihen in Anhang B, Liste der Limitierungen in 8.5.3.
 
@@ -236,7 +236,7 @@ Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) u
 - [x] **M12 Handgeschwindigkeit K5.1:** erledigt 09.12.: Die 650 mm/s waren ein Auswertefehler (gebündelte Zeitstempel). Aus den gemessenen Gelenkgeschwindigkeiten: 99 % unter 230 mm/s, Spitzen bis 311 mm/s, steht in 7.4.1.
 - [ ] **M13 Testlauf K5.5:** `test/run_tests.sh sicherheit` am Stand 6d519dc im Container laufen lassen und „x von y bestanden, 0 übersprungen“ melden (in der Cloud fehlen rclpy und PyQt6). Nils 09.12.: macht er am 10.12.
 - [x] **M14 Roboter bleibt stehen:** Blieb der G1 bei allen Not-Halt-Auslösungen (07.12.) stehen? Nils 09.12.: alle im Stand ausgelöst, nicht beim Gehen (steht so im Text und in den Limitierungen). Nils 09.12.: blieb immer aufrecht, keine unkontrollierten Schritte, auch bei weit ausgestreckten Armen.
-- [x] **M15 Aufgaben kombiniert:** Nils 09.12.: ja, nacheinander (Box heben, Arme halten, gehen, ablegen). Arme im Gehen bewegen bietet kein Bedienweg, kein Bedarf. Im Text 7.1 Werbevideo und 7.5.1.
+- [x] **M15 Aufgaben kombiniert:** Nils 09.12.: ja, nacheinander (Box heben, Arme halten, gehen, ablegen). Arme im Gehen bewegen bietet kein Bedienweg, kein Bedarf. Im Text 7.2.2 Videodreh und 7.5.1.
 
 **Abhängigkeit:** Kap. 9 (Z-Punkte) übernimmt die Ergebnisse aus 8.1–8.5; V1 ist schon da (Abschnitt 8.1.1).
 
