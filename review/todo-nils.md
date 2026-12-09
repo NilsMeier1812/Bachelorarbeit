@@ -121,6 +121,7 @@ Plan: `review/plan-kap5.md`, bearbeitbar als Claude-Dokument https://claude.ai/a
 Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 
 **Angaben und Material**
+- [ ] **K3 Quellenlücken ganze Arbeit (Suche 09.12., Thread Konzept):** (a) Overleaf: `zotero.bib` aktualisieren und pushen (neu: HucebotG1PilotLizenz, Zhang2025, Cadene2026, Kritzinger2018, Lechler2019). (b) Freigeben oder verwerfen in `_Vorschläge`: Berx 2022 und Liu 2022 (Kap. 1, Hürden bei der Robotik-Einführung, nur Cobots), Wan 2023 und Dall'Alba 2025 (Kap. 4, Gamepad-Bedienung), Sarter 1995 und Norman 1983 (Kap. 5, Modusfehler). (c) PDFs über FAU/Browser ins Quellen-Repo: Lechler2019, Kritzinger2018 (beide frei), VDI/VDE 3693, ISO 10218-1/-2:2025, ISO/TS 15066, Piazza2019 (frei), Controzzi2014, Ma2017, Dahiya2010, Kappassov2015. (d) Unitree-Support als PDF drucken: Fernbedienung/Dämpfung (L23), arm_sdk-Gewicht und Taille (L24/E5), Rubber Hands, Sicherheitshinweise G1.
 - [ ] **K1 „Fehlende Funktionen“ in 5.2.2 verfeinern (dein Overleaf-Kommentar 03.12.):** dein Input, was dort stehen soll. Bis dahin bleibt der Punkt unverändert.
 - [x] **K2 BSD-3-Clause erklären:** *ja, Lizenztext als Quelle HucebotG1PilotLizenz direkt freigegeben (09.12.), Satz in 5.2.1 eingebaut.*
 - [ ] **N5 Liste der Lauf-Policies**, die du gefunden und verworfen hast, je Policy kurz: Herkunft, warum genommen
