@@ -8,7 +8,7 @@
 %   docs/22-T-Inspire-Haende.md (Hände real getrennter Anschluss, Sim über Simulation).
 % Vereinfachungen: Navigation (nur Simulation) und Hand-Profile nicht gezeichnet; die Bedienoberfläche läuft
 %   technisch im selben Container wie die Funktionsknoten, steht hier als Bedienweg oben.
-%   Ebenso die Arm-API (HTTP-Brücke, eigener ROS-Knoten im Container), sie steht als Anschluss der externen Programme oben.
+%   Ebenso die Arm-API (HTTP-Brücke, eigener ROS-Knoten im Container), sie steht als Anschluss der externen Programme in der Reihe der Bedienwege.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/architektur-gesamt} in einer figure-Umgebung. Nicht skalieren.
 \begin{tikzpicture}[ba]
   % Raster (Nils, 23.11.2026): Container 0..15,6 cm, Innenabstand und Spaltenabstand 0,3 cm.
@@ -31,24 +31,25 @@
   %   Externe Programme nur über HTTP/JSON an die Arm-API, einen eigenen ROS-Knoten im Container
   %   (docs/21-T-Arm-API.md „Architektur“, manipulation/arm_api.py), nicht direkt an ROS 2.
   %   Controller: ps4_joystick liest das Gerät (evdev) und ist selbst ROS-Knoten (docs/11-T-Controller.md „Datenfluss“).
-  \node[klein, anchor=south west, inner sep=0pt] at (0,12.45) {Bedienwege (rechnen keine Bewegung, senden Ziele und lesen Zustände)};
-  \node[bw, minimum width=27mm] (B3) at (1.35,12.25) {Smartphone};
-  \node[bw] (B1) at (6.45,12.25) {Bedien-\\oberfläche};
-  \node[bw] (B2) at (10.3,12.25) {Controller};
-  \node[bw] (B4) at (14.15,12.25) {Externe\\Programme};
-  % Smartphone <-> Bedienoberfläche über Bluetooth LE (Lücke 2,7..5,0)
-  \node[klein, inner sep=0pt] at (3.85,11.95) {Bluetooth LE};
-  \draw[ziel] (2.7,11.6) -- (5.0,11.6);
-  \draw[zust] (5.0,11.4) -- (2.7,11.4);
+  % Reihe (Nils, 09.12.2026: Arm-API und Anschlüsse in einer Zeile): Smartphone 0..2,5 | BLE 2,5..3,7 | Bedienoberfläche 3,7..6,3 |
+  %   Controller 6,533..9,333 (bündig mit Ersatzregler) | Arm-API 9,567..11,8 (links bündig mit Anbindung) | HTTP 11,8..12,9 | Externe Programme 12,9..15,6 (bündig mit Händen)
+  \node[klein, anchor=south west, inner sep=0pt] at (0,11.35) {Bedienwege (rechnen keine Bewegung, senden Ziele und lesen Zustände)};
+  \node[bw, minimum width=25mm] (B3) at (1.25,11.15) {Smartphone};
+  \node[bw, minimum width=26mm] (B1) at (5.0,11.15) {Bedien-\\oberfläche};
+  \node[bw, minimum width=28mm] (B2) at (7.933,11.15) {Controller};
+  \node[bw, minimum width=22.33mm] (API) at (10.683,11.15) {Arm-API};
+  \node[bw, minimum width=27mm] (B4) at (14.25,11.15) {Externe\\Programme};
+  % Smartphone <-> Bedienoberfläche über Bluetooth LE
+  \node[klein, inner sep=0pt] at (3.1,10.88) {BLE};
+  \draw[ziel] (2.5,10.6) -- (3.7,10.6);
+  \draw[zust] (3.7,10.4) -- (2.5,10.4);
   % Externe Programme <-> Arm-API über HTTP
-  \node[ba block, font=\footnotesize, minimum width=24mm, minimum height=6mm, inner sep=2pt, anchor=south] (API) at (14.1,9.95) {Arm-API};
-  \draw[ziel] (13.8,11.15) -- (13.8,10.55);
-  \draw[zust] (14.4,10.55) -- (14.4,11.15);
-  \node[klein, anchor=west, inner sep=0pt] at (14.55,10.85) {HTTP};
-  % ROS-2-Leitung mittig zwischen Unterkante Arm-API (9,95) und Oberkante Container (9,35)
+  \node[klein, inner sep=0pt] at (12.35,10.88) {HTTP};
+  \draw[ziel] (12.9,10.6) -- (11.8,10.6);
+  \draw[zust] (11.8,10.4) -- (12.9,10.4);
+  % ROS-2-Leitung mittig zwischen Unterkante Bedienwege (10,05) und Oberkante Container (9,35)
   \draw[ba normal] (1.5,9.7) -- (14.4,9.7);
-  \foreach \x in {6.45,10.3} {\draw[ba normal] (\x,11.15) -- (\x,9.7);}
-  \draw[ba normal] (14.1,9.95) -- (14.1,9.7);
+  \foreach \x in {5.0,7.933,10.683} {\draw[ba normal] (\x,10.05) -- (\x,9.7);}
   \node[klein, fill=white, inner sep=1.5pt] at (3.3,9.7) {ROS 2};
   % ---------------- Container Umgebung (durchgezogen, Nils 23.11.2026) ----------------
   \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0,4.75) rectangle (15.6,9.35);
@@ -65,8 +66,8 @@
   \node[sub] (OA) at (10.967,6.95) {Anbindung des\\Onboard-Reglers\\(Realbetrieb)};
   % Pfeile Bedienwege <-> Funktionsknoten (je Paar +-0,3 cm; Fortbewegung seit 09.12.2026 links der Controller-Leitung)
   \draw[zust] (1.5,8.3) -- (1.5,9.7);
-  \draw[ziel] (4.2,9.7) -- (4.2,8.3);
-  \draw[zust] (4.8,8.3) -- (4.8,9.7);
+  \draw[ziel] (3.9,9.7) -- (3.9,8.3);
+  \draw[zust] (4.5,8.3) -- (4.5,9.7);
   \draw[ziel] (8.85,9.7) -- (8.85,8.3);
   \draw[zust] (9.45,8.3) -- (9.45,9.7);
   \draw[ziel] (13.8,9.7) -- (13.8,8.3);
@@ -81,8 +82,8 @@
   \node[schnitt, minimum width=24mm, font=\footnotesize] (MB) at (12.9,4.15) {Modbus TCP\\(Realbetrieb)};
   % Pfeile Schutzmechanismen <-> Schnittstellen
   \draw[zust] (1.5,4.15) -- (1.5,6.1);
-  \draw[ziel] (4.2,5.05) -- (4.2,4.15);
-  \draw[zust] (4.8,4.15) -- (4.8,5.05);
+  \draw[ziel] (3.9,5.05) -- (3.9,4.15);
+  \draw[zust] (4.5,4.15) -- (4.5,5.05);
   \draw[ziel] (7.633,5.05) -- (7.633,4.15);
   \draw[zust] (8.233,4.15) -- (8.233,5.05);
   \draw[ziel] (10.667,5.05) -- (10.667,4.15);
