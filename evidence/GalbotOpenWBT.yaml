@@ -13,3 +13,9 @@ belege:
   kernaussage: Unterkörper per Joystick-Controllern (Gehen, Haltung), Oberkörper per IK aus in VR gemessenen Handposen.
   quelle: exzerpt
   kommentar: Kap. 4.3
+- id: GalbotOpenWBT.03
+  seite: '1'
+  zitat: The technical implementation of this project is mainly supported by R2S2.
+  kernaussage: Die technische Umsetzung von OpenWBT stützt sich vor allem auf R2S2.
+  quelle: exzerpt
+  kommentar: Kap. 4, tab:policies (Verbindung zu Zhang2025)

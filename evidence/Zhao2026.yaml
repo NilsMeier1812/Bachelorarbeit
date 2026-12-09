@@ -13,3 +13,33 @@ belege:
   kernaussage: AGILE ist auf fünf Aufgaben und zwei Plattformen validiert und quelloffen mit vortrainierten Checkpoints veröffentlicht.
   quelle: exzerpt
   kommentar: Kap. 7, Herkunft der NVIDIA-Policies
+- id: Zhao2026.03
+  seite: '2'
+  zitat: To resolve these bottlenecks, we present AGILE (A Generic Isaac-Lab based Engine), an open-source workflow built on Isaac Lab and RSL-RL that covers the full path from a new robot to a deployed policy.
+  kernaussage: AGILE ist ein quelloffener Ablauf auf Basis von Isaac Lab und RSL-RL vom neuen Roboter bis zur eingesetzten Policy.
+  quelle: exzerpt
+  kommentar: Kap. 4 tab:policies (Training), Kap. 5 Ersatzregler
+- id: Zhao2026.04
+  seite: '8'
+  zitat: The baseline locomotion policy tracks commanded (𝑣𝑥 , 𝑣𝑦 , 𝜔𝑧 ) using leg-joint position offsets
+  kernaussage: Die Basis-Laufpolicy folgt vorgegebenen Geschwindigkeiten (vx, vy, ωz) über Positionsversätze der Beingelenke.
+  quelle: exzerpt
+  kommentar: Kap. 4 tab:policies (Ansteuerung)
+- id: Zhao2026.05
+  seite: '8'
+  zitat: This task extends velocity tracking by introducing a commanded pelvis height
+  kernaussage: Die zweite Aufgabe ergänzt die Geschwindigkeitsvorgabe um eine vorgegebene Beckenhöhe.
+  quelle: exzerpt
+  kommentar: Kap. 4 tab:policies (Ansteuerung)
+- id: Zhao2026.06
+  seite: '2'
+  zitat: 'Trained policies are auto-exported alongside self-contained YAML I/O descriptors that resolve joint ordering and action scaling.'
+  kernaussage: Trainierte Policies werden automatisch mit YAML-Beschreibungen der Ein- und Ausgänge (Gelenkreihenfolge, Skalierung) exportiert.
+  quelle: exzerpt
+  kommentar: Kap. 4 tab:policies (Bereitstellung)
+- id: Zhao2026.07
+  seite: '8'
+  zitat: All locomotion tasks train on procedurally generated rough terrain with an adaptive difficulty curriculum
+  kernaussage: Alle Laufaufgaben werden auf prozedural erzeugtem unebenem Gelände mit adaptivem Schwierigkeits-Curriculum trainiert.
+  quelle: exzerpt
+  kommentar: Kap. 5 Ersatzregler (Herkunft und Training)
