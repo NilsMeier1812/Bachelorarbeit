@@ -40,7 +40,7 @@ Interne Zotero-Notizen (Feld *Extra*, z. B. „Freigabe Nils …“, „Vorschla
 `ba-literatur.tex` blendet sie beim Bauen aus, `zotero.bib` bleibt unverändert. Format nach FAPS-Leitfaden 5.1/5.5.2
 (Nummern [n], DOI statt URL, „[Zugriff am: …]. Verfügbar unter: …“). Offene Punkte stehen orange im Verzeichnis.
 
-- [ ] **L1 Commit-Hash bei 7 GitHub-Quellen:** URL in Zotero auf den zitierten Stand setzen (`…/tree/<hash>`), Hash steht schon
+- [ ] **L1 Commit-Hash bei 7 GitHub-Quellen:** *In Zotero erledigt (Claude, 09.12., Freigabe Nils): URL `…/tree/<hash>` und Version gesetzt. Offen nur noch: Overleaf `zotero.bib` → Aktualisieren, dann abhaken.* URL in Zotero auf den zitierten Stand setzen (`…/tree/<hash>`), Hash steht schon
       am PDF im Quellen-Repo: UnitreeXRTeleop `817fb00`, UnitreeSDK2Py `814556d`, UnitreeMujoco `1eb6642`, HucebotG1Pilot `5346e52`,
       UnitreeRLMjlab `1425b15`, NvidiaGR00TWBC `1e1ec4f`, GalbotOpenWBT `a0154ca`. Claude kann das nach deinem Okay selbst
       eintragen. Danach Overleaf `zotero.bib` aktualisieren, die Markierung verschwindet von selbst.
