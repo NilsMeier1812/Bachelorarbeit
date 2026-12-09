@@ -98,6 +98,10 @@
 \setcounter{biburlucpenalty}{8000}
 % Seitenzahlen ab 100 passen in Inhalts-, Abbildungs- und Tabellenverzeichnis (sonst 1,3 pt über dem Rand)
 \makeatletter\renewcommand*\@pnumwidth{2em}\makeatother
+% Nummernbreite im Abbildungs- und Tabellenverzeichnis (Nils, 09.12.2026): KOMA-Standard 2,3 em reicht
+% nicht für zweistellige Nummern wie „6.10.“, Nummer und Titel stießen aneinander. Gleiche KOMA-Einstellung
+% wie in main.tex (indent=0pt bleibt), nur numwidth größer, für beide Verzeichnisse gleich.
+\DeclareTOCStyleEntries[indent=0pt, numwidth=2.8em]{tocline}{figure,table}
 % ----------------------------------------------------------------------
 % Verweise auf Anhänge per Schlüssel (Nils, 08.12.2026; CLAUDE.md „Anhänge“).
 %   \anh{messreihen}   „Anhang A.1“ bzw. „Anhang B“, Buchstabe und Nummer aus \label{anh:messreihen}
