@@ -51,7 +51,7 @@ Mit dem Unitree G1 erweist sich die Sim-to-Real-Lücke als ausgeprägter als die
 Ursachen sind unter anderem verrauschte Sensoreingaben, ungenaue Robotermodelle und Aktorunterschiede \cite{He2025}\ev{He2025.07}.
 
 Die Lücke lässt sich auf zwei Wegen verringern \icite{Hwangbo2019}\ev{Hwangbo2019.02}.
-Der erste Weg macht die Simulation analytisch oder datengetrieben genauer, der datengetriebene Weg heißt auch Systemidentifikation \icite{Hwangbo2019}\ev{Hwangbo2019.02}.
+Der erste Weg macht die Simulation analytisch oder datengetrieben genauer \icite{Hwangbo2019}\ev{Hwangbo2019.02}. Der datengetriebene Weg heißt auch Systemidentifikation \icite{Hwangbo2019}\ev{Hwangbo2019.02}.
 Der zweite Weg legt den Regler robust gegen Variationen der Systemeigenschaften aus \icite{Hwangbo2019}\ev{Hwangbo2019.02}.
 Der erste ist umständlich und oft unmöglich, der zweite kann die Leistung der Policy beeinträchtigen, weshalb in der Praxis meist beide kombiniert werden \icite{Hwangbo2019}\ev{Hwangbo2019.03}.
 Zum ersten Weg zählen gelernte Aktormodelle: Ein neuronales Netz bildet am realen Vierbeiner ANYmal die Aktorbefehle auf Drehmomente ab und ersetzt in der Simulation das ideale Aktormodell \cite{Hwangbo2019}\ev{Hwangbo2019.05}.
@@ -104,7 +104,7 @@ MuJoCo (Multi-Joint dynamics with Contact) ist eine Physik-Engine für allgemein
 Sie soll Forschung und Entwicklung unter anderem in Robotik, Biomechanik und maschinellem Lernen durch schnelle und genaue Simulation gelenkiger Strukturen unterstützen \icite{MujocoDoku2026a}\ev{MujocoDoku2026a.01}.
 Seit Oktober 2021 ist MuJoCo frei verfügbar und seit Mai 2022 Open Source \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}.
 Starre Kontakte nähert MuJoCo konvex an und macht sie durch eine Regularisierung weich \icite{Acosta2022}\ev{Acosta2022.04}.
-Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt, die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
+Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt \icite{Acosta2022}\ev{Acosta2022.05}. Die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
 Der Zeitschritt ist der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
 
 Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch URDF-Dateien \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
@@ -173,7 +173,7 @@ Anwendungen, die Daten beitragen, treten als Publisher auf, Anwendungen, die Dat
 Ein DataWriter bzw.\ DataReader ist der typisierte Zugriffspunkt darauf \icite{OMG2015}\ev{OMG2015.05,OMG2015.06}.
 Ein Topic verbindet einen in der Domain eindeutigen Namen mit einem Datentyp und datenbezogener Dienstgüte \icite{OMG2015}\ev{OMG2015.07}.
 Nur Publisher und Subscriber derselben Domain können interagieren \icite{OMG2015}\ev{OMG2015.08}.
-Entitäten verschiedener Domains sind vollständig isoliert, kein Daten- oder Metaverkehr erreicht eine fremde Domain \cite{OMG2015}\ev{OMG2015.09}.
+Entitäten verschiedener Domains sind vollständig isoliert, sodass kein Daten- oder Metaverkehr eine fremde Domain erreicht \cite{OMG2015}\ev{OMG2015.09}.
 Bei der Zuverlässigkeit „best-effort“ versucht der Publisher die Zustellung einmal, bei „reliable“ sendet er, bis der Empfänger den Erhalt bestätigt \icite{Macenski2022}\ev{Macenski2022.14}.
 Mit Cyclone DDS bleibt die Latenz selbst in der langsamsten untersuchten Konfiguration bis zu einer Nachrichtengröße von 1\,MB unter 1\,ms \cite{Macenski2022}\ev{Macenski2022.16}.
 

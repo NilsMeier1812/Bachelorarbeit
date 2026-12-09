@@ -15,7 +15,7 @@ Er gilt für den Code-Stand der Arbeit (Branch \texttt{BA-Stable}, Commit 6d519d
 % DB: g1pilot/docs/01-A-Installation.md:8-12,24-34@6d519dc (Voraussetzungen), :36-142@6d519dc (Schritte 1 bis 6, 5b)
 Tabelle~\ref{tab:anh_inbetriebnahme} gibt die Schritte der Installationsanleitung vom frisch eingerichteten Linux-PC bis zur laufenden Simulation wieder.
 Nach diesen Schritten zählt \vers{bedienaufwand} den Aufwand der Inbetriebnahme (Abschnitt~\ref{sec:eval_bedienaufwand}).
-Auf dem PC selbst werden nur Docker, Git und eine grafische Anzeige gebraucht, alles Weitere läuft in den Containern.
+Auf dem PC selbst werden nur Docker, Git und eine grafische Anzeige gebraucht. Alles Weitere läuft in den Containern.
 Die Anleitung nennt als Voraussetzung Ubuntu 22.04 oder 24.04 bzw. Windows mit WSL2, mindestens 8\,GB Arbeitsspeicher und etwa 10\,GB freien Speicherplatz für die Images.
 Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie macht aber die Darstellung flüssiger.
 
@@ -125,10 +125,10 @@ Ein Hand-Profil entsteht aus einer einzelnen 3D-Datei der Hand (Abschnitt~\ref{s
 Der Dialog „Neue Hand anlegen“ wird im Startmenü unter Hände über den Eintrag für eigene Hände geöffnet und führt in drei Schritten zum fertigen Profil:
 \begin{enumerate}
     \item Datei wählen (STL, OBJ, PLY, OFF, GLB oder 3MF) und einen Namen vergeben.
-    \item Montage wählen. Der Dialog schätzt aus der Form, wo die Hand am Handgelenk sitzt und wo die Handfläche liegt, und zeigt bis zu vier Vorschläge als Bild mit Flansch und Greifpunkt. Einheit und Masse schätzt er aus Größe und Volumen, beide lassen sich ändern.
+    \item Montage wählen. Der Dialog schätzt aus der Form, wo die Hand am Handgelenk sitzt und wo die Handfläche liegt, und zeigt bis zu vier Vorschläge als Bild mit Flansch und Greifpunkt. Einheit und Masse schätzt er aus Größe und Volumen. Beide lassen sich ändern.
     \item Vorschlag anklicken und anlegen. Der Dialog legt den Profilordner an, erzeugt Simulationsmodell, Kinematikmodell und Kollisionsteile und öffnet das Bearbeitungstool.
 \end{enumerate}
-Im Bearbeitungstool wird die Lage der Hand mit sechs Schiebern für Versatz und Drehung am Flansch fein eingestellt, die Wirkung ist sofort im Simulationsfenster zu sehen.
+Im Bearbeitungstool wird die Lage der Hand mit sechs Schiebern für Versatz und Drehung am Flansch fein eingestellt. Die Wirkung ist sofort im Simulationsfenster zu sehen.
 % DB: g1pilot/docs/25-A-Eigene-Haende.md:53-61,165-208@6d519dc (vor dem ersten Realeinsatz, Felder von hand.yaml)
 Tabelle~\ref{tab:anh_handprofil} nennt die Felder des Profils.
 Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und Montage und Greifpunkt in der Simulation zu prüfen.
@@ -246,7 +246,7 @@ Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone 
 \section{Not-Halt und Voll-Notaus bedienen}
 \label{anh:nothaltbedienung}
 % DB: g1pilot/docs/51-A-Notaus.md:9-24@6d519dc (Stufen, Auslösen), :26-41 (Simulation), :47-51 (Quittieren), :53-75 (danach), g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:146-148@6d519dc (FULL_ESTOP_HOLD_S 1.5 für Controller und Bedienoberfläche)
-Not-Halt und Voll-Notaus (Abschnitt~\ref{sec:bedienoberflaeche}) lassen sich über drei Bedienwege auslösen, quittiert wird nur an Bedienoberfläche und Smartphone.
+Not-Halt und Voll-Notaus (Abschnitt~\ref{sec:bedienoberflaeche}) lassen sich über drei Bedienwege auslösen. Quittiert wird nur an Bedienoberfläche und Smartphone.
 Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 
 \begin{table}[htbp]
@@ -263,7 +263,7 @@ Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Der Not-Halt schaltet Arme und Hände kraftlos, die Arme sinken gedämpft ab.
+Der Not-Halt schaltet Arme und Hände kraftlos, sodass die Arme gedämpft absinken.
 Am realen Roboter hält die Taille ihre Stellung, die Beine stoppen nur die Gehbewegung, und der Roboter bleibt stehen.
 Der Voll-Notaus schaltet den ganzen Roboter einschließlich der Beine weich, sodass er ohne Kran zusammensackt.
 Schon das Drücken des Voll-Notaus löst den Not-Halt aus. Wer vor Ablauf der 1,5\,s loslässt, bricht nur die Steigerung zum Voll-Notaus ab.

@@ -129,12 +129,12 @@ Die Gelenke haben große Bewegungsbereiche, das Knie etwa von 0 bis 165° und di
 Der Akku reicht bei beiden Ausführungen für etwa 2\,h \cite{Unitree2026}\ev{Unitree2026.09}.
 
 Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}.
-Beim G1 liefert der Low-Level-Zustand neben den Gelenkwerten auch IMU-Daten und die Akkuspannung \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.05}, eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
+Beim G1 liefert der Low-Level-Zustand neben den Gelenkwerten auch IMU-Daten und die Akkuspannung \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.05}. Eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
 \section{Software-Schnittstellen des Unitree G1}
 \label{sec:g1_software}
 Der G1 bietet eigener Software drei Zugriffsebenen, die sich darin unterscheiden, wie viel der eingebaute Laufregler weiterhin selbst übernimmt.
-Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander, die folgenden Unterabschnitte beschreiben sie von unten nach oben.
+Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander. Die folgenden Unterabschnitte beschreiben sie von unten nach oben.
 
 \begin{figure}[htbp]
   \centering
@@ -152,7 +152,7 @@ Die Python-Schnittstelle des SDK setzt dafür Cyclone DDS voraus \cite{UnitreeSD
 Auf der untersten Ebene sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
 Ein Motorbefehl enthält neben einem Modus den Sollwinkel, die Sollgeschwindigkeit, ein Vorsteuermoment sowie die Verstärkungen für Winkel- und Geschwindigkeitsabweichung \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.14}.
-Den Regler auf Gelenkebene führt der Roboter selbst aus, eine übergeordnete Policy übergibt ihm nur Soll-Gelenkwinkel \cite{Luo2026}\ev{Luo2026.03}.
+Den Regler auf Gelenkebene führt der Roboter selbst aus \icite{Luo2026}\ev{Luo2026.03}. Eine übergeordnete Policy übergibt ihm nur Soll-Gelenkwinkel \cite{Luo2026}\ev{Luo2026.03}.
 Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.05}.
 
 Bevor der Herstellercode auf die unterste Ebene schreibt, gibt er den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.06}.
@@ -174,7 +174,7 @@ Für die Zustände 0, 1 und 500 bietet der Client des Herstellers eigene Aufrufe
 Für die Zustände 4 und 501 gibt es keinen solchen Aufruf.
 Die Plattform wählt sie direkt über ihre Nummer an.
 Dass sie wie in Tabelle~\ref{tab:g1_fsm} beschrieben wirken, ist am realen Roboter getestet.
-Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}, das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
+Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \icite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}. Das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
 
 \begin{table}[htbp]
     \tabstil

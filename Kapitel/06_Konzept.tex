@@ -134,7 +134,7 @@ Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält.
 \begin{figure}[!htbp]
   \centering
   \input{Bilder/tikz/schutz-zeiten}
-  \caption[Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs]{Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs nach Anforderung \anf*{schutz}, schematisch und nicht maßstäblich. a)~Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}. Gemessen wird nur der Teil bis zur Herstellerschnittstelle. b)~Bewertet wird die Kette vom Ausfall eines Bedienwegs bis zum Halt, die Höchstgeschwindigkeit der Hand begrenzt ihren Weg bis dahin.}
+  \caption[Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs]{Zeitkriterien für Not-Halt und Ausfall eines Bedienwegs nach Anforderung \anf*{schutz}, schematisch und nicht maßstäblich. a)~Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}. Gemessen wird nur der Teil bis zur Herstellerschnittstelle. b)~Bewertet wird die Kette vom Ausfall eines Bedienwegs bis zum Halt. Die Höchstgeschwindigkeit der Hand begrenzt dabei ihren Weg.}
   \label{fig:schutzzeiten}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -224,7 +224,7 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 % 15.719 Zeilen in g1pilot/test/**/*.py, 714 Funktionen „def test_“ in g1pilot/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
 % NOTICE.md unverändert („Stand 2026-10-30 … etwa ein Zehntel“); seither nur eigener Code hinzugekommen, der Anteil ist also eher kleiner.
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
-Von den Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel  aus G1Pilot, die meisten Funktionsbereiche sind erweitert oder neu. 
+Von den Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel  aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
 Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen ab und ordnet jeden Bereich einer der Stufen \emph{übernommen}, \emph{erweitert} (Grundgerüst aus G1Pilot) oder \emph{neu} zu.
 
 % ----------------------------------------------------------------------
@@ -443,7 +443,7 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Stopp und Gehen stoppen beenden nur die laufende Bewegung und brauchen keine Quittierung.
-Der Not-Halt ist auf jedem Bedienweg auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung, erst der Voll-Notaus dämpft auch die Beine.
+Der Not-Halt ist auf jedem Bedienweg auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
 Am nächsten am klassischen Not-Halt \cite{Ding2026}\ev{Ding2026.02} liegt der Voll-Notaus.
 Er schaltet die Energie nicht ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
@@ -732,7 +732,7 @@ Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne
 \label{sec:andockpunkte}
 % Basis: G1@6a40e47 docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Sicherheit“,
 % „Ohne eigenen HTTP-Client: direkt über DDS“
-Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, daher gibt es Andockpunkte auf mehreren Ebenen.
+Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, sodass es Andockpunkte auf mehreren Ebenen gibt.
 Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abbildung~\ref{fig:andockpunkte}, Tabelle~\ref{tab:andockpunkte}).
 
 % Rein konzeptionell, bisher ist kein externes Projekt angebunden (N10).
