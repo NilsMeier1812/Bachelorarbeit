@@ -233,7 +233,7 @@ Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) u
 - [x] **M11 Planer-Messreihe:** durch die Messreihe `Daten/kap8/headless-2026-12-03/v6_armplaner/` ersetzt.
 - [x] **M12 Handgeschwindigkeit K5.1:** erledigt 09.12.: Die 650 mm/s waren ein Auswertefehler (gebündelte Zeitstempel). Aus den gemessenen Gelenkgeschwindigkeiten: 99 % unter 230 mm/s, Spitzen bis 311 mm/s, steht in 7.4.1.
 - [ ] **M13 Testlauf K5.5:** `test/run_tests.sh sicherheit` am Stand 6d519dc im Container laufen lassen und „x von y bestanden, 0 übersprungen“ melden (in der Cloud fehlen rclpy und PyQt6). Nils 09.12.: macht er am 10.12.
-- [ ] **M14 Roboter bleibt stehen:** Blieb der G1 bei allen Not-Halt-Auslösungen (07.12.) stehen? Nils 09.12.: alle im Stand ausgelöst, nicht beim Gehen (steht so im Text und in den Limitierungen). Noch offen: blieb er dabei aufrecht, ohne Sturz oder Ausgleichsschritt?
+- [x] **M14 Roboter bleibt stehen:** Blieb der G1 bei allen Not-Halt-Auslösungen (07.12.) stehen? Nils 09.12.: alle im Stand ausgelöst, nicht beim Gehen (steht so im Text und in den Limitierungen). Nils 09.12.: blieb immer aufrecht, keine unkontrollierten Schritte, auch bei weit ausgestreckten Armen.
 - [x] **M15 Aufgaben kombiniert:** Nils 09.12.: ja, nacheinander (Box heben, Arme halten, gehen, ablegen). Arme im Gehen bewegen bietet kein Bedienweg, kein Bedarf. Im Text 7.1 Werbevideo und 7.5.1.
 
 **Abhängigkeit:** Kap. 9 (Z-Punkte) übernimmt die Ergebnisse aus 8.1–8.5; V1 ist schon da (Abschnitt 8.1.1).
