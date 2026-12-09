@@ -697,7 +697,7 @@ Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bl
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
 Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
 Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
-Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, sodass Inhalte weder fälschbar noch wiederholbar sind.
+Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, der die Inhalte gegen Fälschung und Wiederholung schützen soll.
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319
 
 Die Vermittlungsschicht prüft je nach Aktion Rolle, Steuerhoheit und Aktualität des Zustands und führt dann dieselben Funktionen der Bedienoberfläche aus.
