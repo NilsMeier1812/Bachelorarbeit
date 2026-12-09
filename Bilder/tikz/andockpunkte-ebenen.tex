@@ -4,7 +4,7 @@
 %   Kontrolllogik, Format-Prüfung; Gelenklimits, Kollision und Bereitschaft prüft der Armregler),
 %   docs/31-T-Navigation.md (Navigation speist Fahrbefehle über denselben Kanal wie die manuelle Steuerung, joy_mux),
 %   docs/02-T-Architektur.md (Zwei Kommunikationsebenen; Sim <-> Real: Ein Schalter; Unitree-DDS identisch zum Roboter),
-%   docs/30-T-Stehen-und-Gehen.md und docs/25-T-Eigene-Haende.md (Daten: Lauf-Policies, Hand-Profile nur Simulation),
+%   docs/30-T-Stehen-und-Gehen.md und docs/25-T-Eigene-Haende.md (Daten: Lauf-Policies, Hand-Profile; Hand-Profile seit b58d319 auch real, G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7),
 %   docs/23-T-Posen-und-Ablaeufe.md (Posen und Abläufe als Daten), unitree_mujoco/scene_editor/README.md (Szenen).
 % Hinweis: "Schutzmechanismen wirken" bei Arm-API und ROS-2-Topics folgt daraus, dass beide auf demselben Kanal wie die
 %   Bedienwege landen (Plan 6.5.1); "wirken nicht" bei der Herstellerschnittstelle direkt: Plan 6.5.1, Befund 3.
@@ -33,5 +33,5 @@
   % Datenebene
   \node[ba block hervor, anchor=north west, text width=40mm, minimum width=44mm, minimum height=73mm, align=left] (D) at (10.9,7.05)
     {\textbf{Daten}\\{\footnotesize unabhängig von der\\Ebene, als Daten\\statt Code:\\[1mm]
-     Szenen\\Hand-Profile\\\hspace*{2mm}(nur Simulation)\\Lauf-Policies\\Posen und Abläufe\par}};
+     Szenen\\Hand-Profile\\Lauf-Policies\\Posen und Abläufe\par}};
 \end{tikzpicture}

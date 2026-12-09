@@ -280,7 +280,31 @@ Versuche am realen G1 zur Verifikation stehen dort noch aus \cite{Yu2026}\ev{Yu2
 Ein weiteres Framework für den G1 verbindet MuJoCo und ROS~2 in MATLAB/Simulink \icite{Trochez2026}\ev{Trochez2026.03}.
 Es schaltet zwischen einem Simulations-Backend in MuJoCo und einem ROS-2-Backend für den realen Roboter um, wobei beide Backends kompatible Schnittstellen behalten \icite{Trochez2026}\ev{Trochez2026.01}.
 Gezeigt ist dies an einem Bewegungsbefehl für das Fußgelenk, der in der Simulation validiert und über denselben Ablauf am realen G1 ausgeführt wurde \cite{Trochez2026}\ev{Trochez2026.02}.
-\pruefen{Merkmalstabelle (Nils 10.11.: gewünscht, mit Textbezug): Merkmalsvergleich der Stacks (Tabelle aus review/plan-sdt-verwandte-arbeiten.md, Abschnitt 4) hier oder im Handlungsbedarf einfügen – jede Zelle braucht einen Beleg aus den README-PDFs}
+
+Tabelle~\ref{tab:stacks} stellt die Arbeiten für den G1 nach Simulation, Realbetrieb und Bedienung gegenüber.
+% Merkmalstabelle (Nils 10.11. gewünscht, 09.12. freigegeben): nur Zellen, die ein Beleg trägt. „k.\,A.“ = keine Angabe in der Quelle, nicht „fehlt“.
+% Zeile G1Pilot Simulation: eigene Analyse des Ausgangsstands (Kap. 5, sec:defizite). Zeile dieser Arbeit: Eigenleistung, Verweise auf Kap. 5/6.
+\begin{table}[htbp]
+    \tabstil
+    \setlength{\tabcolsep}{3pt}
+    \centering
+    \caption[Merkmale verwandter Softwarestände für den Unitree G1]{Merkmale verwandter Softwarestände für den Unitree G1 nach Simulation, Realbetrieb und Bedienung. k.\,A.: keine Angabe in der Quelle.}
+    \label{tab:stacks}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{1.3cm}|>{\raggedright\arraybackslash}p{3.3cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Softwarestand} & \tabkopf{Simulation} & \tabkopf{Realer G1} & \tabkopf{Derselbe Code in Simulation und am G1} & \tabkopf{Bedienung und Bereitstellung}\\\hline
+        unitree\_\allowbreak mujoco \cite{UnitreeMujoco}\ev{UnitreeMujoco.01,UnitreeMujoco.02,UnitreeMujoco.09} & MuJoCo & ja & ja, Wechsel über Domain und Schnittstelle & eigene Programme mit dem SDK, nur niedrige Ebene\\\hline
+        xr\_teleoperate \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01,UnitreeXRTeleop.02} & k.\,A. & ja & k.\,A. & XR-Brille, Dokumentation vorab lesen\\\hline
+        G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01,HucebotG1Pilot.03,HucebotG1Pilot.06} & keine physikalische & ja & entfällt & Teleoperation, Start per ros2-launch, Docker\\\hline
+        OpenWBT \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01,GalbotOpenWBT.02} & ja & ja & k.\,A. & Apple Vision Pro und Joystick-Controller\\\hline
+        Teleoperation nach \cite{Durrani2026}\ev{Durrani2026.01,Durrani2026.02} & MuJoCo & ja & ja, ohne Änderung & Motion-Capture-Anzug\\\hline
+        Simulink-Framework \cite{Trochez2026}\ev{Trochez2026.01,Trochez2026.02,Trochez2026.03} & MuJoCo & ja & ja, umschaltbares Backend & MATLAB/Simulink\\\hline
+        diese Arbeit & MuJoCo & ja & ja, Wechsel nur in der Konfiguration & Bedienoberfläche, Controller, Smartphone, Docker\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Drei Arbeiten in Tabelle~\ref{tab:stacks} führen denselben Code in MuJoCo und am realen G1 aus. Ihre Bedienung setzt Programmierung, Simulink oder ein Teleoperationsgerät voraus.
+Diese Lücke greift der Handlungsbedarf im folgenden Abschnitt auf.
 
 % ======================================================================
 \section{Handlungsbedarf}

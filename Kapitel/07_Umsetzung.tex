@@ -697,19 +697,13 @@ Fällt die Steuerhoheit weg, bricht die Bedienoberfläche eine vom Smartphone ge
 
 \subsection{Entwickler-Oberfläche und Arm-API}
 \label{sec:entwickler_api}
-Entwickler erreichen die Arme auf drei Ebenen, die umso weniger Schutz bieten, je tiefer sie ansetzen.
-Abbildung~\ref{fig:api_ebenen} ordnet sie nach Tabelle~\ref{tab:andockpunkte} vom Zielmarker über die Arm-Schnittstelle bis zum direkten Zugang über DDS.
-% DB: Ebenen nach Kap. 6 tab:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @65aaaa0
+Entwickler erreichen die Arme auf drei Ebenen, die umso weniger Schutz bieten, je tiefer sie ansetzen (Abbildung~\ref{fig:andockpunkte}).
+Sie reichen vom Zielmarker in RViz über die Arm-Schnittstelle bis zum direkten Zugang über DDS.
+% DB: Ebenen nach Kap. 5 fig:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @65aaaa0
 
-\begin{figure}[htbp]
-  \centering
-  \input{Bilder/tikz/api-ebenen}
-  \caption[Zugangsebenen eigener Programme zu den Armen des G1]{Zugangsebenen eigener Programme zu den Armen des G1. Je tiefer ein Programm ansetzt, desto weniger Schutzmechanismen liegen zwischen ihm und dem Roboter.}
-  \label{fig:api_ebenen}
-\end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Abb. fig:api_ebenen (Bilder/tikz/api-ebenen.tex) am 09.12. gestrichen (Nils), Ebenen stehen in fig:andockpunkte.
 
-Auf der obersten Ebene in Abbildung~\ref{fig:api_ebenen} setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
+Auf der obersten Ebene setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
 RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein interaktiver Marker meldet eine von der bedienenden Person geänderte Pose an das Programm zurück \cite{Ros2VisualizationMsgs}\ev{Ros2VisualizationMsgs.01,Ros2VisualizationMsgs.02}.
 Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Thema wie Bedienoberfläche und Controller.
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @65aaaa0

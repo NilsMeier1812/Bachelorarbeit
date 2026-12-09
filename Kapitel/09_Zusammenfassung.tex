@@ -24,12 +24,13 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
   \tabstil
   \caption[Forschungsfragen mit Kurzantwort und Abschnitt des Nachweises]{Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} mit Kurzantwort der Arbeit und Abschnitt des Nachweises.}
   \label{tab:forschungsfragen}
+  % F2/F3-Zellen am 09.12. aus tab:abgleich (Kap. 7) übernommen (Nils: veraltete Platzhalter korrigieren).
   \begin{tabularx}{\textwidth}{|p{0.6cm}|L|p{2.6cm}|}
     \hline
     \tabkopfzeile \tabkopf{F} & \tabkopf{Antwort in Kurzform} & \tabkopf{Nachweis}\\\hline
     \frage*{einheitlich} & Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
-    \frage*{abbildungsguete} & \pruefen{Kernergebnis zu Echtzeit (\anf*{echtzeit}) und Abweichung Simulation zu Roboter (\anf*{uebertragbarkeit}) aus Kap.~\ref{chap:evaluation} einsetzen}. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
-    \frage*{bedienung} & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. \pruefen{Ergebnis zu \anf*{schutz} und \anf*{laienbedienung} aus Kap.~\ref{chap:evaluation} einsetzen} & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
+    \frage*{abbildungsguete} & Die Simulation läuft mit einem Echtzeitfaktor von 0,98 bis 0,99. Die Hand liegt am Ende einer Pose 7 bis 27\,mm neben der Hand am Roboter. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
+    \frage*{bedienung} & Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. Der Not-Halt schaltet die Arme über alle drei Bedienwege nach rund 0,1\,s kraftlos, die erste Bewegung braucht 1 bis 5 Bedienhandlungen. & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
     \frage*{modularitaet} & Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}\\\hline
   \end{tabularx}
 \end{table}

@@ -500,26 +500,9 @@ Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelt
 \subsection{Modularer Aufbau}
 \label{sec:eval_modular}
 % Keine eigene Versuchsreihe (Betreuerin 23.11., Seitenbudget 24.11.: nur kurzer Punkt). Eigenleistung (Analyse am Code-Stand).
-Die Umgebung ist in Container gegliedert, die sich zu zwei Profilen zusammenstellen lassen, und bietet externen Projekten vier Andockpunkte (Abschnitt~\ref{sec:erweiterungskonzept}).
-Tabelle~\ref{tab:modular} fasst den Aufbau am Code-Stand zusammen.
+Die Umgebung ist in drei Container gegliedert, die sich zu zwei Profilen zusammenstellen lassen (Abbildung~\ref{fig:container_inhalt}), und bietet externen Projekten vier Andockpunkte (Abbildung~\ref{fig:andockpunkte}).
+% Tabelle tab:modular am 09.12. gestrichen (Nils), Inhalt steht in fig:container_inhalt und fig:andockpunkte.
 
-\begin{table}[htbp]
-    \tabstil
-    \centering
-    \caption[Docker-Container, Profile und Andockpunkte des modularen Aufbaus]{Docker-Container, Profile und Andockpunkte des modularen Aufbaus am Code-Stand der Arbeit.}
-    \label{tab:modular}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|L|>{\raggedright\arraybackslash}p{3.0cm}|}\hline
-        \tabkopfzeile \tabkopf{Einheit} & \tabkopf{Inhalt} & \tabkopf{Profil bzw. Ebene}\\\hline
-        Container Simulation & Physiksimulation und Nachbildung der Herstellerschnittstelle & Simulation\\\hline
-        Container Umgebung (Simulation) & alle Funktionsknoten, Ersatzregler der Fortbewegung & Simulation\\\hline
-        Container Umgebung (Realbetrieb) & alle Funktionsknoten, ohne Laufzeitbibliothek des Ersatzreglers & Realbetrieb\\\hline
-        Andockpunkt Daten & Szenen, Hände, Policies, Posen, Abläufe & oberste Ebene\\\hline
-        Andockpunkt HTTP & Zielposen und Gelenkwinkel der Arme & zweite Ebene\\\hline
-        Andockpunkt ROS~2 & Ziele auf den Kanälen der Bedienwege & dritte Ebene\\\hline
-        Andockpunkt Herstellerschnittstelle & eigenes Programm mit dem SDK & unterste Ebene\\\hline
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % DB: docker-compose.yml Dienste mujoco-sim (:25, profiles ["sim"]), g1pilot-sim (:67, ["sim"]), g1pilot-real (:159, ["real"]);
 %     docker/Dockerfile.real Kopf („Basis = Dockerfile.sim MINUS onnxruntime (loco_sim laeuft nur in der Sim)“).
 %     Andockpunkte: Kap. 6 tab:andockpunkte (Stand 6a40e47). Zusatz-Compose-Dateien gpu/nvidia/ps4 als Überlagerungen nicht als eigene Einheit gezählt.

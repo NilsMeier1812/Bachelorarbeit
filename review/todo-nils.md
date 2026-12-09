@@ -263,3 +263,9 @@ Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap.
 - [ ] **AN3 Testumgebung (Anhang C):** Betriebssystem des PCs, Docker-Version, Versionen von MuJoCo, CycloneDDS, Pinocchio im Container, Roboter (Ausführung, Softwarestand), Hände (siehe Kap. 5, N4). Python im Container (3.10.12) ist eingetragen.
 - [x] **AN4 Widerspruch Voll-Notaus am Controller:** Kap. 6 (sec:controller) nennt 2\,s Haltezeit, Code 6d519dc hat 1,5\,s für Controller und Bedienoberfläche. Anhang B.2 und A.7 stehen auf 1,5\,s, der Satz in Kap. 6 gehört zum Kapitel-Thread.
 
+
+## Abbildungen und Tabellen (Thread „Abbildungen und Tabellen bewerten und ergänzen“, 09.12.2026)
+Bewertung und Entscheidungen im Doc https://claude.ai/artifact/AiZiWYA38HbP9K535aNEFW.
+- [ ] AB1 Foto des realen G1 EDU für Abschnitt 2.2 (ganzer Roboter mit Beinen und Händen, möglichst ohne Shirt, z. B. am Kran oder stehend). Bisher zeigt der Haupttext den Roboter nur schematisch. Das Videodreh-Foto zeigt nur den Oberkörper.
+- [ ] AB2 Entwurf neue Abb. 7.2 (gemessener Gelenkwinkelverlauf statt Balken) ansehen und entscheiden: ersetzen oder alte Abb. behalten.
+- [ ] AB3 Leerraum durch Gleitobjekte (Kap. 3 S. 14, Tab. 5.1 nach Kapitelanfang, Tab. 7.1, Abb. 5.4/5.5) erst in der Schlussrunde beheben (Nils 09.12.).

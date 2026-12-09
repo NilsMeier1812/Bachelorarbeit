@@ -41,47 +41,25 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
 % 25.11.: Semikolons der Zellen durch Zeilenumbrüche bzw. Punkte ersetzt (Richtlinien §4.3), K6.4 gestrichen (P1),
 % A7 neu (P3, lösungsneutral, Nachweis nur Analyse des Aufbaus, keine Containernamen), V6/V10 entfallen (P5).
 % ----------------------------------------------------------------------
-% Mehrseitig (xltabular, CLAUDE.md „Tabellen“): als Gleitobjekt war die Tabelle zu hoch für eine Seite.
-\begingroup
-    \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\setlength{\LTpre}{\medskipamount}\footnotesize
-    \begin{xltabular}{\textwidth}{|P{0.6cm}|L|P{1.9cm}|}
-    \caption[Anforderungen an die entwickelte Umgebung mit Kennzahlen und Zielwerten]{Anforderungen \anf*{aufgaben} bis \anf*{kapselung} (fett) an die entwickelte Umgebung mit Kennzahlen, Zielwert (nach dem Pfeil), Nachweisart, Forschungsfrage F, Versuchen V und Abschnitt des Nachweises. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
-    \label{tab:anforderungen}\\
-    \hline
-        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Kennzahlen (Größe, Einheit) $\rightarrow$ Zielwert, Nachweisart} & \tabkopf{F, V, Nachweis}\\\hline
-    \endfirsthead
-    \hline
-        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Kennzahlen (Größe, Einheit) $\rightarrow$ Zielwert, Nachweisart} & \tabkopf{F, V, Nachweis}\\\hline
-    \endhead
-
-        \textbf{\anf*{aufgaben}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{aufgaben}}: Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.}}\\\cline{2-3}
-        & \textbullet~Abdeckung der Grundfähigkeiten (Anzahl) $\rightarrow$~\textbf{vollständig}, Analyse\newline \textbullet~geänderte Zeilen Programmcode für eine neue Aufgabe (Anzahl) $\rightarrow$~\textbf{0}, Analyse % K1.3 (Zeit für das Einrichten) mit V11 gestrichen (Nils, 08.12., E6)
-        & \frage*{modularitaet}\newline \vers*{aufbau}\newline \ref{sec:eval_aufgaben}\\\hline
-        \textbf{\anf*{programmstand}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{programmstand}}: Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration.}}\\\cline{2-3}
-        & \textbullet~geänderte Zeilen Programmcode beim Wechsel (Anzahl) $\rightarrow$~\textbf{0}, Analyse\newline \textbullet~Stellen mit unterschiedlichem Verhalten (Anzahl, Art, Begründung) $\rightarrow$~\textbf{vollständig erfasst und begründet}, Analyse\newline \textbullet~Funktionen mit derselben Bedienung in Simulation und Realbetrieb (Anteil) $\rightarrow$~\textbf{alle außer den in Abschnitt~\ref{sec:sim_real_schalter} ausgewiesenen}, Demonstration
-        & \frage*{einheitlich}\newline \vers*{codevergleich}, \vers*{videodreh}\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
-        \textbf{\anf*{echtzeit}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{echtzeit}}: Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit.}}\\\cline{2-3}
-        & \textbullet~Echtzeitfaktor: simulierte Zeit je verstrichener Zeit (Verhältnis), ohne Zielwert, Messung\newline \textbullet~Takttreue: erreichte Rate je Sollrate (\%), ohne Zielwert, Messung
-        & \frage*{abbildungsguete}\newline \vers*{echtzeitmessung}\newline \ref{sec:eval_echtzeit}\\\hline
-        \textbf{\anf*{uebertragbarkeit}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{uebertragbarkeit}}: Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz.}}\\\cline{2-3}
-        & \textbullet~Abweichung der Gelenkwinkel der Arme über der Zeit (Grad), ohne Zielwert, Messung\newline \textbullet~Abweichung der Handposition am Ende jeder Bewegung (mm), ohne Zielwert, Messung % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A4. K4.3 (Fortbewegung) mit V5 gestrichen (Nils, 07.12.)
-        & \frage*{abbildungsguete}\newline \vers*{simreal}\newline \ref{sec:eval_manipulation}\\\hline
-        \textbf{\anf*{schutz}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{schutz}}: Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz.}}\\\cline{2-3}
-        & \textbullet~größte Geschwindigkeit der Hand im Realbetrieb (mm/s) $\rightarrow$~\textbf{höchstens 250\,mm/s}, Messung % Zielwert: Vorschlag 16.11., Begründung siehe plan-kap5.md A5
-        \newline \textbullet~Not-Halt auslösbar je Kombination aus Bedienweg und Betriebszustand (Anteil) $\rightarrow$~\textbf{alle}, Demonstration\newline \textbullet~Zeit vom Auslösen des Not-Halts bis zum geänderten Befehl an der Herstellerschnittstelle (ms), ohne Zielwert, Messung\newline \textbullet~Bewegung hält nach Ausfall eines Bedienwegs oder der Verbindung an (ja/nein) $\rightarrow$~\textbf{hält an}, Test\newline \textbullet~bestandene sicherheitsrelevante Tests (Anteil) $\rightarrow$~\textbf{alle bestanden, keiner übersprungen}, Test\newline \textbullet~Roboter bleibt nach Not-Halt der Arme stehen (ja/nein) $\rightarrow$~\textbf{bleibt stehen}, Demonstration
-        & \frage*{bedienung}\newline \vers*{nothalt}\newline \ref{sec:eval_sicherheit}\\\hline
-        \textbf{\anf*{laienbedienung}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{laienbedienung}}: Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus.}}\\\cline{2-3}
-        & \textbullet~Schritte der Inbetriebnahme vom frisch eingerichteten PC bis zur ersten Bewegung in der Simulation (Anzahl), ohne Zielwert, Analyse % 07.12. (Nils): V9 als Zählung, Zeit und Zielwert 60 min entfallen
-        \newline \textbullet~Bedienhandlungen vom Start bis zur ersten Arm- und Gehbewegung (Anzahl), ohne Zielwert, Analyse\newline \textbullet~Grundfähigkeiten nach dem Start ohne Programmierung und Befehlszeile ausführbar (ja/nein) $\rightarrow$~\textbf{ja}, Analyse
-        & \frage*{bedienung}\newline \vers*{bedienaufwand}\newline \ref{sec:eval_bedienaufwand}\\\hline
-        % A7 neu (P3, Nils 25.11.): lösungsneutral, Nachweis nur per Analyse des Aufbaus, kein eigener Versuch
-        % (Betreuerin 23.11., Richtlinien §12). Abgleich in Kap. 8: tab:abgleich, Kriterium „Funktionen in getrennten
-        % Einheiten mit dokumentierten Schnittstellen“, Abschnitt sec:eval_modular.
-        \textbf{\anf*{kapselung}} & \multicolumn{2}{p{\dimexpr\textwidth-0.6cm-4\tabcolsep-3\arrayrulewidth\relax}|}{\textbf{\textit{\anfsw{kapselung}}: Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt.}}\\\cline{2-3}
-        & \textbullet~Funktionen der Umgebung, die einer einzeln startbaren Einheit zugeordnet sind (Anteil) $\rightarrow$~\textbf{alle}, Analyse\newline \textbullet~Schnittstellen der Einheiten untereinander und nach außen dokumentiert (ja/nein) $\rightarrow$~\textbf{ja}, Analyse
-        & \frage*{modularitaet}\newline \vers*{aufbau}\newline \ref{sec:eval_modular}\\\hline
-    \end{xltabular}
-\endgroup
+% 09.12. (Nils: „wesentlich kompakter“): eine Zeile je Anforderung statt Kopf- und Kennzahlzeile, Kennzahlen gekürzt,
+% Nachweisart in Klammern. Inhalt unverändert gegenüber der Fassung vom 08.12. (Langfassung in git-Historie).
+\begin{table}[htbp]
+    \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\footnotesize
+    \centering
+    \caption[Anforderungen an die entwickelte Umgebung mit Kennzahlen und Zielwerten]{Anforderungen an die entwickelte Umgebung mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
+    \label{tab:anforderungen}
+    \begin{tabularx}{\textwidth}{|P{0.6cm}|>{\raggedright\arraybackslash}p{5.0cm}|L|P{1.6cm}|}\hline
+        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Anforderung} & \tabkopf{Kennzahlen $\rightarrow$ Zielwert (Nachweisart)} & \tabkopf{F, V, Abschnitt}\\\hline
+        \anf*{aufgaben} & \textbf{\anfsw{aufgaben}}: Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes. & \textbullet~Grundfähigkeiten abgedeckt $\rightarrow$~\textbf{alle} (Analyse)\newline \textbullet~geänderte Codezeilen je neuer Aufgabe $\rightarrow$~\textbf{0} (Analyse) & \frage*{modularitaet}, \vers*{aufbau}\newline \ref{sec:eval_aufgaben}\\\hline
+        \anf*{programmstand} & \textbf{\anfsw{programmstand}}: Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration. & \textbullet~geänderte Codezeilen beim Wechsel $\rightarrow$~\textbf{0} (Analyse)\newline \textbullet~Stellen mit abweichendem Verhalten $\rightarrow$~\textbf{erfasst und begründet} (Analyse)\newline \textbullet~Funktionen mit gleicher Bedienung $\rightarrow$~\textbf{alle außer den ausgewiesenen} (Demonstration) & \frage*{einheitlich}, \vers*{codevergleich}, \vers*{videodreh}\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
+        \anf*{echtzeit} & \textbf{\anfsw{echtzeit}}: Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit. & \textbullet~Echtzeitfaktor, simulierte je verstrichene Zeit (Messung)\newline \textbullet~Takttreue, erreichte je Sollrate in \% (Messung) & \frage*{abbildungsguete}, \vers*{echtzeitmessung}\newline \ref{sec:eval_echtzeit}\\\hline
+        \anf*{uebertragbarkeit} & \textbf{\anfsw{uebertragbarkeit}}: Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz. & \textbullet~Abweichung der Gelenkwinkel über der Zeit in Grad (Messung)\newline \textbullet~Abweichung der Hand am Ende jeder Bewegung in mm (Messung) & \frage*{abbildungsguete}, \vers*{simreal}\newline \ref{sec:eval_manipulation}\\\hline
+        \anf*{schutz} & \textbf{\anfsw{schutz}}: Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz. & \textbullet~Handgeschwindigkeit real $\rightarrow$~\textbf{höchstens 250\,mm/s} (Messung)\newline \textbullet~Not-Halt je Bedienweg und Zustand auslösbar $\rightarrow$~\textbf{alle} (Demonstration)\newline \textbullet~Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in ms (Messung)\newline \textbullet~Halt bei Ausfall eines Bedienwegs $\rightarrow$~\textbf{ja} (Test)\newline \textbullet~Sicherheitstests $\rightarrow$~\textbf{alle bestanden, keiner übersprungen} (Test)\newline \textbullet~Roboter bleibt nach Not-Halt stehen $\rightarrow$~\textbf{ja} (Demonstration) & \frage*{bedienung}, \vers*{nothalt}\newline \ref{sec:eval_sicherheit}\\\hline
+        \anf*{laienbedienung} & \textbf{\anfsw{laienbedienung}}: Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus. & \textbullet~Schritte der Inbetriebnahme bis zur ersten Bewegung (Analyse)\newline \textbullet~Bedienhandlungen bis zur ersten Arm- und Gehbewegung (Analyse)\newline \textbullet~Grundfähigkeiten ohne Code und Befehlszeile $\rightarrow$~\textbf{ja} (Analyse) & \frage*{bedienung}, \vers*{bedienaufwand}\newline \ref{sec:eval_bedienaufwand}\\\hline
+        \anf*{kapselung} & \textbf{\anfsw{kapselung}}: Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt. & \textbullet~Funktionen in einzeln startbaren Einheiten $\rightarrow$~\textbf{alle} (Analyse)\newline \textbullet~Schnittstellen dokumentiert $\rightarrow$~\textbf{ja} (Analyse) & \frage*{modularitaet}, \vers*{aufbau}\newline \ref{sec:eval_modular}\\\hline
+    \end{tabularx}
+\end{table}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % --- F1 -> A2 (Art S; Übertragungsargument Art T)
 Für \anf{programmstand} zu \frage{einheitlich} spricht die Übertragbarkeit von Prüfergebnissen.
@@ -366,7 +344,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
         Verbindung & DDS-Domain 1 über Loopback & Domain 0 über Netzwerkkarte\\\hline
         Fortbewegung & Ersatzregler (Standregler, Lauf-Policy) & Onboard-Regler\\\hline
         Armübergabe & ohne Rampe, keine Rückfahrt & Rampe, geplante Rückfahrt\\\hline
-        Hände & simuliert: Inspire, Gummihand oder eigenes Profil & Inspire-Hände über Modbus TCP\\\hline
+        Hände & simuliert nach Hand-Profil (Rubber, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
         Start & selbsttätig in GREIFEN & Sicherheitsbestätigung, kein Selbststart\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
@@ -735,7 +713,7 @@ Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne
 % Basis: G1@6a40e47 docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Sicherheit“,
 % „Ohne eigenen HTTP-Client: direkt über DDS“
 Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, sodass es Andockpunkte auf mehreren Ebenen gibt.
-Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abbildung~\ref{fig:andockpunkte}, Tabelle~\ref{tab:andockpunkte}).
+Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abbildung~\ref{fig:andockpunkte}).
 
 % Rein konzeptionell, bisher ist kein externes Projekt angebunden (N10).
 \begin{figure}[htbp]
@@ -746,25 +724,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-% ----------------------------------------------------------------------
-% Tabelle 6: Andockpunkte für externe Projekte (Abschnitt 6.5.1)
-% Rein konzeptionell; bisher ist kein externes Projekt angebunden (Nils 16.11., N10).
-% ----------------------------------------------------------------------
-\begin{table}[htbp]
-    \tabstil
-    \setlength{\tabcolsep}{3pt}
-    \centering
-    \caption[Andockpunkte für externe Projekte von der obersten zur untersten Ebene]{Andockpunkte für externe Projekte von der obersten zur untersten Ebene.}
-    \label{tab:andockpunkte}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
-        \tabkopfzeile \tabkopf{Andockpunkt} & \tabkopf{Projekt liefert} & \tabkopf{Schutz wirkt} & \tabkopf{Sim/Real} & \tabkopf{Abschn.}\\\hline
-        Daten (Szenen, Hände, Policies, Posen, Abläufe) & Dateien nach festem Format & vollständig & Sim, Posen beide & \ref{sec:szenen}, \ref{sec:haende}\\\hline
-        HTTP-Schnittstelle der Arme & Zielposen, Gelenkwinkel (JSON) & Prüfungen im Armregler & beide, lokal & \ref{sec:entwickler_api}\\\hline
-        ROS-2-Kanäle & Ziele auf den Kanälen der Bedienwege & nur in den Funktionsknoten & beide & \ref{sec:navigation}\\\hline
-        Hersteller\-schnittstelle & eigenes Programm (Unitree-SDK) & nein & beide & \ref{sec:bridge}\\\hline
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Tabelle tab:andockpunkte am 09.12. gestrichen (Nils: Andockpunkte nur einmal zeigen, Abb. fig:andockpunkte bleibt).
 % Fundstellen je Zeile (Doku / Code):
 % Szenen:       Doku unitree_mujoco/scene_editor/README.md ("Hindernis vs. Greif-Objekt ... Namenskonvention Präfix grasp_"; Editor "Objekte per Maus platzieren"), docs/20-T "Kugelmodell" (Objekte aus /scene_markers als Boxen, Planer + Laufzeit-Gate),
 %               docs/40-T "Umgebungen erzeugen". Code navigation/scene_bridge.py:190 (obstacles + grasp), manipulation/arm_geometry.py (Environment, env_dist).

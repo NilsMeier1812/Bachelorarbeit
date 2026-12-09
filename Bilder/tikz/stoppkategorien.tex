@@ -1,0 +1,48 @@
+% Stoppkategorien 0, 1 und 2 nach EN 60204-1, schematisch, keine Skalen.
+% Eigene Darstellung nach DGUV2015 S. 35 Tabelle 3 (Beleg DGUV2015.10), Kap. 3, sec:schutzfunktionen (Nils 09.12., N5).
+% Gezeichnet: Geschwindigkeit (grün, durchgezogen) und Energie zu den Antrieben (blau, gestrichelt) über der Zeit.
+% Kat. 0: Energie sofort ab. Kat. 1: gesteuertes Stillsetzen, Energie ab bei Stillstand. Kat. 2: gesteuert, Energie bleibt.
+% Verlauf der Geschwindigkeit bei Kat. 0 nur angedeutet (Quelle sagt nichts zur Form).
+% Raster: drei Teilbilder je 4,4 cm Achse, Abstand 5,6 cm, Trenner mittig. Stil: ba-grafik.tex, nicht skalieren.
+\begin{tikzpicture}[ba]
+  \tikzset{
+    achse/.style={ba normal, ->, color=baGrau},
+    v/.style={color=baGruen, line width=1.6pt},
+    e/.style={color=baBlau, line width=1.6pt, dash pattern=on 5pt off 2pt},
+    klein/.style={font=\footnotesize, text=baGrau},
+  }
+  \foreach \i/\x in {0/0, 1/5.6, 2/11.2} {
+    \begin{scope}[shift={(\x,0)}]
+      \draw[achse] (0,0) -- (0,2.3);
+      \draw[achse] (0,0) -- (4.4,0) node[font=\footnotesize, anchor=north east] {Zeit};
+      \draw[ba hilfslinie] (1.0,-0.1) -- (1.0,2.3);
+      \node[font=\footnotesize, anchor=south] at (1.0,2.3) {Stopp};
+    \end{scope}
+  }
+  % a) Kategorie 0
+  \draw[e] (0,1.9) -- (1.0,1.9) -- (1.0,0.03) -- (4.2,0.03);
+  \draw[v] (0,1.3) -- (1.0,1.3) .. controls (1.8,1.3) and (2.6,0.2) .. (3.4,0.0);
+  \node[ba teiltitel] at (2.2,-0.55) {a) Kategorie 0};
+  \node[klein, align=center, anchor=north] at (2.2,-1.05) {Energie sofort ab};
+  \draw[ba trenner] (4.95,-1.6) -- (4.95,2.7);
+  % b) Kategorie 1
+  \begin{scope}[shift={(5.6,0)}]
+    \draw[v] (0,1.3) -- (1.0,1.3) -- (2.6,0.0);
+    \draw[e] (0,1.9) -- (2.6,1.9) -- (2.6,0.03) -- (4.2,0.03);
+    \draw[ba hilfslinie] (2.6,-0.1) -- (2.6,2.3);
+    \node[font=\footnotesize, anchor=south] at (2.9,2.3) {Stillstand};
+    \node[ba teiltitel] at (2.2,-0.55) {b) Kategorie 1};
+    \node[klein, align=center, anchor=north] at (2.2,-1.05) {Energie ab bei Stillstand};
+  \end{scope}
+  \draw[ba trenner] (10.55,-1.6) -- (10.55,2.7);
+  % c) Kategorie 2
+  \begin{scope}[shift={(11.2,0)}]
+    \draw[v] (0,1.3) -- (1.0,1.3) -- (2.6,0.0) -- (4.2,0.0);
+    \draw[e] (0,1.9) -- (4.2,1.9);
+    \node[ba teiltitel] at (2.2,-0.55) {c) Kategorie 2};
+    \node[klein, align=center, anchor=north] at (2.2,-1.05) {Energie bleibt};
+  \end{scope}
+  % Legende
+  \draw[v] (3.2,-2.2) -- (4.0,-2.2) node[font=\footnotesize, anchor=west, text=black] {Geschwindigkeit};
+  \draw[e] (8.6,-2.2) -- (9.4,-2.2) node[font=\footnotesize, anchor=west, text=black] {Energie zu den Antrieben};
+\end{tikzpicture}

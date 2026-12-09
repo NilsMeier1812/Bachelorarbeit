@@ -57,6 +57,15 @@ Der erste ist umständlich und oft unmöglich, der zweite kann die Leistung der 
 Zum ersten Weg zählen gelernte Aktormodelle: Ein neuronales Netz bildet am realen Vierbeiner ANYmal die Aktorbefehle auf Drehmomente ab und ersetzt in der Simulation das ideale Aktormodell \cite{Hwangbo2019}\ev{Hwangbo2019.05}.
 Den zweiten Weg verfolgt Domain Randomization, die die Simulation stark randomisiert, um die reale Datenverteilung trotz der Modellabweichung abzudecken \cite{Zhao2020}\ev{Zhao2020.08}.
 Sie wirkt am besten, wenn der randomisierte Parameterbereich klein und die übrige Dynamik genau ist \cite{Acosta2022}\ev{Acosta2022.02}.
+Abbildung~\ref{fig:sim2real} fasst Ursachen und Wege zusammen.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/sim2real-luecke}
+  \caption[Ursachen der Sim-to-Real-Lücke und Wege zu ihrer Verringerung]{Ursachen der Sim-to-Real-Lücke nach \cite{Collins2019}\ev{Collins2019.02} und Wege zu ihrer Verringerung nach \cite{Hwangbo2019}\ev{Hwangbo2019.02}.}
+  \label{fig:sim2real}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % DB: g1pilot/g1pilot/utils/common.py:21-23,43 @65aaaa0 (Eigenleistung: Umschaltung Sim/Real nur über DDS-Domain und Schnittstelle); review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
 Die vorliegende Arbeit trainiert und überträgt keine eigene Policy.
@@ -263,7 +272,18 @@ Die Not-Halt-Funktion muss unabhängig von der Betriebsart jederzeit verfügbar 
 
 EN~60204-1 unterscheidet drei Stoppkategorien \icite{DGUV2015}\ev{DGUV2015.10}.
 Kategorie~0 setzt durch sofortiges Abschalten der Energie still \icite{DGUV2015}\ev{DGUV2015.10}.
-Kategorie~1 hält die Energie bis zum Stillstand aufrecht und schaltet sie dann ab, Kategorie~2 setzt gesteuert still und behält die Energie bei \icite{DGUV2015}\ev{DGUV2015.10}.
+Kategorie~1 hält die Energie bis zum Stillstand aufrecht und schaltet sie dann ab, Kategorie~2 setzt gesteuert still und behält die Energie bei \cite{DGUV2015}\ev{DGUV2015.10}.
+Abbildung~\ref{fig:stoppkategorien} stellt die drei Kategorien schematisch gegenüber.
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/stoppkategorien}
+  \caption[Stoppkategorien 0, 1 und 2 nach EN 60204-1]{Stoppkategorien 0, 1 und 2 nach EN 60204-1, schematisch, nach \cite{DGUV2015}\ev{DGUV2015.10}.}
+  \label{fig:stoppkategorien}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Nur in Kategorie~2 bleibt die Energie nach dem Stillstand erhalten, in Abbildung~\ref{fig:stoppkategorien}\,c) zu sehen an der durchgehenden Linie \icite{DGUV2015}\ev{DGUV2015.10}.
 In der Betriebsart manuell reduzierte Geschwindigkeit (T1) dürfen Schutzeinrichtungen unwirksam sein \icite{DGUV2015}\ev{DGUV2015.04}.
 Voraussetzung sind eine gesonderte Stellung des Betriebsartenwahlschalters und höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \icite{DGUV2015}\ev{DGUV2015.04}.
 Eine Zustimmeinrichtung ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.

@@ -1,0 +1,25 @@
+% Ursachen der Sim-to-Real-Lücke und die zwei Wege, sie zu verringern (Kap. 3, sec:sim2real, Nils 09.12., N6).
+% Eigene Darstellung nach Collins2019.02 (Aktoren, Sensoren, zeitliche Dynamik, Interaktion) und
+% Hwangbo2019.02 (Simulation genauer / Regler robust), Beispiele Hwangbo2019.05 (Aktormodell), Zhao2020.08 (Domain Randomization).
+% Raster: Spalten x = 1,6 (Ursachen, 3,2 breit) | 8,0 (Lücke, 3,4 breit) | 13,7 (Wege, 4,6 breit); Zeilen y = 0..3 je 0,95.
+% Stil: ba-grafik.tex, nicht skalieren.
+\begin{tikzpicture}[ba]
+  \tikzset{
+    u/.style={ba block, minimum width=46mm, minimum height=7mm, font=\footnotesize, align=center},
+    w/.style={ba block, minimum width=46mm, minimum height=13mm, font=\footnotesize, align=center},
+    l/.style={ba block hervor, minimum width=34mm, minimum height=16mm, align=center},
+    kopf/.style={font=\footnotesize, text=baGrau},
+  }
+  \node[kopf] at (2.3,4.0) {Ursachen};
+  \node[kopf] at (13.5,4.0) {Wege zur Verringerung};
+  \node[u] (u1) at (2.3,3.15) {Aktoren};
+  \node[u] (u2) at (2.3,2.2)  {Sensoren};
+  \node[u] (u3) at (2.3,1.25) {zeitliche Dynamik};
+  \node[u] (u4) at (2.3,0.3)  {Interaktion mit der Umgebung};
+  \node[l] (L) at (8.4,1.725) {Sim-to-Real-\\Lücke};
+  \foreach \k in {u1,u2,u3,u4} \draw[ba pfeil] (\k.east) -- (L.west);
+  \node[w] (w1) at (13.5,2.75) {Simulation genauer machen\\{\color{baGrau}z.\,B. gelerntes Aktormodell}};
+  \node[w] (w2) at (13.5,0.7)  {Regler robust auslegen\\{\color{baGrau}z.\,B. Domain Randomization}};
+  \draw[ba pfeil] (w1.west) -- (L.east |- w1.west) ;
+  \draw[ba pfeil] (w2.west) -- (L.east |- w2.west) ;
+\end{tikzpicture}
