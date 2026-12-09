@@ -47,7 +47,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
     \centering
     \caption[Versuchsplan der Evaluation mit Prüfebene, Anforderung und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Anforderung, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
-    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.4cm}|P{1.25cm}|}\hline
+    \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.3cm}|P{1.45cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
         \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
@@ -310,7 +310,7 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@6d519dc (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:schutzmechanismen}).
-Der Not-Halt ist über Bedienoberfläche, Controller und Handy erreichbar.
+Der Not-Halt ist über Bedienoberfläche, Controller und Smartphone erreichbar.
 Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse.
 
 \paragraph*{Versuchsaufbau}
@@ -323,17 +323,17 @@ Ein Testlauf zählt nur, wenn kein Test übersprungen wurde, denn bei fehlenden 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
 % DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
 Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
-Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Handy.
+Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
 Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommen der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt, und der größte Weg der Hand nach dem Not-Halt.
 Die Lage der Hand folgt aus den Gelenkwinkeln über die Vorwärtskinematik.
 % DB: G1 PR #80 (Handy-Seite v13, noch nicht in BA-Stable): web/app.js sendSigned (Messmodus), timing_log.py, tools/eval/v8_handy_auswerten.py:7-30 (Kennwerte, Uhrversatz)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy/ (empfang.csv) und v8_handy_auswertung/druecke.csv, 5 Drücke, 3 davon mit V7-Aufzeichnung.
-Beim Handy reicht die Messung weiter zurück, bis zum Druck auf den Knopf.
-In einem Messmodus schreiben Handy und Rechner zu jeder Nachricht Zeitstempel mit, jeder mit seiner eigenen Uhr.
-Den Versatz der beiden Uhren grenzen die vielen Nachrichten der Verbindung ein, denn jede trifft am Rechner nach dem Senden und vor der Bestätigung am Handy ein.
-So lässt sich die Zeit vom Druck bis zur Not-Halt-Nachricht in drei Teile zerlegen: das Warten am Handy, den Weg über Bluetooth und die Verarbeitung im Rechner.
+Beim Smartphone reicht die Messung weiter zurück, bis zum Druck auf den Knopf.
+In einem Messmodus schreiben Smartphone und Rechner zu jeder Nachricht Zeitstempel mit, jeder mit seiner eigenen Uhr.
+Den Versatz der beiden Uhren grenzen die vielen Nachrichten der Verbindung ein, denn jede trifft am Rechner nach dem Senden und vor der Bestätigung am Smartphone ein.
+So lässt sich die Zeit vom Druck bis zur Not-Halt-Nachricht in drei Teile zerlegen: das Warten am Smartphone, den Weg über Bluetooth und die Verarbeitung im Rechner.
 Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 % Handy: 5 Drücke im Zeitprotokoll, 3 davon mit V7-Aufzeichnung (README Daten/kap8/uni-2026-12-07). Nils 07.12.: n nicht im Text nennen.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
@@ -361,30 +361,30 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Ei
         \midrule
         Controller & 103 (80--128) & 7,8 (7,4--8,9) & 167 (108--256)\\
         Bedienoberfläche & 121 (111--138) & 8,9 (7,0--10,2) & 210 (98--272)\\
-        Handy & 135 (84--151) & 11,2 (9,2--12,6) & 213 (165--241)\\
+        Smartphone & 135 (84--151) & 11,2 (9,2--12,6) & 213 (165--241)\\
         \bottomrule
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
-Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Handy.
+Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
 Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
 Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
 % t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
-Beim Handy kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
+Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/nothalt-zeiten}
-  \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Handy beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
+  \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Smartphone beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
   \label{fig:nothalt_zeiten}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy_auswertung/druecke.csv (5 Drücke, Handy-Seite v13).
 
-Bei allen fünf Drücken am Handy kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
-Davon wartet der Befehl 78 bis 124\,ms auf dem Handy, bis das Senden beginnt.
+Bei allen fünf Drücken am Smartphone kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
+Davon wartet der Befehl 78 bis 124\,ms auf dem Smartphone, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
 
@@ -396,22 +396,22 @@ Ein Not-Halt während des Gehens ist nicht geprüft.
 \paragraph*{Diskussion}
 Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
 Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
-Außerdem ist er über drei Bedienwege erreichbar, darunter das Handy.
+Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
 % DB: g1pilot/teleoperation/demo_gui.py:2607-2613@6d519dc (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1413-1416@6d519dc (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@6d519dc (Handy ruft denselben Not-Halt der Bedienoberfläche)
-Bedienoberfläche und Handy schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
+Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
 Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist. Belegt ist sie nicht.
 
-Beim Handy entfällt der größte Teil auf die Zeit vor dem Senden.
+Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
 % DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@6d519dc (TICK_MS = 50)
 Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil immer nur ein Vorgang gleichzeitig laufen kann.
 Der Not-Halt stellt sich dort vorne an, muss aber einen laufenden Vorgang, etwa das Lesen des Roboterzustands, noch abwarten.
-Auf dem Rechner holt die Bedienoberfläche die Befehle vom Handy in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
+Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
 Der Weg über Bluetooth selbst ist mit rund 30\,ms der kleinste Anteil.
-Insgesamt ist das Handy mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als zusätzlicher Not-Halt geeignet.
+Insgesamt ist das Smartphone mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als zusätzlicher Not-Halt geeignet.
 Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die allen Bedienwegen übergeordnet ist (Abschnitt~\ref{sec:versuchsplan}).
 
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
