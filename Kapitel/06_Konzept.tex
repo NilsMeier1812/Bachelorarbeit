@@ -280,12 +280,13 @@ Sie folgt dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu t
 Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und die Herstellerschnittstelle.
 % Basis: G1@6a40e47 docs/11-A-Controller.md, Titel „Controller (PS4/Xbox)“ und „Statt des PS4-Controllers geht auch ein Xbox-Controller“.
 % Begriff „Controller“ statt „Gamepad“ (Nils, 26.11.2026, Kap.-7-Plan P1/P2).
+% DB (Caption, Korrektur 09.12.2026): g1pilot/docs/12-T-Handy.md „Aufbau“ (Smartphone per BLE an den Prozess der Bedienoberfläche), g1pilot/docs/21-T-Arm-API.md „Architektur“ (HTTP an arm_api) @7fe95c5
 Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
-  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth LE an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

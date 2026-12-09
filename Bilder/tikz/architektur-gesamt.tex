@@ -8,6 +8,7 @@
 %   docs/22-T-Inspire-Haende.md (Hände real getrennter Anschluss, Sim über Simulation).
 % Vereinfachungen: Navigation (nur Simulation) und Hand-Profile nicht gezeichnet; die Bedienoberfläche läuft
 %   technisch im selben Container wie die Funktionsknoten, steht hier als Bedienweg oben.
+%   Ebenso die Arm-API (HTTP-Brücke, eigener ROS-Knoten im Container), sie steht als Anschluss der externen Programme oben.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/architektur-gesamt} in einer figure-Umgebung. Nicht skalieren.
 \begin{tikzpicture}[ba]
   % Raster (Nils, 23.11.2026): Container 0..15,6 cm, Innenabstand und Spaltenabstand 0,3 cm.
@@ -15,65 +16,82 @@
   %   Schutzmechanismen bündig von Armregelung links bis Hände rechts; DDS unter Spalten 1-3, Modbus unter Hände,
   %   beide gleich hoch; ROS-2-Leitung mittig zwischen Bedienwegen und Container. Geprüft im 12pt-Build.
   \tikzset{
-    bw/.style={ba block, minimum width=36mm, minimum height=11mm, anchor=north},
+    bw/.style={ba block, minimum width=29mm, minimum height=11mm, anchor=north},
     fk/.style={ba block hervor, minimum height=19mm, anchor=north west},
-    sub/.style={ba block, font=\footnotesize, minimum width=28mm, minimum height=9.5mm, inner sep=2pt},
+    sub/.style={ba block, font=\footnotesize, minimum width=28mm, minimum height=14mm, inner sep=3pt},
     schnitt/.style={ba block, fill=baHellgrau!40, minimum height=11mm, anchor=north west},
     ziel/.style={ba pfeil},
     zust/.style={ba pfeil, dash pattern=on 3pt off 2pt},
     klein/.style={font=\footnotesize, text=baGrau},
   }
-  % ---------------- Ebene 1: Bedienwege (4 x 3,6 cm, Abstand 0,4 cm) ----------------
-  \node[klein, anchor=south west, inner sep=0pt] at (0,11.35) {Bedienwege (rechnen keine Bewegung, senden Ziele und lesen Zustände)};
-  \node[bw] (B1) at (1.8,11.15) {Bedien-\\oberfläche};
-  \node[bw] (B2) at (5.8,11.15) {Controller};
-  \node[bw] (B3) at (9.8,11.15) {Smartphone};
-  \node[bw] (B4) at (13.8,11.15) {Externe\\Programme};
-  % ROS-2-Leitung mittig zwischen Unterkante Bedienwege (10,05) und Oberkante Container (9,35)
+  % ---------------- Ebene 1: Bedienwege (je 2,6 bis 2,9 cm) ----------------
+  % Korrektur 09.12.2026 (Nils: „ROS 2 hat keine Verbindung zum Smartphone“), geprüft an G1@7fe95c5:
+  %   Smartphone nur über Bluetooth LE an den Prozess der Bedienoberfläche (docs/12-T-Handy.md „Aufbau“,
+  %   teleoperation/phone/ble_server.py, gateway.py, link.py), nicht an ROS 2.
+  %   Externe Programme nur über HTTP/JSON an die Arm-API, einen eigenen ROS-Knoten im Container
+  %   (docs/21-T-Arm-API.md „Architektur“, manipulation/arm_api.py), nicht direkt an ROS 2.
+  %   Controller: ps4_joystick liest das Gerät (evdev) und ist selbst ROS-Knoten (docs/11-T-Controller.md „Datenfluss“).
+  \node[klein, anchor=south west, inner sep=0pt] at (0,12.45) {Bedienwege (rechnen keine Bewegung, senden Ziele und lesen Zustände)};
+  \node[bw, minimum width=27mm] (B3) at (1.35,12.25) {Smartphone};
+  \node[bw] (B1) at (6.45,12.25) {Bedien-\\oberfläche};
+  \node[bw] (B2) at (10.3,12.25) {Controller};
+  \node[bw] (B4) at (14.15,12.25) {Externe\\Programme};
+  % Smartphone <-> Bedienoberfläche über Bluetooth LE (Lücke 2,7..5,0)
+  \node[klein, inner sep=0pt] at (3.85,11.95) {Bluetooth LE};
+  \draw[ziel] (2.7,11.6) -- (5.0,11.6);
+  \draw[zust] (5.0,11.4) -- (2.7,11.4);
+  % Externe Programme <-> Arm-API über HTTP
+  \node[ba block, font=\footnotesize, minimum width=24mm, minimum height=6mm, inner sep=2pt, anchor=south] (API) at (14.1,9.95) {Arm-API};
+  \draw[ziel] (13.8,11.15) -- (13.8,10.55);
+  \draw[zust] (14.4,10.55) -- (14.4,11.15);
+  \node[klein, anchor=west, inner sep=0pt] at (14.55,10.85) {HTTP};
+  % ROS-2-Leitung mittig zwischen Unterkante Arm-API (9,95) und Oberkante Container (9,35)
   \draw[ba normal] (1.5,9.7) -- (14.4,9.7);
-  \foreach \x in {1.8,5.8,9.8,13.8} {\draw[ba normal] (\x,10.05) -- (\x,9.7);}
+  \foreach \x in {6.45,10.3} {\draw[ba normal] (\x,11.15) -- (\x,9.7);}
+  \draw[ba normal] (14.1,9.95) -- (14.1,9.7);
   \node[klein, fill=white, inner sep=1.5pt] at (3.3,9.7) {ROS 2};
   % ---------------- Container Umgebung (durchgezogen, Nils 23.11.2026) ----------------
-  \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0,5.05) rectangle (15.6,9.35);
+  \draw[draw=baGrau, ba duenn, fill=baHellgrau!25, rounded corners=3pt] (0,4.75) rectangle (15.6,9.35);
   \node[klein, anchor=north west, align=left, inner sep=0pt] at (1.75,9.19) {Container\\Umgebung};
-  % Funktionsknoten (Oberkante 8,3, Höhe 1,9)
-  \node[fk, minimum width=24mm] (RZ) at (0.3,8.3) {Roboter-\\zustand};
-  \node[fk, minimum width=30mm] (AR) at (3.0,8.3) {Armregelung\\mit Planung};
-  \node[fk, minimum width=63mm] (FB) at (6.3,8.3) {};
-  \node[fk, minimum width=24mm] (HA) at (12.9,8.3) {Hände};
-  % Fortbewegung: Titel mit fester Höhe 8,2..7,8; Unterkästen mittig im Rest (7,8..6,4), gleiche Abstände
+  % Funktionsknoten (Oberkante 8,3, Höhe 2,2; seit 09.12.2026 0,3 cm höher für drei Zeilen im Unterkasten)
+  \node[fk, minimum height=22mm, minimum width=24mm] (RZ) at (0.3,8.3) {Roboter-\\zustand};
+  \node[fk, minimum height=22mm, minimum width=30mm] (AR) at (3.0,8.3) {Armregelung\\mit Planung};
+  \node[fk, minimum height=22mm, minimum width=63mm] (FB) at (6.3,8.3) {};
+  \node[fk, minimum height=22mm, minimum width=24mm] (HA) at (12.9,8.3) {Hände};
+  % Fortbewegung: Titel mit fester Höhe 8,2..7,8; Unterkästen (1,3 cm) mittig im Rest (7,8..6,1), gleiche Abstände
   \node[font=\small, anchor=north, inner sep=0pt, text height=3mm, text depth=1mm] at (9.45,8.135) {Fortbewegung};
-  \node[sub] (ER) at (7.933,7.1) {Ersatzregler\\(Simulation)};
-  \node[sub] (OA) at (10.967,7.1) {Onboard-Regler\\(Realbetrieb)};
-  % Pfeile Bedienwege <-> Funktionsknoten (je Paar +-0,3 cm um die Spaltenmitte)
+  \node[sub] (ER) at (7.933,6.95) {Ersatzregler\\(Simulation)};
+  % Korrektur 09.12.2026: im Container läuft nur die Anbindung (navigation/loco_client.py), der Onboard-Regler selbst läuft auf dem G1.
+  \node[sub] (OA) at (10.967,6.95) {Anbindung des\\Onboard-Reglers\\(Realbetrieb)};
+  % Pfeile Bedienwege <-> Funktionsknoten (je Paar +-0,3 cm; Fortbewegung seit 09.12.2026 links der Controller-Leitung)
   \draw[zust] (1.5,8.3) -- (1.5,9.7);
   \draw[ziel] (4.2,9.7) -- (4.2,8.3);
   \draw[zust] (4.8,8.3) -- (4.8,9.7);
-  \draw[ziel] (9.5,9.7) -- (9.5,8.3);
-  \draw[zust] (10.1,8.3) -- (10.1,9.7);
+  \draw[ziel] (8.85,9.7) -- (8.85,8.3);
+  \draw[zust] (9.45,8.3) -- (9.45,9.7);
   \draw[ziel] (13.8,9.7) -- (13.8,8.3);
   \draw[zust] (14.4,8.3) -- (14.4,9.7);
   % Schutzmechanismen: links bündig mit Armregelung (3,0), rechts bündig mit Händen (15,3)
-  \node[ba block hervor, minimum width=123mm, minimum height=6mm, font=\footnotesize, anchor=north west] (SM) at (3.0,5.95)
+  \node[ba block hervor, minimum width=123mm, minimum height=6mm, font=\footnotesize, anchor=north west] (SM) at (3.0,5.65)
     {Schutzmechanismen: begrenzen \textperiodcentered{} vermeiden \textperiodcentered{} überwachen \textperiodcentered{} anhalten};
-  \foreach \x in {4.5,9.45,14.1} {\draw[ba duenn, color=baGruen] (\x,6.4) -- (\x,5.95);}
+  \foreach \x in {4.5,9.45,14.1} {\draw[ba duenn, color=baGruen] (\x,6.1) -- (\x,5.65);}
   % ---------------- Ebene 3: Herstellerschnittstelle und Modbus, gleich hoch ----------------
-  \node[schnitt, minimum width=123mm] (DDS) at (0.3,4.45) {Herstellerschnittstelle (Unitree-DDS)};
+  \node[schnitt, minimum width=123mm] (DDS) at (0.3,4.15) {Herstellerschnittstelle (Unitree-DDS)};
   % Hände real über Modbus TCP; in der Simulation über die Herstellerschnittstelle (siehe fig:sim_real_schalter)
-  \node[schnitt, minimum width=24mm, font=\footnotesize] (MB) at (12.9,4.45) {Modbus TCP\\(Realbetrieb)};
+  \node[schnitt, minimum width=24mm, font=\footnotesize] (MB) at (12.9,4.15) {Modbus TCP\\(Realbetrieb)};
   % Pfeile Schutzmechanismen <-> Schnittstellen
-  \draw[zust] (1.5,4.45) -- (1.5,6.4);
-  \draw[ziel] (4.2,5.35) -- (4.2,4.45);
-  \draw[zust] (4.8,4.45) -- (4.8,5.35);
-  \draw[ziel] (7.633,5.35) -- (7.633,4.45);
-  \draw[zust] (8.233,4.45) -- (8.233,5.35);
-  \draw[ziel] (10.667,5.35) -- (10.667,4.45);
-  \draw[zust] (11.267,4.45) -- (11.267,5.35);
-  \draw[ziel] (13.8,5.35) -- (13.8,4.45);
-  \draw[zust] (14.4,4.45) -- (14.4,5.35);
+  \draw[zust] (1.5,4.15) -- (1.5,6.1);
+  \draw[ziel] (4.2,5.05) -- (4.2,4.15);
+  \draw[zust] (4.8,4.15) -- (4.8,5.05);
+  \draw[ziel] (7.633,5.05) -- (7.633,4.15);
+  \draw[zust] (8.233,4.15) -- (8.233,5.05);
+  \draw[ziel] (10.667,5.05) -- (10.667,4.15);
+  \draw[zust] (11.267,4.15) -- (11.267,5.05);
+  \draw[ziel] (13.8,5.05) -- (13.8,4.15);
+  \draw[zust] (14.4,4.15) -- (14.4,5.05);
   % Legende
-  \draw[ziel] (0.3,2.75) -- (1.2,2.75);
-  \node[klein, anchor=west] at (1.3,2.75) {Ziele und Befehle};
-  \draw[zust] (5.0,2.75) -- (5.9,2.75);
-  \node[klein, anchor=west] at (6.0,2.75) {Zustände und Meldungen};
+  \draw[ziel] (0.3,2.45) -- (1.2,2.45);
+  \node[klein, anchor=west] at (1.3,2.45) {Ziele und Befehle};
+  \draw[zust] (5.0,2.45) -- (5.9,2.45);
+  \node[klein, anchor=west] at (6.0,2.45) {Zustände und Meldungen};
 \end{tikzpicture}
