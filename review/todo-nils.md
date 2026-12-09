@@ -296,3 +296,10 @@ Bewertung und Entscheidungen im Doc https://claude.ai/artifact/AiZiWYA38HbP9K535
 - [ ] AB1 Foto des realen G1 EDU für Abschnitt 2.2 (ganzer Roboter mit Beinen und Händen, möglichst ohne Shirt, z. B. am Kran oder stehend). Bisher zeigt der Haupttext den Roboter nur schematisch. Das Videodreh-Foto zeigt nur den Oberkörper.
 - [ ] AB2 Entwurf neue Abb. 7.2 (gemessener Gelenkwinkelverlauf statt Balken) ansehen und entscheiden: ersetzen oder alte Abb. behalten.
 - [ ] AB3 Leerraum durch Gleitobjekte (Kap. 3 S. 14, Tab. 5.1 nach Kapitelanfang, Tab. 7.1, Abb. 5.4/5.5) erst in der Schlussrunde beheben (Nils 09.12.).
+
+## Gutachten (Thread „Zwei Gutachten auswerten und einarbeiten“, 09.12.2026)
+Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwortspalte je Punkt B1–B16, C1–C12, D1–D10).
+- [ ] B5: Grund, warum die Sim mit kp 150 / kd 12 statt der Realwerte 60 / 1,5 läuft (ein Satz für 7.3.2)
+- [ ] B12: Gründe für eigenen Bahnplaner statt MoveIt/OMPL und für G1Pilot als Basis (Stichpunkte, für 5.2.1/6.4.3; hängt mit den offenen Kommentaren in 5.2 zusammen)
+- [ ] B15: KI-Erklärung in der Eigenständigkeitserklärung ankreuzen (bei „Recherche“ muss die Nutzung in der Arbeit dokumentiert sein)
+- [ ] B16: siehe Anhang C, Versionen MuJoCo, CycloneDDS, Pinocchio aus den Images ablesen
