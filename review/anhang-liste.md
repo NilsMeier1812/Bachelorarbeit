@@ -28,5 +28,6 @@ Reihenfolge nach erstem Verweis im Haupttext. Weiches Maximum 20 Seiten (Stand 0
 
 - Tabellen in D erzeugt `python3 Daten/kap8/anhang_messreihen.py` aus den Zip-Dateien, Werte nicht von Hand ändern.
 - Nicht aufgenommen (Nils F5): Zuordnung der Betriebsart-Abfragen, Sim-Real-Vergleich je Pose (steht schon im Text).
-- Offen bei Nils: Controller-Grafik (baut er selbst), Bildschirmfotos Startmenü und Smartphone-Seite, Angaben in C.
+- Controller-Grafik A.5 erledigt (09.12., `Bilder/tikz/controller-belegung.tex`).
+- Offen bei Nils: Bildschirmfotos Startmenü und Smartphone-Seite, Angaben in C.
 - Neuer Anhang: Schlüssel mit `\baAnhDef` anmelden, hier eintragen, im Text mit `\anh{…}` verweisen.

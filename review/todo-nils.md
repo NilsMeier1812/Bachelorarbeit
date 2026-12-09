@@ -258,7 +258,7 @@ Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap.
 
 ## Anhang (Thread „Anhang stimmig aufbauen“, 08.12.2026)
 
-- [ ] **AN1 Controller-Grafik:** Platzhalter in Anhang A.5 (`fig:anh_controller`). Vorlage `g1pilot/docs/images/ps4_belegung.svg`, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“.
+- [x] **AN1 Controller-Grafik:** Platzhalter in Anhang A.5 (`fig:anh_controller`). Vorlage `g1pilot/docs/images/ps4_belegung.svg`, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“. → 09.12. gebaut (Variante B je Modus, `Bilder/tikz/controller-belegung.tex`), Belegung aus Code 6d519dc. G1-Doku `11-A-Controller.md` nennt beim Voll-Notaus noch 2 s statt 1,5 s.
 - [ ] **AN2 Bildschirmfotos:** Startmenü, Seite Simulation (A.2, `fig:anh_startmenue`) und Bedienseite auf dem Smartphone (A.6, `fig:anh_smartphone`). Als PNG nach `Bilder/` oder in den Chat.
 - [ ] **AN3 Testumgebung (Anhang C):** Betriebssystem des PCs, Docker-Version, Versionen von MuJoCo, CycloneDDS, Pinocchio im Container, Roboter (Ausführung, Softwarestand), Hände (siehe Kap. 5, N4). Python im Container (3.10.12) ist eingetragen.
 - [x] **AN4 Widerspruch Voll-Notaus am Controller:** Kap. 6 (sec:controller) nennt 2\,s Haltezeit, Code 6d519dc hat 1,5\,s für Controller und Bedienoberfläche. Anhang B.2 und A.7 stehen auf 1,5\,s, der Satz in Kap. 6 gehört zum Kapitel-Thread.

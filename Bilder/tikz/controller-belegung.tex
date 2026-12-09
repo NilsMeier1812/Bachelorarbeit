@@ -1,0 +1,161 @@
+% Belegung des Controllers (PS4, Xbox in Klammern), eigene Darstellung, nicht maßstäblich.
+% Belegung geprüft gegen G1 BA-Stable @6d519dc:
+% DB: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:634-817 (Tasten), :146-148 (Voll-Notaus 1,5 s); g1pilot/g1pilot/teleoperation/ps4_walk.py:150-204 (Gehen, Geh-Tempo); g1pilot/g1pilot/teleoperation/ps4_layout.py:13-16 (Xbox nach Position) @6d519dc
+% Aufbau (Variante B, Nils 09.12.): a) Modus Greifen, b) Modus Gehen (Tasten ohne Wirkung grau), je mit den Kombinationen, die dort wirken.
+% Raster: Controller-Mitte (0,0) je Teilbild, Faktor 0,75; Kastenspalten 5,2 cm breit, Innenkante x = -2,65 bzw. +2,65,
+% Abstand der Kästen 2,5 mm, Bezugslinien an der ersten Zeile; Kombinationskästen außen wie die Spalten (5,2 cm, Mitten x = -5,25 / 5,25), mittlerer Kasten 4,9 cm.
+% Grün (baFlaeche): Taste, die den Modus wählt.
+% Ursprung = Mitte zwischen den Sticks. Benannte Koordinaten c-<teil> für Bezugslinien.
+\tikzset{
+  ba taste/.style={draw=baGrau, ba normal, fill=white},
+  ba ctl/.style={draw=baGrau, ba normal, fill=white},
+  % Haken je Element, z. B. ctl Share/.style={fill=baHellgrau} für "ohne Wirkung"
+  ctl L1/.style={}, ctl L2/.style={}, ctl R1/.style={}, ctl R2/.style={},
+  ctl T/.style={}, ctl Share/.style={}, ctl Options/.style={}, ctl Dpad/.style={},
+  ctl Tri/.style={}, ctl Circ/.style={}, ctl Cross/.style={}, ctl Sq/.style={},
+  ctl PS/.style={}, ctl Stick-1/.style={}, ctl Stick1/.style={},
+}
+\providecommand{\baControllerKoerper}[1][1]{%
+  \begin{scope}[x=#1cm, y=#1cm]
+  % Gehäuse
+  \draw[ba ctl] (-2.1,1.5) .. controls (-0.9,1.62) and (0.9,1.62) .. (2.1,1.5)
+    .. controls (2.9,1.42) and (3.2,1.0) .. (3.3,0.35)
+    .. controls (3.45,-0.55) and (3.65,-1.55) .. (3.35,-1.95)
+    .. controls (3.05,-2.3) and (2.45,-2.2) .. (2.2,-1.75)
+    .. controls (1.95,-1.3) and (1.75,-1.05) .. (1.35,-1.05)
+    -- (-1.35,-1.05)
+    .. controls (-1.75,-1.05) and (-1.95,-1.3) .. (-2.2,-1.75)
+    .. controls (-2.45,-2.2) and (-3.05,-2.3) .. (-3.35,-1.95)
+    .. controls (-3.65,-1.55) and (-3.45,-0.55) .. (-3.3,0.35)
+    .. controls (-3.2,1.0) and (-2.9,1.42) .. (-2.1,1.5) -- cycle;
+  % Schultertasten L1/R1 und Trigger L2/R2 (oben, hinter dem Gehäuse gedacht)
+  \foreach \s/\n in {-1/L,1/R}{
+    \draw[ba taste, rounded corners=2pt, ctl \n1] (\s*2.75,1.353) rectangle (\s*1.75,1.953);
+    \node[font=\scriptsize, yshift=0.5pt] at (\s*2.25,1.653) {\n1};
+    \draw[ba taste, rounded corners=2pt, ctl \n2] (\s*2.75,2.16) rectangle (\s*1.75,2.76);
+    \node[font=\scriptsize, yshift=0.5pt] at (\s*2.25,2.46) {\n2};
+  }
+  \coordinate (c-l1) at (-2.75,1.653); \coordinate (c-r1) at (2.75,1.653);
+  \coordinate (c-l2) at (-2.75,2.46); \coordinate (c-r2) at (2.75,2.46);
+  % Touchpad
+  \draw[ba taste, rounded corners=2pt, ctl T] (-0.85,0.55) rectangle (0.85,1.35);
+  \coordinate (c-touch) at (0,1.35);
+  % Share / Options
+  \draw[ba taste, rounded corners=1.5pt, ctl Share] (-1.35,0.95) rectangle (-1.1,1.3);
+  \draw[ba taste, rounded corners=1.5pt, ctl Options] (1.1,0.95) rectangle (1.35,1.3);
+  \coordinate (c-share) at (-1.225,1.3); \coordinate (c-options) at (1.225,1.3);
+  % Steuerkreuz
+  \begin{scope}[shift={(-2.3,0.45)}]
+    \draw[ba taste, ctl Dpad] (-0.13,0.13) -- (-0.13,0.48) -- (0.13,0.48) -- (0.13,0.13)
+      -- (0.48,0.13) -- (0.48,-0.13) -- (0.13,-0.13) -- (0.13,-0.48) -- (-0.13,-0.48)
+      -- (-0.13,-0.13) -- (-0.48,-0.13) -- (-0.48,0.13) -- cycle;
+    \foreach \r in {0,90,180,270}{
+      \fill[baGrau, rotate=\r] (0.38,0) -- (0.26,0.07) -- (0.26,-0.07) -- cycle;}
+  \end{scope}
+  \coordinate (c-dpad) at (-2.3,0.45);
+  \coordinate (c-dpad-l) at (-2.78,0.45);
+  % Aktionstasten (Dreieck oben, Kreis rechts, Kreuz unten, Viereck links)
+  \begin{scope}[shift={(2.3,0.45)}]
+    \foreach \x/\y/\n in {0/0.33/Tri,0.33/0/Circ,0/-0.33/Cross,-0.33/0/Sq}{
+      \draw[ba taste, ctl \n] (\x,\y) circle (0.17);}
+    \draw[baGrau, ba normal] (0,0.42) -- (-0.08,0.27) -- (0.08,0.27) -- cycle;
+    \draw[baGrau, ba normal] (0.33,0) circle (0.08);
+    \draw[baGrau, ba normal] (-0.07,-0.40) -- (0.07,-0.26) (-0.07,-0.26) -- (0.07,-0.40);
+    \draw[baGrau, ba normal] (-0.40,-0.07) rectangle (-0.26,0.07);
+  \end{scope}
+  \coordinate (c-tri) at (2.3,0.95); \coordinate (c-circ) at (2.80,0.45);
+  \coordinate (c-cross) at (2.3,-0.05); \coordinate (c-sq) at (1.80,0.45);
+  % PS-Taste
+  \draw[ba taste, ctl PS] (0,0.05) circle (0.21);
+  \node[font=\tiny] at (0,0.05) {PS};
+  \coordinate (c-ps) at (0,-0.16);
+  % Sticks
+  \foreach \s in {-1,1}{
+    \draw[ba taste, ctl Stick\s] (\s*1.05,-0.45) circle (0.42);
+    \draw[baGrau, ba duenn] (\s*1.05,-0.45) circle (0.26);}
+  \coordinate (c-ls) at (-1.05,-0.87); \coordinate (c-rs) at (1.05,-0.87);
+  \end{scope}
+}
+\begin{tikzpicture}[ba,
+  kasten/.style={ba block, font=\footnotesize, minimum width=52mm, text width=50mm, align=left, minimum height=0pt, inner sep=3pt,
+    execute at begin node=\strut, execute at end node=\strut},
+  kastenL/.style={kasten, anchor=north east},
+  kastenR/.style={kasten, anchor=north west},
+  komb/.style={kasten, align=center, anchor=north},
+  kombM/.style={komb, minimum width=49mm, text width=47mm},
+  ltg/.style={draw=baGrau, ba duenn},
+  pkt/.style={fill=baGrau, circle, inner sep=0pt, minimum size=2pt},
+  modus/.style={fill=baFlaeche, draw=baGruen},
+  aus/.style={fill=baHellgrau},
+]
+\def\abst{2.5mm}
+\def\zl{8pt}% Bezugslinie auf Höhe der ersten Zeile
+% ======================= a) Modus Greifen =======================
+\begin{scope}[ctl R2/.style={modus}]
+\baControllerKoerper[0.75]
+\end{scope}
+\node[kastenL] (aSh) at (-2.65,3.416) {\textbf{Share} (View)\\ 1\,s halten: Grundstellung};
+\node[kastenL] (aL2) at ([yshift=-\abst]aSh.south east) {\textbf{L2} (LT)\\ drücken: Modus Gehen};
+\node[kastenL] (aL1) at ([yshift=-\abst]aL2.south east) {\textbf{L1} (LB)\\ Tempo langsamer};
+\node[kastenL] (aDp) at ([yshift=-\abst]aL1.south east) {\textbf{Steuerkreuz}\\ $\leftarrow$ linke, $\rightarrow$ rechte Hand\\ $\uparrow$ beide, $\uparrow$ erneut: starr gekoppelt\\ $\downarrow$ beide gespiegelt};
+\node[kastenL] (aLs) at ([yshift=-\abst]aDp.south east) {\textbf{Linker Stick}\\ vor, zurück, links, rechts\\ im Drehen: kippen, schwenken\\ drücken (L3): Ablauf weiter};
+\node[kastenR] (aOp) at (2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
+\node[kastenR] (aR2) at ([yshift=-\abst]aOp.south west) {\textbf{R2} (RT)\\ halten: Hüfte drehen};
+\node[kastenR] (aR1) at ([yshift=-\abst]aR2.south west) {\textbf{R1} (RB)\\ Tempo schneller};
+\node[kastenR] (aAk) at ([yshift=-\abst]aR1.south west) {\textbf{Dreieck} (Y): Verschieben/Drehen\\ \textbf{Kreis} (B): Hand öffnen\\ \textbf{Viereck} (X): Hand schließen\\ \textbf{Kreuz} (A): Stopp};
+\node[kastenR] (aRs) at ([yshift=-\abst]aAk.south west) {\textbf{Rechter Stick}\\ hoch, runter\\ im Drehen: rollen\\ mit R2: Hüfte drehen, R3: Mitte};
+\node[kasten, minimum width=28mm, text width=26mm, align=center, anchor=north] (aPs) at (0,-1.25) {\textbf{PS} (Xbox-Taste)\\ Not-Halt};
+\draw[ltg] ([yshift=-\zl]aSh.north east) -| (c-share) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aL2.north east) -- (c-l2) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aL1.north east) -- (c-l1) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aDp.north east) -- (c-dpad-l) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aLs.north east) -- (c-ls) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aOp.north west) -| (c-options) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aR2.north west) -- (c-r2) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aR1.north west) -- (c-r1) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aAk.north west) -- (c-circ) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]aRs.north west) -- (c-rs) node[pkt]{};
+\draw[ltg] (aPs.north) -- (c-ps) node[pkt]{};
+% Kombinationen, die im Modus Greifen wirken
+\path let \p1 = (aLs.south), \p2 = (aRs.south) in coordinate (aUnten) at (0,{min(\y1,\y2)});
+\node[komb] (aK1) at ([yshift=-4mm]aUnten -| -5.25,0) {\textbf{R1 + L1 + PS}\\ 1,5\,s halten: Voll-Notaus};
+\node[kombM] (aK2) at ([yshift=-4mm]aUnten) {\textbf{Steuerkreuz seitlich + Kreuz}\\ 2\,s halten: Arm spiegeln};
+\node[komb] (aK3) at ([yshift=-4mm]aUnten -| 5.25,0) {\textbf{R2 halten + Steuerkreuz 2$\times$}\\ R2 los: Pose-Schnellwahl};
+\node[ba teiltitel] (aTitel) at ([yshift=-2.5mm]aK2.south) {a) Modus Greifen, gewählt mit R2};
+\draw[ba trenner] ([yshift=-5mm]aTitel.south -| -7.98,0) -- ([yshift=-5mm]aTitel.south -| 7.98,0) coordinate (trenn);
+% ======================= b) Modus Gehen =======================
+\begin{scope}[yshift=-11.6cm]
+\begin{scope}[ctl L2/.style={modus}, ctl Share/.style={aus}, ctl T/.style={aus},
+  ctl Tri/.style={aus}, ctl Circ/.style={aus}, ctl Sq/.style={aus}]
+\baControllerKoerper[0.75]
+\end{scope}
+\node[kastenL] (bL2) at (-2.65,3.416) {\textbf{L2} (LT)\\ halten: gehen, loslassen: Stopp};
+\node[kastenL] (bL1) at ([yshift=-\abst]bL2.south east) {\textbf{L1} (LB)\\ Geh-Tempo langsamer};
+\node[kastenL] (bDp) at ([yshift=-\abst]bL1.south east) {\textbf{Steuerkreuz}\\ mit L2: $\uparrow$ und $\downarrow$ Geh-Tempo};
+\node[kastenL] (bLs) at ([yshift=-\abst]bDp.south east) {\textbf{Linker Stick}\\ mit L2: vor, zurück, seitlich};
+\node[kastenR] (bOp) at (2.65,3.416) {\textbf{Options} (Menu)\\ sperren und entsperren};
+\node[kastenR] (bR2) at ([yshift=-\abst]bOp.south west) {\textbf{R2} (RT)\\ drücken: Modus Greifen};
+\node[kastenR] (bR1) at ([yshift=-\abst]bR2.south west) {\textbf{R1} (RB)\\ Geh-Tempo schneller};
+\node[kastenR] (bAk) at ([yshift=-\abst]bR1.south west) {\textbf{Kreuz} (A): Stopp};
+\node[kastenR] (bRs) at ([yshift=-\abst]bAk.south west) {\textbf{Rechter Stick}\\ mit L2: drehen};
+\node[kasten, minimum width=28mm, text width=26mm, align=center, anchor=north] (bPs) at (0,-1.25) {\textbf{PS} (Xbox-Taste)\\ Not-Halt};
+\draw[ltg] ([yshift=-\zl]bL2.north east) -- (c-l2) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bL1.north east) -- (c-l1) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bDp.north east) -- (c-dpad-l) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bLs.north east) -- (c-ls) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bOp.north west) -| (c-options) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bR2.north west) -- (c-r2) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bR1.north west) -- (c-r1) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bAk.north west) -- (c-cross) node[pkt]{};
+\draw[ltg] ([yshift=-\zl]bRs.north west) -- (c-rs) node[pkt]{};
+\draw[ltg] (bPs.north) -- (c-ps) node[pkt]{};
+\path let \p1 = (bLs.south), \p2 = (bRs.south) in coordinate (bUnten) at (0,{min(\y1,\y2)});
+\node[komb] (bK1) at ([yshift=-4mm]bUnten -| -5.25,0) {\textbf{R1 + L1 + PS}\\ 1,5\,s halten: Voll-Notaus};
+% Legende
+\node[ba block, minimum width=4mm, minimum height=3mm, inner sep=0pt, fill=baHellgrau, anchor=west] (lg1) at ([yshift=-4mm]bUnten -| 2.65,0) {};
+\node[font=\footnotesize, anchor=west, inner sep=1.5pt] at ([xshift=1mm]lg1.east) {ohne Wirkung};
+\node[ba block, minimum width=4mm, minimum height=3mm, inner sep=0pt, fill=baFlaeche, draw=baGruen, anchor=west] (lg2) at ([yshift=-5mm]lg1.west) {};
+\node[font=\footnotesize, anchor=west, inner sep=1.5pt] at ([xshift=1mm]lg2.east) {wählt den Modus};
+\node[ba teiltitel] (bTitel) at ([yshift=-2.5mm]bK1.south -| 0,0) {b) Modus Gehen, gewählt mit L2};
+\end{scope}
+\end{tikzpicture}

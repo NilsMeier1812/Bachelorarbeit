@@ -162,16 +162,18 @@ Abbildung~\ref{fig:anh_controller} zeigt die Belegung am PS4-Controller.
 
 \begin{figure}[htbp]
     \centering
-    \fbox{\parbox[c][6cm][c]{0.8\textwidth}{\centering Platzhalter Grafik Belegung des PS4-Controllers}}
-    \caption[Belegung des PS4-Controllers]{Belegung des PS4-Controllers \pruefen{Grafik baut Nils selbst, Vorlage g1pilot/docs/images/ps4\_belegung.svg, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“}.}
+    \input{Bilder/tikz/controller-belegung}
+    \caption[Belegung des PS4-Controllers in den Modi Greifen und Gehen]{Belegung des PS4-Controllers in den Modi Greifen und Gehen, Xbox-Bezeichnung in Klammern. Grün hinterlegt ist die Taste, die den Modus wählt, grau die Tasten ohne Wirkung im Modus Gehen.}
     \label{fig:anh_controller}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
+Im Modus Gehen wirken nur die Tasten für Gehen, Stopp, Sperre, Moduswechsel und Not-Halt.
+Arm spiegeln und Pose-Schnellwahl gibt es nur im Modus Greifen, den Voll-Notaus in beiden Modi.
 Tabelle~\ref{tab:anh_controller} listet die Belegung vollständig.
 Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
 
-\begin{table}[htbp]
+\begin{table}[!htbp]
     \tabstil
     \centering
     \caption[Belegung des Controllers]{Belegung des Controllers, PS4-Tasten mit Xbox-Entsprechung in Klammern, wo sie abweicht.}
@@ -201,6 +203,7 @@ Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
         \multicolumn{2}{|l|}{\textit{Modus Gehen}}\\\hline
         L2 halten + linker Stick & Gehen vor, zurück und seitlich\\\hline
         L2 halten + rechter Stick & Drehen\\\hline
+        L2 halten + Steuerkreuz oben, unten & Geh-Tempo schneller, langsamer\\\hline
         L1, R1 & Geh-Tempo: 35, 65 oder 100\,\% der Geschwindigkeitsgrenze\\\hline
         L2 loslassen & sofortiger Stopp, Modus Gehen bleibt\\\hline
     \end{tabularx}
