@@ -103,7 +103,7 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 Ob die Umgebung die Simulation oder den realen G1 steuert, legt ein einziger Schalter in der Konfiguration fest.
 Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programmcode, die die Betriebsart auswerten, lesen ihn zur Laufzeit. Der Wechsel ändert deshalb keinen Code.
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
-% DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @c50a8bf.
+% DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @7fe95c5.
 In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
 Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten.
 Ob eine Bewegung am Roboter der in der Simulation entspricht, prüft \vers{simreal}.
@@ -283,7 +283,7 @@ Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
 Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
-% DB: g1pilot/launch/bringup_real.launch.py:126-129@6d519dc (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@6d519dc (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
+% DB: g1pilot/launch/bringup_real.launch.py:126-129@7fe95c5 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@7fe95c5 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60 statt 150 wie in der Simulation.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
@@ -297,7 +297,7 @@ Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikali
 Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem erreichbaren Ziel ohne Kontakt unterwegs.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
-% DB: G1@b58d319 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
+% DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 % ======================================================================
 \section{Sichere Bedienung ohne Vorerfahrung}
@@ -312,10 +312,10 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 % 08.12. (Nils, E5): keine Zeitmessung an der Attrappe, Tabelle tab:sicherheit mit Zielwerten entfällt.
 % Ausgangsstand: hucebot/g1pilot efc5e7c g1pilot/navigation/loco_client.py:128-138 und :201-209 (Damp für den ganzen Roboter,
 %   über /g1pilot/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
-% DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@6d519dc (Voll-Notaus, ganzer G1 Damp)
+% DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@7fe95c5 (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:schutzmechanismen}).
-% DB: g1pilot/teleoperation/ps4_arm_teleop.py:148@6d519dc (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@6d519dc (Knopf „VOLL-NOTAUS 1,5 s halten“).
+% DB: g1pilot/teleoperation/ps4_arm_teleop.py:150@7fe95c5 (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@7fe95c5 (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
 Der Voll-Notaus löst aus, wenn die Taste am Controller oder der Knopf in der Bedienoberfläche 1,5\,s gehalten wird.
 An der Fernbedienung des Herstellers müssen dafür L2 und B länger als 5\,s gedrückt werden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
@@ -330,7 +330,7 @@ So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslös
 Ein Testlauf zählt nur, wenn kein Test übersprungen wurde, denn bei fehlenden Abhängigkeiten entfallen ganze Testdateien.
 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
-% DB: tools/eval/v8_real_auswerten.py:15-30@6d519dc (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@6d519dc (rt/arm_sdk, /g1pilot/emergency_stop)
+% DB: tools/eval/v8_real_auswerten.py:15-30@7fe95c5 (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@7fe95c5 (rt/arm_sdk, /g1pilot/emergency_stop)
 Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
 Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
@@ -408,16 +408,16 @@ Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand 
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
 Auch der Voll-Notaus wirkt deutlich schneller als der Not-Halt der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
 In einer unerwarteten Lage löst er damit mehr als drei Sekunden früher aus.
-% DB: g1pilot/manipulation/arm_controller.py:1957-2010@6d519dc (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
+% DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
-% DB: g1pilot/teleoperation/demo_gui.py:2607-2613@6d519dc (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1413-1416@6d519dc (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@6d519dc (Handy ruft denselben Not-Halt der Bedienoberfläche)
+% DB: g1pilot/teleoperation/demo_gui.py:2607-2613@7fe95c5 (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1464-1467@7fe95c5 (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@7fe95c5 (Handy ruft denselben Not-Halt der Bedienoberfläche)
 Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
 Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist. Belegt ist sie nicht.
 
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
-% DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@6d519dc (TICK_MS = 50)
+% DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@7fe95c5 (TICK_MS = 50)
 Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil immer nur ein Vorgang gleichzeitig laufen kann.
 Der Not-Halt stellt sich dort vorne an, muss aber einen laufenden Vorgang, etwa das Lesen des Roboterzustands, noch abwarten.
 Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
@@ -446,8 +446,8 @@ Die Schrittfolge selbst steht in \anh{inbetriebnahme} und nicht im Text.
 \paragraph*{Ergebnisse}
 Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlungen.
 
-% DB: g1pilot/docs/01-A-Installation.md:38-133@6d519dc (Schritte 1, 2, 3, 4, 5, 5b, 6 bis „make sim“)
-% DB: g1pilot/teleoperation/demo_gui.py:1177-1187@6d519dc (Sim: Auto-Start in GREIFEN), :988 und :2259-2267@6d519dc (Knopf „Sichere Pose“),
+% DB: g1pilot/docs/01-A-Installation.md:38-133@7fe95c5 (Schritte 1, 2, 3, 4, 5, 5b, 6 bis „make sim“)
+% DB: g1pilot/teleoperation/demo_gui.py:1177-1187@7fe95c5 (Sim: Auto-Start in GREIFEN), :988 und :2259-2267@7fe95c5 (Knopf „Sichere Pose“),
 %     :1930-1944@6d519dc (REAL: GEHEN erst im Walk-Modus, sonst Start_walking), :1643-1655@6d519dc (Walk mit Rückfrage „Kran gelockert?“),
 %     :1783 und :1829@6d519dc (Start), g1pilot/teleoperation/status_line.py:191-210@6d519dc (Walk nur aus Preparation, immer mit Rückfrage)
 % Zählung: Sim Arm = Sichere Pose (1); Sim Gehen = GEHEN, Pfeiltaste halten (2);
@@ -522,7 +522,7 @@ Die Umgebung hat 19 solche Funktionsknoten und fünf Diagnosewerkzeuge, die sich
 Damit ist jede Funktion einer einzeln startbaren Einheit zugeordnet.
 Die Dokumentation der Umgebung beschreibt alle 19 Funktionsknoten, 18 davon in einer gemeinsamen Übersicht der Knoten und Kanäle, den Knoten der Hände in einem eigenen Dokument.
 Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und die Kanäle der Bedienwege, sind ebenfalls dort beschrieben \pruefen{Dokumentation der Andockpunkte vollständig? Prüfkriterium „dokumentiert“ mit Kap.~5 abstimmen}.
-% DB: G1@b58d319 g1pilot/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
+% DB: G1@7fe95c5 g1pilot/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
 %     sim_arm_wiggle, sim_goal_probe, sim_arm_monitor, sim_leg_hold; Alias nicht doppelt gezählt).
 %     Startdateien g1pilot/launch: robot_state_, manipulation_, hand_, teleoperation_, navigation_launcher.launch.py (+ bringup_sim/real).
 %     Doku: g1pilot/docs/05-T-Nodes-und-Topics.md nennt 18 von 19 Knoten (inspire_hand fehlt), inspire_hand in 22-A/22-T-Inspire-Haende.md;
