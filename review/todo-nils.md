@@ -27,6 +27,10 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - [ ] **⚠️ WICHTIG – Abstände zwischen Kapiteln (Nils, 08.12.2026):** Abstände zwischen den Kapiteln (Kapitelanfänge, Weißraum,
       Seitenumbrüche, Abstände um Überschriften und Gleitobjekte) im fertigen PDF prüfen und angleichen.
 
+- [ ] **⚠️ WICHTIG – Höchstens eine Abbildung oder Tabelle pro Seite (Betreuerin, über Nils 09.12.2026):** Im fertigen PDF
+      prüfen, dass auf keiner Seite mehr als ein Gleitobjekt (Abbildung oder Tabelle) steht, sonst umstellen. Erst ganz am
+      Ende prüfen, wenn sich nichts mehr verschiebt, jetzt nichts umbauen.
+
 ## Titelseite – Coverbild
 
 - [x] T1: Foto des echten G1 für das Coverbild. Erledigt 07.12.: Nils hat das fertige Bild (Foto + MuJoCo) geliefert, liegt als Bilder/titelbild.jpg.
