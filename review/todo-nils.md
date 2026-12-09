@@ -33,6 +33,9 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - [ ] **Abb. 1.2 darf wandern (Nils, 09.12.2026):** Abb. 1.2 (Aufbau der Arbeit, `fig:aufbau`) steht jetzt direkt nach dem
       Absatz mit dem ersten Verweis in 1.3. Fällt sie im fertigen PDF so zwischen zwei Seiten, dass Leerraum entsteht, darf sie
       innerhalb von 1.3 verschoben werden (z. B. zwischen die Absätze zu Kap. 2–4 und Kap. 5–8).
+- **Probelauf 09.12.2026 (Thread „Schlussprüfungen vor Abgabe probeweise durchlaufen“):** Alle Punkte oben laufen jetzt per
+      `python3 scripts/schluss.py` (nach `build.py`), Satz gegen Beleg weiter als Phase 4. Ergebnis und offene Wahlfragen im
+      Claude-Doc des Threads, Verifier-Bericht in `review/verifikation-gesamt-2026-12-09.md`. Punkte bleiben offen bis zum echten Lauf.
 
 ## Literaturverzeichnis (Thread „Literaturverzeichnis abgabefertig machen“, 09.12.2026)
 

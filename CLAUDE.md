@@ -126,6 +126,7 @@ und es dem Thread „Wiederkehrende Arbeit per Skript automatisieren“ bzw. Nil
 | Grafik-Layout prüfen (Überlappung, Text über Rand/Linie, Innenabstand, Titel mittig, gleiche Größen/Abstände, bündige Kanten) | `python3 scripts/grafikcheck.py --kapitel N` bzw. `--label fig:x` (nach `build.py`) | Abstände im Bild schätzen |
 | Satz- und Absatzquellen im PDF setzen (nach jeder Textarbeit) | `python3 scripts/zitierweise.py --fix` | `\icite`/`\acite` von Hand verteilen |
 | Lesefassung als Claude-Dokument | `python3 scripts/lesefassung.py Kapitel/<datei>.tex` | Kapitel abschreiben |
+| Schlussprüfung vor Abgabe (todo-nils „Schlussprüfung“): Gleitobjekte je Seite, Rand, Leerraum/Kapitelanfänge, Gliederung, Abkürzungen, Wortabweichungen, Quellen | nach `build.py`: `python3 scripts/schluss.py` (einzeln: `floats`, `rand`, `abstaende`, `gliederung`, `abk`, `begriffe [--alle]`, `quellen`), ganz am Ende `quellen --bereinigen` | PDF Seite für Seite absuchen |
 | Nils' Korrekturen im Dokument zurückholen | Tab als Markdown exportieren, `python3 scripts/lesefassung.py Kapitel/<datei>.tex --diff <export>.md` | ganzes Dokument neu lesen |
 
 Hinweise zum Gebrauch:
@@ -140,6 +141,13 @@ Hinweise zum Gebrauch:
   liegen Gesamt- und Kapitel-PDF datiert in `/mnt/project-files/<ordner>/`, zum Anhängen an die Antwort.
 - **abbildungen.py:** Die Bilder weiter selbst ansehen (Überlappungen, bündige Kanten, gleiche Höhen erkennt kein Skript).
   Bei Platzhaltern oder unsicherem Ausschnitt kommt die ganze Seite.
+- **schluss.py:** Fundlisten, keine Urteile. `abk` sucht im PDF die erste Fundstelle jeder Abkürzung und prüft, ob die
+  Langform aus `main.tex` (`\acro`) in ±250 Zeichen steht; Eigennamen als Ausnahme in `scripts/schluss-abk-ausnahmen.txt`.
+  `begriffe` meldet Synonymgruppen aus `scripts/schluss-begriffe.txt` und Schreibvarianten (Bindestrich/Leerzeichen/zusammen,
+  Großbuchstaben im Wortinneren). Hat Nils ein Wort gewählt: Regel in `stil-begriffe.txt`, Gruppe in `schluss-begriffe.txt`
+  löschen. `quellen` prüft Map, Bib-Pflichtfelder, PDF-Text, Titel auf S. 1–3, mögliche Sekundärzitate (Zitat enthält [n],
+  „et al.“) und zählt Kommentare in `evidence/`. `--bereinigen` löscht YAML-Kommentare und `kommentar:`-Felder und bricht ab,
+  wenn sich sonst ein Feld ändern würde (erst nach Nils' Freigabe, ganz am Ende). Satz gegen Beleg bleibt Phase 4.
 - **lesefassung.py:** Erzeugt Markdown im Stil der bisherigen Lesefassungen (Zitate [Key], [QUELLE FEHLT: …],
   **[PRÜFEN: …]**, nummerierte Überschriften, Abbildungen als Bild, Tabellen, Gleichungen als latex-Block). Das Modell
   legt das Dokument an, fügt es abschnittsweise ein, lädt die Bilder hoch und vergleicht das Ergebnis einmal grob mit
@@ -561,4 +569,5 @@ python3 scripts/build.py [--kapitel N] [--ablage kapN] # bauen, Seiten je Kapite
 python3 scripts/abbildungen.py --kapitel N    # Abbildungen als Bild aus dem 12pt-PDF
 python3 scripts/grafikcheck.py --kapitel N    # Grafik-Layout prüfen, Markierungen in ../ba-build/grafikcheck/
 python3 scripts/lesefassung.py Kapitel/x.tex [--diff export.md]  # Lesefassung bzw. Korrekturen zurückholen
+python3 scripts/schluss.py [floats|rand|abstaende|gliederung|abk|begriffe|quellen]  # Schlussprüfung (nach build.py)
 ```

@@ -1,0 +1,2 @@
+# Ausnahmen für scripts/schluss.py abk: Großbuchstaben-Wörter, die keine erklärungsbedürftige Abkürzung sind
+# (Produkt- und Eigennamen, Einheiten). Eine pro Zeile, optional „| Grund“.
