@@ -102,7 +102,8 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
 Ob die Umgebung die Simulation oder den realen G1 steuert, legt ein einziger Schalter in der Konfiguration fest.
 Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programmcode, die die Betriebsart auswerten, lesen ihn zur Laufzeit. Der Wechsel ändert deshalb keinen Code.
-Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt, und entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
+Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt.
+Sie entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
 % DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @7fe95c5.
 In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
 Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten.
@@ -169,7 +170,8 @@ Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht 
 % V7, Schlüsselversuch für F2. V6 (Planungserfolg, -zeit) ist hier eingegangen. 08.12. (E2): K4.2 ohne Zielwert 2 cm.
 
 \paragraph*{Versuchsaufbau}
-Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und beide Male werden die Gelenkwinkel der Arme mit Zeitstempel aufgezeichnet.
+Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf des Versuchs.
+Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und beide Male werden die Gelenkwinkel der Arme mit Zeitstempel aufgezeichnet.
 
 \begin{figure}[htbp]
   \centering
@@ -179,7 +181,8 @@ Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf: Dieselbe Folge gespeicherter Pos
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Literatur vergleicht Simulation und Realität, indem sie dieselbe Trajektorie in beiden Umgebungen abspielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}, oder über den euklidischen Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
+In der Literatur wird dieselbe Trajektorie in Simulation und Realität abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}.
+Ein weiteres Maß ist der euklidische Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
 \vers{simreal} übernimmt beide Ideen, als Referenz dienen die Gelenkwinkelgeber des Roboters.
 Aus den Gelenkwinkeln berechnet die Vorwärtskinematik die Lage der Hand am Ende jeder Pose.
 % Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/ (README.md), Ablauf „V7“ aus data/arm_poses.json (Posen in summary.json jeder Aufzeichnung), Messung 07.12.2026.
@@ -268,7 +271,8 @@ In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
 Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
 
 \paragraph*{Diskussion}
-Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
+Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}.
+Hinzu kommen numerische Integrationsfehler und Modellfehler der Simulation \cite{Erez2015}\ev{Erez2015.13}.
 Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
 % DB: g1pilot/launch/bringup_real.launch.py:126-129@7fe95c5 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@7fe95c5 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
@@ -406,8 +410,8 @@ Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (2
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
 Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
 Alle 300 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
-Von 300 Fahrten zu zufälligen Zielen plant er 260.
-Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
+Von 300 Fahrten zu zufälligen Zielen findet er für 260 eine Bahn.
+Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
 Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (T3). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
 
 \paragraph*{Diskussion}
@@ -445,7 +449,8 @@ Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnit
 
 Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei drei der 30 zufälligen Paare fand er im Zeitbudget keine Bahn.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
-Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
+Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell.
+Die Hand bleibt dort etwa 1 bis 2\,cm über einer Fläche stehen, eine geplante Bahn darf dagegen auf der Fläche enden.
 % DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 \subsection{Bedienaufwand}
@@ -547,7 +552,7 @@ Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und d
 %     Doku: g1pilot/docs/05-T-Nodes-und-Topics.md nennt 18 von 19 Knoten (inspire_hand fehlt), inspire_hand in 22-A/22-T-Inspire-Haende.md;
 %     Arm-API: 21-T-Arm-API.md. Prüfskript-Logik: grep je Knotenname in g1pilot/docs (25.11.2026).
 
-Ein Docker-Image stellt die gesamte benötigte Software bereits installiert bereit und löst so das Problem der Abhängigkeiten \cite{Boettiger2015}\ev{Boettiger2015.06}.
+Ein Image stellt die gesamte benötigte Software bereits installiert bereit und löst so das Problem der Abhängigkeiten \cite{Boettiger2015}\ev{Boettiger2015.06}.
 Die beiden Images der Umgebung sind gleich aufgebaut. Dem Image für den Realbetrieb fehlt im Wesentlichen nur die Laufzeitbibliothek des Ersatzreglers.
 Ob sich ein externes Projekt tatsächlich ohne Änderung am Kern anbinden lässt, ist damit nicht gezeigt, weil dafür kein Projekt zur Verfügung steht (Abschnitt~\ref{sec:limitierungen}).
 
@@ -615,7 +620,7 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
 % DB: G1@7fe95c5 g1pilot/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
   \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
 % DB: G1@7fe95c5 g1pilot/docker/Dockerfile.mujoco:14 (pip3 install mujoco, ohne Version), Dockerfile.sim:43 („pin>=3.0“), Dockerfile.real:48 („pin>=2.6“), CycloneDDS über apt (Dockerfile.sim:15).
-  \item \textbf{Softwarestände:} Die Images legen die Versionen von MuJoCo, Pinocchio und CycloneDDS nicht fest. Ein neuer Bau der Images kann deshalb andere Versionen enthalten als die gemessenen.
+  \item \textbf{Softwarestände:} Die Images legen die Versionen von MuJoCo, Pinocchio und Cyclone DDS nicht fest. Ein neuer Bau der Images kann deshalb andere Versionen enthalten als die gemessenen.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
   \item \textbf{Umfang:} Am Roboter liegen je Versuch nur wenige Läufe vor, daher nennt das Kapitel Median und Spannweite ohne statistische Tests.
 \end{itemize}

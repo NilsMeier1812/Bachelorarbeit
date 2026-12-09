@@ -60,9 +60,10 @@ Sie verbindet so die risikoarme Erprobung mit dem notwendigen Versuch am realen 
 \section{Zielsetzung und Forschungsfragen}
 \label{sec:zielsetzung}
 % Ziel = Arbeitstitel (main.tex \Titel) und Nils' Motto vom 29.10.2026 (Memory thesis-outline); Herleitung in Kap. 5.1.
-Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den Unitree G1, in der Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter erproben.
+Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den Unitree G1.
+In ihr erproben Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter.
 Aufgabenunabhängig bedeutet hier, dass die Umgebung die Grundfähigkeiten Gehen, Armbewegung und Greifen einzeln und kombiniert bereitstellt, statt eine bestimmte Aufgabe fest abzubilden.
-Ausgangsbasis dieser Arbeit ist das quelloffene ROS-2-Paket G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
+Ausgangsbasis dieser Arbeit ist das quelloffene Paket G1Pilot für das Robot Operating System~2 (ROS~2) \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\ref{sec:eigenleistung} ab.
 
 % F1 neu gefasst (Nils 09.12.): Konfiguration ist Teil der Antwort, nicht der Frage. F3 in zwei Sätze geteilt, bleibt eine Frage.
@@ -101,7 +102,8 @@ Die Arbeit führt, wie Abbildung~\ref{fig:aufbau} zeigt, von den Grundlagen übe
 
 Die Kapitel~\ref{chap:humanoide} bis~\ref{chap:faehigkeiten} legen die Grundlagen.
 Kapitel~\ref{chap:humanoide} beschreibt humanoide Roboter in der Produktion sowie Hardware und Software-Schnittstellen des Unitree G1.
-Kapitel~\ref{chap:simulation} behandelt Simulation in der Robotik mit der Lücke zwischen Simulation und Realität, Physiksimulatoren mit dem Schwerpunkt MuJoCo, die Middleware ROS~2 mit DDS, die Containerisierung und die Sicherheit beim Betrieb von Robotern.
+Kapitel~\ref{chap:simulation} behandelt Simulation in der Robotik mit der Lücke zwischen Simulation und Realität sowie Physiksimulatoren mit dem Schwerpunkt MuJoCo.
+Dazu kommen die Middleware ROS~2 mit dem Data Distribution Service (DDS), die Containerisierung und die Sicherheit beim Betrieb von Robotern.
 Es schließt mit dem, was daraus für die Umgebung folgt.
 Kapitel~\ref{chap:faehigkeiten} stellt Verfahren für Fortbewegung, Manipulation und Bedienung humanoider Roboter sowie verwandte Arbeiten zum G1 vor.
 Es schließt mit dem Handlungsbedarf, der die Arbeiten am Ziel der Arbeit wertet.

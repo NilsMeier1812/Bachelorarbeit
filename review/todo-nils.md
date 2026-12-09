@@ -36,6 +36,11 @@ Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 - **Probelauf 09.12.2026 (Thread „Schlussprüfungen vor Abgabe probeweise durchlaufen“):** Alle Punkte oben laufen jetzt per
       `python3 scripts/schluss.py` (nach `build.py`), Satz gegen Beleg weiter als Phase 4. Ergebnis und offene Wahlfragen im
       Claude-Doc des Threads, Verifier-Bericht in `review/verifikation-gesamt-2026-12-09.md`. Punkte bleiben offen bis zum echten Lauf.
+- **Behoben 09.12.2026 (Nils: „fix alles“):** 63 Verifier-Befunde, Abkürzungen im Fließtext beim ersten Auftreten ausgeschrieben
+      (in Tabellen/Abbildungen davor nur über das Verzeichnis), Wortvarianten vereinheitlicht (Regeln in `stil-begriffe.txt`),
+      Kap. 8 mit drittem Abschnitt „Beiträge und Grenzen der Arbeit“, höchstens ein Gleitobjekt je Seite global per
+      `\setcounter{totalnumber}{1}` in `ba-makros.tex` (kostet ca. 2 Seiten Weißraum, zum Zurücknehmen die drei Zeilen löschen).
+      Offen bis Abgabe: Belegkommentare bereinigen (`schluss.py quellen --bereinigen`), Sekundärzitate Tobin/Todorov (Doc E5).
 
 ## Literaturverzeichnis (Thread „Literaturverzeichnis abgabefertig machen“, 09.12.2026)
 

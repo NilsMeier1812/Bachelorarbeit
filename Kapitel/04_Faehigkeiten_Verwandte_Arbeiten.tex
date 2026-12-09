@@ -28,7 +28,7 @@ Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel ide
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
-Der Stand-Regler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
+Der Standregler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
 ZMP-basierte Verfahren erzeugen stabile Gangmuster, sind aber bei Gehgeschwindigkeit und Robustheit begrenzt \cite{Tong2024}\ev{Tong2024.03}.
 Beim dynamischen Gehen liegt die Projektion des Schwerpunkts zeitweise außerhalb des Stützpolygons, sodass das ZMP-Kriterium für die Gangplanung ausscheidet \cite{Westervelt2018}\ev{Westervelt2018.12}.
 
@@ -60,12 +60,12 @@ Tabelle~\ref{tab:policies} stellt die für diese Arbeit relevanten Policies nach
 Die erste Zeile der Tabelle~\ref{tab:policies}, unitree\_rl\_mjlab, ist ein RL-Projekt mit MuJoCo als Physik-Backend, das unter anderem den G1 unterstützt \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01}.
 Es baut auf mjlab auf, das die modulare Programmierschnittstelle von Isaac Lab mit MuJoCo Warp kombiniert \cite{Zakka2026}\ev{Zakka2026.02}.
 Ein vergleichbares Framework auf Basis von NVIDIA Isaac Sim ist ORBIT \cite{Mittal2023}\ev{Mittal2023.01}.
-Beim Training exportiert unitree\_rl\_mjlab die Policy zusätzlich als ONNX für den Einsatz auf realen Robotern \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}.
-WBC-AGILE in der zweiten Zeile ist ein quelloffener Ablauf von NVIDIA auf Basis von Isaac Lab, der vom neuen Roboter bis zur eingesetzten Policy reicht \icite{Zhao2026}\ev{Zhao2026.01,Zhao2026.03}.
+Beim Training exportiert unitree\_rl\_mjlab die Policy zusätzlich im Format Open Neural Network Exchange (ONNX) für den Einsatz auf realen Robotern \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}.
+WBC-AGILE (WBC: Whole-Body Control) in der zweiten Zeile ist ein quelloffener Ablauf von NVIDIA auf Basis von Isaac Lab, der vom neuen Roboter bis zur eingesetzten Policy reicht \icite{Zhao2026}\ev{Zhao2026.01,Zhao2026.03}.
 Er wurde auf dem G1 unter anderem mit einer Policy für Geschwindigkeitsvorgaben und einer zweiten mit zusätzlicher Vorgabe der Beckenhöhe erprobt \cite{Zhao2026}\ev{Zhao2026.04,Zhao2026.05,Zhao2026.08}.
-GR00T-WholeBodyControl in der dritten Zeile trennt die Regelung auf: RL für den Unterkörper und IK für den Oberkörper \cite{NvidiaGR00TWBC}\ev{NvidiaGR00TWBC.02}.
+GR00T-WholeBodyControl in der dritten Zeile trennt die Regelung auf: RL für den Unterkörper und inverse Kinematik (IK) für den Oberkörper \cite{NvidiaGR00TWBC}\ev{NvidiaGR00TWBC.02}.
 OpenWBT in der letzten Zeile ist dagegen auf Teleoperation ausgelegt.
-Den Unterkörper steuern zwei Joystick-Controller, den Oberkörper eine IK aus den in VR gemessenen Handposen \icite{GalbotOpenWBT}\ev{GalbotOpenWBT.02}.
+Den Unterkörper steuern zwei Joystick-Controller, den Oberkörper eine IK aus den in Virtual Reality (VR) gemessenen Handposen \icite{GalbotOpenWBT}\ev{GalbotOpenWBT.02}.
 Das System läuft auf realen Robotern und in der Simulation \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01}.
 
 % Nils 09.11.: Liste = die aktuell im Code verfügbaren Policies (g1_wholebody aus unitree_rl_mjlab, agile_velocity_g1, agile_velocity_height_g1).
@@ -123,7 +123,7 @@ Sie stellt neben Standardalgorithmen Funktionen für Regelung, Planung und Simul
 In den meisten Anwendungen der Bewegungsplanung entfällt der Großteil der Rechenzeit auf die Kollisionsprüfung \icite{LaValle2006}\ev{LaValle2006.03}.
 Hierarchische Verfahren zerlegen einen Körper meist in einen Baum, dessen Knoten Hüllkörper um Teile des Körpers sind \icite{LaValle2006}\ev{LaValle2006.08}.
 Bei deren Wahl stehen eine möglichst enge Anpassung und ein möglichst effizienter Schnitttest gegeneinander \icite{LaValle2006}\ev{LaValle2006.04}.
-Kugel, achsparalleler Quader, orientierter Quader und konvexe Hülle liegen in dieser Reihenfolge meist enger am Körper an, sind aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
+Kugel, achsparalleler Quader (AABB, Axis-Aligned Bounding Box), orientierter Quader (OBB, Oriented Bounding Box) und konvexe Hülle liegen in dieser Reihenfolge meist enger am Körper an, sind aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
 Abbildung~\ref{fig:huellkoerper} zeigt die vier Arten am selben Körper.
 Kugelhierarchien als Näherung erlauben einem zeitkritischen Algorithmus, seine Genauigkeit schrittweise zu verfeinern und bei Bedarf abzubrechen, um Echtzeit zu halten \icite{Hubbard1996}\ev{Hubbard1996.01}.
 Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für starre und gelenkige Objekte \cite{Hubbard1996}\ev{Hubbard1996.02}.
@@ -136,20 +136,20 @@ Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für st
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Bibliothek FCL vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
+Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
 In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
 Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
-Optimierungsbasierte Planer wie CHOMP berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
+Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
 Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
 
 \subsection{Bahnplanung}
 \label{sec:bahnplanung_sdt}
 Die Bahnplanung arbeitet im Konfigurationsraum, also in der Menge möglicher Transformationen des Roboters \cite{LaValle2006}\ev{LaValle2006.01}.
 Sampling-basierte Planer sind wirksam und probabilistisch vollständig, brauchen aber oft eine Nachbearbeitung, um die Bahn zu glätten und zu kürzen \cite{Schulman2014}\ev{Schulman2014.01}.
-RRT-Connect richtet sich an Anfragen, die ohne Vorverarbeitung schnell zu lösen sind \icite{Kuffner2000}\ev{Kuffner2000.02}.
+RRT-Connect (RRT: Rapidly-exploring Random Tree) richtet sich an Anfragen, die ohne Vorverarbeitung schnell zu lösen sind \icite{Kuffner2000}\ev{Kuffner2000.02}.
 Dazu baut das Verfahren je einen schnell explorierenden Zufallsbaum an Start- und Zielkonfiguration auf \cite{Kuffner2000}\ev{Kuffner2000.01}.
 Abbildung~\ref{fig:rrtconnect} zeigt das Prinzip.
-Ursprünglich wurde das Verfahren für einen als 7-DoF-Kette modellierten menschlichen Arm entwickelt \cite{Kuffner2000}\ev{Kuffner2000.03}.
+Ursprünglich wurde das Verfahren für einen als 7-DoF-Kette (DoF: Degrees of Freedom) modellierten menschlichen Arm entwickelt \cite{Kuffner2000}\ev{Kuffner2000.03}.
 
 \begin{figure}[htbp]
   \centering
@@ -171,7 +171,7 @@ Ein Verfahren dafür erzeugt die zeitoptimale Trajektorie entlang eines Gelenkra
 Nicht differenzierbare Pfade macht es durch eingefügte Kreisbögen differenzierbar \cite{Kunz2012}\ev{Kunz2012.02}.
 
 Frameworks bündeln diese Bausteine.
-OMPL stellt Implementierungen vieler sampling-basierter Planungsalgorithmen bereit \cite{Sucan2012}\ev{Sucan2012.01} und ist auch über ROS nutzbar \cite{Sucan2012}\ev{Sucan2012.02}.
+Die Open Motion Planning Library (OMPL) stellt Implementierungen vieler sampling-basierter Planungsalgorithmen bereit \cite{Sucan2012}\ev{Sucan2012.01} und ist auch über ROS nutzbar \cite{Sucan2012}\ev{Sucan2012.02}.
 MoveIt! ist ein quelloffenes Werkzeug für mobile Manipulation in ROS \icite{Coleman2014}\ev{Coleman2014.01}.
 Es bindet Bewegungsplanung, Kollisionserkennung und Kinematik als Plugins ein, zum Zeitpunkt der Veröffentlichung OMPL und FCL \icite{Coleman2014}\ev{Coleman2014.02}.
 Ein leistungsfähiges Framework nützt allerdings wenig, wenn die Einstiegshürden für Konfiguration und Nutzung zu hoch sind \cite{Coleman2014}\ev{Coleman2014.04}.
@@ -214,11 +214,11 @@ Teleoperation ist eine leistungsfähige Methode, um Daten am Roboter für das Le
 Leader-Follower-Ansätze bieten geringe Latenz und eine intuitive Bedienung, benötigen aber auf den Roboter zugeschnittene Hardware \icite{Zhao2025}\ev{Zhao2025.02}.
 Kamerabasierte Systeme sind flexibler, leiden aber oft unter instabilem Tracking und höherer Latenz \cite{Zhao2025}\ev{Zhao2025.03}.
 Open-TeleVision lässt den Bediener die Umgebung des Roboters immersiv, stereoskopisch und aktiv wahrnehmen \cite{Cheng2024}\ev{Cheng2024.03}.
-OmniH2O steuert einen Humanoiden in voller Größe wahlweise über eine VR-Brille, sprachliche Anweisungen oder eine RGB-Kamera \cite{He2024}\ev{He2024.01}.
+OmniH2O steuert einen Humanoiden in voller Größe wahlweise über eine VR-Brille, sprachliche Anweisungen oder eine RGB-Kamera (RGB: Rot, Grün, Blau) \cite{He2024}\ev{He2024.01}.
 Die meisten Systeme beschränken sich allerdings auf Fortbewegung oder Manipulation statt auf koordinierte Ganzkörperbewegungen \cite{Ze2025}\ev{Ze2025.01}.
 
 Für den Unitree G1 bildet ein System die mit einem IMU-basierten Motion-Capture-Anzug erfasste Ganzkörperbewegung in Echtzeit auf den Roboter ab \cite{Durrani2026}\ev{Durrani2026.01}.
-Der Hersteller stellt mit xr\_teleoperate eine Steuerung über XR-Brillen wie Apple Vision Pro, PICO 4 Ultra Enterprise oder Meta Quest 3 bereit \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01}.
+Der Hersteller stellt mit xr\_teleoperate eine Steuerung über XR-Brillen (XR: Extended Reality) wie Apple Vision Pro, PICO 4 Ultra Enterprise oder Meta Quest 3 bereit \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01}.
 OpenWBT steuert den Unterkörper des G1 über Joystick-Controller und den Oberkörper über IK aus den in VR gemessenen Handposen \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.02}.
 Mit einem weiteren System führt ein einzelner Bediener mit dem G1 Bauaufgaben aus \icite{AliPour2026}\ev{AliPour2026.01}.
 Den Oberkörper steuert er dabei über XR, die Fortbewegung über Pedale \icite{AliPour2026}\ev{AliPour2026.01}.
@@ -236,7 +236,7 @@ Open-TeleVision fehlen noch weitere Rückmeldungsformen wie haptisches Feedback 
 Die End-User-Roboterprogrammierung ermöglicht Nutzern ohne Erfahrung in der Roboterprogrammierung, Roboter an ihre eigenen Anforderungen anzupassen \icite{Ajaykumar2021}\ev{Ajaykumar2021.01}.
 Ihr Ziel ist, die Komplexität der Roboterprogrammierung in Methoden zu überführen, die auch ohne umfangreiche Robotikerfahrung zugänglich sind \cite{Ajaykumar2021}\ev{Ajaykumar2021.03}.
 Auch bei Robotiksoftware fehlt den meisten Forschenden und Ingenieuren typischerweise die Zeit oder die Fähigkeit, sie vor der Nutzung vollständig zu verstehen \cite{Coleman2014}\ev{Coleman2014.05}.
-Grafische Benutzeroberflächen bieten meist vorgegebene Optionen statt offener Eingaben, und manche Systeme binden eine Simulation des Roboters zur Visualisierung und Programmierung ein \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
+Grafische Oberflächen bieten meist vorgegebene Optionen statt offener Eingaben, und manche Systeme binden eine Simulation des Roboters zur Visualisierung und Programmierung ein \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
 Die Offline-Programmierung an einer virtuellen Simulation des Roboters \cite{Ajaykumar2021}\ev{Ajaykumar2021.07} kann Nutzeraufwand, Kosten und Wartezeiten auf einen verfügbaren Roboter verringern \cite{Ajaykumar2021}\ev{Ajaykumar2021.08}.
 Die direkte Steuerung von Robotern durch Endnutzer bleibt in dieser Übersicht allerdings ausgeklammert \cite{Ajaykumar2021}\ev{Ajaykumar2021.04}.
 
@@ -245,9 +245,9 @@ Aldebaran Robotics hat sie für den Roboter Nao entwickelt \icite{Pot2009}\ev{Po
 Sie soll Generalisten die schnelle Entwicklung komplexer Anwendungen ermöglichen und anspruchsvollen Programmierern eine feine Bewegungskontrolle bieten \icite{Pot2009}\ev{Pot2009.02}.
 Die gleichzeitige Nutzung von Flussdiagramm und Zeitleiste eröffnet viele Möglichkeiten, mit dem Humanoiden zu arbeiten, ohne eine Zeile C++ zu kompilieren \cite{Pot2009}\ev{Pot2009.07}.
 Neben der Programmierung werden Roboter auch direkt über Standard-Eingabegeräte bedient.
-Gamepads gehören zu den verbreitetsten Steuerungen für Roboterarme und werden etwa bei Pflege- und Assistenzrobotern eingesetzt \icite{Wan2023}\ev{Wan2023.01}.
+Controller gehören zu den verbreitetsten Steuerungen für Roboterarme und werden etwa bei Pflege- und Assistenzrobotern eingesetzt \icite{Wan2023}\ev{Wan2023.01}.
 Ihre Leistung wird auch im Vergleich mit Gesten- und Touchscreen-Steuerung untersucht \icite{Wan2023}\ev{Wan2023.02}.
-Die meisten kommerziellen Vierbeiner nutzen ein Gamepad als hauptsächliche Steuerung \cite{Wan2023}\ev{Wan2023.03}.
+Die meisten kommerziellen Vierbeiner nutzen einen Controller als hauptsächliche Steuerung \cite{Wan2023}\ev{Wan2023.03}.
 \qf{Bedienung von Robotern über das Smartphone (Dall'Alba2025 freigegeben, PDF fehlt; Beleg zum Smartphone noch offen)}
 
 % ======================================================================

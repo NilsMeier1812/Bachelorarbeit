@@ -3,28 +3,28 @@
 # Gemeldet wird eine Gruppe nur, wenn im Fließtext mehr als eine Variante vorkommt.
 # Hat Nils sich auf ein Wort geeinigt: Regel als Zeile in stil-begriffe.txt, Gruppe hier löschen.
 Handys? | Smartphones? | Mobiltelefon\w*
-Controllers? | Gamepads? | Spielcontroller\w*
-Bedienoberfläche\w* | GUI | grafische\w* Oberfläche\w* | Benutzeroberfläche\w*
+# Controllers? | Gamepads? | Spielcontroller\w*   (Regel Gamepad in stil-begriffe.txt)
+# Bedienoberfläche\w* | GUI | grafische\w* Oberfläche\w* | Benutzeroberfläche\w*   (geprüft 09.12.: grafische Oberfläche nur allgemein (Literatur, Startmenü))
 Not-Halts? | Nothalts? | Notstopps? | Not-Stopps?
 Voll-Notaus | Vollnotaus | Voll-Not-Aus | Not-Aus
-Sim-to-Real | Sim2Real | Sim-2-Real
+# Sim-to-Real | Sim2Real | Sim-2-Real   (Sim2Real nur im Eigennamen SRCC)
 Sim-to-Real-Lücke | Realitätslücke | Reality Gap
 realen? G1 | echten? G1 | physischen? G1
 realen? Roboter\w* | echten? Roboter\w* | physischen? Roboter\w*
 Armplaner\w* | Bahnplaner\w* | Bewegungsplaner\w*
 Onboard-Regler\w* | Onboard-Controller\w* | interne\w* Regler\w*
 Lauf-Client\w* | Laufclient\w* | Lauf-Policy | Laufpolicy
-Docker-Container\w* | Container\w*
-Images? | Docker-Images?
+# Docker-Container\w* | Container\w*   (geprüft 09.12.: Docker-Container bei Einführung, sonst Container)
+# Images? | Docker-Images?   (Docker-Image nur bei der Einführung in Kap. 3)
 Bridge | Brücke
-Teleoperation | Fernsteuerung | Fernbedienung
-Greifer\w* | Endeffektor\w*
-Taille | Hüfte
+# Teleoperation | Fernsteuerung | Fernbedienung   (geprüft 09.12.: Teleoperation (Literatur) und Fernbedienung (eigene Bedienwege) meinen Verschiedenes)
+# Greifer\w* | Endeffektor\w*   (geprüft 09.12.: Greifer = Bauart von Händen, Endeffektor = allgemein)
+# Taille | Hüfte   (geprüft 09.12.: Hüfte nur für Hüftgelenke der Beine und im Körperaufbau nach Saeedvand2019)
 Topics? | Themen
-Pose | Haltung
+# Pose | Haltung   (geprüft 09.12.: Haltung nur allgemein in Kap. 2)
 Hand-Profil\w* | Handprofil\w*
 Messreihen? | Versuchsreihen?
 Echtzeit\w* | Realzeit\w*
 Kugelmodell\w* | Kugelnäherung\w* | Kugel-Modell\w*
 Abtastrate | Abtastfrequenz | Taktrate | Frequenz
-Kollisionsprüfung\w* | Kollisionsprüfung\w* | Kollisionserkennung\w* | Kollisionskontrolle\w*
+# Kollisionsprüfung\w* | Kollisionsprüfung\w* | Kollisionserkennung\w* | Kollisionskontrolle\w*   (geprüft 09.12.: Kollisionserkennung = Physik-Engine/Literatur, Kollisionsprüfung = Planer)

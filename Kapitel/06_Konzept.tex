@@ -158,7 +158,7 @@ Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang 
 % Lizenz: G1@6a40e47 g1pilot/LICENSE und g1pilot/NOTICE.md (BSD-3-Clause).
 Gegenüber einer Neuentwicklung und den Softwareständen aus Tabelle~\ref{tab:stacks} fällt die Wahl auf G1Pilot, weil dessen Bausteine zum Vorhaben passen.
 G1Pilot ist ein quelloffenes ROS-2-Paket für den G1, das den Unterkörper dem Unitree-Regler überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
-Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz.
+Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz (BSD: Berkeley Software Distribution).
 Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, sofern Urheberrechtsvermerk, Lizenzbedingungen und Haftungsausschluss erhalten bleiben \cite{HucebotG1PilotLizenz}\ev{HucebotG1PilotLizenz.01,HucebotG1PilotLizenz.02}. % Lizenzsatz auf Nils' Wunsch (03.12./09.12.)
 
 \subsection{Übernommener Funktionsumfang und Defizite}
@@ -216,7 +216,7 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
         Armregelung, inverse Kinematik & erweitert & Original 20 bis 50\,\%, neu: Überblendung, Begrenzer.\\\hline
         Anbindung des Onboard-Reglers & erweitert & Original etwa 20\,\%, neu: Bodenkontakt, Halt-Wege.\\\hline
         Kollisionsmodell, Bahnplaner, Sicherheit & neu & Kugelmodell, Laufzeitprüfung, Bahnplaner, Halt-Stufen.\\\hline
-        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. Szenen-Editor auf Basis eines fremden Editors \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.\\\hline % Szenen-Editor: github.com/markusgrotz/mujoco-scene-editor (Nils, 03.12.; Zotero MujocoSceneEditor)
+        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. Szeneneditor auf Basis eines fremden Editors \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.\\\hline % Szeneneditor: github.com/markusgrotz/mujoco-scene-editor (Nils, 03.12.; Zotero MujocoSceneEditor)
         Ersatzregler Fortbewegung & neu & Standregler. Policies von Unitree und NVIDIA übernommen.\\\hline
         Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
         Bedienoberfläche, Controller, Smartphone & neu & Original: Basisklasse, Joystick, Umschalter (25 bis 80\,\%).\\\hline
@@ -239,7 +239,7 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
 %                        "arm_planner.py: Eigenes System (kein MoveIt/OMPL)".
 % 6 Simulationskopplung: NOTICE.md "unitree_mujoco/ ... Unitree Robotics BSD-3-Clause"; docs/02-T-Architektur.md "MuJoCo-Simulation (Unitree-Original, angepasst)";
 %                        plan-kap6.md N3 (Nils 16.11.): Original nur Realbetrieb, alles Simulationsbezogene Nils' Werk.
-%                        Szenen-Editor: unitree_mujoco/scene_editor/README.md "Grundlage ist der mujoco-scene-editor"; in NOTICE.md nicht aufgeführt -> \pruefen.
+%                        Szeneneditor: unitree_mujoco/scene_editor/README.md "Grundlage ist der mujoco-scene-editor"; in NOTICE.md nicht aufgeführt -> \pruefen.
 % 7 Ersatzregler:        NOTICE.md "policies/g1_wholebody/: Unitree unitree_rl_mjlab, Apache-2.0", "policies/agile_velocity_*: NVIDIA WBC-AGILE";
 %                        docs/30-T-Stehen-und-Gehen.md "Zwei kombinierte Regler"; loco_sim.py, stand_balancer.py, com_model.py nicht in NOTICE = eigen.
 % 8 Sicherheit:          siehe Tabellen tab:haltstufen und tab:schutzmechanismen.
@@ -257,7 +257,7 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
 % arm_controller.py Grundgerüst ~20 %; ik_solver.py ~30 %; loco_client.py Grundgerüst ~20 %); Satz „Alle übrigen Dateien (u. a. Demo-GUI, Arm-Planer,
 % loco_sim mit Lauf-Policies, Inspire-Hände, PS4/Xbox-Teleop, Arm-API, Handy-Zugang, Tests, Doku) sind eigene Arbeit“; N3;
 % Tabelle „Weitere Fremdbestandteile“; g1pilot/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
-Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szenen-Editor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
+Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szeneneditor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 
 \section{Gesamtarchitektur}
 \label{sec:architektur}
@@ -281,7 +281,7 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
-  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth LE (BLE) an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth Low Energy (BLE) an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

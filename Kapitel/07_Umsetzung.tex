@@ -34,7 +34,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
   \label{fig:container_inhalt}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-Der Simulations-Container in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2. Die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
+Der Simulationscontainer in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2. Die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
 Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu, der Container der Simulation nur, wenn der Controller beim Start gewählt ist.
 % DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50; g1pilot/docker-compose.yml:173-174,258 (real immer); g1pilot/docker-compose.ps4.yml:1-30, g1pilot/start.sh:533-540 (Sim bei G1_PS4_ARMS=1) @7fe95c5
@@ -58,7 +58,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
-In der Simulation sind die beiden Container über DDS und einen UDP-Kanal verbunden.
+In der Simulation sind die beiden Container über DDS und einen UDP-Kanal (UDP: User Datagram Protocol) verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
 % DB: UDP-Ports unitree_mujoco/simulate_python/config.py:50,199,204,214; push_listener.py:1-20; scene_reset.py:14,27; scene_state_publisher.py:52,163; g1pilot/g1pilot/navigation/loco_sim.py:299,306; g1pilot/g1pilot/navigation/scene_bridge.py:40,72 @7fe95c5
 Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DDS und die Inspire-Hände per Modbus TCP (Abschnitt~\ref{sec:haende}).
@@ -180,7 +180,7 @@ Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) u
 
 Für die Kollision ersetzt MuJoCo jedes Netz durch seine konvexe Hülle \icite{MujocoDoku2026}\ev{MujocoDoku2026.17}. Nicht konvexe Objekte sind als Vereinigung konvexer Teile an einem Körper zu modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.18}.
 Ein Arbeitsplatz aus einem einzigen Netz wäre für MuJoCo also ein voller Block, in dem abgelegte Objekte stecken.
-Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in bis zu 64 nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung.
+Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD (Hierarchical Approximate Convex Decomposition) in bis zu 64 nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @7fe95c5
 
 Dasselbe gilt für Greifobjekte mit Hohlräumen wie einen \ac{KLT}, dessen Innenraum und Grifftaschen in der konvexen Hülle verschlossen wären.
@@ -331,7 +331,7 @@ Er setzt damit die Übergaberegeln (Abschnitt~\ref{sec:armuebergabe}) und die Sc
 \label{sec:regelkette}
 % Basis: Code arm_controller.py, ik_servo_process.py, utils/ik_solver.py; Auslegungswerte aus Kommentar unter tab:schutzmechanismen (Zeilen 1-4, 11), am Code geprüft.
 Armbewegungen werden vom Armregler auf zwei Arten ausgeführt: Handzielen folgt er reaktiv, und feste Gelenkziele fährt er als geplante Bahn ab.
-Handziele kommen aus Zielmarker, Controller und Bedienoberfläche, Gelenkziele aus gespeicherten Posen, Abläufen, der Arm-Schnittstelle und der Rückgabe an den Onboard-Regler.
+Handziele kommen aus Zielmarker, Controller und Bedienoberfläche, Gelenkziele aus gespeicherten Posen, Abläufen, der Armschnittstelle und der Rückgabe an den Onboard-Regler.
 Beide Arten durchlaufen in einem Takt mit dem Sollwert 250\,Hz dieselbe Kette, die Abbildung~\ref{fig:regelkette} zeigt.
 In beiden Betriebsarten schreibt der Armregler über den Befehlsweg der Arme (Abschnitt~\ref{sec:g1_armsdk}), in der Simulation an die Kopplungsschicht und am realen Roboter an die Oberkörper-Schnittstelle der Firmware.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:268,992-1065,2747-2777,3664-3876 @b58d319, g1pilot/launch/bringup_sim.launch.py:103-122 @b58d319
@@ -408,7 +408,7 @@ Objekte kennt das Modell als Quader aus dem Weltmodell der Szene (Abschnitt~\ref
 Für jedes Paar aus Kugel und Quader liefert es den Abstand der Oberflächen, negativ bei Durchdringung, und dazu, wie sich dieser Abstand mit den Gelenkwinkeln ändert, und zwar für viele Armstellungen zugleich.
 Handkugeln dürfen Objekte berühren und Greifobjekte auch umgreifen. Die übrigen Kugeln halten Abstand (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Weil das Weltmodell nur in der Simulation aus der Szene entsteht, prüft das Modell im Realbetrieb nur den eigenen Körper und die Arme gegeneinander.
-Am realen Roboter erfasst die Umgebung ihr Umfeld nicht, weil eine Erfassung etwa per LiDAR den Rahmen der Arbeit übersteigt.
+Am realen Roboter erfasst die Umgebung ihr Umfeld nicht, weil eine Erfassung etwa per LiDAR (Light Detection and Ranging) den Rahmen der Arbeit übersteigt.
 Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % DB: Begründung Nils 27.11.2026 (keine Umfelderfassung real, LiDAR zu aufwendig)
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @7fe95c5, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @7fe95c5, unitree_mujoco/simulate_python/scene_objects.py:283-315 @7fe95c5, g1pilot/launch/bringup_sim.launch.py:125-132 @7fe95c5, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @7fe95c5
@@ -418,7 +418,7 @@ Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % Rückbezug tab:schutzmechanismen (geplante Bahnen), Nutzer der geplanten Bewegung, Verweis auf Kap. 4.
 Für jede Bewegung zu einem festen Ziel berechnet der Bahnplaner eine Bahn, die in der Mitte Abstand zu Objekten hält.
 Im Regelfall darf sie nur an Start und Ziel nah an Objekte heranführen, weil die Hand dort oft auf einer Fläche liegt oder ein Objekt greift.
-Feste Ziele sind gespeicherte Posen und Abläufe (Abschnitt~\ref{sec:posen_ablaeufe}), Ziele über die Arm-Schnittstelle (Abschnitt~\ref{sec:entwickler_api}), Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
+Feste Ziele sind gespeicherte Posen und Abläufe (Abschnitt~\ref{sec:posen_ablaeufe}), Ziele über die Armschnittstelle (Abschnitt~\ref{sec:entwickler_api}), Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:6-26 @7fe95c5, g1pilot/g1pilot/manipulation/arm_controller.py:1433-1436,2502,2624-2627,2990,3015,3119 @7fe95c5
 % DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md:356-360 („Eigenes System (kein MoveIt/OMPL)“, Leitidee). Nils 09.12. (Gutachten B12): Grund für den eigenen Planer nennen.
 Der Planer ist ein eigenes System und nutzt kein Framework wie MoveIt (Abschnitt~\ref{sec:bahnplanung_sdt}).
@@ -697,10 +697,10 @@ Die Haltezeit des Voll-Notaus beträgt 1,5\,s und bricht erst ab, wenn länger a
 \label{sec:smartphone}
 Das Smartphone bedient die Umgebung über eine Webseite im Browser. Das Koppeln beschreibt \anh{smartphone}.
 Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App nötig ist.
-Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen über das Attributprofil GATT kommunizieren \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
+Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen über das Attributprofil GATT (Generic Attribute Profile) kommunizieren \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
-Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
-Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
+Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code (QR: Quick Response) und als Text an.
+Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC, Hash-based Message Authentication Code) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
 Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, der die Inhalte gegen Fälschung und Wiederholung schützen soll.
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319
 
@@ -712,18 +712,18 @@ Fällt die Steuerhoheit weg, bricht die Bedienoberfläche eine vom Smartphone ge
 \subsection{Entwickler-Oberfläche und Arm-API}
 \label{sec:entwickler_api}
 Entwickler erreichen die Arme auf drei Ebenen, die umso weniger Schutz bieten, je tiefer sie ansetzen (Abbildung~\ref{fig:andockpunkte}).
-Sie reichen vom Zielmarker in RViz über die Arm-Schnittstelle bis zum direkten Zugang über DDS.
+Sie reichen vom Zielmarker in RViz über die Armschnittstelle (Arm-API, API: Application Programming Interface) bis zum direkten Zugang über DDS.
 % DB: Ebenen nach Kap. 5 fig:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @7fe95c5
 
 % Abb. fig:api_ebenen (Bilder/tikz/api-ebenen.tex) am 09.12. gestrichen (Nils), Ebenen stehen in fig:andockpunkte.
 
 Auf der obersten Ebene setzt der Zielmarker in RViz je Hand ein würfelförmiges Ziel, das aus der Ausgangsbasis stammt (Abschnitt~\ref{sec:ausgangsbasis}) und für diese Arbeit erweitert ist.
 RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein interaktiver Marker meldet eine von der bedienenden Person geänderte Pose an das Programm zurück \cite{Ros2VisualizationMsgs}\ev{Ros2VisualizationMsgs.01,Ros2VisualizationMsgs.02}.
-Beim Ziehen sendet er ein Hand-Ziel auf dasselbe Topic wie Bedienoberfläche und Controller.
+Beim Ziehen sendet er ein Handziel auf dasselbe Topic wie Bedienoberfläche und Controller.
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @7fe95c5
 
-Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
-Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
+Die HTTP-Schnittstelle (HTTP: Hypertext Transfer Protocol) der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
+Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON (JavaScript Object Notation) an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @7fe95c5
 

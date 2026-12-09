@@ -119,7 +119,7 @@ Die Umgebung behandelt die Hand als austauschbares Endglied am Handgelenk.
 Ein Handwechsel ändert den Grundkörper daher nicht (Abschnitt~\ref{sec:hand_profile}).
 Neben den Händen von Unitree \qf{Beleg für die Rubber Hands von Unitree, z.\,B. Produktseite als PDF} unterstützt die Teleoperationssoftware von Unitree auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}.
 Die Hand RH56DFTP von Inspire hat zwölf Gelenke, von denen sechs als Freiheitsgrade über eigene Linearantriebe bewegt werden \icite{Inspire2024}\ev{Inspire2024.01,Inspire2024.03}.
-Angesprochen wird sie über Modbus TCP mit IP-Adresse und Port \cite{Inspire2024}\ev{Inspire2024.06}.
+Angesprochen wird sie über Modbus TCP (Transmission Control Protocol) mit IP-Adresse (IP: Internet Protocol) und Port \cite{Inspire2024}\ev{Inspire2024.06}.
 
 Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09} und ist damit Voraussetzung für die Umgebung.
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.
@@ -148,7 +148,7 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander. Die folge
 \label{sec:g1_sdk}
 Eigene Software greift über das Unitree SDK2 auf den Roboter zu, das den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Für die Low-Level-Kommunikation nutzt der G1 die Nachrichtendefinition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.06}, deren Typen als DDS-Datentypen vorliegen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.23}.
-Die Python-Schnittstelle des SDK setzt dafür Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}, das auch die Umgebung für ROS~2 verwendet (Abschnitt~\ref{sec:dds}).
+Die Python-Schnittstelle des Software Development Kit (SDK) setzt dafür Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}, das auch die Umgebung für ROS~2 verwendet (Abschnitt~\ref{sec:dds}).
 Auf der untersten Ebene sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
 Ein Motorbefehl enthält je Gelenk die Felder \texttt{mode}, \texttt{q}, \texttt{dq}, \texttt{tau}, \texttt{kp} und \texttt{kd} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.14}.

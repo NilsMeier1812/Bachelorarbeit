@@ -8,3 +8,11 @@
 \b(?:Befehls|ROS-2-)themen\b | „Topic(s)“ wie in Kap. 3 (ROS 2) | Nils 09.12.2026 (Gutachten B13)
 \bContainer-Abbild\w* | „Image“ | Nils 09.12.2026 (Gutachten B13)
 \bNm\b | „N\,m“ (Einheit mit Abstand) | Nils 09.12.2026 (Gutachten B13)
+\bArm-Schnittstelle\w* | „Armschnittstelle“ | Schlussprüfung 09.12.2026 (Nils: „fix alles“)
+\bBack-End\w* | „Backend“ | Schlussprüfung 09.12.2026
+\bCycloneDDS\b | „Cyclone DDS“ (Produktname, Paketname rmw_cyclonedds_cpp bleibt) | Schlussprüfung 09.12.2026
+\bHand-Ziel\w* | „Handziel(e)“ | Schlussprüfung 09.12.2026
+\bSimulations-Container\w* | „Simulationscontainer“ | Schlussprüfung 09.12.2026
+\bStand-Regler\w* | „Standregler“ | Schlussprüfung 09.12.2026
+\bSzenen-(?:Editor|Generator)\w* | „Szeneneditor“, „Szenengenerator“ | Schlussprüfung 09.12.2026
+\bBenutzeroberfläche\w* | „Bedienoberfläche“ (eigenes System) bzw. „grafische Oberfläche“ (allgemein) | Schlussprüfung 09.12.2026

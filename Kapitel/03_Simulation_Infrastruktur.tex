@@ -32,7 +32,7 @@ Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell ka
 Für die Kopplung von Simulation und realer Hardware gibt es eigene Begriffe.
 \qf{Virtuelle Inbetriebnahme und digitaler Zwilling: Lechler2019, VDI/VDE 3693 und Kritzinger2018 liegen nur in \_Vorschläge}
 Bei einer Hardware-in-the-Loop-Simulation (HIL) wird reale Hardware, sofern verfügbar, in die Simulationsschleife eingebunden \icite{Mihalic2022}\ev{Mihalic2022.02}.
-Bei einer Software-in-the-Loop-Lösung (SIL) laufen dagegen die Software eines Steuergeräts und das zugehörige Objektmodell ohne Steuergeräte-Hardware auf einem PC \cite{Mihalic2022}\ev{Mihalic2022.04}.
+Bei einer Software-in-the-Loop-Lösung (SIL) laufen dagegen die Software eines Steuergeräts und das zugehörige Objektmodell ohne Steuergeräte-Hardware auf einem Personal Computer (PC) \cite{Mihalic2022}\ev{Mihalic2022.04}.
 
 \subsection{Sim-to-Real-Lücke}
 \label{sec:sim2real}
@@ -83,7 +83,7 @@ Der Sim2Real Correlation Coefficient (SRCC) korreliert dazu die Kennzahlen jeder
 
 Als Zwischenstufe zwischen Simulation und realem Roboter dient der Vergleich zweier Simulatoren (Sim-to-Sim).
 Humanoid-Gym prüft in Isaac Gym trainierte Policies in einer zweiten Physiksimulation auf Robustheit und Generalisierung \cite{Gu2024}\ev{Gu2024.01,Gu2024.02}.
-Dazu wird dieselbe Trajektorie in Trainings- und Testumgebung abgespielt und die Abweichung mit Kennzahlen wie dem MPJPE bewertet \cite{He2025}\ev{He2025.09}.
+Dazu wird dieselbe Trajektorie in Trainings- und Testumgebung abgespielt und die Abweichung mit Kennzahlen wie dem Mean Per Joint Position Error (MPJPE) bewertet \cite{He2025}\ev{He2025.09}.
 Läuft derselbe Code unverändert in Simulation und Realität, ist eine bestandene Sim-to-Sim-Prüfung ein starkes Indiz für die Übertragbarkeit auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
 Wie schnell ein Simulator rechnet, gibt der Echtzeitfaktor~$R$ als Verhältnis von simulierter zu realer Zeit an, bei $R > 1$ läuft die Simulation schneller als Echtzeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 
@@ -116,14 +116,14 @@ Starre Kontakte nähert MuJoCo konvex an und macht sie durch eine Regularisierun
 Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt \icite{Acosta2022}\ev{Acosta2022.05}. Die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
 Der Zeitschritt ist wohl der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
 
-Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch URDF-Dateien \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
+Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem Format der Extensible Markup Language (XML), und lädt auch Dateien im Unified Robot Description Format (URDF) \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
 Aktuatoren lassen sich als direkte Kraftvorgabe oder als Positions- bzw.\ Geschwindigkeitsservo modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}.
 MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
 Eigene Software bindet MuJoCo über Python-Bindings an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}.
 Für den G1 stellt Unitree in unitree\_mujoco MJCF-Dateien sowie einen C++- und einen Python-Simulator bereit \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}.
 % DB: unitree_mujoco/simulate_python/config.py:66 @7fe95c5 (Eigenleistung: 1 ms); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:319-321 @7fe95c5 (PD außerhalb des Simulators); unitree_mujoco/unitree_robots/g1/g1_29dof.xml:388 @7fe95c5 (motor-Aktuatoren)
 Die Simulationsumgebung dieser Arbeit nutzt das Python-Binding mit einem Zeitschritt von 1\,ms.
-Die Körpergelenke steuert sie über \texttt{motor}-Aktuatoren mit einem PD-Regler außerhalb des Simulators an (Abschnitt~\ref{sec:bridge}).
+Die Körpergelenke steuert sie über \texttt{motor}-Aktuatoren mit einem Proportional-Differential-Regler (PD-Regler) außerhalb des Simulators an (Abschnitt~\ref{sec:bridge}).
 
 Neben MuJoCo setzt die Forschung zu Lauf- und humanoiden Robotern weitere Simulatoren ein.
 Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Angaben vorliegen.
@@ -135,7 +135,7 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
     \label{tab:simulatoren}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.0cm}|L|L|L|}\hline
         \tabkopfzeile \tabkopf{Simulator} & \tabkopf{Physik und Kontakt} & \tabkopf{Besonderheit} & \tabkopf{Typischer Einsatz}\\\hline
-        Gazebo & mehrere Physik-Engines als Back-End \cite{Collins2021}\ev{Collins2021.14} & ROS-Schnittstelle \cite{Collins2021}\ev{Collins2021.05}, Import von URDF-Modellen \cite{Collins2021}\ev{Collins2021.06} & mobile Bodenroboter, darunter Laufroboter \cite{Collins2021}\ev{Collins2021.05}\\\hline
+        Gazebo & mehrere Physik-Engines als Backend \cite{Collins2021}\ev{Collins2021.14} & ROS-Schnittstelle \cite{Collins2021}\ev{Collins2021.05}, Import von URDF-Modellen \cite{Collins2021}\ev{Collins2021.06} & mobile Bodenroboter, darunter Laufroboter \cite{Collins2021}\ev{Collins2021.05}\\\hline
         PyBullet & generalisierte Koordinaten, semi-implizite Integration (Bullet) \cite{Tan2018}\ev{Tan2018.04} & Starrkörpersimulation mehrerer Roboter, ggf.\ schneller als Echtzeit \cite{Collins2021}\ev{Collins2021.09} & Sim-to-Real-Transfer von Laufstrategien für Vierbeiner \cite{Collins2021}\ev{Collins2021.09}\\\hline
         Isaac Gym, Isaac Sim & elementare Kontaktmodelle, Fokus auf GPU-Parallelisierung (Isaac Gym) \cite{LeLidec2024}\ev{LeLidec2024.05} & fast eine Million Zustandsübergänge pro Sekunde (Isaac Sim) \cite{Ha2025}\ev{Ha2025.02} & Lernen von Laufbewegungen, u.\,a.\ für Humanoide \cite{Gu2024}\ev{Gu2024.01}\\\hline
         MuJoCo & generalisierte Koordinaten \cite{Todorov2012}\ev{Todorov2012.01}, konvexes, weiches Kontaktmodell \cite{Acosta2022}\ev{Acosta2022.04} & Open Source seit 2022 \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}, GPU-Variante MJX \cite{Ha2025}\ev{Ha2025.02} & RL-Forschung \cite{LeLidec2024}\ev{LeLidec2024.03}, Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}\\\hline
@@ -145,7 +145,7 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
 
 Die Zeilen der Tabelle~\ref{tab:simulatoren} unterscheiden sich vor allem im Einsatzzweck.
 Gazebo in der ersten Zeile verdankt seine Verbreitung auch der Schnittstelle zum Robot Operating System (ROS) \cite{Collins2021}\ev{Collins2021.05}.
-GPU-parallele Simulatoren wie in der dritten Zeile beschleunigen das Training mit Reinforcement Learning deutlich \icite{Zakka2025}\ev{Zakka2025.07}.
+GPU-parallele Simulatoren (GPU: Graphics Processing Unit) wie in der dritten Zeile beschleunigen das Training mit Reinforcement Learning deutlich \icite{Zakka2025}\ev{Zakka2025.07}.
 Aufgaben der Fortbewegung und Manipulation, die früher Tage auf Mehrrechnersystemen benötigten, lassen sich damit in Minuten bis Stunden auf einer einzelnen GPU lösen \cite{Zakka2025}\ev{Zakka2025.05}.
 Für MuJoCo in der letzten Zeile liegen die meisten Vergleichsdaten vor.
 In einem Vergleich aus dem Jahr 2015 war MuJoCo auf robotikrelevanten Systemen am schnellsten und genauesten, aber keine Engine war durchgehend besser als alle anderen \icite{Erez2015}\ev{Erez2015.26}.
@@ -209,14 +209,14 @@ Da die Domains isoliert sind \cite{OMG2015}\ev{OMG2015.09}, kann ein Befehl für
 \label{sec:container}
 Container überführen Quellcode-Repositories in ausführbare Images, die isoliert und ohne aufwendige Integration ins Hostsystem laufen \cite{Cervera2019}\ev{Cervera2019.01}.
 Ohne Container muss für die Ausführung auf einem anderen Rechner die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden \cite{Boettiger2015}\ev{Boettiger2015.02}.
-Das gelingt oft nicht: Von 30 Veröffentlichungen der ICRA~2017 mit Quellcode \cite{Cervera2019}\ev{Cervera2019.03} ließen sich acht Repositories nicht bauen \cite{Cervera2019}\ev{Cervera2019.08}.
+Das gelingt oft nicht: Von 30 Veröffentlichungen der International Conference on Robotics and Automation (ICRA) 2017 mit Quellcode \cite{Cervera2019}\ev{Cervera2019.03} ließen sich acht Repositories nicht bauen \cite{Cervera2019}\ev{Cervera2019.08}.
 Nur bei einem von drei Repositories lief ein dokumentiertes Beispiel fehlerfrei \cite{Cervera2019}\ev{Cervera2019.08}.
 
 Ein Docker-Image enthält die gesamte Software bereits installiert, konfiguriert und getestet, ähnlich dem Abbild einer virtuellen Maschine \icite{Boettiger2015}\ev{Boettiger2015.06}.
 Ein Container ist die laufende Instanz eines Images \cite{Boettiger2015}\ev{Boettiger2015.08}.
 Aus Laufzeitsicht ist ein Container eine Menge ressourcenbegrenzter Prozesse, die vom restlichen System isoliert sind \icite{Struhar2020}\ev{Struhar2020.02}.
 Die Isolation nutzt die Linux-Kernelfunktionen Namespaces und Control Groups \cite{Struhar2020}\ev{Struhar2020.02}.
-Anders als eine virtuelle Maschine teilt ein Docker-Image den Linux-Kernel mit dem Host \cite{Boettiger2015}\ev{Boettiger2015.07}.
+Anders als eine virtuelle Maschine teilt ein Image den Linux-Kernel mit dem Host \cite{Boettiger2015}\ev{Boettiger2015.07}.
 Für Docker wurde kein zusätzlicher Overhead für Scheduling und Ein- und Ausgabe gemessen \cite{Struhar2020}\ev{Struhar2020.06}.
 Docker erleichtert zudem die modulare Wiederverwendung, indem ein Container auf einem anderen aufbaut \cite{Boettiger2015}\ev{Boettiger2015.11}.
 % DB: g1pilot/docker-compose.yml:27,71,167 @7fe95c5 (Eigenleistung: Profile sim/real); g1pilot/docker/Dockerfile.mujoco:1 @7fe95c5; g1pilot/docker/Dockerfile.sim:1 @7fe95c5; g1pilot/docker/Dockerfile.real:7 @7fe95c5 (drei Images)
@@ -261,7 +261,7 @@ Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
 Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen.
 Die folgenden Normen gelten für Industrieroboter, kollaborative Anwendungen und Personal-Care-Roboter.
 \qf{ISO 10218-1/-2 in der Ausgabe 2025: Inhalt der Neuausgabe liegt nicht als Quelle vor}
-Erst das Normprojekt ISO/AWI~25785-1 in der letzten Zeile adressiert Humanoide \cite{Prather2025}\ev{Prather2025.07}.
+Erst das Normprojekt ISO/AWI~25785-1 der International Organization for Standardization (ISO) in der letzten Zeile adressiert Humanoide \cite{Prather2025}\ev{Prather2025.07}.
 
 \subsection{Schutzfunktionen}
 \label{sec:schutzfunktionen}

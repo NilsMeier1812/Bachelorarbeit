@@ -1,2 +1,44 @@
 # Ausnahmen für scripts/schluss.py abk: Großbuchstaben-Wörter, die keine erklärungsbedürftige Abkürzung sind
 # (Produkt- und Eigennamen, Einheiten). Eine pro Zeile, optional „| Grund“.
+EDU | Modellvariante G1 EDU (Produktname)
+SDK2 | Teil des Paketnamens unitree_sdk2
+RH56DFTP | Typbezeichnung der Inspire-Hand
+ASAP | Projektname
+HRP | Robotername
+GR00T | Projektname NVIDIA
+AGILE | Teil des Projektnamens WBC-AGILE
+NVIDIA | Firmenname
+MATLAB | Produktname
+MJX | Produktname (MuJoCo XLA)
+PICO | Produktname
+ORBIT | Projektname
+R2S2 | Projektname
+RSL | Teil des Projektnamens RSL-RL
+MOLA | Projektname
+FTP | Teil eines Projektnamens
+PS4 | Produktname Controller
+PS | Tastenname am Controller
+LT | Tastenname am Controller
+RT | Tastenname am Controller
+LB | Tastenname am Controller
+RB | Tastenname am Controller
+STL | Dateiformat (Endung)
+OBJ | Dateiformat (Endung)
+PLY | Dateiformat (Endung)
+OFF | Dateiformat (Endung)
+GLB | Dateiformat (Endung)
+GET | HTTP-Methode
+POST | HTTP-Methode
+USER | Variablenname
+BA | Dateiname
+WSL2 | Produktname
+MB | Einheit
+GB | Einheit
+GiB | Einheit
+GHz | Einheit
+EN | Normbezeichnung
+TS | Normbezeichnung
+AWI | Normstadium ISO/AWI
+VDI | Verbandsname
+VDE | Verbandsname
+ABl | Amtsblatt

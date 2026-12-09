@@ -31,7 +31,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
         3 & Docker ohne Administratorrechte nutzbar machen und mit einem Testcontainer prüfen & \texttt{sudo usermod -aG docker \$USER}\\\hline
         4 & Repository klonen & \texttt{git clone …/G1.git}\\\hline
         5 & Images der Simulation bauen, beim ersten Mal etwa 8 Minuten & \texttt{make build-sim}\\\hline
-        5b & Python-Umgebung für Szenen-Generator und Szenen-Editor einmalig einrichten & \texttt{./setup.sh}\\\hline
+        5b & Python-Umgebung für Szenengenerator und Szeneneditor einmalig einrichten & \texttt{./setup.sh}\\\hline
         6 & Simulation starten. Sie steht, sobald Simulationsfenster und Bedienoberfläche erscheinen & \texttt{make sim}\\\hline
     \end{tabularx}
 \end{table}
@@ -86,13 +86,13 @@ Grün bedeutet, dass der PC im Netz des Roboters ist und der Roboter antwortet. 
 % DB: g1pilot/docs/03-A-Startmenue.md:73-98@7fe95c5 (Netzwerk-Assistent)
 Der Netzwerk-Assistent gibt dem PC eine feste Adresse im Netz des Roboters.
 Nach Wahl von Netzwerkkarte und Adresse zeigt er den Befund, etwa ein fehlendes Kabel oder eine schon vergebene Adresse, und die Befehle, die er ausführen wird.
-Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
+Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN (Wireless Local Area Network) und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
 
 % ----------------------------------------------------------------------
 \section{Namensvorsätze der Szenenobjekte}
 \label{anh:szenen}
 % DB: unitree_mujoco/scene_editor/README.md:13-31@7fe95c5 (Basis und Umgebung getrennt), :213-247 (Editor, Export), :305-309 (Generator beim Start)
-Eine Szene entsteht im Szenen-Editor, der im Browser läuft und Grundkörper sowie importierte Dreiecksnetze platziert.
+Eine Szene entsteht im Szeneneditor, der im Browser läuft und Grundkörper sowie importierte Dreiecksnetze platziert.
 Gespeichert wird nur die Umgebung mit Hindernissen und Objekten. Roboter, Boden und Licht ergänzt der Generator beim Start (Abschnitt~\ref{sec:szenen}).
 Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie Tabelle~\ref{tab:anh_szenen} zeigt.
 
