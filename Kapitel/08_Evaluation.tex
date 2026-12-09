@@ -157,7 +157,11 @@ In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
 Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
 Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz (Einzelwerte in \anh{messechtzeit}).
 Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit, sodass sich die Bedienung zeitlich wie am Roboter verhält.
-Warum der Armregler bei Armfahrten langsamer taktet, ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
+% Daten: v7_sim_real.zip, soll.csv der 10 Simulationsläufe, Fahrt zu Pose 1: 44–47 Lücken > 50 ms im Sollwertstrom (55–110 ms), Zeitverlust je Fahrt 1,13–1,38 s
+%   (Summe der Lücken über 50 ms), Roboterläufe 0–6 Lücken, Verlust ≤ 0,14 s. Code: arm_controller.py, arm_controller.py:4090@7fe95c5 (tick = min(0.05, …), Zweig _planned_motion_active, Auswertung 09.12.).
+Bei Armfahrten setzt der Armregler in der Simulation etwa zehnmal je Sekunde für 55 bis 110\,ms aus.
+Da er die geplante Bahn je Takt um höchstens 50\,ms weiterführt, geht dabei Zeit verloren, und die Fahrten dauern länger als am Roboter.
+Die Ursache der Aussetzer ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
 
 \subsection{Armbewegung in Simulation und am Roboter}
 \label{sec:eval_manipulation}

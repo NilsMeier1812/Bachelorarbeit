@@ -576,12 +576,21 @@ Weil die Kollisionserkennung des Physikmodells mit der konvexen Hülle eines Net
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:54-83,193-236,437-441 @7fe95c5
 % DB: g1pilot/start.sh:153-209 @7fe95c5
 
+Abbildung~\ref{fig:handprofil} zeigt den Weg vom Profil zu den Modellen und ihren Nutzern.
 Das erzeugte Physikmodell nutzen die Simulation und das Schwerpunktmodell des Ersatzreglers.
 Das Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt nutzen inverse Kinematik, Kollisionsmodell (Abschnitt~\ref{sec:kollisionsmodell}), Selbstkollisionsprüfung, Schwerkraftvorsteuerung und Anzeige, in der Simulation wie am realen Roboter.
 Ein neues Profil wirkt so ohne Änderung am Code auf alle diese Teile.
 Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @7fe95c5
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:528-534,778-782, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @7fe95c5
+
+\begin{figure}[htbp]
+  \centering
+  \input{Bilder/tikz/handprofil-ablauf-b}
+  \caption[Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern]{Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern. Das Physikmodell nutzt nur die Simulation, das Kinematikmodell nutzen Simulation und realer G1.}
+  \label{fig:handprofil}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Am realen Roboter ist ein falsches Handmodell gefährlich, weil Kollisionsprüfung, Werkzeugpunkt und Schwerkraftvorsteuerung dann nicht zur montierten Hand passen.
 Fehlt das gewählte Profil oder lässt es sich nicht erzeugen, bricht der Start dort deshalb ab, während die Simulation mit einer Warnung auf die Inspire-Hand ausweicht.
