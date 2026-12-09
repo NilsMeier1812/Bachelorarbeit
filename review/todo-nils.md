@@ -220,7 +220,7 @@ Ohne dich erledigt: V1 (Code-Vergleich, Skript `Daten/kap8/v1_betriebsart.py`) u
 
 **Messdaten (am wichtigsten)**
 - [ ] **M1 Stand der Versuche:** je V2, V5, V7, V8, V9, V11 kurz: gemacht ja/nein, Datum, Ordner der Rohdaten. Auf BA-Stable (6a40e47) gibt es noch keine Messmittel und keine Daten (gleich Kap. 5 „Durchführen“, N11).
-- [ ] **V2 Videodreh** (M5, gleich Kap. 5 N10): Ablauf steht im Text (Nils 09.12.). Offen nur das Standbild vom Dreh. M6 QR-Code entfällt (Video wird nicht fertig, nicht erwähnen).
+- [x] **V2 Videodreh** (M5, gleich Kap. 5 N10): Ablauf steht im Text (Nils 09.12.), Bild 3 als fig:videodreh eingebaut. M6 QR-Code entfällt (Video wird nicht fertig, nicht erwähnen).
 - [ ] **Referenz-PC** (M4): siehe Kap. 5, N4.
 
 **Entscheidungen**
