@@ -5,7 +5,7 @@
 % Code-Bezugsstand: G1 BA-Stable @ 6a40e47.
 \chapter{Zusammenfassung und Ausblick}
 \label{chap:zusammenfassung}
-Mit dieser Arbeit liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft und die Personen ohne Vorerfahrung über eine Bedienoberfläche und Standard-Eingabegeräte bedienen.
+Mit dieser Arbeit liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft. Bedienoberfläche und Standard-Eingabegeräte sind auf Personen ohne Vorerfahrung ausgelegt.
 Abschnitt~\ref{sec:zusammenfassung} ordnet dieses Ergebnis den Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} zu und nennt die Beiträge und Grenzen der Arbeit, Abschnitt~\ref{sec:ausblick} leitet aus den Grenzen Ansatzpunkte für weitere Arbeiten ab.
 
 \section{Zusammenfassung}
@@ -59,7 +59,7 @@ Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnit
 Zu \frage{modularitaet} beantwortet die Arbeit die Frage, wie sich Teile der Umgebung austauschen oder ergänzen lassen, ohne den Rest anzupassen, über ihren Aufbau.
 Externe Projekte docken auf drei Ebenen an, von der Arm-API über die ROS-2-Topics bis zur Herstellerschnittstelle, und je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abschnitt~\ref{sec:andockpunkte}).
 Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen (Abschnitt~\ref{sec:container_profile}).
-Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass \anf*{kapselung} konzeptionell bleibt \pruefen{Wortlaut \frage*{einheitlich} bis \frage*{modularitaet} mit Kap.~1 abgleichen (neue Fassung nach Betreuertreffen, Frage E1 im Kap.-1-Plan, noch offen)}.
+Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} konzeptionell bleibt \pruefen{Wortlaut \frage*{einheitlich} bis \frage*{modularitaet} mit Kap.~1 abgleichen (neue Fassung nach Betreuertreffen, Frage E1 im Kap.-1-Plan, noch offen)}.
 
 % Abgleich: Kap. 8.4.1 (sec:abgleich, noch Gerüst).
 \pruefen{Abgleich \anf*{aufgaben} bis \anf*{kapselung} aus Abschnitt~\ref{sec:abgleich}: Anzahl erfüllt, teilweise erfüllt, verfehlt, und die verfehlten Anforderungen mit Ursache nennen}

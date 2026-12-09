@@ -54,14 +54,14 @@ Die Versionen von MuJoCo und weiteren Python-Paketen sind darin nicht festgelegt
 % v7_auswerten.py, v8_nothalt.py, v8_real_auswerten.py, v8_handy_auswerten.py, protokoll.py)
 Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal} und \vers{nothalt} sind Teil dieses Code-Stands.
 
-% Basis: G1@6d519dc, gezählt am 08.12.2026 (vorher 65aaaa0: 62 / 800 / 505 / 44):
+% Basis: G1@7fe95c5, gezählt am 09.12.2026 (Gutachten-Thread; 6d519dc: 63 / 811 / 512 / 45; 65aaaa0: 62 / 800 / 505 / 44):
 %   Dateien: git ls-tree -r --name-only 6d519dc g1pilot/test/ | grep "/test_[^/]*\.py$" -> 63
 %   Testfunktionen: grep -cE "^\s*(async )?def test_" je Datei, Summe -> 811
 %   Gruppe sicherheit: Liste in g1pilot/test/run_tests.sh:21-28 (29 Dateien, alle vorhanden) -> 512 Testfunktionen
 %   Dateien mit importorskip -> 45.
 %   Ohne Roboter und Simulation: g1pilot/docs/60-A-Tests.md:21; übersprungene Tests: 60-A-Tests.md:59.
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
-Am Stand 6d519dc umfasst sie 811 Testfunktionen in 63 Dateien, davon die Gruppe „sicherheit“ 29 Dateien mit 512 Testfunktionen.
+Am Stand 7fe95c5 umfasst sie 821 Testfunktionen in 63 Dateien, davon die Gruppe „sicherheit“ 29 Dateien mit 521 Testfunktionen.
 Fehlen Abhängigkeiten, überspringt die Suite Tests ohne Fehlermeldung, und 45 der 63 Dateien setzen solche Abhängigkeiten voraus.
 Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf ohne übersprungene Tests \pruefen{Testumgebung angeben (Image oder Python-Umgebung mit Version), in der die Suite läuft}.
 

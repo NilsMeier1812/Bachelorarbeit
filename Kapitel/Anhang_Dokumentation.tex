@@ -248,7 +248,7 @@ Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone 
 \section{Not-Halt und Voll-Notaus bedienen}
 \label{anh:nothaltbedienung}
 % DB: g1pilot/docs/51-A-Notaus.md:9-29@7fe95c5 (Stufen, Auslösen), :31-46 (Simulation), :52-56 (Quittieren), :58-80 (danach), g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:148-150@7fe95c5 (FULL_ESTOP_HOLD_S 1.5 für Controller und Bedienoberfläche)
-Not-Halt und Voll-Notaus (Abschnitt~\ref{sec:bedienoberflaeche}) lassen sich über drei Bedienwege auslösen. Quittiert wird nur an Bedienoberfläche und Smartphone.
+Der Not-Halt (Abschnitt~\ref{sec:bedienoberflaeche}) lässt sich über drei Bedienwege auslösen, der Voll-Notaus über Bedienoberfläche und Controller. Quittiert wird nur an Bedienoberfläche und Smartphone.
 Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 
 \begin{table}[htbp]
@@ -265,7 +265,7 @@ Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Der Not-Halt schaltet Arme und Hände kraftlos, sodass die Arme gedämpft absinken.
+Der Not-Halt schaltet die Arme kraftlos, sodass sie gedämpft absinken, und schaltet die Hände ab, die ihre Stellung halten.
 Am realen Roboter hält die Taille ihre Stellung, die Beine stoppen nur die Gehbewegung, und der Roboter bleibt stehen.
 Der Voll-Notaus schaltet den ganzen Roboter einschließlich der Beine weich, sodass er ohne Kran zusammensackt.
 Schon das Drücken des Voll-Notaus löst den Not-Halt aus. Wer vor Ablauf der 1,5\,s loslässt, bricht nur die Steigerung zum Voll-Notaus ab.

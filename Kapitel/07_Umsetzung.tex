@@ -228,7 +228,7 @@ Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hinder
 \label{sec:fortbewegung_umsetzung}
 % Basis: Doku g1pilot/docs/30-T-Stehen-und-Gehen.md (nur Wegweiser); Code loco_sim.py, loco_client.py.
 Stehen und Gehen übernimmt in der Simulation ein eigener Ersatzregler und am realen Roboter der Onboard-Regler des Herstellers, beide über dieselben Bedienbefehle.
-Beide abonnieren dieselben ROS-2-Topics für Start, Stehen, Gehen, Not-Halt und die normierte Sollgeschwindigkeit, sodass die Bedienwege (Abschnitt~\ref{sec:bedienwege}) nicht zwischen Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:fortbewegungspfade}, \anf[k]{uebertragbarkeit}).
+Beide abonnieren dieselben ROS-2-Topics für Start, Stehen, Gehen, Not-Halt und die normierte Sollgeschwindigkeit, sodass die Bedienwege (Abschnitt~\ref{sec:bedienwege}) nicht zwischen Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:fortbewegungspfade}, \anf[k]{programmstand}).
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:305-316 @7fe95c5; g1pilot/g1pilot/navigation/loco_client.py:236-253 @7fe95c5
 
 \subsection{Ersatzregler in der Simulation}
@@ -375,8 +375,8 @@ Weil Planer und Überwachung Abstände für sehr viele Armstellungen in kurzer Z
 % Erzeugung und Auflösung der Kugelsätze.
 Das Kugelmodell entsteht beim Start selbsttätig aus den Kollisionsnetzen des Robotermodells.
 Ein Clusterverfahren teilt die mit höchstens 5\,mm Punktabstand abgetastete Oberfläche jedes Kettenglieds in Gruppen und legt um jede Gruppe eine Kugel, die alle ihre Punkte einschließt.
-Für Abstände zu Objekten der Szene ist das Modell fein: Die Kugeln am Arm haben höchstens 4\,cm Radius, an Handgelenk und Hand sind sie kleiner.
-Nur am letzten Glied mit den Fingern erreichen einzelne Kugeln bis 3,5\,cm.
+Für Abstände zu Objekten der Szene ist das Modell fein: Die Kugeln am Arm haben höchstens 4\,cm Radius, an Handgelenk und Hand sind sie meist kleiner.
+Einzelne Kugeln am letzten Glied mit den Fingern erreichen bis 3,5\,cm.
 Für Abstände zum eigenen Körper reicht ein gröberes Modell mit Kugeln bis etwa 5\,cm ab dem Ellbogen.
 Den Körper selbst nähern Kugeln bis etwa 9\,cm an.
 Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausgetauschte Hand auf dieselbe Weise entsteht (Abschnitt~\ref{sec:hand_profile}).
@@ -537,17 +537,17 @@ Er wiegt etwa 55\,g je Hand.
 \label{sec:hand_schnittstelle}
 % Basis: Code inspire_ftp/{joint_map,backends,bridge,model}.py; Model g1_29dof_inspire_ftp.xml.
 Die Schnittstelle der Inspire-Hände ist in Simulation und Realbetrieb gleich.
-Jede Hand hat 12 Gelenke, aber nur 6 Freiheitsgrade, und 6 Kraftsensoren \cite{Inspire2024}\ev{Inspire2024.03}.
-Jeder Freiheitsgrad nimmt einen Winkelwert von 0 bis 1000 an \cite{Inspire2024}\ev{Inspire2024.07}, wobei der Wert 1000 für den ganz geöffneten Finger steht \cite{Inspire2024}\ev{Inspire2024.09}.
+Ihre Kenndaten nennt Abschnitt~\ref{sec:haende_sdt}.
+Jeder ihrer sechs Freiheitsgrade \cite{Inspire2024}\ev{Inspire2024.03} nimmt einen Winkelwert von 0 bis 1000 an \cite{Inspire2024}\ev{Inspire2024.07}, wobei der Wert 1000 für den ganz geöffneten Finger steht \cite{Inspire2024}\ev{Inspire2024.09}.
 Die Umgebung bildet jeden dieser Werte auf die gekoppelten Gelenke ab.
-Die gemeinsame Schnittstelle (Abschnitt~\ref{sec:haende_sdt}) läuft mit 50\,Hz, nimmt Fingerziele aus Posen und Bedienoberfläche an und gibt die Winkel als Gelenkzustand und Kräfte und Taktilwerte in einer eigenen Statusnachricht zurück.
+Die gemeinsame Schnittstelle läuft mit 50\,Hz, nimmt Fingerziele aus Posen und Bedienoberfläche an und gibt die Winkel als Gelenkzustand und Kräfte und Taktilwerte in einer eigenen Statusnachricht zurück.
 Hinter ihr stehen drei austauschbare Anbindungen: eine reine Anzeige ohne Physik und Kraft, deren Finger dem Sollwert mit begrenzter Geschwindigkeit folgen, die Kontaktphysik in der Simulation und Modbus TCP im Realbetrieb.
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/joint_map.py:1-61 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:45,49,195-208 @7fe95c5,
 %     g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:51-108,111-387,390-515,518-564 @c50a8bf, g1pilot/launch/bringup_sim.launch.py:171-183 @c50a8bf, g1pilot/launch/bringup_real.launch.py:197-210 @c50a8bf, unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:61-90,403-416 @c50a8bf
 
 Die in der Simulation voreingestellte Kontaktphysik bewegt die Finger je Hand über 12 Positionsservos, deren Verstärkung das Physikmodell festlegt \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.02}.
 Berührungssensoren \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.08} in 17 Taktilzonen je Hand messen den Kontakt, und die Summe der Zonen eines Fingers ergibt seine Kraft.
-Übersteigt die Kraft eines Fingers die eingestellte Grenze, voreingestellt 500\,g, öffnet die Anbindung ihn im Verhältnis zur Überschreitung.
+Übersteigt die Kraft eines Fingers die eingestellte Grenze, voreingestellt 500\,g Gewichtskraft (rund 4,9\,N), öffnet die Anbindung ihn im Verhältnis zur Überschreitung.
 Sie bildet so die reale Hand nach, deren Greifkraft sich über Kraftschwellen einstellen lässt \cite{Inspire2024}\ev{Inspire2024.01}.
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:111-387 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/model.py:18-35 @7fe95c5
 

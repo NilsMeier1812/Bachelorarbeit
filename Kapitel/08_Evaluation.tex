@@ -138,7 +138,7 @@ Der Dreh zeigt die Umgebung in einem Einsatz außerhalb eines Prüfprotokolls, e
 \section{Abbildungsgüte der Simulation}
 \label{sec:eval_f2}
 % F2, A3 (Echtzeit), A4 (realitätsnah). Kennzahlen K3.1, K3.2, K4.1, K4.2, alle ohne Zielwert (08.12., E2).
-Die Simulation soll den Roboter beim Einrichten und Prüfen ersetzen.
+Die Simulation soll das Einrichten und Prüfen vor dem Versuch am Roboter ermöglichen.
 Dazu muss sie in Echtzeit laufen (\anf*{echtzeit}), und eine dort eingerichtete Armbewegung muss am Roboter ebenso verlaufen (\anf[k]{uebertragbarkeit}).
 Geprüft werden dazu der Echtzeitfaktor (\vers*{echtzeitmessung}) und der direkte Vergleich der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}).
 
@@ -156,12 +156,13 @@ Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Krona
 In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
 Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
 Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz (Einzelwerte in \anh{messechtzeit}).
-Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit, sodass sich die Bedienung zeitlich wie am Roboter verhält.
+Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit.
 % Daten: v7_sim_real.zip, soll.csv der 10 Simulationsläufe, Fahrt zu Pose 1: 44–47 Lücken > 50 ms im Sollwertstrom (55–110 ms), Zeitverlust je Fahrt 1,13–1,38 s
 %   (Summe der Lücken über 50 ms), Roboterläufe 0–6 Lücken, Verlust ≤ 0,14 s. Code: arm_controller.py, arm_controller.py:4090@7fe95c5 (tick = min(0.05, …), Zweig _planned_motion_active, Auswertung 09.12.).
-Bei Armfahrten setzt der Armregler in der Simulation etwa zehnmal je Sekunde für 55 bis 110\,ms aus.
+Anders bei den Armfahrten für den Vergleich mit dem Roboter (\vers*{simreal}): Dort kamen die Sollwerte des Armreglers in der Simulation über weite Strecken nur rund zehnmal je Sekunde. Zwischen ihnen lagen 55 bis 110\,ms statt 4\,ms.
+In der Echtzeitmessung trat das nicht auf. Sie lief an einem anderen Tag mit anderen Fahrten.
 Da er die geplante Bahn je Takt um höchstens 50\,ms weiterführt, geht dabei Zeit verloren, und die Fahrten dauern länger als am Roboter.
-Die Ursache der Aussetzer ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
+Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
 
 \subsection{Armbewegung in Simulation und am Roboter}
 \label{sec:eval_manipulation}
@@ -189,7 +190,7 @@ Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in 
 Für die Wiederholbarkeit werden außerdem die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
 Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
 Planungserfolg und Planungszeit bestimmt eine eigene Messreihe in der Simulation, die den Bahnplaner ohne die übrigen Knoten aufruft.
-Sie umfasst 83 Fahrten zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
+Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
 Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
 % DB: Planer-Tischstudie 26.11.2026, Bericht /mnt/project-files/kap7/planer-studie-2026-11-26.md, Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
 %     Code G1 BA-Stable @ c50a8bf (enthält PR #62: Zielprüfung an exakter Geometrie, 1-cm-Bewegungen, Startbahn 30 cm).
@@ -273,23 +274,24 @@ In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
 Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
 
 In der Messreihe zum Bahnplaner berührt keine Bahn unterwegs Tisch oder Kiste, auch nicht beim Nachfahren in der Physiksimulation.
-Ziele mit aufliegender Hand erreicht der Planer in 63 von 63 Läufen, Bewegungen um 1\,cm direkt an der Platte in 24 von 24.
+Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (21 Fahrten) und Bewegungen um 1\,cm direkt an der Platte in 24 von 24 (acht Fahrten).
 % DB: Bericht planer-studie-2026-11-26.md, Tabelle im Nachtrag (63/63, 24/24, Kontakt unterwegs 0).
 % Daten: Daten/kap8/headless-2026-12-03/v6_armplaner/ (summary.json, faelle.csv, laeufe.csv), v6_armplaner.py am 03.12.2026,
 %   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
 Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
-Alle 340 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
+Alle 300 Fahrten mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer, und alle 40 unerreichbaren Ziele weist er ab.
 Von 300 Fahrten zu zufälligen Zielen plant er 260.
 Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, und in der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
+Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (T3). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
 
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}, und eine Simulation weicht durch numerische Integrationsfehler und durch Modellfehler ab \cite{Erez2015}\ev{Erez2015.13}.
 Die Simulation trifft die Ziele also deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
 % DB: g1pilot/launch/bringup_real.launch.py:126-129@7fe95c5 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), g1pilot/g1pilot/manipulation/arm_controller.py:1066-1079@7fe95c5 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
-Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60 statt 150 wie in der Simulation.
+Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60\,N\,m/rad statt 150\,N\,m/rad wie in der Simulation.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1\,° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
@@ -298,7 +300,7 @@ Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder err
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
-Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem erreichbaren Ziel ohne Kontakt unterwegs.
+Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Abschnitt~\ref{sec:defizite}). Der Bahnplaner fand in beiden Messreihen jede Bahn zu einem vorgegebenen Ziel ohne Kontakt unterwegs. Bei drei der 30 zufälligen Paare fand er im Zeitbudget keine Bahn.
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell, sodass die Hand dort etwa 1 bis 2\,cm über einer Fläche stehen bleibt, während eine geplante Bahn auf der Fläche enden darf.
 % DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
@@ -318,7 +320,7 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 %   über /g1pilot/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (Not-Halt der Arme), g1pilot/teleoperation/demo_gui.py:1340-1345@7fe95c5 (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
-Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:schutzmechanismen}).
+Heute schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
 % DB: g1pilot/teleoperation/ps4_arm_teleop.py:150@7fe95c5 (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@7fe95c5 (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
 Der Voll-Notaus löst aus, wenn die Taste am Controller oder der Knopf in der Bedienoberfläche 1,5\,s gehalten wird.
@@ -366,7 +368,7 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Ei
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Zeiten und Handwege des Not-Halts am realen G1 je Auslöser]{Zeiten und Handwege des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}), Median und in Klammern kleinster und größter Wert. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
+    \caption[Zeiten und Handwege des Not-Halts am realen G1 je Auslöser]{Zeiten und Handwege des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}), Median und in Klammern kleinster und größter Wert über fünf (Controller), sechs (Bedienoberfläche) und drei (Smartphone) Auslösungen mit Aufzeichnung der Gelenkwinkel. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
     \label{tab:nothalt_real}
     \begin{tabularx}{\textwidth}{Lrrr}
         \toprule
@@ -411,7 +413,7 @@ Der Not-Halt bringt gegenüber dem Ausgangsstand zwei Neuerungen.
 Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand halten kann.
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
 Auch der Voll-Notaus wirkt deutlich schneller als der Not-Halt der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
-In einer unerwarteten Lage löst er damit mehr als drei Sekunden früher aus.
+Nach den eingestellten Haltezeiten löst er damit mehr als drei Sekunden früher aus. Gemessen wurde der Voll-Notaus nicht.
 % DB: g1pilot/manipulation/arm_controller.py:1957-2010@7fe95c5 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
@@ -568,7 +570,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem he
 
 Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
-Der Not-Halt wirkt am Roboter über alle drei Bedienwege, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
+Der Not-Halt wirkt am Roboter über alle drei Bedienwege für Bedienende, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
 \pruefen{Satz zu \frage*{bedienung} nach dem Lauf der Sicherheitstests anpassen}
 

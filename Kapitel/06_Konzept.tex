@@ -54,7 +54,7 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
         \anf*{programmstand} & \textbf{\anfsw{programmstand}}: Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration. & \textbullet~geänderte Codezeilen beim Wechsel $\rightarrow$~\textbf{0} (Analyse)\newline \textbullet~Stellen mit abweichendem Verhalten $\rightarrow$~\textbf{erfasst und begründet} (Analyse)\newline \textbullet~Funktionen mit gleicher Bedienung $\rightarrow$~\textbf{alle außer den ausgewiesenen} (Demonstration) & \frage*{einheitlich}, \vers*{codevergleich}, \vers*{videodreh}\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
         \anf*{echtzeit} & \textbf{\anfsw{echtzeit}}: Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit. & \textbullet~Echtzeitfaktor, simulierte je verstrichene Zeit (Messung)\newline \textbullet~Takttreue, erreichte je Sollrate in \% (Messung) & \frage*{abbildungsguete}, \vers*{echtzeitmessung}\newline \ref{sec:eval_echtzeit}\\\hline
         \anf*{uebertragbarkeit} & \textbf{\anfsw{uebertragbarkeit}}: Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz. & \textbullet~Abweichung der Gelenkwinkel über der Zeit in Grad (Messung)\newline \textbullet~Abweichung der Hand am Ende jeder Bewegung in mm (Messung) & \frage*{abbildungsguete}, \vers*{simreal}\newline \ref{sec:eval_manipulation}\\\hline
-        \anf*{schutz} & \textbf{\anfsw{schutz}}: Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz. & \textbullet~Handgeschwindigkeit real $\rightarrow$~\textbf{höchstens 250\,mm/s} (Messung)\newline \textbullet~Not-Halt je Bedienweg und Zustand auslösbar $\rightarrow$~\textbf{alle} (Demonstration)\newline \textbullet~Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in ms (Messung)\newline \textbullet~Halt bei Ausfall eines Bedienwegs $\rightarrow$~\textbf{ja} (Test)\newline \textbullet~Sicherheitstests $\rightarrow$~\textbf{alle bestanden, keiner übersprungen} (Test)\newline \textbullet~Roboter bleibt nach Not-Halt stehen $\rightarrow$~\textbf{ja} (Demonstration) & \frage*{bedienung}, \vers*{nothalt}\newline \ref{sec:eval_sicherheit}\\\hline
+        \anf*{schutz} & \textbf{\anfsw{schutz}}: Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz. & \textbullet~Handgeschwindigkeit real $\rightarrow$~\textbf{höchstens 250\,mm/s} (Messung)\newline \textbullet~Not-Halt je Bedienweg für Bedienende und Zustand auslösbar $\rightarrow$~\textbf{alle} (Demonstration)\newline \textbullet~Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in ms (Messung)\newline \textbullet~Halt bei Ausfall eines Bedienwegs $\rightarrow$~\textbf{ja} (Test)\newline \textbullet~Sicherheitstests $\rightarrow$~\textbf{alle bestanden, keiner übersprungen} (Test)\newline \textbullet~Roboter bleibt nach Not-Halt stehen $\rightarrow$~\textbf{ja} (Demonstration) & \frage*{bedienung}, \vers*{nothalt}\newline \ref{sec:eval_sicherheit}\\\hline
         \anf*{laienbedienung} & \textbf{\anfsw{laienbedienung}}: Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus. & \textbullet~Schritte der Inbetriebnahme bis zur ersten Bewegung (Analyse)\newline \textbullet~Bedienhandlungen bis zur ersten Arm- und Gehbewegung (Analyse)\newline \textbullet~Grundfähigkeiten ohne Code und Befehlszeile $\rightarrow$~\textbf{ja} (Analyse) & \frage*{bedienung}, \vers*{bedienaufwand}\newline \ref{sec:eval_bedienaufwand}\\\hline
         \anf*{kapselung} & \textbf{\anfsw{kapselung}}: Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt. & \textbullet~Funktionen in einzeln startbaren Einheiten $\rightarrow$~\textbf{alle} (Analyse)\newline \textbullet~Schnittstellen dokumentiert $\rightarrow$~\textbf{ja} (Analyse) & \frage*{modularitaet}, \vers*{aufbau}\newline \ref{sec:eval_modular}\\\hline
     \end{tabularx}
@@ -226,7 +226,7 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
         Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
         Bedienoberfläche, Controller, Smartphone & neu & Original: Basisklasse, Joystick, Umschalter (25 bis 80\,\%).\\\hline
         Posen, Abläufe, Arm-API & neu & Posenspeicher, Abläufe, Editor, HTTP-Schnittstelle.\\\hline
-        Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 714 Tests. Von 29.200 Zeilen etwa ein Zehntel original.\\\hline
+        Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 821 Tests. Von 29.200 Zeilen etwa ein Zehntel original.\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -349,7 +349,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
         Start & selbsttätig in GREIFEN & Sicherheitsbestätigung, kein Selbststart\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
-        Not-Halt (Beine) & gedämpft, der Roboter fällt & bleiben stehen (Abbildung~\ref{fig:betriebszustaende})\\\hline
+        Not-Halt quittieren & durch die nächste Modusauswahl & über den Startknopf (Abbildung~\ref{fig:betriebszustaende})\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -384,7 +384,7 @@ Am realen G1 übernimmt der eingebaute, nicht quelloffene Laufregler des Herstel
 Der Simulator unitree\_mujoco unterstützt dagegen nur die Low-Level-Entwicklung \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}, sodass dieser Regler in der Simulation fehlt.
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Warum zwei völlig verschiedene Implementierungen?“ und „loco_client“ („Bildet dieselben GUI-Topics wie loco_sim … ab“); docs/40-T-Simulation.md, „Feste Voreinstellungen“ (alte Arm-only-Sim mit festgeschweißtem Oberkörper)
-Damit Stehen und Gehen trotzdem in der Simulation prüfbar sind (\anf*{programmstand}, \anf*{uebertragbarkeit}), braucht es einen Ersatz: Ein festgehaltener Rumpf lässt weder Gehen noch Balancieren prüfen, und eigenes Training schließt die Eingrenzung der Arbeit aus (Abschnitt~\ref{sec:zielsetzung}).
+Damit Stehen und Gehen trotzdem in der Simulation prüfbar sind (\anf*{programmstand}), braucht es einen Ersatz: Ein festgehaltener Rumpf lässt weder Gehen noch Balancieren prüfen, und eigenes Training schließt die Eingrenzung der Arbeit aus (Abschnitt~\ref{sec:zielsetzung}).
 Gewählt ist ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt wie der Onboard-Regler.
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Zwei kombinierte Regler“ (Grund für die Kombination) und „Bekannte Einschränkungen“ (reserve[], „nicht für den Realeinsatz gedacht“);
 % Tabelle „Beteiligte Dateien“ (policies/*)
@@ -424,7 +424,7 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Stopp und Gehen stoppen beenden nur die laufende Bewegung und brauchen keine Quittierung.
-Der Not-Halt ist auf jedem Bedienweg auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
+Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
 Am nächsten am klassischen Not-Halt \cite{Ding2026}\ev{Ding2026.02} liegt der Voll-Notaus.
 Er schaltet die Energie nicht ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
@@ -434,7 +434,7 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/betriebszustaende}
-  \caption[Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr]{Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr in den Normalbetrieb. In der Simulation dämpfen Not-Halt und Voll-Notaus beide auch die Beine.}
+  \caption[Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr]{Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr in den Normalbetrieb. In der Simulation wirken die Stufen ebenso, quittiert wird dort über die nächste Modusauswahl.}
   \label{fig:betriebszustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -463,12 +463,12 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
     \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Wogegen} & \tabkopf{Sim/Real}\\\hline
     Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\hline
     Begrenzen & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Loslaufen & real\\\hline
-    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und Objekten der Szene & beide\\\hline
+    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\hline
     Vermeiden & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
     Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung & beide\\\hline
     Überwachen & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\hline
     Überwachen & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
-    Anhalten & Halt-Stufen, Not-Halt auf jedem Bedienweg & erkannte Gefährdung & beide\\\hline
+    Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -583,7 +583,7 @@ Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des 
 %        docs/20-T-Arm-Manipulation.md, Abschnitte „Übergabe an den Onboard-Regler“, „E-Stop-Semantik“;
 %        Code g1pilot/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
 Beim \emph{Übernehmen} wird zuerst die gemessene Armstellung kommandiert, dann das Gewicht erhöht. Beim \emph{Zurückgeben} fährt der Arm erst in diese gemerkte Pose.
-Im \emph{Not-Halt} bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führe. Am \emph{Programmende} fahren sie kurz zur gemerkten Pose.
+Im \emph{Not-Halt} bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führen würde. Am \emph{Programmende} fahren sie kurz zur gemerkten Pose.
 
 % Art E + N6 (Realtest als Begründung, ohne Datum)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Taille wird mitgehalten“); docs/51-T-Notaus.md, Abschnitt „Wer was tut“;
@@ -611,7 +611,7 @@ Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens läss
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Viertens wirkt der Not-Halt auf jedem Bedienweg, und fünftens bewegt sich im Realbetrieb nichts von selbst, auch nicht nach einem quittierten Not-Halt oder einem abgebrochenen Ablauf.
+Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts von selbst, auch nicht nach einem quittierten Not-Halt oder einem abgebrochenen Ablauf.
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
@@ -762,7 +762,7 @@ Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in unitree
 % Basis: G1@6a40e47 docker-compose.yml (Dienste, Profile, gemeinsame Basis-Konfiguration); docs/40-T-Simulation.md „Container“
 Die Umgebung läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
 Damit soll sie nach \anf{laienbedienung} und \anf{kapselung} auch auf neuen PCs laufen.
-Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Black Box \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
+Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Blackbox \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
 % Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + g1pilot-sim, Profil real = g1pilot-real.
 Im Simulationsprofil laufen ein Container mit der Simulation und einer mit der Umgebung.
 Im Realprofil entfällt der Simulationscontainer, sodass die im Realbetrieb nicht benötigte Simulation auch keine Rechenleistung belegt.
