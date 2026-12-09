@@ -13,3 +13,8 @@ belege:
   kernaussage: Die Versuche zeigten Zero-Shot-Übertragung der Policy von der Simulation auf die Hardware.
   quelle: exzerpt
   kommentar: Kap. 4.1/4.4
+- id: Chi2025.03
+  seite: "1"
+  zitat: "we demonstrate Berkeley Humanoid Lite, an open-source humanoid robot designed to be accessible, customizable, and beneficial for the entire community. The core of this design is a modular 3D-printed gearbox for the actuators and robot body."
+  kernaussage: "Berkeley Humanoid Lite ist ein quelloffener Humanoide, dessen Aktorgetriebe und Körper 3D-gedruckt sind."
+  quelle: exzerpt

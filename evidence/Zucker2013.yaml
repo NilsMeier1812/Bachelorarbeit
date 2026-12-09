@@ -43,3 +43,8 @@ belege:
   kernaussage: Mit Hüllkörpern wie Kugeln ist der kleinste Abstand einfach zu berechnen, bei einer Kugel als Abstand zum Mittelpunkt minus Radius.
   quelle: exzerpt
   kommentar: Kap. 7.4.2 – Begründung Kugelmodell (P39)
+- id: Zucker2013.08
+  seite: "11"
+  zitat: "The covariant update rule we define seeks to make small changes in the average acceleration of the resulting trajectory, instead of simply making small changes in the (arbitrary) parameters that define it."
+  kernaussage: "Die kovariante Aktualisierung von CHOMP soll die mittlere Beschleunigung der Bahn nur wenig ändern statt nur die Parameter der Bahn."
+  quelle: exzerpt

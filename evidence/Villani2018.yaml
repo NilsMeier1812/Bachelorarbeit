@@ -63,3 +63,8 @@ belege:
   kernaussage: Laut Artikel enthält ISO TS 15066 zulässige Drücke und Kräfte für 29 Körperbereiche, jeweils für transiente und quasistatische Kontakte.
   quelle: exzerpt
   kommentar: Kap. 3.4 (L19); Sekundäraussage über ISO TS 15066:2016
+- id: Villani2018.11
+  seite: "20"
+  zitat: "The technical specification ISO TS 15066 provides additional information and further guidelines to evaluate the risk"
+  kernaussage: "ISO/TS 15066 gibt zusätzliche Informationen und Leitlinien zur Risikobewertung für die kollaborativen Betriebsarten; das „it“ im Folgesatz (Villani2018.09) bezieht sich auf diese Spezifikation."
+  quelle: exzerpt

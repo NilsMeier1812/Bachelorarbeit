@@ -102,7 +102,7 @@ Neu sind ein zweiter Befehlsweg für die Arme, das Halten und Aufstellen des Rob
 % DB: unitree_mujoco/simulate_python/config.py:51-52 (DOMAIN_ID 1, lo); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:100-110, :238-257 (rt/lowcmd, rt/arm_sdk, rt/inspire/*);
 %     g1pilot/g1pilot/utils/common.py:6-23 (gespiegelte Domains); g1pilot/docker-compose.yml:85-88, :173-176 @c50a8bf
 
-Die Gelenke des Simulationsmodells sind als Motoren mit direkter Momentvorgabe angelegt \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}. Den PD-Regler je Gelenk aus Abschnitt~\ref{sec:mujoco} rechnet die Kopplungsschicht selbst.
+MuJoCo kann Aktoren als direkte Kraftvorgabe abbilden \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}. So sind die Gelenke des Simulationsmodells angelegt. Den PD-Regler je Gelenk aus Abschnitt~\ref{sec:mujoco} rechnet die Kopplungsschicht selbst.
 Sie bildet in jedem Physikschritt aus Sollwinkel, Sollgeschwindigkeit, Verstärkungen und Vorsteuermoment des letzten Motorbefehls (Abschnitt~\ref{sec:g1_sdk}) und den aktuellen Sensorwerten das Stellmoment.
 Das Stellmoment wird so in jedem Physikschritt neu berechnet, auch wenn kein neuer Befehl eingetroffen ist.
 % DB: unitree_robots/g1/g1_29dof.xml:388-418 (<motor>); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:304-307 (_pd: tau + kp*(q_soll-q) + kd*(dq_soll-dq)), :393-456 (je Sim-Schritt);
@@ -279,7 +279,8 @@ Neigt sich der Roboter trotzdem zu stark, greift das Abfangen.
 %     g1pilot/g1pilot/navigation/loco_sim.py:120-139,166-186,331-346,355-383,417-442 @c50a8bf
 
 Drei Lauf-Policies aus zwei Quellen sind eingebunden (Tabelle~\ref{tab:policies}), die Policy von Unitree aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und zwei Policies von NVIDIA aus WBC-AGILE, das quelloffen mit vortrainierten Checkpoints veröffentlicht ist \cite{Zhao2026}\ev{Zhao2026.01,Zhao2026.02}.
-Jede besteht aus einem neuronalen Netz im ONNX-Format \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04} und einer Beschreibungsdatei, die Regelperiode, Gelenke, Regelparameter und Aufbau der Beobachtung festlegt, sodass eine weitere Policy bekannten Formats nur diese beiden Dateien braucht (Abschnitt~\ref{sec:erweiterungskonzept}).
+Unitree RL Mjlab exportiert seine Netze für den Einsatz am Roboter im ONNX-Format \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}.
+Jede eingebundene Policy besteht aus einem solchen Netz und einer Beschreibungsdatei, die Regelperiode, Gelenke, Regelparameter und Aufbau der Beobachtung festlegt, sodass eine weitere Policy bekannten Formats nur diese beiden Dateien braucht (Abschnitt~\ref{sec:erweiterungskonzept}).
 Die Netze sind unverändert übernommen, die beiden von NVIDIA nur ins ONNX-Format umgewandelt.
 Die Beschreibungsdatei der Unitree-Policy stammt aus derselben Quelle. Eigene Festlegungen sind die Beschreibungsdateien der NVIDIA-Policies, die Standpose und das Abfangen.
 Alle drei steuert der Ersatzregler über dieselbe normierte Geschwindigkeitsvorgabe, die er auf den Befehlsbereich der jeweiligen Policy skaliert.
@@ -368,7 +369,7 @@ Im Not-Halt fällt die Steifigkeit der Arme auf null, nur eine Dämpfung bremst 
 Bahnplaner und Laufzeitüberwachung rechnen Abstände mit einem vereinfachten Modell des Roboters, um die Berechnungen schneller durchführen zu können.
 Das Modell nähert Arme, Hände und Körper durch Kugeln an.
 Der Abstand eines Punkts zu einer Kugel ist einfach der Abstand zu ihrem Mittelpunkt minus ihren Radius \cite{Zucker2013}\ev{Zucker2013.07}, und der Schnitttest zweier Kugeln ist eine sehr schnelle Operation \cite{Hubbard1996}\ev{Hubbard1996.03}.
-Ein Dreiecksnetz der Hand liegt dagegen genauer an, ist aber wie jeder engere Hüllkörper aufwendiger zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
+Ein Dreiecksnetz der Hand liegt dagegen genauer an und ist, wie engere Hüllkörper meist, aufwendiger zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
 Weil Planer und Überwachung Abstände für sehr viele Armstellungen in kurzer Zeit brauchen, überwiegt hier die Geschwindigkeit.
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:3-31 @7fe95c5
 
@@ -444,7 +445,7 @@ In Abbildung~\ref{fig:trichter} steigt der verlangte Abstand von Start weg ohne 
 Die Bahn selbst besteht aus 24 Stützpunkten im Gelenkraum zwischen fester Start- und Zielstellung.
 Ein Gradientenverfahren verformt sie so, dass sie möglichst glatt bleibt und den verlangten Abstand einhält.
 Liegt das Ziel nahe an einem Objekt, zieht es die Hand außerdem auf den letzten 10\,cm möglichst entlang ihrer Fingerrichtung heran, ist dort kein Platz, von oben.
-Die Suchrichtung ist dabei so gewichtet, dass eine Korrektur an einer Stelle die ganze Bahn glatt verformt, wie es auch CHOMP nutzt \cite{Schulman2014}\ev{Schulman2014.03}.
+Die Suchrichtung ist dabei so gewichtet, dass ein Schritt die mittlere Beschleunigung der Bahn nur wenig ändert, wie bei der kovarianten Aktualisierung von CHOMP \icite{Zucker2013}\ev{Zucker2013.08}.
 Bevorzugt werden so Änderungen, die wenig zusätzliche Beschleunigung erzeugen \cite{Zucker2013}\ev{Zucker2013.06}.
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:86-88,102-109,194-245,356-464 @7fe95c5
 
@@ -735,7 +736,7 @@ Dieser Weg umgeht Armregler, Kollisionsprüfung und Begrenzer und ist für Proje
 \label{sec:navigation}
 % Basis: Doku 31-T-Navigation.md (Wegweiser), NOTICE.md; Code navigation/*.py.
 Die autonome Navigation ermöglicht es, dem Roboter in der Simulation einen Zielpunkt zu geben, den er dann selbständig anläuft.
-Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}. Der Anteil des Originals liegt je nach Datei zwischen 35 und 80\,\% (Tabelle~\ref{tab:eigenleistung}).
+Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot, das eine Navigation mit MOLA-Odometrie und Pfadplaner mitbringt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}. Laut Code-Vergleich liegt der Anteil des Originals je nach Datei zwischen 35 und 80\,\% (Tabelle~\ref{tab:eigenleistung}).
 Der Planer sucht im Belegungsraster einen kurzen Weg mit wenigen Kurven und einem Sicherheitsabstand von 0,30\,m um Objekte, und der Folger erzeugt daraus Befehle eines virtuellen Controllers.
 Diese gehen über dieselben Kanäle wie die Befehle der Bedienwege an den Ersatzregler (Abschnitt~\ref{sec:ersatzregler}), sodass Zeitüberwachung, Grenzen und Not-Halt auch für die Navigation gelten.
 % DB: g1pilot/NOTICE.md:15-22; g1pilot/g1pilot/navigation/dijkstra_planner.py:42-64,157-166; g1pilot/g1pilot/navigation/nav2point.py:15-35; g1pilot/g1pilot/teleoperation/joy_mux.py:17-70,157-170;

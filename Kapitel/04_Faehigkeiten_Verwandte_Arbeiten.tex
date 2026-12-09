@@ -35,7 +35,7 @@ Beim dynamischen Gehen liegt die Projektion des Schwerpunkts zeitweise außerhal
 Lernbasierte Verfahren verbessern eine zunächst zufällige Strategie schrittweise über Belohnungen \icite{Tong2024}\ev{Tong2024.04}.
 Der Unterschied zwischen Simulation und realer Umgebung mindert jedoch ihre Praxistauglichkeit \icite{Tong2024}\ev{Tong2024.04}. \acite{Tong2024}
 
-Der G1 wird mit einem eingebauten Laufregler des Herstellers betrieben \cite{Hu2026}\ev{Hu2026.01}.
+Unitree liefert für seine Roboter einen eingebauten Laufregler mit \cite{Hu2026}\ev{Hu2026.01}.
 G1Pilot etwa überlässt den Unterkörper diesem Regler \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Die Implementierung des Reglers ist nicht quelloffen \cite{Hu2026}\ev{Hu2026.02}.
 Allgemein ist kommerziell verfügbare Humanoid-Hardware überwiegend teuer, nicht quelloffen und intransparent \cite{Chi2025}\ev{Chi2025.01}.
@@ -61,8 +61,8 @@ Die erste Zeile der Tabelle~\ref{tab:policies}, unitree\_rl\_mjlab, ist ein RL-P
 Es baut auf mjlab auf, das die modulare Programmierschnittstelle von Isaac Lab mit MuJoCo Warp kombiniert \cite{Zakka2026}\ev{Zakka2026.02}.
 Ein vergleichbares Framework auf Basis von NVIDIA Isaac Sim ist ORBIT \cite{Mittal2023}\ev{Mittal2023.01}.
 Beim Training exportiert unitree\_rl\_mjlab die Policy zusätzlich als ONNX für den Einsatz auf realen Robotern \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}.
-WBC-AGILE in der zweiten Zeile ist ein quelloffener Ablauf von NVIDIA auf Basis von Isaac Lab, der vom Training bis zur eingesetzten Policy reicht \icite{Zhao2026}\ev{Zhao2026.03}.
-Er wurde auf dem G1 unter anderem mit einer Policy für Geschwindigkeitsvorgaben und einer zweiten mit zusätzlicher Vorgabe der Beckenhöhe erprobt \cite{Zhao2026}\ev{Zhao2026.04,Zhao2026.05}.
+WBC-AGILE in der zweiten Zeile ist ein quelloffener Ablauf von NVIDIA auf Basis von Isaac Lab, der vom neuen Roboter bis zur eingesetzten Policy reicht \icite{Zhao2026}\ev{Zhao2026.01,Zhao2026.03}.
+Er wurde auf dem G1 unter anderem mit einer Policy für Geschwindigkeitsvorgaben und einer zweiten mit zusätzlicher Vorgabe der Beckenhöhe erprobt \cite{Zhao2026}\ev{Zhao2026.04,Zhao2026.05,Zhao2026.08}.
 GR00T-WholeBodyControl in der dritten Zeile trennt die Regelung auf: RL für den Unterkörper und IK für den Oberkörper \cite{NvidiaGR00TWBC}\ev{NvidiaGR00TWBC.02}.
 OpenWBT in der letzten Zeile ist dagegen auf Teleoperation ausgelegt.
 Den Unterkörper steuern zwei Joystick-Controller, den Oberkörper eine IK aus den in VR gemessenen Handposen \icite{GalbotOpenWBT}\ev{GalbotOpenWBT.02}.
@@ -115,13 +115,13 @@ Redundante Freiheitsgrade lassen sich durch Einfrieren beseitigen, sie können a
 Dazu projiziert die Matrix $(I - J^{\dagger}J)$ auf den Nullraum der Jacobi-Matrix \cite{Aristidou2009}\ev{Aristidou2009.05}.
 Über aufgabenbasierte Jacobi-Matrizen mit Nullraumprojektion lassen sich mehrere Prioritätsebenen behandeln \cite{Aristidou2018}\ev{Aristidou2018.10}.
 Die Nullraumoptimierung opfert dabei etwas Folgegenauigkeit, um die Bewegung zu einer Vorzugshaltung zu erreichen \cite{DSouza2001}\ev{DSouza2001.07}.
-Eine verbreitete Implementierung der zugrunde liegenden Kinematik und Dynamik ist die quelloffene Bibliothek Pinocchio \icite{Carpentier2019}\ev{Carpentier2019.01}.
+Eine Implementierung der zugrunde liegenden Kinematik und Dynamik ist die quelloffene Bibliothek Pinocchio \icite{Carpentier2019}\ev{Carpentier2019.01}.
 Sie stellt neben Standardalgorithmen Funktionen für Regelung, Planung und Simulation bereit \cite{Carpentier2019}\ev{Carpentier2019.02}.
 
 \subsection{Kollisionsmodelle und Abstandsberechnung}
 \label{sec:kollision_sdt}
 In den meisten Anwendungen der Bewegungsplanung entfällt der Großteil der Rechenzeit auf die Kollisionsprüfung \icite{LaValle2006}\ev{LaValle2006.03}.
-Hierarchische Verfahren umhüllen Körper mit einfachen Hüllkörpern \icite{LaValle2006}\ev{LaValle2006.04}.
+Hierarchische Verfahren zerlegen einen Körper meist in einen Baum, dessen Knoten Hüllkörper um Teile des Körpers sind \icite{LaValle2006}\ev{LaValle2006.08}.
 Bei deren Wahl stehen eine möglichst enge Anpassung und ein möglichst effizienter Schnitttest gegeneinander \icite{LaValle2006}\ev{LaValle2006.04}.
 Kugel, achsparalleler Quader, orientierter Quader und konvexe Hülle liegen in dieser Reihenfolge meist enger am Körper an, sind aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.
 Abbildung~\ref{fig:huellkoerper} zeigt die vier Arten am selben Körper.
@@ -136,11 +136,11 @@ Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für st
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Für allgemeine Geometrien vereint die Bibliothek FCL Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
+Die Bibliothek FCL vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
 In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
 Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
 Optimierungsbasierte Planer wie CHOMP berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
-Dazu nutzen sie vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
+Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
 
 \subsection{Bahnplanung}
 \label{sec:bahnplanung_sdt}
@@ -168,17 +168,18 @@ Als nicht konvexes Optimierungsproblem hat die Bewegungsplanung allerdings lokal
 Eine geometrische Bahn wird anschließend zeitlich parametriert.
 Die zeitoptimale Pfadparametrierung (TOPP) sucht die schnellste Durchfahrt eines Pfads unter Einhaltung der Systemgrenzen \cite{Pham2018}\ev{Pham2018.01}.
 Ein Verfahren dafür erzeugt die zeitoptimale Trajektorie entlang eines Gelenkraumpfads innerhalb von Grenzen für Gelenkbeschleunigung und -geschwindigkeit \icite{Kunz2012}\ev{Kunz2012.01}.
-Nicht differenzierbare Pfade macht es durch Kreisbögen an den Stützpunkten differenzierbar \cite{Kunz2012}\ev{Kunz2012.02}.
+Nicht differenzierbare Pfade macht es durch eingefügte Kreisbögen differenzierbar \cite{Kunz2012}\ev{Kunz2012.02}.
 
 Frameworks bündeln diese Bausteine.
 OMPL stellt Implementierungen vieler sampling-basierter Planungsalgorithmen bereit \cite{Sucan2012}\ev{Sucan2012.01} und ist auch über ROS nutzbar \cite{Sucan2012}\ev{Sucan2012.02}.
 MoveIt! ist ein quelloffenes Werkzeug für mobile Manipulation in ROS \icite{Coleman2014}\ev{Coleman2014.01}.
-Es bindet Bewegungsplanung, Kollisionserkennung und Kinematik als Plugins ein, standardmäßig OMPL und FCL \icite{Coleman2014}\ev{Coleman2014.02}.
+Es bindet Bewegungsplanung, Kollisionserkennung und Kinematik als Plugins ein, zum Zeitpunkt der Veröffentlichung OMPL und FCL \icite{Coleman2014}\ev{Coleman2014.02}.
 Ein leistungsfähiges Framework nützt allerdings wenig, wenn die Einstiegshürden für Konfiguration und Nutzung zu hoch sind \cite{Coleman2014}\ev{Coleman2014.04}.
 
 \subsection{Roboterhände und Greifen}
 \label{sec:haende_sdt}
-Am G1 kommen Hände unterschiedlicher Bauart zum Einsatz: die Rubber Hand von Unitree, die Inspire-Hand mit Kraft- und Taktilsensoren \cite{Inspire2024}\ev{Inspire2024.01,Inspire2024.02} und selbst gedruckte Greifer (Abschnitt~\ref{sec:haende}).
+In dieser Arbeit kommen am G1 Hände unterschiedlicher Bauart zum Einsatz (Abschnitt~\ref{sec:haende}).
+Neben der Rubber Hand von Unitree und selbst gedruckten Greifern ist das die Inspire-Hand mit Kraft- und Taktilsensoren \cite{Inspire2024}\ev{Inspire2024.01,Inspire2024.02}.
 \pruefen{Foto (eigene Aufnahme) von Rubber Hands, Inspire FTP und gedruckter Hand nebeneinander als Abbildung einfügen, mit Verweis im Text}
 % Nils 09.11.: Vergleich Rubber Hands / Inspire FTP / selbst gedruckte Hände (Gewicht, Fähigkeiten), Funktionsweise, Grundlagen für die Schutzmechanismen. Die Funktion zum Austausch gedruckter Hände in der Sim liefert Nils nach.
 \qf{Überblick über Bauarten von Roboterhänden (passiv, aktuiert, unteraktuiert) – Piazza2019, Controzzi2014, Ma2017 sind freigegeben, aber noch ohne PDF}
@@ -242,7 +243,7 @@ Die direkte Steuerung von Robotern durch Endnutzer bleibt in dieser Übersicht a
 Für humanoide Roboter ist Choregraphe ein Beispiel einer grafischen Programmierumgebung \icite{Pot2009}\ev{Pot2009.01}.
 Aldebaran Robotics hat sie für den Roboter Nao entwickelt \icite{Pot2009}\ev{Pot2009.01}.
 Sie soll Generalisten die schnelle Entwicklung komplexer Anwendungen ermöglichen und anspruchsvollen Programmierern eine feine Bewegungskontrolle bieten \icite{Pot2009}\ev{Pot2009.02}.
-Die gleichzeitige Nutzung von Flussdiagramm und Zeitleiste eröffnet viele Möglichkeiten, mit dem Humanoiden zu arbeiten, ohne eine Zeile C++ zu kompilieren \cite{Pot2009}\ev{Pot2009.06}.
+Die gleichzeitige Nutzung von Flussdiagramm und Zeitleiste eröffnet viele Möglichkeiten, mit dem Humanoiden zu arbeiten, ohne eine Zeile C++ zu kompilieren \cite{Pot2009}\ev{Pot2009.07}.
 Neben der Programmierung werden Roboter auch direkt über Standard-Eingabegeräte bedient.
 Gamepads gehören zu den verbreitetsten Steuerungen für Roboterarme und werden etwa bei Pflege- und Assistenzrobotern eingesetzt \icite{Wan2023}\ev{Wan2023.01}.
 Ihre Leistung wird auch im Vergleich mit Gesten- und Touchscreen-Steuerung untersucht \icite{Wan2023}\ev{Wan2023.02}.
@@ -263,14 +264,14 @@ Die Stabilität auf niedriger Ebene übernehmen dabei die Onboard-Regler des G1 
 Der Hersteller stellt mit unitree\_mujoco einen Simulator auf Basis von unitree\_sdk2 und MuJoCo bereit, in den mit dem SDK entwickelte Steuerprogramme eingebunden werden können \icite{UnitreeMujoco}\ev{UnitreeMujoco.01}.
 Er unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Sim-to-Real-Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
 Vor der Nutzung von xr\_teleoperate sollen Neueinsteiger die offizielle Dokumentation mindestens bis zum Kapitel zur Anwendungsentwicklung lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
-G1Pilot vom HuCeBot-Team ist ein quelloffenes ROS-2-Paket für den G1 \icite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
+G1Pilot ist ein quelloffenes ROS-2-Paket für den G1 \icite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Es überlässt den Unterkörper dem Unitree-Regler und stellt Werkzeuge für die Oberkörpersteuerung und Teleoperation bereit \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Es setzt auf einen Docker-basierten, reproduzierbaren Ablauf \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.03} und bindet eine Navigation mit MOLA-Odometrie und Pfadplaner ein \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
 OpenWBT unterstützt den realen G1 ebenso wie eine Simulationsumgebung \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01}.
 
 Simulationsumgebungen für andere Humanoide verfolgen ähnliche Ziele.
 Eine quelloffene Simulationsumgebung für Pepper auf Basis von ROS~2 \cite{Sekkat2024}\ev{Sekkat2024.01} kombiniert Gazebo Sim und MoveIt~2 \cite{Sekkat2024}\ev{Sekkat2024.06}.
-Berkeley Humanoid Lite zeigt eine Übertragung der Lauf-Policy ohne Nachtraining von der Simulation auf einen quelloffenen, 3D-gedruckten Humanoiden \cite{Chi2025}\ev{Chi2025.02}.
+Berkeley Humanoid Lite zeigt eine Übertragung der Lauf-Policy ohne Nachtraining von der Simulation auf einen quelloffenen, 3D-gedruckten Humanoiden \cite{Chi2025}\ev{Chi2025.02,Chi2025.03}.
 Eine reine MATLAB/Simulink-Simulation des G1 nutzt ein selbst erstelltes Robotermodell \icite{Yu2026}\ev{Yu2026.03}.
 Versuche am realen G1 zur Verifikation stehen dort noch aus \cite{Yu2026}\ev{Yu2026.04}.
 Ein weiteres Framework für den G1 verbindet MuJoCo und ROS~2 in MATLAB/Simulink \icite{Trochez2026}\ev{Trochez2026.03}.
@@ -290,7 +291,7 @@ Tabelle~\ref{tab:stacks} stellt die Arbeiten für den G1 nach Simulation, Realbe
         \tabkopfzeile \tabkopf{Softwarestand} & \tabkopf{Simulation} & \tabkopf{Realer G1} & \tabkopf{Derselbe Code in Simulation und am G1} & \tabkopf{Bedienung und Bereitstellung}\\\hline
         unitree\_\allowbreak mujoco \cite{UnitreeMujoco}\ev{UnitreeMujoco.01,UnitreeMujoco.02,UnitreeMujoco.09} & MuJoCo & ja & ja, Wechsel über Domain und Schnittstelle & eigene Programme mit dem SDK, nur niedrige Ebene\\\hline
         xr\_teleoperate \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01,UnitreeXRTeleop.02} & k.\,A. & ja & k.\,A. & XR-Brille, Dokumentation vorab lesen\\\hline
-        G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01,HucebotG1Pilot.03,HucebotG1Pilot.06} & keine physikalische & ja & entfällt & Teleoperation, Start per ros2-launch, Docker\\\hline
+        G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01,HucebotG1Pilot.03,HucebotG1Pilot.06,HucebotG1Pilot.07} & nur Anzeige in RViz & ja & entfällt & Teleoperation, Start per ros2-launch, Docker\\\hline
         OpenWBT \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01,GalbotOpenWBT.02} & ja & ja & k.\,A. & Apple Vision Pro und Joystick-Controller\\\hline
         Teleoperation nach \cite{Durrani2026}\ev{Durrani2026.01,Durrani2026.02} & MuJoCo & ja & ja, ohne Änderung & Motion-Capture-Anzug\\\hline
         Simulink-Framework \cite{Trochez2026}\ev{Trochez2026.01,Trochez2026.02,Trochez2026.03} & MuJoCo & ja & ja, umschaltbares Backend & MATLAB/Simulink\\\hline
@@ -314,7 +315,7 @@ Die Bewertung gilt für die Arbeiten und Werkzeuge aus den Kapiteln~\ref{chap:si
 % Negativbefund G1Pilot: README vom 09.11.2026 (Commit 5346e52) ohne Treffer für sim/gazebo/mujoco (HucebotG1Pilot.05).
 Erstens sind Simulation und Realbetrieb nur für Teile des Funktionsumfangs durchgängig.
 Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
-Das Teleoperationssystem aus Abschnitt~\ref{sec:verwandte_arbeiten} führt nur seinen Retargeting-Code unverändert in Simulation und am Roboter aus \cite{Durrani2026}\ev{Durrani2026.03}.
+Das Teleoperationssystem aus Abschnitt~\ref{sec:verwandte_arbeiten} führt seinen Retargeting-Code unverändert in Simulation und am Roboter aus \cite{Durrani2026}\ev{Durrani2026.03}, deckt aber nur die Teleoperation ab.
 
 Zweitens ist die Abbildungsgüte für die Fortbewegung offen.
 Der Onboard-Regler des realen G1 ist nicht quelloffen \cite{Hu2026}\ev{Hu2026.02}.
@@ -324,9 +325,9 @@ Für diese Kombination liegt unter den betrachteten Arbeiten keine Bewertung der
 % Wertung „Werkzeug für Personen ohne Programmiererfahrung nur für Nao“: unter den in 4.3.2 betrachteten Arbeiten ist
 % Choregraphe das einzige humanoid-spezifische Werkzeug (eigene Auswertung).
 Drittens setzt die Bedienung Spezialhardware oder Vorwissen voraus.
-Die Teleoperation des Herstellers steuert den G1 über XR-Geräte \icite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01}.
+Die Teleoperation des Herstellers steuert Unitree-Humanoide über XR-Geräte \icite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01}.
 Neueinsteiger sollen vorher die offizielle Dokumentation mindestens bis zum Kapitel zur Anwendungsentwicklung lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
-Ein grafisches Werkzeug für Personen ohne Programmiererfahrung gibt es mit Choregraphe nur für den Roboter Nao \cite{Pot2009}\ev{Pot2009.01}.
+Unter den betrachteten Arbeiten bietet nur Choregraphe für den Roboter Nao eine grafische Oberfläche, mit der jeder komplexe Verhaltensweisen umsetzen können soll \cite{Pot2009}\ev{Pot2009.01,Pot2009.08}.
 Für den Realbetrieb kommen Schutzmechanismen hinzu, die den Sturz eines Zweibeiners beim Halt berücksichtigen (Abschnitt~\ref{sec:fazit_simulation}).
 
 % Wertung „keine gemeinsame Grundlage zum Andocken eigener Aufgaben“: eigene Auswertung (L12 teilweise).

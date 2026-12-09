@@ -43,3 +43,8 @@ belege:
   kernaussage: 'Abb. 4.11: Aufgabe ist ein Pfad von q_I nach q_G im freien Konfigurationsraum; C = C_free ∪ C_obs.'
   quelle: exzerpt
   kommentar: 'Bildunterschrift Fig. 4.11; Vorlage für fig:cspace (Textschicht: ''Cf ree'' = C_free)'
+- id: LaValle2006.08
+  seite: "97"
+  zitat: "Hierarchical methods generally decompose each body into a tree. Each vertex in the tree represents a bounding region that contains some subset of the body."
+  kernaussage: "Hierarchische Verfahren zerlegen einen Körper meist in einen Baum, dessen Knoten Hüllkörper um Teile des Körpers sind."
+  quelle: exzerpt

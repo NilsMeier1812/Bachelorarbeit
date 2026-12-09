@@ -46,7 +46,7 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und Ziel
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\footnotesize
     \centering
-    \caption[Anforderungen an die entwickelte Umgebung mit Kennzahlen und Zielwerten]{Anforderungen an die entwickelte Umgebung mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
+    \caption[Anforderungen an die entwickelte Umgebung mit Kennzahlen und Zielwerten]{Anforderungen an die entwickelte Umgebung mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.11,Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
     \label{tab:anforderungen}
     \begin{tabularx}{\textwidth}{|P{0.6cm}|>{\raggedright\arraybackslash}p{5.0cm}|L|P{1.6cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Anforderung} & \tabkopf{Kennzahlen $\rightarrow$ Zielwert (Nachweisart)} & \tabkopf{F, V, Abschnitt}\\\hline
@@ -92,7 +92,7 @@ Beim Zweibeiner kann gerade ein zu abrupter Halt eine Störung jenseits der Erho
 
 Der Zielwert der Handgeschwindigkeit orientiert sich an zwei Angaben aus Abschnitt~\ref{sec:schutzfunktionen}.
 In der Betriebsart manuell reduzierte Geschwindigkeit (T1) gilt eine reduzierte Geschwindigkeit von höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \cite{DGUV2015}\ev{DGUV2015.04}.
-ISO/TS~15066 legt zulässige Größen für zwei kollaborative Betriebsarten unter der Grundannahme einer sicher reduzierten Geschwindigkeit von höchstens 250\,mm/s fest \cite{Villani2018}\ev{Villani2018.09}.
+ISO/TS~15066 legt zulässige Größen für zwei kollaborative Betriebsarten unter der Grundannahme einer sicher reduzierten Geschwindigkeit von höchstens 250\,mm/s fest \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 Die bestehenden Robotiknormen lassen sich aber nicht direkt auf Humanoide anwenden \cite{Prather2025}\ev{Prather2025.06}.
 Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrigen Schutzmaßnahmen dieser Betriebsarten noch eine Normerfüllung.
 
@@ -159,7 +159,7 @@ Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang 
 Gegenüber einer Neuentwicklung und den Softwareständen aus Tabelle~\ref{tab:stacks} fällt die Wahl auf G1Pilot, weil dessen Bausteine zum Vorhaben passen.
 G1Pilot ist ein quelloffenes ROS-2-Paket für den G1, das den Unterkörper dem Unitree-Regler überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz.
-Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, sofern der Urheberrechtsvermerk erhalten bleibt \cite{HucebotG1PilotLizenz}\ev{HucebotG1PilotLizenz.01,HucebotG1PilotLizenz.02}. % Lizenzsatz auf Nils' Wunsch (03.12./09.12.)
+Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, sofern Urheberrechtsvermerk, Lizenzbedingungen und Haftungsausschluss erhalten bleiben \cite{HucebotG1PilotLizenz}\ev{HucebotG1PilotLizenz.01,HucebotG1PilotLizenz.02}. % Lizenzsatz auf Nils' Wunsch (03.12./09.12.)
 
 \subsection{Übernommener Funktionsumfang und Defizite}
 \label{sec:defizite}
@@ -422,7 +422,7 @@ Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Stopp und Gehen stoppen beenden nur die laufende Bewegung und brauchen keine Quittierung.
 Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
-Am nächsten am klassischen Not-Halt \cite{Ding2026}\ev{Ding2026.02} liegt der Voll-Notaus.
+Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt der Voll-Notaus.
 Er schaltet die Energie nicht ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
 Ausgelöst wird er an der Bedienoberfläche oder am Controller.
@@ -438,8 +438,8 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 % Nils 09.12. (Gutachten B9/C1/D3): Begriffe Not-Halt und Voll-Notaus behalten, aber einordnen; Rückbezug auf Normen und Humanoide (Kap. 3).
 Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}). Den Not-Halt im Sinne der Norm ersetzen sie nicht.
 In die Stoppkategorien aus Abschnitt~\ref{sec:sicherheit_grundlagen} lassen sie sich nur annähernd einordnen.
-Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \cite{DGUV2015}\ev{DGUV2015.10}.
-Kategorie~0 und~1 schalten die Energie ab \cite{DGUV2015}\ev{DGUV2015.10}, was beim balancierenden Zweibeiner zu einem unkontrollierten Sturz führt \cite{Ding2026}\ev{Ding2026.03}.
+Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \icite{DGUV2015}\ev{DGUV2015.10}.
+Kategorie~0 schaltet die Energie sofort ab, Kategorie~1 nach dem Stillstand \cite{DGUV2015}\ev{DGUV2015.10}. Beim gehenden Zweibeiner führt das Abschalten der Energie zu einem unkontrollierten Sturz \cite{Ding2026}\ev{Ding2026.03}.
 Die Einteilung passt nicht genau, weil die meisten Robotiknormen feste oder statisch stabile Systeme voraussetzen \cite{Prather2025}\ev{Prather2025.01}.
 
 \subsection{Schutzmechanismen}
@@ -548,11 +548,11 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 %        Code g1pilot/teleoperation/ps4_walk.py (Docstring: L2 gibt frei, Sticks geben vor; DEADMAN_THRESHOLD 0.5 = gehalten, keine Panikstellung);
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
 Die Mechanismen orientieren sich an Vorgaben für Industrieroboter und Maschinen.
-Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
+Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
 Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
-Anders als dreistufige Zustimmungsschalter \cite{DGUV2015}\ev{DGUV2015.07} gibt sie aber auch voll durchgedrückt frei.
+Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
 Mit dem Not-Halt auf jedem Bedienweg folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
-Anders als die Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber eine Nachricht in der Software.
+Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
 
 % Art G (Ding2026.05, Prather2025.06) + Art E: Einordnung, unabhängige Ebene (N9: keine Aussage zu einer Gefährdungsbeurteilung)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitte „A · Vor dem Einschalten“ (zweite Person mit Fernbedienung, Kran/Traggurt) und „Notaus-Reflex“
@@ -605,7 +605,7 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
 \subsection{Leitgedanken}
 \label{sec:leitgedanken}
 Für Personen ohne Vorerfahrung setzt die Umgebung auf eine Bedienoberfläche am PC und Standard-Eingabegeräte, gestaltet nach fünf Leitgedanken.
-Teleoperation mit Motion-Capture, VR-Brillen oder Exoskeletten ist dagegen teuer und ortsgebunden \cite{Fu2024}\ev{Fu2024.01}, und das System des Herstellers verlangt das Lesen der Dokumentation \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
+Teleoperation mit Motion-Capture, VR-Brillen oder Exoskeletten ist dagegen teuer und ortsgebunden \cite{Fu2024}\ev{Fu2024.01}, und das System des Herstellers verlangt von Neueinsteigern, vorab die Dokumentation zu lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
 
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
 % docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)

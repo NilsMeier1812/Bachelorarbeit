@@ -38,3 +38,13 @@ belege:
     kernaussage: "Flussdiagramm und Zeitleiste zusammen ermöglichen laut Autoren die Arbeit mit dem Humanoiden, ohne eine Zeile C++ zu kompilieren."
     quelle: exzerpt
     kommentar: "Kap. 4.3/4.4"
+  - id: Pot2009.07
+    seite: "51"
+    zitat: "The flow diagram representation gives the ability to describe sequential and parallel behaviors triggered by events, while the timeline gives access to a time scheduled programming. The simultaneous use of both sides opens huge possibilities to play with a humanoid robot without compiling a single line of C++."
+    kernaussage: "Flussdiagramm (ereignisgesteuerte Abläufe) und Zeitleiste (zeitgesteuerte Programmierung) zusammen ermöglichen die Arbeit mit dem Humanoiden, ohne C++ zu kompilieren."
+    quelle: exzerpt
+  - id: Pot2009.08
+    seite: "51"
+    zitat: "We have stressed the interest of the graphical interface that allows anyone to easily implement complex behaviors controlling the numerous features of Nao."
+    kernaussage: "Die grafische Oberfläche von Choregraphe soll es jedem ermöglichen, komplexe Verhaltensweisen für Nao umzusetzen."
+    quelle: exzerpt

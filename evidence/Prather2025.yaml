@@ -98,3 +98,13 @@ belege:
   kernaussage: Laut Bericht können Humanoide durch ihre menschenähnliche Form und Bewegung menschliche Werkzeuge nutzen, sich in menschlichen Räumen bewegen und Aufgaben übernehmen, die bisher menschliche Hände erforderten.
   quelle: exzerpt
   kommentar: 'Kap. 2.1 Begriff / 2.1.2 (gedruckte Berichtsseite: 11)'
+- id: Prather2025.17
+  seite: "92"
+  zitat: "Classification clarifies what type of humanoid is being evaluated, stability standards prove that it can function safely, and HRI standards ensure it does so in ways that humans find acceptable and trustworthy. Until these elements are developed in tandem, humanoids will remain limited to controlled environments and pilot programs."
+  kernaussage: "Solange Klassifikation, Stabilitätsnormen und HRI-Normen nicht gemeinsam entwickelt sind, bleiben Humanoide auf kontrollierte Umgebungen und Pilotprojekte beschränkt."
+  quelle: exzerpt
+- id: Prather2025.18
+  seite: "52"
+  zitat: "The second reference is the standard for collaborative operations using industrial robots: ISO/TS 15066:2016 “Robots and robotic devices — Collaborative robots”. The main clear mismatch for humanoids is that the scope of the standard is limited to robots fixed on the ground"
+  kernaussage: "Bei ISO/TS 15066:2016 liegt die Hauptabweichung für Humanoide darin, dass der Geltungsbereich auf am Boden fixierte Roboter beschränkt ist."
+  quelle: exzerpt

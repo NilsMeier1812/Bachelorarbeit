@@ -43,3 +43,8 @@ belege:
   kernaussage: Alle Laufaufgaben werden auf prozedural erzeugtem unebenem Gelände mit adaptivem Schwierigkeits-Curriculum trainiert.
   quelle: exzerpt
   kommentar: Kap. 5 Ersatzregler (Herkunft und Training)
+- id: Zhao2026.08
+  seite: "3"
+  zitat: "We validate the complete workflow across five tasks on the Unitree G1 and Booster T1: velocity tracking, height-controlled locomotion [9]"
+  kernaussage: "AGILE wurde u. a. mit Geschwindigkeitsverfolgung und höhengeregelter Fortbewegung auf dem Unitree G1 und dem Booster T1 erprobt."
+  quelle: exzerpt

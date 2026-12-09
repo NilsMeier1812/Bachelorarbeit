@@ -116,3 +116,13 @@ belege:
     kernaussage: "Die Anhaltezeit besteht aus Reaktionszeit und Bremszeit; die Reaktionszeit hängt von Übertragungszeit, Verarbeitungszeit in der Steuerung und Schaltzeiten ab."
     quelle: exzerpt
     kommentar: "Kap. 5.2 A5 K5.3/K5.4: Aufteilung Reaktionszeit (misst K5.3 bis zum Befehl) und Bremszeit"
+  - id: DGUV2015.20
+    seite: "35"
+    zitat: "ja, jedoch mit zusätzlichen Maßnahmen Tab. 3 Stoppfunktionen nach EN 60204-1"
+    kernaussage: "Die Tabelle der Stoppkategorien 0, 1 und 2 (Tab. 3) gibt die Stoppfunktionen nach EN 60204-1 wieder."
+    quelle: exzerpt
+  - id: DGUV2015.21
+    seite: "30"
+    zitat: "Dreistufige Zustimmungsschalter schalten auch beim „Verkrampfen“ sicher ab."
+    kernaussage: "Dreistufige Zustimmungsschalter schalten auch beim Verkrampfen (voll durchgedrückt) sicher ab."
+    quelle: exzerpt

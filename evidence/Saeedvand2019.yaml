@@ -86,3 +86,8 @@ belege:
     kernaussage: "Laut den Autoren werden die meisten Haupt- und Nebenprozessoren von ROS unterstützt, und die meisten Sensoren sind ROS-kompatibel, sodass Pakete mit wenig Entwicklungsaufwand nutzbar sind."
     quelle: exzerpt
     kommentar: "Kap. 3.3.1 (L12) – Stand 2019 (ROS 1 Zeitraum)"
+  - id: Saeedvand2019.15
+    seite: "2"
+    zitat: "Humanoid robots with a bipedal locomotion system offer different advantages over wheeled robots. Bipedal robots are more suitable for navigating in a complex workplace, and they are more adaptable"
+    kernaussage: "Zweibeinige Humanoide haben Vorteile gegenüber Radrobotern, sie eignen sich besser für die Navigation in komplexen Arbeitsumgebungen."
+    quelle: exzerpt

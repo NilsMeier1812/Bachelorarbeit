@@ -92,3 +92,8 @@ belege:
     kernaussage: "Die Dreifingerhand Dex3-1 hat 3 aktive Freiheitsgrade im Daumen und je 2 im Zeige- und Mittelfinger."
     quelle: exzerpt
     kommentar: "Kap. 2.2 (Hände getrennt vom Grundkörper)"
+  - id: Unitree2026.16
+    seite: "12"
+    zitat: "Waist Degrees of Freedom 1 1+(Optional 2 additional waist degrees of freedom) Single Arm Degrees of Freedom 5 5 Single Hand Degrees of Freedom / 7（Optional Force control of three-fingered hand）+2(Optional 2 additional wrist degrees of freedom) *Three-fingered dexterous hand Dex3-1"
+    kernaussage: "Datenblatt (Spalten G1 / G1 EDU): Taille 1 bzw. 1+2 optional, Arm je 5, beim EDU optional die kraftgeregelte Dreifingerhand Dex3-1 (7 Freiheitsgrade) und 2 zusätzliche Handgelenk-Freiheitsgrade."
+    quelle: exzerpt

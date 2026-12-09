@@ -98,3 +98,13 @@ belege:
     kernaussage: "Bei Kommunikation zwischen Maschinen (Multi-Process) liegt die Latenz laut Messung der Autoren bis 1 MB unter 1 ms und steigt bei 8 MB auf 7,85 ms."
     quelle: exzerpt
     kommentar: "Kap. 3.3.2 (L14) – Messung der Autoren: ein Publisher, ein Subscriber, 1000 Nachrichten/s, CycloneDDS, ROS 2 Rolling (Sept. 2021), Intel i7-6800K; Latenz = 95. Perzentil; Fig. 3a (S. 7)"
+  - id: Macenski2022.17
+    seite: "6"
+    zitat: "The machine was running Fedora 34, using CycloneDDS, and the latest ROS 2 Rolling distribution packages as of September 23, 2021"
+    kernaussage: "Die Latenzmessungen liefen mit CycloneDDS und ROS 2 Rolling."
+    quelle: exzerpt
+  - id: Macenski2022.18
+    seite: "6"
+    zitat: "Multi-process communication allows the publisher and subscription to be on separate machines on the network. Expectedly, it also shows the highest latency, below 1 millisecond until 1 MB"
+    kernaussage: "Kommunikation zwischen Prozessen (Publisher und Subscriber auch auf getrennten Rechnern) hat die höchste Latenz, bis 1 MB unter 1 ms."
+    quelle: exzerpt
