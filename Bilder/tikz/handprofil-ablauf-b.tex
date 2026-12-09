@@ -1,0 +1,46 @@
+% Variante B (09.12.2026) des Hand-Profil-Ablaufs (fig:handprofil, sec:hand_profile): konkrete Dateien und Zwecke statt Fachbegriffe.
+% Eigene Darstellung (Eigenleistung). Datenbasis wie handprofil-ablauf.tex, dazu G1@6d519dc
+%   unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml (mesh, mass_kg, mount, tcp, collision.max_hulls),
+%   g1pilot/docs/25-T-Eigene-Haende.md („Idee“, „Was erzeugt wird“), 25-A-Eigene-Haende.md:29-35 (Nutzer am echten Roboter).
+% Stil: ba-grafik.tex. Nicht skalieren.
+\begin{tikzpicture}[ba]
+  \tikzset{
+    k/.style={ba block, text width=27mm, minimum height=13mm, font=\footnotesize},
+    g/.style={ba block hervor, text width=29mm, font=\footnotesize, align=left},
+    n/.style={ba block, text width=44mm, minimum height=6.5mm, inner ysep=1pt, font=\footnotesize},
+    sp/.style={font=\footnotesize, text=baGrau, anchor=south, align=center},
+    gl/.style={font=\scriptsize, text=baGrau},
+  }
+  % Spaltenköpfe
+  \node[sp] at (1.45,3.0)  {Hand-Profil\\(Eingabe)};
+  \node[sp] at (4.75,3.0)  {Generator\\(beim Start)};
+  \node[sp] at (8.15,3.0)  {erzeugte Modelle};
+  \node[sp] at (12.95,3.0) {wofür sie genutzt werden};
+  % Eingabe
+  \node[k] (NE) at (1.45,1.0)  {3D-Modell der Hand\\aus dem CAD};
+  \node[k] (BE) at (1.45,-1.0) {Beschreibung:\\Masse, Sitz am Hand\-gelenk, Greifpunkt};
+  % Generator
+  \node[g, minimum height=42mm] (GE) at (4.75,0) {\textbullet~setzt die Hand\\\hspace*{2.2mm}ans Handgelenk\\[1mm]
+    \textbullet~spiegelt sie für\\\hspace*{2.2mm}die linke Seite\\[1mm]
+    \textbullet~zerlegt sie in\\\hspace*{2.2mm}konvexe Teile\\[1mm]
+    \textbullet~berechnet die\\\hspace*{2.2mm}Trägheit};
+  % Modelle
+  \node[k] (PM) at (8.15,1.6)  {Physikmodell:\\Masse und Kontakt\-flächen};
+  \node[k] (KM) at (8.15,-1.1) {Kinematikmodell: Kollisions\-teile und Greifpunkt};
+  % Nutzer
+  \node[n] (U1) at (12.95,2.0)  {Kontakt und Greifen};
+  \node[n] (U2) at (12.95,1.2)  {Schwerpunkt im Ersatzregler};
+  \node[n] (U3) at (12.95,-0.05) {Ziel der Arme = Greifpunkt};
+  \node[n] (U4) at (12.95,-0.85) {Kollisionsprüfung im Planer};
+  \node[n] (U5) at (12.95,-1.65) {Handgewicht im Armregler};
+  \node[n] (U6) at (12.95,-2.45) {Anzeige in RViz};
+  \node[ba gruppe, fit=(U1)(U2), inner ysep=4pt, label={[gl, anchor=south east]north east:nur Simulation}] (GS) {};
+  \node[ba gruppe, fit=(U3)(U6), inner ysep=4pt, label={[gl, anchor=north east]south east:Simulation und realer G1}] (GR) {};
+  % Pfeile
+  \draw[ba pfeil] (NE.east) -- (NE.east -| GE.west);
+  \draw[ba pfeil] (BE.east) -- (BE.east -| GE.west);
+  \draw[ba pfeil] (GE.east |- PM.west) -- (PM.west);
+  \draw[ba pfeil] (GE.east |- KM.west) -- (KM.west);
+  \draw[ba pfeil] (PM.east) -- (PM.east -| GS.west);
+  \draw[ba pfeil] (KM.east) -- (KM.east -| GR.west);
+\end{tikzpicture}
