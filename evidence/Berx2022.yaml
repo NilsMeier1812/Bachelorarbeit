@@ -1,0 +1,16 @@
+citekey: Berx2022
+zotero_key: TSN6GN4B
+# PDF: Autorenmanuskript (KU Leuven) mit den Seitenzahlen 51-57 der Verlagsfassung (Procedia CIRP 106).
+belege:
+- id: Berx2022.01
+  seite: '51'
+  zitat: Their potential is undisputed, yet cobot adoption remains low.
+  kernaussage: Das Potenzial kollaborierender Roboter gilt als unbestritten, ihre Verbreitung bleibt aber gering.
+  quelle: exzerpt
+  kommentar: Kap. 1, Hemmnisse (Plan Kap. 1, E2/Q1); nur Cobots, nicht Humanoide
+- id: Berx2022.02
+  seite: '53'
+  zitat: Aaltonen et al. propose a ranking of barriers with as most important the lack of knowledge, followed by other ranked barriers including cobot’s technical properties, legislation, lack of integrators, safety, inability to meet human skills, and costs
+  kernaussage: In einer ausgewerteten Studie ist fehlendes Wissen die wichtigste Hürde der Cobot-Einführung, gefolgt u. a. von technischen Eigenschaften, Rechtslage, fehlenden Integratoren, Sicherheit und Kosten.
+  quelle: exzerpt
+  kommentar: Kap. 1

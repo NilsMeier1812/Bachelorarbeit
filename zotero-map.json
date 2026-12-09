@@ -35,6 +35,10 @@
     "titel": "Pahl/Beitz Konstruktionslehre: Methoden und Anwendung erfolgreicher Produktentwicklung",
     "zotero_key": "GX54798N"
   },
+  "Berx2022": {
+    "titel": "Examining the Role of Safety in the Low Adoption Rate of Collaborative Robots",
+    "zotero_key": "TSN6GN4B"
+  },
   "Billard2019": {
     "titel": "Trends and challenges in robot manipulation",
     "zotero_key": "XIH2SSUX"
@@ -110,6 +114,10 @@
   "Dahiya2010": {
     "titel": "Tactile Sensing—From Humans to Humanoids",
     "zotero_key": "IRGTI2CI"
+  },
+  "DallAlba2025": {
+    "titel": "Towards an intuitive industrial teaching interface for collaborative robots: gamepad teleoperation vs. kinesthetic teaching",
+    "zotero_key": "MG35JFNW"
   },
   "Darvish2023": {
     "titel": "Teleoperation of Humanoid Robots: A Survey",
@@ -231,6 +239,10 @@
     "titel": "Virtual Commissioning – Scientific review and exploratory use cases in advanced production systems",
     "zotero_key": "9NBPQWZQ"
   },
+  "Liu2022": {
+    "titel": "Determinants of Collaborative Robots Innovation Adoption in Small and Medium-Sized Enterprises: An Empirical Study in China",
+    "zotero_key": "BF9TSRKD"
+  },
   "Luo2026": {
     "titel": "SONIC: Supersizing motion tracking for natural humanoid whole-body control",
     "zotero_key": "CR2MA6D7"
@@ -274,6 +286,10 @@
   "MujocoSceneEditor": {
     "titel": "Scene Editor for MuJoCo (mujoco-scene-editor)",
     "zotero_key": "RREKC5JV"
+  },
+  "Norman1983": {
+    "titel": "Design rules based on analyses of human error",
+    "zotero_key": "EZNTZ5AX"
   },
   "NvidiaGR00TWBC": {
     "titel": "GR00T Whole-Body Control (WBC)",
@@ -334,6 +350,10 @@
   "Saeedvand2019": {
     "titel": "A comprehensive survey on humanoid robot development",
     "zotero_key": "AQK9ESP9"
+  },
+  "Sarter1995": {
+    "titel": "How in the World Did We Ever Get into That Mode? Mode Error and Awareness in Supervisory Control",
+    "zotero_key": "K3H7C8AG"
   },
   "Scheck2026": {
     "titel": "Deep Learning-Based Object Detection for Automated Disassembly of Control Cabinets",
@@ -422,6 +442,10 @@
   "Villani2018": {
     "titel": "Survey on human–robot collaboration in industrial settings: Safety, intuitive interfaces and applications",
     "zotero_key": "IRICPFK9"
+  },
+  "Wan2023": {
+    "titel": "Performance and Usability Evaluation Scheme for Mobile Manipulator Teleoperation",
+    "zotero_key": "XAIUC5W4"
   },
   "WebBluetooth": {
     "titel": "Web Bluetooth: Draft Community Group Report",

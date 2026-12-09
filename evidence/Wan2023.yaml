@@ -1,0 +1,22 @@
+citekey: Wan2023
+zotero_key: XAIUC5W4
+# PDF: Accepted Version (White Rose/Leeds), Seitenzahlen des Manuskripts, nicht der Verlagsfassung (IEEE THMS).
+belege:
+- id: Wan2023.01
+  seite: '2'
+  zitat: As one of the most widespread methods for controlling RAs, many researchers employ gamepads to control RAs in various applications, including nursing and assistive robots
+  kernaussage: Gamepads gehören zu den verbreitetsten Steuerungen für Roboterarme, u. a. bei Pflege- und Assistenzrobotern.
+  quelle: exzerpt
+  kommentar: Kap. 4, Bedienung über Standard-Eingabegeräte (Frage 13)
+- id: Wan2023.02
+  seite: '2'
+  zitat: Researchers also study the performance of gamepad teleoperation and compare it with alternative control methods, such as hand gesture control [11] and touch screen control [12].
+  kernaussage: Die Leistung der Gamepad-Teleoperation wird untersucht und mit Gesten- und Touchscreen-Steuerung verglichen.
+  quelle: exzerpt
+  kommentar: Kap. 4
+- id: Wan2023.03
+  seite: '2'
+  zitat: Furthermore, most commercial quadruped systems utilise gamepads as the primary control method.
+  kernaussage: Die meisten kommerziellen Vierbeiner nutzen Gamepads als hauptsächliche Steuerung.
+  quelle: exzerpt
+  kommentar: Kap. 4
