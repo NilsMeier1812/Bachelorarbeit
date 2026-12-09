@@ -9,35 +9,42 @@ Humanoide Roboter kommen für Aufgaben in der Produktion in Frage, doch ob sich 
 Die vorliegende Arbeit stellt für den humanoiden Roboter Unitree G1 eine Umgebung bereit, in der sich seine Funktionen zuerst in der Simulation und danach am realen Roboter erproben lassen.
 Abschnitt~\ref{sec:motivation} begründet den Bedarf, Abschnitt~\ref{sec:zielsetzung} nennt Ziel, Forschungsfragen und Eingrenzung, und Abschnitt~\ref{sec:aufbau} beschreibt Vorgehen und Aufbau der Arbeit.
 
+%Der erste Abschnitt ist mit der wichtigste weil es das erste ist was ein Nutzer liest. aktuell ist er nicht schlecht, aber er gefällt mir auch nicht wirklich...
+%Ich finder der erste satz soll noch nicht aufs Problem eingehen. Erstmal eine Fakt der nicht direkt was mit meiner Arbeit zu tun hat. Die Robotik wird als Insdustrie imemr wichtiger. oder.. 2026 haben % der Firmen eine form von roboter in einsatz (quelle wird sicher fehlen, also nur als beispiel) oder... Fertigungsautomaitsierung wird eine immer größerer Teil, aber auch in anderen bereichen werden Roboter immer mehr verwendet usw
+%Dann bezug zu Humanoiden
+%Dann das Problem stellen: Firmen unsicher und nutzung protentiell gefährlich etc
+
+
 \section{Motivation}
 \label{sec:motivation}
 % Situation
-Humanoide Roboter haben trotz fortbestehender Herausforderungen ein breites Anwendungspotenzial, das neben Militär, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft auch die Industrie umfasst \icite{Tong2024}\ev{Tong2024.01}.
+Humanoide Roboter haben trotz fortbestehender Herausforderungen ein breites Anwendungspotenzial, das neben Militär, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft auch die Industrie umfasst \icite{Tong2024}\ev{Tong2024.01}. %Entweder "trotz forbestehender Herausforderung" vorher schonmal erwähnen, also so dass das ein folge satz ist oder rausnehmen. Aktuell ist das eine komplett unbegrundete Sache was mit "herausforderungen" gemeint ist. wurde ja noch nicht erklärt
 Dort können sie repetitive und arbeitsintensive Aufgaben übernehmen und mit Menschen zusammenarbeiten, etwa bei Montage, Verpackung und Materialhandhabung \cite{Tong2024}\ev{Tong2024.08}.
-Ein nicht begutachteter Preprint verweist zudem auf jüngere Pilotprojekte mit humanoiden Robotern in der Industrie \cite{Ding2026}\ev{Ding2026.07}.
+Ein nicht begutachteter Preprint verweist zudem auf jüngere Pilotprojekte mit humanoiden Robotern in der Industrie \cite{Ding2026}\ev{Ding2026.07}. %Den Satz versteh ich nicht... was für ein Preprint? und was soll das dem leser sagen?
 
 % Komplikation: Kosten, unklarer Nutzen, Sicherheit, Fachwissen
 Dem Potenzial stehen Hemmnisse gegenüber, die eine Erprobung am realen Roboter aufwendig machen.
-Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung humanoider Roboter \cite{Tong2024}\ev{Tong2024.09}.
+Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung humanoider Roboter \cite{Tong2024}\ev{Tong2024.09}. %hier kommen die Hemmnisse die oben bereits als "fortschreitende Herausforerung" genannt wurde. Reihenfolge ist falsch. Erst nennen und dann als "fortschreitend" wieder aufgreifen
 Schon bei kollaborierenden Robotern bleibt die Verbreitung gering, obwohl ihr Potenzial als unbestritten gilt \icite{Berx2022}\ev{Berx2022.01}.
 Als wichtigste Hürde nennt eine dort ausgewertete Studie fehlendes Wissen, gefolgt unter anderem von technischen Eigenschaften, Sicherheit und Kosten \cite{Berx2022}\ev{Berx2022.02}.
 Die Erprobung im Feld ist zudem zeitaufwendig, teuer, fehleranfällig und potenziell gefährlich und erst möglich, wenn Software und Hardware ausgereift sind \cite{Afzal2021}\ev{Afzal2021.01}.
-Für humanoide Roboter verschärft sich die Frage der Sicherheit: Die meisten bestehenden Robotiknormen setzen laut einem nicht begutachteten Bericht feste oder statisch stabile Systeme voraus und berücksichtigen die inhärent instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
-Während ein Schutzstopp eine klassische Maschine durch Energieentzug in einen ungefährlichen Stillstand bringt, stürzt ein laufender Zweibeiner bei Energieentzug unkontrolliert, was selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.02,Ding2026.03}.
+Für humanoide Roboter verschärft sich die Frage der Sicherheit: Die meisten bestehenden Robotiknormen setzen laut einem nicht begutachteten Bericht feste oder statisch stabile Systeme voraus und berücksichtigen die inhärent instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}. %hier kommt schon wieder "nicht begutachtet" warum? was soll das sagen? entweder gibt es diesen bericht, dann bitte den als quelle oder ihn gibt es nicht, dann auch nicht nennen
+Auch bei Fehlfunktionen haben Humanoide Roboter Hindernisse. Während ein Not-Halt eine klassische Maschine durch Energieentzug in einen ungefährlichen Stillstand bringt, stürzt ein laufender Zweibeiner bei Energieentzug unkontrolliert, was selbst zu einer Gefährdung führt \cite{Ding2026}\ev{Ding2026.02,Ding2026.03}.
 
 % Komplikation: Vorwissen
-Hinzu kommt das nötige Vorwissen.
+Hinzu kommt ein hohes Maß an notwendigem Vorwissen.
 Wirksame Roboterprogrammierung setzt neben allgemeinen Programmierkenntnissen Wissen aus mehreren Disziplinen von der Regelungstechnik bis zur Mechatronik voraus \icite{Ajaykumar2021}\ev{Ajaykumar2021.02}.
 Die End-User-Roboterprogrammierung verfolgt deshalb das Ziel, diese Komplexität in Methoden zu überführen, die auch ohne umfangreiche Robotikerfahrung zugänglich sind \cite{Ajaykumar2021}\ev{Ajaykumar2021.03}.
 
 % Lösungsansatz: Simulation, aber nicht allein
+%Übergang zwischen den Absätzen fehlt. Simulation kommt sehr plötzlich. Überleitung zb sowas wie "Um mehr Sicherheit beim Betrieb zu garantieren, bietet sich das Nutzen von Simaltionen an. o.ä
 Simulation bietet einen Zugang mit geringerem Risiko.
 Eine gut validierte Simulation kann in vielen Fällen als virtuelles Erprobungsfeld dienen, um sicherer, schneller, kostengünstiger und gründlicher zu verstehen, wie künftige Roboter für einen sicheren Betrieb ausgelegt und geregelt werden sollten \cite{Choi2021}\ev{Choi2021.01}.
-Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als manuelles Testen im Feld \cite{Afzal2021}\ev{Afzal2021.02}.
-Für Endnutzer kann das Programmieren an einer Simulation des Roboters Aufwand, Kosten und die Wartezeit auf einen verfügbaren Roboter verringern \cite{Ajaykumar2021}\ev{Ajaykumar2021.07,Ajaykumar2021.08}.
+Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als manuelles Testen im Feld \cite{Afzal2021}\ev{Afzal2021.02}. %Sagt eigentlich das selbe wie der Satz davor
+Für Endnutzer kann das Programmieren an einer Simulation des Roboters Aufwand, Kosten und die Wartezeit auf einen verfügbaren Roboter verringern \cite{Ajaykumar2021}\ev{Ajaykumar2021.07,Ajaykumar2021.08}. %Hier aus wieder. Essenz des satzes ist -> kosten, aufwand, sicherheit
 
 Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht.
-Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}, und der sichere Übergang von der Simulation in die reale Welt bleibt trotz der Fortschritte der Simulation eine Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
+Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}, und der sichere Übergang von der Simulation in die reale Welt bleibt trotz der Fortschritte der Simulation eine Herausforderung \cite{Tong2024}\ev{Tong2024.06}. %Evtl noch einen Satz warum denn Sim Real eine Herausforderung ist. Der Satz steht grade noch recht alleine da. Kann auch als grundlage für den nächsten satz dienen. "Veschiedene Schnittstellen, nicht das sellbe programm in sim und real" etc
 Daraus folgt der Ansatz dieser Arbeit, den Abbildung~\ref{fig:einleitung_ansatz} der Ausgangslage gegenüberstellt: Eine Umgebung führt dieselben Funktionen zuerst in der Simulation und danach am realen Roboter aus und verbindet so die risikoarme Erprobung mit dem notwendigen Versuch am realen System.
 
 \begin{figure}[htbp]
@@ -47,37 +54,38 @@ Daraus folgt der Ansatz dieser Arbeit, den Abbildung~\ref{fig:einleitung_ansatz}
   \label{fig:einleitung_ansatz}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
+% Orangerner Block sieht mit den Ausrufezeichen komisch aus. Idee ist top, Umsetzung noch nicht
+%"Umgebung dieser Arbeit (ein gemeinsamer Programmstand)" den vertikalen Platz dafür haben wir eh
 \section{Zielsetzung und Forschungsfragen}
 \label{sec:zielsetzung}
 % Ziel = Arbeitstitel (main.tex \Titel) und Nils' Motto vom 29.10.2026 (Memory thesis-outline); Herleitung in Kap. 5.1.
 Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den Unitree G1, in der Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter erproben.
 Aufgabenunabhängig bedeutet hier, dass die Umgebung die Grundfähigkeiten Gehen, Armbewegung und Greifen einzeln und kombiniert bereitstellt, statt eine bestimmte Aufgabe fest abzubilden.
-Ausgangsbasis ist das quelloffene ROS-2-Paket G1Pilot, das den Unterkörper dem Regler des Herstellers überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
-Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\ref{sec:eigenleistung} ab.
+Ausgangsbasis dieser Arbeit ist das quelloffene ROS-2-Paket G1Pilot. Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\ref{sec:eigenleistung} ab. %Einiges gelöscht, gerne prüfen, aber denke das macht so Sinn
 
-Aus dem Ziel folgen vier Forschungsfragen, die der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} begründet:
+Aus dem Ziel der Arbeit folgen vier Forschungsfragen, die der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} begründet:
 \begin{description}
-  \item[\frage*{einheitlich}] Wie lässt sich erreichen, dass derselbe Programmstand die Simulation und den realen G1 steuert und der Wechsel nur die Konfiguration ändert?
+  \item[\frage*{einheitlich}] Wie lässt sich erreichen, dass derselbe Programmstand die Simulation und den realen G1 steuert und der Wechsel nur die Konfiguration ändert? %Wechsel nur Konfiguration ist ja nicht wirklich die Frage sondern schon teil der lösung. Frage ist, wie ist es möglich, dass es möglichst einfach umgeschaltet wird ohne das der Nutzer aufwändig Dinge im Code ändern muss. Per Konfiguration die von der GUI gesetzt wird ist ja schon teil der Lösung
   \item[\frage*{abbildungsguete}] Wie gut bildet die Simulation das Verhalten des G1 ab, und wo liegen ihre Grenzen?
-  \item[\frage*{bedienung}] Welche Bedien- und Schutzmechanismen erlauben es Personen ohne Robotikerfahrung, Funktionen des G1 ohne Programmierung zu erproben, und begrenzen dabei Fehlbedienungen im Realbetrieb?
+  \item[\frage*{bedienung}] Welche Bedien- und Schutzmechanismen erlauben es Personen ohne Robotikerfahrung, Funktionen des G1 ohne Programmierung zu erproben, und begrenzen dabei Fehlbedienungen im Realbetrieb? %Inhalt passt denke ich, aber evtl lieber in zwei Sätze Teilen. Ja sind dann eigentlich zwei Fragen, aber sagen ja da gleiche, also weiterhin eine F
   \item[\frage*{modularitaet}] Wie lässt sich die Umgebung modular aufbauen, damit sie für vorab nicht bekannte Aufgaben und Folgeprojekte nutzbar bleibt?
 \end{description}
 
+%Nochmal sicherheitshalber Prüfen: Sind das wirklich alle Forschungsfragen? Fehlt eigentlich irgendwas? Machen die vier so sinn?
+
 % Eingrenzung: Kap. 5.1 (Schluss), Kap. 6.2.3 (Ersatzregler), Richtlinien §12 (Betreuerin 23.11.: keine Nutzerstudie, Erweiterbarkeit nicht eigens nachweisen).
-Die Eingrenzung folgt aus dem Ziel, eine Umgebung um vorhandene Regler zu bauen.
+Die Eingrenzung folgt aus dem Ziel, eine Umgebung um vorhandene Regler zu bauen. %Armplaner, PD, GUI ist aber zb völlig neu gebaut also stimmt der satz so nicht... also ja trotzdem viel vorhandenes aber nicht nur. Würde eher etwas wie Teil der Arbeit ist Hauptsächlich vorhande Systeme zusammen zu bauen o.ä 
 Nicht Gegenstand sind deshalb das Training und die Übertragung einer eigenen Regelungsstrategie für die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers das Stehen und Gehen, in der Simulation ein Ersatzregler aus einer veröffentlichten Lauf-Policy und einem eigenen Standregler (Abschnitt~\ref{sec:fortbewegungspfade}).
-Die Navigation ist nur in der Simulation umgesetzt.
-Die Arbeit stellt Schutzmechanismen für den Versuchsbetrieb bereit, aber keinen sicherheitstechnischen Nachweis im Sinne der Normen.
+Die Navigation ist nur in der Simulation umgesetzt. %Steht völlig alleine. Entweder entfernen oder einbinden. Ist dieser Satz an der Stelle notwendig? was soll er sagen?
+Die Arbeit stellt Schutzmechanismen für den Versuchsbetrieb bereit, aber keinen sicherheitstechnischen Nachweis im Sinne der Normen. %auch das hier: gehört das hier rein? oder eher 1.3? kann auch gut 1.2 sein, aber dann besser in den text
 Die Bewertung ist technisch und stützt sich auf Messungen, Tests und Analysen des Programmstands.
-Eine Befragung von Nutzern entfällt, weil die Umgebung neu entsteht und kein Vorher-Zustand vorliegt, mit dem sie sich vergleichen ließe.
 Für \frage{modularitaet} genügt die Darstellung des modularen Aufbaus. Ein eigener Erweiterungsversuch ist nicht vorgesehen.
 
 \section{Vorgehen und Aufbau der Arbeit}
 \label{sec:aufbau}
-Die Arbeit führt von den Grundlagen über den Handlungsbedarf zur Entwicklung der Umgebung und zu ihrer Bewertung, wie Abbildung~\ref{fig:aufbau} zeigt.
+Die Arbeit führt, wie Abbildung~\ref{fig:aufbau} zeigt, von den Grundlagen über den Handlungsbedarf zur Entwicklung der Umgebung und zu ihrer Bewertung.
 Die Kapitel~\ref{chap:humanoide} bis~\ref{chap:faehigkeiten} legen die Grundlagen.
-Die Kapitel~\ref{chap:simulation} und~\ref{chap:faehigkeiten} schließen jeweils mit dem, was daraus für die Umgebung folgt.
+Die Kapitel~\ref{chap:simulation} und~\ref{chap:faehigkeiten} schließen jeweils mit dem, was daraus für die Umgebung folgt. %Hier irgendwie dopplung 2-4 ist grundlagen aber 3-4 ist was für die umgebung folgt
 Kapitel~\ref{chap:humanoide} beschreibt humanoide Roboter in der Produktion sowie Hardware und Software-Schnittstellen des Unitree G1.
 Kapitel~\ref{chap:simulation} behandelt Simulation in der Robotik mit der Lücke zwischen Simulation und Realität, Physiksimulatoren mit dem Schwerpunkt MuJoCo, die Middleware ROS~2 mit DDS, die Containerisierung und die Sicherheit beim Betrieb von Robotern.
 Kapitel~\ref{chap:faehigkeiten} stellt Verfahren für Fortbewegung, Manipulation und Bedienung humanoider Roboter sowie verwandte Arbeiten zum G1 vor.
@@ -90,6 +98,7 @@ Es schließt mit dem Handlungsbedarf, der die Arbeiten am Ziel der Arbeit wertet
   \label{fig:aufbau}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%vermerken in Abschlussprüfung, dass Abb 1.2 gut im Text wandern kann, wenn es am ende zb genau zweischen zwei seiten und so leerzeilen verursachen würde. Akruell steht es aber an einer recht willkürlichen Stelle. Im text irgendwo zwischen kapitel 2-4 und 5-8
 
 Kapitel~\ref{chap:konzept} legt zuerst die Anforderungen mit Kennzahlen und Zielwerten fest.
 Danach entwirft es die Umgebung entlang dieser Anforderungen: Ausgangsbasis und Eigenleistung, Gesamtarchitektur mit der Umschaltung zwischen Simulation und Realbetrieb, Sicherheits- und Bedienkonzept sowie den modularen Aufbau.
