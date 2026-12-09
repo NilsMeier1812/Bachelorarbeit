@@ -410,7 +410,8 @@ Gewählt ist ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Stan
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Zwei kombinierte Regler“ (Grund für die Kombination) und „Bekannte Einschränkungen“ (reserve[], „nicht für den Realeinsatz gedacht“);
 % Tabelle „Beteiligte Dateien“ (policies/*)
 Der Standregler ergänzt die Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
-\qf{Herkunft und Training der WBC-AGILE-Policies (L14, Zhao2026 noch in \_Vorschläge)}
+Die beiden Policies von NVIDIA stammen aus AGILE, einem quelloffenen Ablauf auf Basis von Isaac Lab und RSL-RL \icite{Zhao2026}\ev{Zhao2026.03}.
+Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit steigendem Schwierigkeitsgrad trainiert \cite{Zhao2026}\ev{Zhao2026.07}.
 \pruefen{Auswahlkriterien und verworfene Policies von Nils (N5)}
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Bekannte Einschränkungen“ (Sim-Stellvertreter; Abweichung der AGILE-Policy vom Isaac-Lab-Training)
