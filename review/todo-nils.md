@@ -295,7 +295,7 @@ Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap.
 
 - [x] **AN1 Controller-Grafik:** Platzhalter in Anhang A.5 (`fig:anh_controller`). Vorlage `g1pilot/docs/images/ps4_belegung.svg`, dort ist „Options“ noch mit „Arme übernehmen“ beschriftet, richtig ist „sperren“. → 09.12. gebaut (Variante B je Modus, `Bilder/tikz/controller-belegung.tex`), Belegung aus Code 6d519dc. G1-Doku `11-A-Controller.md` nennt beim Voll-Notaus noch 2 s statt 1,5 s. Geh-Tempo per L2 + Steuerkreuz auf Wunsch Nils entfernt (Grafik, Tabelle A.5 und G1 PR #82). Bitte PR #82 mergen und auf BA-Stable bringen, sonst passt der Anhang nicht zum Bezugsstand.
 - [ ] **AN2 Bildschirmfotos:** Startmenü, Seite Simulation (A.2, `fig:anh_startmenue`) und Bedienseite auf dem Smartphone (A.6, `fig:anh_smartphone`). Als PNG nach `Bilder/` oder in den Chat.
-- [ ] **AN3 Testumgebung (Anhang C):** Betriebssystem des PCs, Docker-Version, Versionen von MuJoCo, CycloneDDS, Pinocchio im Container, Roboter (Ausführung, Softwarestand), Hände (siehe Kap. 5, N4). Python im Container (3.10.12) ist eingetragen.
+- [ ] **AN3 Testumgebung (Anhang C):** Noch offen: Roboter (Ausführung, Softwarestand) und Hände (siehe Kap. 5, N4). 10.12. eingetragen: Ubuntu 22.04.5 LTS, Docker 29.9.3, MuJoCo 3.16.0, Pinocchio 4.1.0 (Sim) / 4.0.0 (Real), Cyclone DDS 0.10.5 mit rmw_cyclonedds_cpp 1.3.4, Python 3.10.12.
 - [x] **AN4 Widerspruch Voll-Notaus am Controller:** Kap. 6 (sec:controller) nennt 2\,s Haltezeit, Code 6d519dc hat 1,5\,s für Controller und Bedienoberfläche. Anhang B.2 und A.7 stehen auf 1,5\,s, der Satz in Kap. 6 gehört zum Kapitel-Thread.
 
 
@@ -310,7 +310,7 @@ Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwort
 - [x] B5: Grund für kp 150 / kd 12 in der Sim → aus dem Code-Kommentar übernommen (Realwerte = Unitree-Beispiel unter der Obergrenze 80, MuJoCo braucht höhere Dämpfung), 7.3.2.
 - [x] B12: eigener Bahnplaner → 6.4.3 nennt jetzt „eigenes System, kein MoveIt“ mit der Leitidee aus der Doku (Hand darf auf Fläche starten/enden ohne Umweg). G1Pilot als Basis: Nils „gute Grundlage für genau das“, Text in 5.2 bleibt, bis die offenen Kommentare dort geklärt sind.
 - [x] B15: Beispielkreuz bei „Korrektur von Grammatik und Rechtschreibung“ gesetzt (`\XBox` statt `\Square`). **Bitte selbst ankreuzen, was wirklich zutrifft**, und das Beispiel ggf. zurücksetzen.
-- [ ] B16: Versionen aus den Images ablesen und in Anhang C bzw. die Limitierung „Softwarestände“ eintragen. Befehl im Ordner `G1/g1pilot` nach `make build`:
+- [x] B16 (10.12. erledigt: Ausgabe von Nils in Anhang C und Limitierung „Softwarestände“ eingetragen): Versionen aus den Images ablesen und in Anhang C bzw. die Limitierung „Softwarestände“ eintragen. Befehl im Ordner `G1/g1pilot` nach `make build`:
   ```bash
   docker run --rm g1pilot-mujoco:v1.0 sh -c "python3 -c 'import mujoco; print(\"MuJoCo\", mujoco.__version__)'; pip3 show cyclonedds | grep -E '^(Name|Version)'"
   for img in g1pilot-sim:v1.1.0 g1pilot-real:v1.2.0; do echo "== $img"; docker run --rm --entrypoint bash $img -c "python3 -c 'import pinocchio; print(\"Pinocchio\", pinocchio.__version__)'; dpkg-query -W ros-humble-rmw-cyclonedds-cpp ros-humble-cyclonedds"; done
