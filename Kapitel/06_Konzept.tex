@@ -6,9 +6,12 @@
 \label{chap:konzept}
 % Basis: Plan review/plan-kap6.md Abschnitt 5 „Kapiteleinleitung“; Grundsätze abgeleitet aus G1@6a40e47
 % g1pilot/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
-Die Umgebung ist nach drei Grundsätzen angelegt, die sich durch alle Bausteine ziehen \pruefen{Wortlaut der Entwurfsgrundsätze von Nils bestätigen (N2)}.
+% 10.12.2026 (Nils, N2): Grundsätze bestätigt. Reihenfolge umgestellt, damit die Anforderungen die Gliederung bestimmen
+% und die Grundsätze nicht wie eine zweite Gliederung wirken.
+Das Konzept der Umgebung leitet sich aus den Anforderungen ab, die Abschnitt~\ref{sec:anforderungen} festlegt.
+Jeder Baustein der folgenden Abschnitte wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} begründet.
+Drei Grundsätze kehren dabei in mehreren Bausteinen wieder.
 Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die kein Bedienweg umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
-Jeder Baustein wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} begründet, die Abschnitt~\ref{sec:anforderungen} festlegt.
 
 % ======================================================================
 % Seit 06.12.2026 (Nils 25.11./06.12.: Kap. 5 aufgelöst, Datei 05 wird nicht mehr eingebunden): Anforderungen aus dem

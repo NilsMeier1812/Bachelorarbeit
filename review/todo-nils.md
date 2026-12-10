@@ -181,7 +181,7 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
       am 15.10. Für Kap. 8 (gleich mit Kap. 5, N9); in 6.3.3 steht der Realtest seit 23.11. nicht mehr (P17).
 
 **Entscheidungen**
-- [ ] **N2 Entwurfsgrundsätze** in der Kapiteleinleitung (Erklärung im Thread): einverstanden?
+- [x] **N2 Entwurfsgrundsätze** in der Kapiteleinleitung (Erklärung im Thread): einverstanden? *ja (10.12.)*
 - [x] **N10 Nachweis der Erweiterbarkeit (8.4.1):** *entfällt in dieser Form (Betreuerin, 23.11.):* kein Nachweis, sondern Frage „wie modular?“ mit dem Docker-Container als Lösung. Siehe Kap. 5, N5.
 - [ ] **Abb. 5.4 Betriebszustände** (`fig:betriebszustaende`, Kapitel/06_Konzept.tex ab Zeile ~420, Grafik „Stopp, Not-Halt und Voll-Notaus im Realbetrieb“): du willst sie noch anpassen bzw. prüfen (Nils, 10.12.). Bis dahin ändert kein Thread etwas daran.
 - [x] **Voll-Notaus in der Bedienoberfläche** (23.11.): Text und Abb. 6.3 sind angepasst. → Code ist in BA-Stable @ 6a40e47 (Knopf VOLL-NOTAUS 1,5 s halten), Datenbasis-Kommentar nachgetragen (24.11.).
@@ -332,4 +332,4 @@ Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwort
 - [x] 5.5.3 Alternativen (Skript, Choregraphe, Lernen aus Demonstrationen) gestrichen.
 - [x] 7.5.2 Dokumentation der Andockpunkte: *wird separat geprüft, Marke entfernt.*
 - [x] Sicherheitstests 7.4.1/7.6.1/8.1 und Anhang Testumgebung: *Lauf 10.12. (eb11b85 = 7fe95c5 + Dockerfiles), 621/623 bestanden, 2 nur Sim, eingetragen; Protokoll Daten/kap8/sicherheitstests_2026-12-10.txt.*
-- [ ] Offen: N2 Entwurfsgrundsätze (Kap. 5, Einleitung).
+- [x] N2 Entwurfsgrundsätze: *passt (10.12.), Einleitung so umgestellt, dass die Anforderungen die Gliederung bestimmen.*
