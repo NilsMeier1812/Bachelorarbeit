@@ -618,16 +618,13 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   \item \textbf{Fortbewegung:} Simulation und Roboter nutzen verschiedene Regler. Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler (Abschnitt~\ref{sec:fortbewegungspfade}), und gelernte Policies werden nicht auf den Roboter übertragen. Für \frage*{abbildungsguete} ist deshalb nur die Armbewegung bewertet, nicht das Gehen.
   \item \textbf{Armregler:} Simulation und Roboter arbeiten mit unterschiedlichen Verstärkungen des Armreglers (Abschnitt~\ref{sec:eval_manipulation}). Bei den Fahrten aus \vers*{simreal} kamen seine Sollwerte in der Simulation zeitweise nur rund zehnmal je Sekunde (Abschnitt~\ref{sec:eval_echtzeit}), die Ursache ist offen.
   \item \textbf{Navigation:} Die Navigation läuft nur in der Simulation und ist nicht Gegenstand der Versuche.
-  \item \textbf{Referenz:} \vers{simreal} misst gegen die Gelenkwinkelgeber des Roboters, nicht gegen ein externes Messsystem. Fehler, die Simulation und Gelenkwinkelgeber gleichermaßen betreffen, bleiben unentdeckt.
-  \item \textbf{Fehlerfälle:} Fehlerfälle wie der Ausfall eines Bedienwegs sind nur durch Tests gegen die Attrappe geprüft, die die Mechanik des Roboters nicht abbildet.
-  \item \textbf{Absinken der Arme:} Nach dem Not-Halt sinken die Arme gedämpft 98 bis 272\,mm ab. Der Raum darunter muss frei sein.
   \item \textbf{Realbetrieb:} Die unabhängige Schutzebene am Roboter bilden eine zweite Person an der Fernbedienung des Herstellers und der Kran (Abschnitt~\ref{sec:schutzmechanismen}). Die Umgebung allein ersetzt sie nicht.
-  \item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
+  %\item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
+  %Entfernt weil das so nicht stimmt. Bei den tests ja, aber ich hab beim Videodreh den Not-Halt einmal getriggert und er ist dann stehen geblieben
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
 % DB: G1@7fe95c5 g1pilot/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
   \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
-  \item \textbf{Umfang:} Am Roboter liegen je Versuch nur wenige Läufe vor, daher nennt das Kapitel Median und Spannweite ohne statistische Tests.
 \end{itemize}
 Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}.
 Dieser Weg setzt mehrere Verfahren voraus und ist hier nicht anwendbar, weil nur eine Umgebung bewertet wird. Die Arbeit belegt die Übertragbarkeit deshalb direkt, für die Armbewegung über \vers{simreal}.
