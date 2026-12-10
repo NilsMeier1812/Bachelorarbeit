@@ -65,6 +65,12 @@
       \step[fieldsource=entrykey, match=\regexp{^MVO2023$}, final]
       \step[fieldset=note, fieldvalue={ABl. L 165 vom 29.6.2023, S.~1–102}]
     }
+    % Preprints (Nils 10.12.2026): im Text nicht als Preprint kennzeichnen, sondern hier im Eintrag.
+    % Gilt für alle Einträge mit Verlag arXiv (Zotero: Repository/Publisher "arXiv").
+    \map[overwrite]{
+      \step[fieldsource=publisher, match=\regexp{\AarXiv\z}, final]
+      \step[fieldset=note, fieldvalue={Preprint, nicht begutachtet}]
+    }
     % Version des Handbuchs (stand in Zotero unter "Extra")
     \map[overwrite]{
       \step[fieldsource=entrykey, match=\regexp{^Inspire2024$}, final]
