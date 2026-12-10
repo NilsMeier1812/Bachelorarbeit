@@ -95,7 +95,7 @@ Entwurf: `Kapitel/02_Humanoide_G1.tex` (Überarbeitung 04.12.2026 nach deinen Pu
 - [ ] **F8 Quelle Rubber Hands (07.12.):** Für den Satz in 2.2 „Neben den Händen von Unitree …“ fehlt ein Beleg, dass Unitree
       die Rubber Hands anbietet (z. B. Produktseite oder Handbuch als PDF ins Quellen-Repo). Bis dahin steht dort `\qf{}`.
 - [ ] **F9 Abb. 2.1 wählen (07.12.):** Variante A (Striche, eingebunden) oder B (Flächen, `Bilder/tikz/g1-kinematik-variante-b.tex`).
-- [ ] **F5 optional:** Foto des Laborroboters nach `Bilder/kap2/g1-labor.jpg`.
+- [x] **F5 optional:** Foto des Laborroboters nach `Bilder/kap2/g1-labor.jpg`. *Geliefert 10.12., als Abb. `fig:g1_foto` in 2.2 eingebaut.*
 
 ## Kapitel 4 – Fähigkeiten humanoider Roboter und verwandte Arbeiten
 
@@ -302,7 +302,7 @@ Kap. 9 wird als letztes fertig: die `\pruefen{}` in 9.1 lösen sich, sobald Kap.
 
 ## Abbildungen und Tabellen (Thread „Abbildungen und Tabellen bewerten und ergänzen“, 09.12.2026)
 Bewertung und Entscheidungen im Doc https://claude.ai/artifact/AiZiWYA38HbP9K535aNEFW.
-- [ ] AB1 Foto des realen G1 EDU für Abschnitt 2.2 (ganzer Roboter mit Beinen und Händen, möglichst ohne Shirt, z. B. am Kran oder stehend). Bisher zeigt der Haupttext den Roboter nur schematisch. Das Videodreh-Foto zeigt nur den Oberkörper.
+- [x] AB1 *(10.12. geliefert, `fig:g1_foto`)* Foto des realen G1 EDU für Abschnitt 2.2 (ganzer Roboter mit Beinen und Händen, möglichst ohne Shirt, z. B. am Kran oder stehend). Bisher zeigt der Haupttext den Roboter nur schematisch. Das Videodreh-Foto zeigt nur den Oberkörper.
 - [ ] AB2 Entwurf neue Abb. 7.2 (gemessener Gelenkwinkelverlauf statt Balken) ansehen und entscheiden: ersetzen oder alte Abb. behalten.
 - [ ] AB3 Leerraum durch Gleitobjekte (Kap. 3 S. 14, Tab. 5.1 nach Kapitelanfang, Tab. 7.1, Abb. 5.4/5.5) erst in der Schlussrunde beheben (Nils 09.12.).
 

@@ -1,0 +1,17 @@
+% Bedienoberfläche im Modus Greifen mit den vier Bereichen (eigene Darstellung, Bildschirmfoto von Nils, 10.12.2026, Simulation).
+% Bild: Bilder/kap7/demo-gui-gesamt.jpg (1919 x 1042 px, Titelleiste des Fensters abgeschnitten).
+% Koordinaten in Bildpunkten, y von oben; \baPx rechnet in cm um (Bildbreite = \textwidth = 16 cm).
+\begin{tikzpicture}[ba, x=16cm/1919, y=-16cm/1919]
+  \node[anchor=north west, inner sep=0pt] at (0,0) {\includegraphics[width=16cm]{Bilder/kap7/demo-gui-gesamt.jpg}};
+  \tikzset{bereich/.style={draw=white, line width=1pt, dash pattern=on 4pt off 2pt},
+           nummer/.style={circle, fill=white, draw=baGrau, line width=0.6pt, inner sep=0pt, minimum size=4.2mm, font=\footnotesize\bfseries, text=black}}
+  % 1 Kopfleiste, 2 Arbeitsfläche, 3 Seitenleiste, 4 Statusleiste
+  \draw[bereich] (4,4) rectangle (1915,68);
+  \draw[bereich] (8,78) rectangle (1608,972);
+  \draw[bereich] (1622,78) rectangle (1913,1036);
+  \draw[bereich] (8,980) rectangle (1608,1038);
+  \node[nummer] at (1150,36) {1};
+  \node[nummer] at (900,120) {2};
+  \node[nummer] at (1768,560) {3};
+  \node[nummer] at (1100,1009) {4};
+\end{tikzpicture}
