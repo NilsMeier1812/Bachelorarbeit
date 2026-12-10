@@ -348,6 +348,8 @@ die Funde nummeriert in einem Bild je Abbildung. Die Werte in Klammern sind die 
 - **Gleiche Abstände:** Zwischenräume einer Reihe oder Spalte sind gleich (höchstens 2,5 pt verschieden).
 - **Bündige Kanten:** Kanten, die übereinanderliegen sollen, sind genau bündig. Ein Versatz zwischen 1 und 4 pt wirkt
   wie ein Fehler: entweder bündig oder deutlich versetzt.
+- **Nachbarn auf einer Höhe (Nils, 10.12.2026):** Zwei etwa gleich hohe Kästen direkt nebeneinander haben dieselbe
+  Ober- und Unterkante oder zumindest dieselbe Mitte. `grafikcheck.py` warnt sonst („nicht auf gleicher Höhe“).
 - **Luft:** Text klebt nicht an fremden Kästen (mindestens 1,5 pt Abstand).
 - **Trenner mittig (Nils, 07.12.2026):** Ein Trenner zwischen Teilbildern (`ba trenner`) hat zur nächsten Kante bzw.
   zum nächsten Inhalt links und rechts (oben und unten) denselben Abstand (höchstens 1 pt verschieden). Anlass: Abb.

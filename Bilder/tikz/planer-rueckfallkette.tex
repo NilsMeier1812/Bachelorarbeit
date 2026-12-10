@@ -14,14 +14,22 @@
   \node[stufe, right=of s2] (s3) {\textbf{Stufe 3}\\ RRT-Connect mit $C_\mathrm{min}$, dann Glättung};
   \node[stufe, right=of s3] (s4) {\textbf{Stufe 4}\\ kleinerer Abstand, auch über Lauf-Pose};
   \node[ende, right=of s4, draw=baAkzent, text=baAkzent] (nw) {kein Weg\\ gefunden};
-  \node[ende, below=10mm of z, draw=baAkzent, text=baAkzent] (ab) {Ziel\\ abgelehnt};
+  % „Ziel abgelehnt“ genau so hoch wie der Kasten „Abschlussprüfung“ (Oberkante 8 mm, Unterkante 18 mm unter den Stufen)
+  \coordinate (aba) at ($(z.south west)+(0,-8mm)$);
+  \coordinate (abb) at ($(z.south east)+(0,-18mm)$);
+  \draw[ba block, draw=baAkzent] (aba) rectangle (abb);
+  \node[font=\footnotesize, align=center, text=baAkzent] (ab) at ($(aba)!0.5!(abb)$) {Ziel\\ abgelehnt};
   % Abbruchwege
   \draw[ba pfeil] (z) -- (s1);
   \draw[ba pfeil] (s1) -- (s2);
   \draw[ba pfeil] (s2) -- (s3);
   \draw[ba pfeil] (s3) -- (s4);
   \draw[ba pfeil] (s4) -- (nw);
-  \draw[ba pfeil, baAkzent] (z) -- node[right, font=\footnotesize, align=left] {in\\ Kollision} (ab);
+  \draw[ba pfeil, baAkzent] (z.south) -- (z.south |- aba);
+  % Beschriftung beidseits des Pfeils auf einer Zeile (Nils, 10.12.)
+  \path (z.south) -- (z.south |- aba) coordinate[pos=0.5] (abm);
+  \node[font=\footnotesize, text=baAkzent, anchor=base east, inner xsep=1.5mm] at ([yshift=-0.7ex]abm) {in};
+  \node[font=\footnotesize, text=baAkzent, anchor=base west, inner xsep=1.5mm] at ([yshift=-0.7ex]abm) {Kollision};
   \node[font=\footnotesize, text=baGrau, anchor=south west, inner xsep=0pt] at ([yshift=1mm]s1.north west) {Pfeil nach rechts: keine gültige Bahn, nächste Stufe};
   % Gemeinsamer Ausgang
   \coordinate (zpa) at ($(s1.south west)+(0,-8mm)$);

@@ -273,6 +273,41 @@ def pruefen(f):
                 if GLEICH < d < BUENDIG:
                     out.append(("WARNUNG", union([a, b]), f"{name} Kanten zweier Kästen um {d:.1f} pt versetzt (bündig oder deutlich versetzt)"))
                     break
+    # W9 Nachbarkästen nebeneinander (bzw. übereinander) weder oben/unten noch mittig ausgerichtet
+    # (Nils, 10.12.2026, Abb. Rückfallkette: „Ziel abgelehnt“ neben dem Abschlusskasten, beide Kanten um > 4 pt versetzt).
+    # W6 meldet nur knapp versetzte Kanten (GLEICH bis BUENDIG); deutlich versetzte Nachbarn galten bisher als gewollt.
+    # Gewollt ist aber nur: eine Kante bündig oder die Mitten gleich. Sonst Warnung.
+    NACHBAR = 15 * MM
+    for i in range(len(textkaesten)):
+        for j in range(i + 1, len(textkaesten)):
+            a, b = textkaesten[i], textkaesten[j]
+            # nur nebeneinander: übereinander versetzte Spalten sind in Ablaufbildern oft gewollt (viele Fehlalarme)
+            for quer, laengs, name in (((1, 3), (0, 2), "nebeneinander"),):
+                lo, hi = quer
+                ueberl = min(a[hi], b[hi]) - max(a[lo], b[lo])
+                kleiner = min(a[hi] - a[lo], b[hi] - b[lo])
+                if kleiner <= 0 or ueberl < 0.5 * kleiner:
+                    continue
+                # nur etwa gleich hohe Kästen (Höhe weicht < 25 % ab): ungleich hohe sind bewusst anders gesetzt
+                if kleiner < 0.75 * max(a[hi] - a[lo], b[hi] - b[lo]):
+                    continue
+                # ein Kasten liegt quer ganz im Bereich des anderen (z. B. breiter Sammelkasten unter mehreren): gewollt
+                if (a[lo] - TOL <= b[lo] and b[hi] <= a[hi] + TOL) or (b[lo] - TOL <= a[lo] and a[hi] <= b[hi] + TOL):
+                    continue
+                l0, l1 = laengs
+                abst = max(a[l0], b[l0]) - min(a[l1], b[l1])
+                if abst <= 0 or abst > NACHBAR:
+                    continue
+                zwischen = [c for c in textkaesten if c is not a and c is not b
+                            and min(a[l1], b[l1]) - TOL <= c[l0] and c[l1] <= max(a[l0], b[l0]) + TOL
+                            and min(c[hi], a[hi], b[hi]) - max(c[lo], a[lo], b[lo]) > 0]
+                if zwischen:
+                    continue
+                d1, d2 = abs(a[lo] - b[lo]), abs(a[hi] - b[hi])
+                dm = abs((a[lo] + a[hi]) - (b[lo] + b[hi])) / 2
+                if d1 > GLEICH and d2 > GLEICH and dm > GLEICH:
+                    kanten = ("oben", "unten") if name == "nebeneinander" else ("links", "rechts")
+                    out.append(("WARNUNG", union([a, b]), f"zwei Kästen {name} nicht auf gleicher Höhe ({kanten[0]} {d1:.1f} pt, {kanten[1]} {d2:.1f} pt, Mitte {dm:.1f} pt versetzt)"))
     # W8 Trenner zwischen Teilbildern mittig: gleicher Abstand zur nächsten Kante links und rechts (bzw. oben/unten).
     # Trenner = lange gerade Linie, die keinen Kasten berührt und links wie rechts Inhalt hat.
     for lage, pos, a, e in f.gerade:
