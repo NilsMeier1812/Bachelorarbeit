@@ -13,3 +13,9 @@ belege:
   kernaussage: 'Decoupled WBC: RL für den Unterkörper, IK für den Oberkörper.'
   quelle: exzerpt
   kommentar: Kap. 4.1
+- id: NvidiaGR00TWBC.03
+  seite: '3'
+  zitat: All three models use the SONIC universal-token controller, produce 64-dimensional latent motion tokens, run the controller at 50 Hz, and support SMPL pose, G1 motion reference, and teleoperation inputs.
+  kernaussage: Die drei SONIC-Modelle für den G1 laufen mit 50 Hz und nehmen SMPL-Posen, Bewegungsreferenzen des G1 und Teleoperation als Eingabe.
+  quelle: exzerpt
+  kommentar: Kap. 4.1 Policy-Tabelle, Spalte Ansteuerung (10.12.2026)

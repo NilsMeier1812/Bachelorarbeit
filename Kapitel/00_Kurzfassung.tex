@@ -1,0 +1,18 @@
+% Kurzfassung, Entwurf 10.12.2026 (Nils: „mach fertig, was du ohne mich kannst“).
+% Richtlinien-BA.md K3/§3: Die Vorlage verlangt keine Kurzfassung, die Referenz-BAs haben keine. Deshalb in main.tex
+% nur auskommentiert eingebunden. Wenn die Betreuerin eine will: dort die Zeile \input{Kapitel/00_Kurzfassung} einkommentieren.
+% Inhalt = Eigenleistung, Zahlen aus Kap. 7 (Datei 08: sec:eval_code, sec:eval_echtzeit, sec:eval_manipulation,
+% sec:eval_sicherheit, sec:eval_bedienaufwand, tab:abgleich). Keine neuen Aussagen gegenüber dem Haupttext.
+\chapter*{Kurzfassung}
+\addcontentsline{toc}{chapter}{Kurzfassung}
+Diese Arbeit entwickelt für den humanoiden Roboter Unitree G1 eine aufgabenunabhängige Simulations- und Ausführungsumgebung.
+In ihr erproben Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung, zuerst in der Simulation und danach am realen Roboter.
+Grundlage ist das quelloffene ROS-2-Paket G1Pilot. Die Arbeit ergänzt es um eine MuJoCo-Simulation mit der Herstellerschnittstelle des Roboters, einen Ersatzregler für Stehen und Gehen, einen Bahnplaner für die Arme, ein gestuftes Sicherheitskonzept und mehrere Bedienwege.
+Die Umgebung läuft in Containern, und der Wechsel zwischen Simulation und Roboter ändert nur die Konfiguration.
+
+Die Evaluation zeigt, dass die Simulation auf dem Referenz-PC mit einem Echtzeitfaktor von 0,98 bis 0,99 läuft.
+Nach derselben Folge von Armposen liegt die Hand in der Simulation und am Roboter im Median 7 bis 27\,mm auseinander.
+Der Roboter erreicht dieselbe Pose dabei von Lauf zu Lauf auf wenige Millimeter genau wieder.
+Der Not-Halt schaltet die Arme über Bedienoberfläche, Controller und Smartphone im Median nach 103 bis 135\,ms kraftlos, und der stehende Roboter bleibt dabei aufrecht.
+Bis zur ersten Bewegung braucht es ein bis fünf Bedienhandlungen.
+Abläufe lassen sich damit in der Simulation einrichten und am Roboter wiederholt ausführen. Greifposen werden am Roboter einmal nachgelernt.

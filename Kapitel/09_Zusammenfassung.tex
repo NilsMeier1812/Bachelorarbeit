@@ -1,8 +1,8 @@
 % Entwurf 25.11.2026 (Kapitelplan: Claude-Dokument https://claude.ai/artifact/XuFk1M5Ke3kRyD95SYhnTv, Fragen Z1–Z9).
 % Seitenbudget 3 S. (review/seitenbudget.md), Entwurf ca. 4 S. Kürzungsreserve: tab:forschungsfragen oder fig:ausblick.
 % Zusammenfassung = Eigenleistung mit Verweis auf Kap. 5–8, ohne neue Quellen. Belege nur im Ausblick, nur vorhandene Belege.
-% Ergebnisse aus Kap. 8 fehlen noch: alle Urteile und Zahlen als \pruefen{} (Z4). Eigenname der Plattform offen (Z9), bis dahin „Umgebung“.
-% Code-Bezugsstand: G1 BA-Stable @ 6a40e47.
+% 10.12.2026: Ergebnisse aus der Evaluation (Datei 08, Kap. 7) übernommen (Nils: „mach fertig, was du ohne mich kannst“). Eigenname offen, bis dahin „Umgebung“.
+% Code-Bezugsstand: G1 BA-Stable @ 7fe95c5.
 \chapter{Zusammenfassung und Ausblick}
 \label{chap:zusammenfassung}
 Mit dieser Arbeit liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft. Bedienoberfläche und Standard-Eingabegeräte sind auf Personen ohne Vorerfahrung ausgelegt.
@@ -34,21 +34,27 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
     \frage*{einheitlich} & \textbf{\fragesw{einheitlich}}: Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
     \frage*{abbildungsguete} & \textbf{\fragesw{abbildungsguete}}: Die Simulation läuft mit einem Echtzeitfaktor von 0,98 bis 0,99. Die Hand liegt am Ende einer Pose 7 bis 27\,mm neben der Hand am Roboter. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
     \frage*{bedienung} & \textbf{\fragesw{bedienung}}: Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. Der Not-Halt schaltet die Arme über alle drei Bedienwege nach rund 0,1\,s kraftlos, die erste Bewegung braucht 1 bis 5 Bedienhandlungen. & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
-    \frage*{modularitaet} & \textbf{\fragesw{modularitaet}}: Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}\\\hline
+    \frage*{modularitaet} & \textbf{\fragesw{modularitaet}}: Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}, \ref{sec:eval_f4}\\\hline
   \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
 Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
-Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand \pruefen{Bestätigung durch Code-Vergleich (\vers*{codevergleich}) aus Abschnitt~\ref{sec:eval_f1} einsetzen}.
+Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand.
+% Basis: Kap. 7, sec:eval_code (63 Stellen in elf Dateien @7fe95c5, Daten/kap8/v1_betriebsart.py).
+Die Analyse des Programmcodes bestätigt das. Im Code werten 63 Stellen die Betriebsart aus, und alle lesen denselben Schalter der Konfiguration zur Laufzeit. Der Wechsel ändert deshalb keinen Code (Abschnitt~\ref{sec:eval_code}).
+Die Stellen betreffen vor allem die Anzeige, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille. Derselbe Programmstand bedeutet deshalb nicht dasselbe Verhalten.
 Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen.
 In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
 
-% F2. Basis: Kap. 5 (A3, A4 mit K3.1, K3.2, K4.1, K4.2), Kap. 8.2 (noch Gerüst).
+% F2. Basis: Kap. 5 (Anforderungen echtzeit, uebertragbarkeit), Kap. 7 sec:eval_echtzeit, sec:eval_manipulation (tab:v7, tab:v7_wiederholung), tab:abgleich.
 Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
-\pruefen{Ergebnis Echtzeitfaktor und Takttreue auf dem Referenz-PC (\vers*{echtzeitmessung}, Abschnitt~\ref{sec:eval_echtzeit}) einsetzen}
-\pruefen{Ergebnis Abweichung der Handposition (\vers*{simreal}, Abschnitt~\ref{sec:eval_manipulation}) einsetzen}
+Auf dem Referenz-PC lief die Simulation im Stand, bei Armfahrten und beim Gehen mit einem Echtzeitfaktor von 0,98 bis 0,99 (Abschnitt~\ref{sec:eval_echtzeit}).
+Bei den Armfahrten für den Vergleich mit dem Roboter kamen die Sollwerte des Armreglers jedoch zeitweise nur rund zehnmal je Sekunde, sodass \anf*{echtzeit} nur teilweise erfüllt ist.
+Dieselbe Posenfolge endet in der Simulation und am Roboter mit Händen, die im Median 7 bis 27\,mm auseinanderliegen (Abschnitt~\ref{sec:eval_manipulation}).
+Der Abstand geht fast ganz auf den Roboter zurück. Er verfehlt die Ziele um 3,4 bis 37,9\,mm, erreicht dieselbe Pose aber von Lauf zu Lauf auf wenige Millimeter wieder.
+Abläufe lassen sich damit in der Simulation einrichten. Wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
@@ -57,17 +63,25 @@ Sie hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die
 Energieentzug führt beim balancierenden Humanoiden zu einem unkontrollierten Sturz, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03}.
 Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführt, und weil alle Bedienwege nur Ziele senden, gelten diese Mechanismen für jeden Bedienweg gleich (Abschnitte~\ref{sec:schutzmechanismen} und~\ref{sec:bedienwege_konzept}).
 Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
-\pruefen{Ergebnisse zu Not-Halt und Ausfall eines Bedienwegs (\vers*{nothalt}) und zum Bedienaufwand (\vers*{bedienaufwand}) aus Abschnitt~\ref{sec:eval_f3} einsetzen}
+% Basis: Kap. 7 sec:eval_sicherheit (tab:nothalt_real, Bahnplaner), sec:eval_bedienaufwand (tab:bedienaufwand).
+Am Roboter schaltet der Not-Halt die Arme über alle drei Bedienwege kraftlos, im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht und beim Smartphone rund 0,3\,s nach dem Druck (Abschnitt~\ref{sec:eval_sicherheit}).
+Der G1 blieb dabei jedes Mal aufrecht stehen, ausgelöst wurde der Not-Halt allerdings nur im Stand.
+Der Bahnplaner fand für jedes vorgegebene Ziel eine Bahn, die Tisch und Hindernisse unterwegs nicht berührt.
+Bis zur ersten Arm- oder Gehbewegung braucht es ein bis fünf Bedienhandlungen. Nur die einmalige Einrichtung des PCs verlangt sieben Schritte in einem Terminal (Abschnitt~\ref{sec:eval_bedienaufwand}).
+\pruefen{Ergebnis der Sicherheitstests gegen die Attrappe ergänzen, sobald der Lauf aus Abschnitt~\ref{sec:eval_sicherheit} vorliegt}
 
 % F4. Basis: Kap. 6.5 (Einstiegssatz, Andockpunkte 3 Ebenen + Daten, zwei Profile), Betreuertreffen 23.11. (Modularität als Entwurfsfrage,
 % Docker als Lösung, kein Nachweis), Kap. 5 (A7 bleibt konzeptionell, N5).
-Zu \frage{modularitaet} beantwortet die Arbeit die Frage, wie sich Teile der Umgebung austauschen oder ergänzen lassen, ohne den Rest anzupassen, über ihren Aufbau.
+Zu \frage{modularitaet} beantwortet die Arbeit die Frage, wie die Umgebung für vorab nicht bekannte Aufgaben und Folgeprojekte nutzbar bleibt, über ihren Aufbau.
+Neue Aufgaben entstehen als Folgen in der Posendatei, ohne den Programmcode zu ändern (Abschnitt~\ref{sec:eval_aufgaben}).
 Externe Projekte docken auf drei Ebenen an, von der Arm-API über die ROS-2-Topics bis zur Herstellerschnittstelle, und je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abschnitt~\ref{sec:andockpunkte}).
 Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen (Abschnitt~\ref{sec:container_profile}).
-Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} konzeptionell bleibt \pruefen{Wortlaut \frage*{einheitlich} bis \frage*{modularitaet} mit Kap.~1 abgleichen (neue Fassung nach Betreuertreffen, Frage E1 im Kap.-1-Plan, noch offen)}.
+Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} für Folgeprojekte konzeptionell bleibt.
 
-% Abgleich: Kap. 8.4.1 (sec:abgleich, noch Gerüst).
-\pruefen{Abgleich \anf*{aufgaben} bis \anf*{kapselung} aus Abschnitt~\ref{sec:abgleich}: Anzahl erfüllt, teilweise erfüllt, verfehlt, und die verfehlten Anforderungen mit Ursache nennen}
+% Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 10.12.: 3 erfüllt, 4 teilweise, 0 verfehlt).
+Von den sieben Anforderungen erfüllt die Umgebung drei vollständig, nämlich \anf*{aufgaben}, \anf*{programmstand} und \anf*{kapselung}, und vier teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
+Bei der Echtzeit liegt das an den Lücken im Sollwertstrom des Armreglers, bei der Übertragbarkeit daran, dass Greifposen am Roboter nachgelernt werden.
+Beim Schutz stehen der Lauf der Sicherheitstests und ein Not-Halt im Gehen aus, und für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten.
 
 % Beiträge: aus Kap. 6.1.3 (tab:eigenleistung, Stufen „erweitert“ und „neu“). Richtlinien §3: Beiträge ausdrücklich benennen.
 \section{Beiträge und Grenzen der Arbeit}
@@ -84,7 +98,8 @@ Die Arbeit leistet vier Beiträge:
 % Kap. 8.4.3 (sec:limitierungen, Gerüst).
 Die Arbeit hat Grenzen, die sich aus ihrer Eingrenzung ergeben.
 Sie trainiert keine eigenen Lauf-Policies und überträgt keine Policy auf den realen Roboter. Die Navigation läuft nur in der Simulation, und die Schutzmechanismen orientieren sich am Rechtsrahmen, ohne dessen Erfüllung nachzuweisen.
-\pruefen{Weitere Limitierungen aus Abschnitt~\ref{sec:limitierungen} übernehmen, z.\,B. Umfang der Realversuche}
+% Basis: Kap. 7 sec:limitierungen (Umfang, Not-Halt im Gehen, Referenz).
+Am Roboter liegen je Versuch nur wenige Läufe vor, und die Armbewegung ist gegen die Gelenkwinkelgeber des Roboters gemessen, nicht gegen ein externes Messsystem (Abschnitt~\ref{sec:limitierungen}).
 
 \section{Ausblick}
 \label{sec:ausblick}
@@ -117,7 +132,7 @@ Alternativ ließe sich der Simulator randomisieren, sodass ein Modell im Trainin
 Die Navigation ist aus G1Pilot übernommen und läuft nur in der Simulation, ohne Wahrnehmung der Umgebung (Abschnitt~\ref{sec:navigation}).
 Für den Einsatz am realen G1 bräuchte sie eine Wahrnehmung von Hindernissen und der eigenen Lage.
 Diese ließe sich über die ROS-2-Topics als weiteres Modul anbinden, ohne die Bedienwege zu ändern.
-\pruefen{Sensorik des G1 für Navigation nennen, falls gewünscht, mit Beleg aus Kap.~\ref{chap:humanoide}}
+Als Sensoren bringt der G1 dafür eine Tiefenkamera und ein 3D-LiDAR mit \cite{Unitree2026}\ev{Unitree2026.07}.
 
 % 4 Externes Projekt. Basis: Kap. 5 (A7 konzeptionell). Nils 09.12. (Gutachten B8): Nutzerstudie nirgends nennen.
 Die Andockpunkte sind bisher nur konzeptionell erprobt.
