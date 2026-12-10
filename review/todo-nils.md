@@ -117,7 +117,7 @@ Entwurf: `Kapitel/04_Faehigkeiten_Verwandte_Arbeiten.tex`, Plan `review/plan-kap
 - [ ] **K7 Trochez2026** (PDF fehlt). Ma2017 und Mamou2009 siehe Kap. 7.
 
 **Angaben und Material**
-- [ ] **K8 Foto** von Rubber Hands, Inspire FTP und gedruckter Hand nebeneinander (eigene Aufnahme) für 4.2.4.
+- [x] **K8 Foto** von Rubber Hands, Inspire FTP und gedruckter Hand nebeneinander (eigene Aufnahme) für 4.2.4. *Entfällt (10.12.): Fotos stehen in Kap. 6 (`fig:haende`), Marke in 4.2.4 entfernt.*
 - [ ] **K9 Kenndaten Hände:** Gewicht der Rubber Hands (Datenblatt/Quelle) und der Haken gewogen (bisher 0,15 kg geschätzt).
 
 ## Kapitel 5 – Handlungsbedarf, Anforderungen, Bewertungsmethodik
@@ -159,7 +159,7 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 - [ ] **K3 Quellenlücken ganze Arbeit (Suche 09.12., Thread Konzept):** (a) Overleaf: `zotero.bib` aktualisieren und pushen (neu: HucebotG1PilotLizenz, Zhang2025, Cadene2026, Kritzinger2018, Lechler2019). (b) Freigeben oder verwerfen in `_Vorschläge`: Berx 2022 und Liu 2022 (Kap. 1, Hürden bei der Robotik-Einführung, nur Cobots), Wan 2023 und Dall'Alba 2025 (Kap. 4, Gamepad-Bedienung), Sarter 1995 und Norman 1983 (Kap. 5, Modusfehler). (c) PDFs über FAU/Browser ins Quellen-Repo: Lechler2019, Kritzinger2018 (beide frei), VDI/VDE 3693, ISO 10218-1/-2:2025, ISO/TS 15066, Piazza2019 (frei), Controzzi2014, Ma2017, Dahiya2010, Kappassov2015. (d) Unitree-Support als PDF drucken: Fernbedienung/Dämpfung (L23), arm_sdk-Gewicht und Taille (L24/E5), Rubber Hands, Sicherheitshinweise G1.
 - [ ] **K1 „Fehlende Funktionen“ in 5.2.2 verfeinern (dein Overleaf-Kommentar 03.12.):** dein Input, was dort stehen soll. Bis dahin bleibt der Punkt unverändert.
 - [x] **K2 BSD-3-Clause erklären:** *ja, Lizenztext als Quelle HucebotG1PilotLizenz direkt freigegeben (09.12.), Satz in 5.2.1 eingebaut.*
-- [ ] **N5 Liste der Lauf-Policies**, die du gefunden und verworfen hast, je Policy kurz: Herkunft, warum genommen
+- [x] **N5 Liste der Lauf-Policies** *(10.12.: keine verworfen, Text sagt nur das, ohne Gründe oder Liste)*, die du gefunden und verworfen hast, je Policy kurz: Herkunft, warum genommen
       oder nicht (Lizenz, lief in MuJoCo, Arme frei, …). Für 6.2.3 und `tab:policies` in 4.1 (zugesagt seit 09.11.).
 - [x] **N8 Unitree-Entwicklerdoku:** *erledigt (Betreuerin, 23.11.): die Unitree-Support-Website darf mit Abrufdatum
       zitiert werden, ein offizielles Doku-PDF ist nicht nötig.* Für den wörtlichen Beleg braucht es nur noch einen
@@ -219,7 +219,7 @@ Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16
 Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
 - [ ] **Pflicht: Demo-GUI Gesamtansicht** in der Simulation mit AP_1, Roboter steht (`demo-gui-gesamt.png`). Für 7.6.1.
 - [ ] **Pflicht: Demo-GUI mit Not-Halt und Voll-Notaus** gut sichtbar, gern im Realbetrieb (`demo-gui-notaus.png`). Für 7.6.1.
-- [ ] **Pflicht: MuJoCo-Fenster mit Szene AP_1** und daneben RViz mit demselben Weltmodell (`szene-mujoco-rviz.png`). Für 7.2.3.
+- [x] **Pflicht: MuJoCo-Fenster mit Szene AP_1** *(10.12.: Bildschirmfoto Szene A5 geliefert, als `Bilder/kap7/szene-mujoco.jpg` eingebaut, nur MuJoCo ohne RViz, Text und Caption angepasst)* und daneben RViz mit demselben Weltmodell (`szene-mujoco-rviz.png`). Für 7.2.3.
 - [x] **Pflicht: Foto des realen G1 mit Inspire-Hand und mit Haken-Hand** (`hand-inspire.jpg`, `hand-haken.jpg`). Für 7.5. Erledigt 10.12.: Fotos der Hände ohne Roboter (Inspire von vorne, Haken seitlich), zugeschnitten in Abb. 6.12.
 - [ ] **Reserve: Startmenü** mit den Umgebungs-Kacheln (`startmenue.png`). Für 7.1.
 - [ ] **Reserve: Demo-GUI Ansicht „Controller“** mit der Gamepad-Belegung (`demo-gui-controller.png`). Für 7.6.2.
@@ -322,3 +322,13 @@ Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwort
 - [ ] E6 (Gutachten 2, 7.2.1): Satz „Am Code-Stand 7fe95c5 werten 63 Stellen in elf Dateien die Betriebsart aus.“ ansehen (du wolltest die Stelle noch prüfen). Gezählt mit `Daten/kap8/v1_betriebsart.py`, davon 1 Stelle im Messwerkzeug `tools/eval/eval_common.py`. Die Zweckgruppen im Folgesatz stammen noch vom Stand c50a8bf.
 - [ ] E12 (Gutachten 2, A3): A3 verlangt einen „handelsüblichen PC ohne Rechenbeschleuniger“, der Referenz-PC hat Xeon E3-1270 v5 und Quadro K2200. Später prüfen, ob die Simulation die GPU nur für die Anzeige nutzt (dann ein Halbsatz in 7.3.1) oder A3 angepasst werden muss.
 - [x] E13 (Gutachten 2, Quelle Inspire2024): Die URL liefert das RH56DFTP-Handbuch, nur der Dateiname heißt RH56E2 (am 10.12. abgerufen, gleiche Datei wie im Quellen-Repo). In Zotero Zugriffsdatum 10.12.2026 und ein Vermerk in *Extra* gesetzt. **Bitte in Overleaf `zotero.bib` → Aktualisieren.**
+
+## PRÜFEN-Marken quer durch die Arbeit (Thread 10.12.)
+- [x] 3.4.1 Forschungsausnahme: *bleibt als Aussage stehen, wird nicht weiter aufgegriffen.* Datum Maschinenverordnung: *Satz und Tabelle 3.x nennen kein Datum mehr („gilt erst nach Abschluss dieser Arbeit“).*
+- [x] 5.3.1 Dopplung erster/dritter Satz aufgelöst, Alternative „Logik in der Bedienoberfläche“ gestrichen.
+- [x] 5.3.3 „Verworfen wurde keine dieser Policies.“
+- [x] 5.4.2 Wirkprinzipien im Text erklärt, Zellen je Wirkprinzip in `tab:schutzmechanismen` verbunden; Fernbedienung wirkt (bestätigt).
+- [x] 5.5.2 Spalte „Einsatz“ in `tab:bedienwege` nach deinen Angaben, Controller als Hauptbedienweg im Text.
+- [x] 5.5.3 Alternativen (Skript, Choregraphe, Lernen aus Demonstrationen) gestrichen.
+- [x] 7.5.2 Dokumentation der Andockpunkte: *wird separat geprüft, Marke entfernt.*
+- [ ] Offen: N2 Entwurfsgrundsätze (Kap. 5, Einleitung), Sicherheitstests 7.4.1/7.6.1/8.1 (reichst du nach).

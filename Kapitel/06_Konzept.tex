@@ -268,10 +268,9 @@ Eine Ausnahme bildet die Fortbewegung.
 \subsection{Komponenten und Datenflüsse}
 \label{sec:komponenten}
 % Basis: G1@6a40e47 docs/02-T-Architektur.md, „Gesamtbild“ und „Projektstruktur — Node-Übersicht“; docs/10-T-Demo-GUI.md, „Grundsatz“
-Die Umgebung ist in funktional getrennte Knoten zerlegt, statt die Logik in der Bedienoberfläche zu bündeln.
+% 10.12.2026 (Nils): Dopplung erster/dritter Satz aufgelöst, Alternative „Logik in der Bedienoberfläche“ gestrichen.
+Die Umgebung ist in funktional getrennte Knoten zerlegt und folgt damit dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu trennen \cite{Macenski2022}\ev{Macenski2022.04}.
 Grund sind \anf{programmstand} und \anf{kapselung}, nach denen mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen.
-Sie folgt dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu trennen \cite{Macenski2022}\ev{Macenski2022.04}.
-\pruefen{Logik in der Bedienoberfläche als gedankliche Alternative bestätigen (Plan 6.2.1)}
 Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und die Herstellerschnittstelle.
 % Basis: G1@6a40e47 docs/11-A-Controller.md, Titel „Controller (PS4/Xbox)“ und „Statt des PS4-Controllers geht auch ein Xbox-Controller“.
 % Begriff „Controller“ statt „Gamepad“ (Nils, 26.11.2026, Kap.-7-Plan P1/P2).
@@ -394,7 +393,8 @@ Gewählt ist ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Stan
 Der Standregler ergänzt die Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
 Die beiden Policies von NVIDIA stammen aus AGILE, einem quelloffenen Ablauf auf Basis von Isaac Lab und RSL-RL \icite{Zhao2026}\ev{Zhao2026.03}.
 Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit steigendem Schwierigkeitsgrad trainiert \cite{Zhao2026}\ev{Zhao2026.07}.
-\pruefen{Auswahlkriterien und verworfene Policies von Nils (N5)}
+% 10.12.2026 (Nils, N5): keine Policy verworfen, ohne weitere Begründung oder Liste.
+Verworfen wurde keine dieser Policies.
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Bekannte Einschränkungen“ (Sim-Stellvertreter; Abweichung der AGILE-Policy vom Isaac-Lab-Training)
 Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler, nicht für den Onboard-Regler, dessen innere Mechanismen nicht bekannt sind \cite{Hu2026}\ev{Hu2026.02}.
@@ -454,9 +454,12 @@ Beim gehenden Zweibeiner führen beide zum Sturz (Abschnitt~\ref{sec:zustaende})
 
 % Art E: betrachtete Gefährdungen (eigene Zusammenstellung, keine Gefährdungsbeurteilung, N9) und Wirkprinzipien
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt „E · Guarantees, die bereits im Code stehen“; docs/51-A-Notaus.md
-Gegen Stoß, Kollision, Sturz, Loslaufen und Ausfälle staffelt die Umgebung ihre Schutzmechanismen nach vier Wirkprinzipien (Tabelle~\ref{tab:schutzmechanismen}).
+% 10.12.2026 (Nils): Vierteilung ohne eigene Begründung, nur verständlicher erklären.
+Gegen Stoß, Kollision, Sturz, Loslaufen und Ausfälle setzt die Umgebung mehrere Schutzmechanismen ein.
+Tabelle~\ref{tab:schutzmechanismen} ordnet sie nach ihrer Wirkung in vier Gruppen, die Wirkprinzipien.
+Begrenzen hält jede Bewegung in festen Grenzen, und Vermeiden lässt eine gefährliche Bewegung gar nicht erst entstehen.
+Überwachen erkennt Ausfälle und Stürze, Anhalten stoppt den Roboter, wenn eine Person eine Gefährdung erkannt hat.
 Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem eine Person die Gefährdung erkannt hat.
-\pruefen{Begründung für die Staffelung nach vier Wirkprinzipien von Nils bestätigen (in der G1-Doku nicht als Begründung dokumentiert)}
 
 % ----------------------------------------------------------------------
 % Tabelle 4: Schutzmechanismen mit Auslegungswerten (Abschnitt 6.3.2)
@@ -471,13 +474,14 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
     \label{tab:schutzmechanismen}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
     \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Wogegen} & \tabkopf{Sim/Real}\\\hline
-    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\hline
-    Begrenzen & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Loslaufen & real\\\hline
-    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\hline
-    Vermeiden & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
-    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung & beide\\\hline
-    Überwachen & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\hline
-    Überwachen & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
+    % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
+    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
+     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Loslaufen & real\\\hline
+    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
+     & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
+    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung & beide\\\cline{2-4}
+     & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
+     & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
     Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
     \end{tabularx}
 \end{table}
@@ -568,7 +572,7 @@ Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, d
 Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
 Bei Entwicklung auf der unteren Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
 Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
-\pruefen{Bestätigen, dass die Fernbedienung im Realbetrieb mit laufender Umgebung wirkt (\texttt{rt/arm\_sdk} und LocoClient zählen nicht als Low-Level-Entwicklung)}
+% 10.12.2026 (Nils): Fernbedienung wirkt im Realbetrieb mit laufender Umgebung (rt/arm_sdk und LocoClient sind keine Low-Level-Entwicklung).
 
 \subsection{Übergabe der Arme an den Onboard-Regler}
 \label{sec:armuebergabe}
@@ -629,7 +633,9 @@ Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Robote
 \label{sec:bedienwege_konzept}
 % Basis: G1@6a40e47 docs/10-T-Demo-GUI.md „Grundsatz“; docs/12-A-Handy.md (Kopf: „Der PC rechnet weiter alles“)
 Die Umgebung bietet mehrere Bedienwege an, die nur Ziele senden, sodass die Schutzmechanismen für alle gleich gelten. Als Schnittstellen sind sie das Mittel der Interaktion zwischen Nutzer und Roboter \cite{Darvish2023}\ev{Darvish2023.04}.
-Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränkungen \pruefen{Zielgruppe je Bedienweg (Spalte Einsatz) von Nils bestätigen}. Der RViz-Marker ist ein Zielmarker in RViz, der 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}. Die einzelnen Bedienschritte stehen in \anh{dokumentation}.
+% 10.12.2026 (Nils): Spalte Einsatz nach seinen Angaben, Controller ist der vorgesehene Hauptbedienweg.
+Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränkungen.
+Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar ist. Der RViz-Marker ist ein Zielmarker in RViz, der 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}. Die einzelnen Bedienschritte stehen in \anh{dokumentation}.
 
 % ----------------------------------------------------------------------
 % Tabelle 5: Bedienwege (Abschnitt 6.4.2); ersetzt die Entwurfstabelle in Kapitel/07_Umsetzung.tex
@@ -642,11 +648,11 @@ Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränku
     \label{tab:bedienwege}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Einsatz} & \tabkopf{Einschränkungen}\\\hline
-        Bedienoberfläche & Standard am PC, Vorführung & Navigation nur in der Simulation\\\hline
-        Controller & direkt am Roboter & kein Quittieren des Not-Halts, Posen nur anfahren (Schnellwahl), Abläufe nur weiterschalten oder stoppen\\\hline
-        Smartphone & Zusatz zur Bedienoberfläche & kein Gehen, Arme nur über gespeicherte Posen, Befehle nur in der Rolle \enquote{Bediener}\\\hline
-        RViz-Marker & Entwicklung & nur Zielmarker und Navigation (Simulation), kein Not-Halt\\\hline
-        Arm-API & Programme ohne ROS~2 & kein Gehen, Posen nur speichern, Not-Halt nur als Abbrechen\\\hline
+        Bedienoberfläche & Bedienung am PC, Werte auslesen, Posen speichern & Navigation nur in der Simulation\\\hline
+        Controller & Hauptbedienweg, auch entfernt vom PC & kein Quittieren des Not-Halts, Posen nur anfahren (Schnellwahl), Abläufe nur weiterschalten oder stoppen\\\hline
+        Smartphone & Erweiterung der Bedienoberfläche, entfernt vom PC & kein Gehen, Arme nur über gespeicherte Posen, Befehle nur in der Rolle \enquote{Bediener}\\\hline
+        RViz-Marker & Entwicklung, schnelles Bewegen der Arme, Navigation & nur Zielmarker und Navigation (Simulation), kein Not-Halt\\\hline
+        Arm-API & externe Projekte ohne ROS~2 & kein Gehen, Posen nur speichern, Not-Halt nur als Abbrechen\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -655,7 +661,7 @@ Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränku
 % kein Bedienweg des Konzepts (Plan 6.4.2 nennt ihn nicht).
 % Zielgruppe:   Doku docs/1-Bedienung.md Tabelle "Möglichkeit/Wofür" (Demo-GUI "Standard am PC und für Vorführungen"; Controller "direkt am Roboter"; Handy "Zusatz zur Demo-GUI");
 %               docs/10-A-Demo-GUI.md (Messe, Besuch, Lehre); docs/20-A-Arm-Manipulation.md (RViz); docs/21-A-Arm-API.md ("eigenes, unabhängiges Projekt ... ohne ROS 2").
-%               Eine Zielgruppe (Laie/Entwickler) ist für Gamepad und Smartphone nirgends angegeben -> \pruefen. "Entwicklung" für RViz folgt Plan 6.4.2 ("Zielmarker in RViz (Entwickler)").
+%               Spalte Einsatz seit 10.12.2026 nach Angaben von Nils (Thread PRÜFEN-Marken). "Entwicklung" für RViz folgt Plan 6.4.2 ("Zielmarker in RViz (Entwickler)").
 % Arme:         Doku docs/10-A-Demo-GUI.md (GREIFEN: "Hand bewegen", Grundstellung, Sichere Pose), docs/11-A-Controller.md Belegung (Sticks, Share 1 s = Grundstellung, Arm spiegeln),
 %               docs/12-A-Handy.md ("Gehen und Arm-/Hand-Jog ... Das Handy kann das bewusst nicht"), docs/20-A-Arm-Manipulation.md (Marker), docs/21-A-Arm-API.md (/arm/joints, /arm/pose).
 %               Code manipulation/interactive_marker.py (Marker), teleoperation/phone/gateway.py:58-75 (ACTIONS: home, safe, pose, move; kein Jog), manipulation/arm_api.py:292.
@@ -690,9 +696,7 @@ Die Anbindung beschreibt Abschnitt~\ref{sec:bedienwege}.
 \label{sec:posen_ablaeufe}
 % Basis (Alternativen und Entscheidung): Plan Kap. 6, Abschnitt 5, 6.4.3; Umsetzung G1@6a40e47 docs/23-T-Posen-und-Ablaeufe.md
 Die Umgebung beschreibt eine Aufgabe als Daten aus festen Bausteinen, damit sie sich nach \anf{aufgaben} ohne Programmierung einrichten lässt.
-Ein Skript scheidet aus, weil Roboterprogrammierung neben Programmierkenntnissen Wissen aus mehreren Disziplinen erfordert \cite{Ajaykumar2021}\ev{Ajaykumar2021.02}.
-Weitere Alternativen sind grafische Umgebungen wie Choregraphe \cite{Pot2009}\ev{Pot2009.06} und Lernen aus Demonstrationen \cite{Cheng2024}\ev{Cheng2024.01}.
-\pruefen{Gründe gegen grafische Programmierung und Lernen aus Demonstrationen von Nils}
+% 10.12.2026 (Nils): Alternativen (Skript, grafische Programmierung mit Choregraphe, Lernen aus Demonstrationen) gestrichen, hier wird keine Alternative genannt.
 
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Überblick“, „Pose speichern“; docs/23-T-Posen-und-Ablaeufe.md
 % „Dateiformat“ (moves: je Achse begrenzt, Pause je Schritt); g1pilot/manipulation/pose_store.py (MAX_MOVE_M, MAX_WAIT_S)

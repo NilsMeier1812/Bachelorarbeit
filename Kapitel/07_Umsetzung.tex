@@ -206,21 +206,23 @@ Die Objekte kennt die Steuerung über das Weltmodell, eine gemeinsame Liste alle
 Die Simulation sendet sie zehnmal je Sekunde über UDP an die Steuerung, wo ein Funktionsknoten daraus Marker für die 3D-Anzeige, die Kollisionsprüfung des Armreglers (Abschnitt~\ref{sec:kollisionsmodell}) und die Karte der Navigation (Abschnitt~\ref{sec:navigation}) veröffentlicht.
 Feste Hindernisse gehen dabei als umhüllende Quader ihrer einzelnen konvexen Teile ein, weil ein Quader um den ganzen Arbeitsplatz jede Armstellung über dem Tisch als Kollision melden würde.
 Im Realbetrieb startet dieser Knoten nicht, weil es dort kein Weltmodell gibt (Abschnitt~\ref{sec:kollisionsmodell}).
-Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo und dasselbe Weltmodell in der 3D-Anzeige.
+Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
 % DB: unitree_mujoco/simulate_python/scene_state_publisher.py:1-22, :54; unitree_mujoco/simulate_python/config.py:191-205; unitree_mujoco/simulate_python/scene_objects.py:37-45;
 %     g1pilot/g1pilot/navigation/scene_bridge.py:1-18; g1pilot/launch/bringup_sim.launch.py:125-133, :212-213 (bringup_real.launch.py ohne scene_bridge) @c50a8bf
 
 \begin{figure}[htbp]
   \centering
-  \fbox{\parbox[c][4.5cm][c]{0.9\textwidth}{\centering Platzhalter: Beispielszene in MuJoCo (links) und dasselbe Weltmodell in der 3D-Anzeige (rechts)}}
-  \pruefen{Bilder/kap7/szene-mujoco-rviz.png}
-  \caption[Beispielszene mit Tisch und Kisten in Simulation und 3D-Anzeige]{Beispielszene mit Tisch und Kisten in Simulation und 3D-Anzeige. Die 3D-Anzeige zeigt dieselben Objekte als gemeinsames Weltmodell. Feste Hindernisse und Greifobjekte stammen aus derselben Szene.}
+  % Bildschirmfoto von Nils (10.12.2026), Szene scene_A5 im MuJoCo-Viewer, Bedienleisten abgeschnitten.
+  % DB: unitree_mujoco/scene_editor/scenes/scene_A5.json (grasp_box_0001, grasp_cylinder_0002/0003 = Greifobjekte, Arbeitsplatz, Tisch mit Fächern, Standardwagen = Hindernisse);
+  %     unitree_mujoco/simulate_python/scene_objects.py:36, :57 (Präfix grasp_ = Greifobjekt, sonst Hindernis) @7fe95c5
+  \includegraphics[width=0.75\textwidth]{Bilder/kap7/szene-mujoco.jpg}
+  \caption[Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation]{Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation. Gestelle und Tisch sind feste Hindernisse, Quader und Zylinder auf dem Tisch sind Greifobjekte.}
   \label{fig:szene}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Abbildung~\ref{fig:szene} zeigt links den Arbeitsplatz, wie ihn die Physik rechnet, und rechts dieselben Objekte als Marker der 3D-Anzeige \pruefen{Beschreibung an das Bild anpassen}.
-Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
+Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen, auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
+In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
 % DB: g1pilot/g1pilot/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @7fe95c5
 
 % ======================================================================
