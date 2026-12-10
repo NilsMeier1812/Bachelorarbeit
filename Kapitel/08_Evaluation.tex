@@ -439,7 +439,7 @@ Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
 % DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@7fe95c5 (TICK_MS = 50)
 Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil immer nur ein Vorgang gleichzeitig laufen kann.
-Der Not-Halt stellt sich dort vorne an, muss aber einen laufenden Vorgang, etwa das Lesen des Roboterzustands, noch abwarten.
+Der Not-Halt stellt sich nicht hinten an, muss aber trotzdem einen laufenden Vorgang, etwa das Lesen des Roboterzustands, noch abwarten.
 Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
 Der Weg über Bluetooth selbst ist mit rund 30\,ms der kleinste Anteil.
 Insgesamt ist das Smartphone mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als zusätzlicher Not-Halt geeignet.
