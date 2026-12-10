@@ -183,6 +183,7 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 **Entscheidungen**
 - [ ] **N2 Entwurfsgrundsätze** in der Kapiteleinleitung (Erklärung im Thread): einverstanden?
 - [x] **N10 Nachweis der Erweiterbarkeit (8.4.1):** *entfällt in dieser Form (Betreuerin, 23.11.):* kein Nachweis, sondern Frage „wie modular?“ mit dem Docker-Container als Lösung. Siehe Kap. 5, N5.
+- [ ] **Abb. 5.4 Betriebszustände** (`fig:betriebszustaende`, Kapitel/06_Konzept.tex ab Zeile ~420, Grafik „Stopp, Not-Halt und Voll-Notaus im Realbetrieb“): du willst sie noch anpassen bzw. prüfen (Nils, 10.12.). Bis dahin ändert kein Thread etwas daran.
 - [x] **Voll-Notaus in der Bedienoberfläche** (23.11.): Text und Abb. 6.3 sind angepasst. → Code ist in BA-Stable @ 6a40e47 (Knopf VOLL-NOTAUS 1,5 s halten), Datenbasis-Kommentar nachgetragen (24.11.).
 
 ## Kapitel 7 – Umsetzung
