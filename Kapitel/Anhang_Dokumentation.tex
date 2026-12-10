@@ -70,9 +70,9 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
     \label{tab:anh_startmenue}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|L|L|}\hline
         \tabkopfzeile \tabkopf{Option} & \tabkopf{Simulation} & \tabkopf{Echter Roboter}\\\hline
-        Umgebung bzw. Verbindung & Szene als Kachel mit Vorschaubild & Netzwerkkarte mit Live-Anzeige und Netzwerk-Assistent\\\hline
+        Szene bzw. Verbindung & Szene als Kachel mit Vorschaubild & Netzwerkkarte mit Live-Anzeige und Netzwerk-Assistent\\\hline
         Lauf-Policy & eine von drei Policies (Abschnitt~\ref{sec:ersatzregler}) & entfällt, der Onboard-Regler läuft\\\hline
-        Hände & Rubber, Inspire oder eigenes Hand-Profil & montierte Hand, ohne Rückfall auf eine andere\\\hline
+        Hände & Rubber Hand, Inspire oder eigenes Hand-Profil & montierte Hand, ohne Rückfall auf eine andere\\\hline
         Ausstattung & Navigation, Controller, RViz & Ansteuerung der Inspire-Hände, Controller, RViz\\\hline
         Grenzen & Tempo der Simulation & Geschwindigkeitsgrenzen beim Gehen\\\hline
         Sicherheit & keine Abfrage & Bestätigung „Sicherheitshinweise gelesen, Bereich frei“ bei jedem Start\\\hline
@@ -93,7 +93,7 @@ Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN (Wirel
 \label{anh:szenen}
 % DB: unitree_mujoco/scene_editor/README.md:13-31@7fe95c5 (Basis und Umgebung getrennt), :213-247 (Editor, Export), :305-309 (Generator beim Start)
 Eine Szene entsteht im Szeneneditor, der im Browser läuft und Grundkörper sowie importierte Dreiecksnetze platziert.
-Gespeichert wird nur die Umgebung mit Hindernissen und Objekten. Roboter, Boden und Licht ergänzt der Generator beim Start (Abschnitt~\ref{sec:szenen}).
+Gespeichert werden nur die Hindernisse und Objekte der Szene. Roboter, Boden und Licht ergänzt der Generator beim Start (Abschnitt~\ref{sec:szenen}).
 Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie Tabelle~\ref{tab:anh_szenen} zeigt.
 
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:47-64,140-176,1004-1035,1052-1057@7fe95c5, unitree_mujoco/scene_editor/README.md:42-98,411-419@7fe95c5

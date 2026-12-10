@@ -69,7 +69,8 @@ So bleibt sichtbar, wo ein Simulationsergebnis nicht unmittelbar für den Realbe
 
 % --- F2 -> A3 (Art S; Definition Echtzeitfaktor Art T)
 \frage{abbildungsguete} stützt sich auf \anf{echtzeit} und \anf{uebertragbarkeit}. \anf{echtzeit} verlangt Echtzeit, weil sich die Bedienung sonst zeitlich anders verhält als im Realbetrieb und der Vergleich nach \anf{uebertragbarkeit} seine Grundlage verliert.
-Als Maß dient der Echtzeitfaktor~$R$, den ein Leistungsvergleich von Robotiksimulatoren als Verhältnis von simulierter zu realer Zeit definiert. Bei $R > 1$ kann eine Simulation schneller als Echtzeit laufen und umgekehrt \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
+% Gutachten 2, E1 (Nils 10.12.): Definition steht in Kap. 3, hier nur kurz wiederholt
+Als Maß dient der Echtzeitfaktor~$R$, das Verhältnis von simulierter zu realer Zeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 % Basis: G1@6a40e47 unitree_mujoco/simulate_python/unitree_mujoco.py:166-178 (SIM_REALTIME_FACTOR nur Soll-Deckel),
 % config.py:102 (Lockstep), docker-compose.yml:40,43 (SIM_REALTIME_FACTOR=1.0, SIM_LOCKSTEP=1); fakten-testumgebung.md (d), (e) V4.
 % Gegen 25d5c1a unverändert (git diff ohne Änderung in unitree_mujoco/simulate_python). Kein Messwert.
@@ -90,9 +91,8 @@ Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. Die Abweichung der
 \anf{schutz} orientiert sich am Rechtsrahmen aus Abschnitt~\ref{sec:schutzfunktionen}, ohne dessen Erfüllung zu beanspruchen: Nach der Maschinenrichtlinie muss die Not-Halt-Funktion unabhängig von der Betriebsart jederzeit verfügbar und betriebsbereit sein \cite{MRL2006}\ev{MRL2006.09}.
 Beim Zweibeiner kann gerade ein zu abrupter Halt eine Störung jenseits der Erholungsgrenze des Balancereglers einbringen und einen Sturz auslösen \cite{Ding2026}\ev{Ding2026.09}. Deshalb fordert \anf{schutz}, dass der stehende Roboter nach einem Not-Halt der Arme stehen bleibt.
 
-Der Zielwert der Handgeschwindigkeit orientiert sich an zwei Angaben aus Abschnitt~\ref{sec:schutzfunktionen}.
-In der Betriebsart manuell reduzierte Geschwindigkeit (T1) gilt eine reduzierte Geschwindigkeit von höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \cite{DGUV2015}\ev{DGUV2015.04}.
-ISO/TS~15066 legt zulässige Größen für zwei kollaborative Betriebsarten unter der Grundannahme einer sicher reduzierten Geschwindigkeit von höchstens 250\,mm/s fest \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
+% Gutachten 2, E1 (Nils 10.12.): Normangaben stehen ausführlich in Kap. 3, hier nur der Zahlenwert als Argument
+Der Zielwert der Handgeschwindigkeit orientiert sich an Abschnitt~\ref{sec:schutzfunktionen}. Dort gelten höchstens 250\,mm/s sowohl in der Betriebsart manuell reduzierte Geschwindigkeit (T1) \cite{DGUV2015}\ev{DGUV2015.04} als auch als Grundannahme von ISO/TS~15066 für den kollaborativen Betrieb \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 Die bestehenden Robotiknormen lassen sich aber nicht direkt auf Humanoide anwenden \cite{Prather2025}\ev{Prather2025.06}.
 Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrigen Schutzmaßnahmen dieser Betriebsarten noch eine Normerfüllung.
 
@@ -116,7 +116,7 @@ Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegun
 
 % --- F3 -> A6 (Art S; Herleitung Art T)
 % Keine Nutzerstudie (P1, Betreuerin 23.11., Richtlinien §12): K6.4 und der Prüfhinweis zu N3 entfallen.
-\anf{laienbedienung} übernimmt das in Abschnitt~\ref{sec:laienbedienung_sdt} genannte Ziel der End-User-Roboterprogrammierung und prüft es technisch über den Bedienaufwand vom frisch eingerichteten PC bis zur ersten Arm- und Gehbewegung.
+\anf{laienbedienung} übernimmt das in Abschnitt~\ref{sec:laienbedienung_sdt} genannte Ziel der End-User-Roboterprogrammierung und prüft es technisch über den Bedienaufwand vom frisch eingerichteten Personal Computer (PC) bis zur ersten Arm- und Gehbewegung.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12
 % 08.12. (Nils, E2): Grenzwerte 60 min und 5 Bedienhandlungen gestrichen, Bezug ist die Oberfläche des Ausgangsstands.
 Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen zugleich zeigt (Abschnitt~\ref{sec:defizite}).
@@ -157,7 +157,7 @@ Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang 
 % Armregler mit IK: G1@6c0f331 g1pilot/g1pilot/manipulation/arm_controller.py (Klasse ArmController), g1pilot/g1pilot/utils/ik_solver.py.
 % Lizenz: G1@6a40e47 g1pilot/LICENSE und g1pilot/NOTICE.md (BSD-3-Clause).
 Gegenüber einer Neuentwicklung und den Softwareständen aus Tabelle~\ref{tab:stacks} fällt die Wahl auf G1Pilot, weil dessen Bausteine zum Vorhaben passen.
-G1Pilot ist ein quelloffenes ROS-2-Paket für den G1, das den Unterkörper dem Unitree-Regler überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
+G1Pilot ist ein quelloffenes ROS-2-Paket für den G1, das den Unterkörper dem Onboard-Regler von Unitree überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz (BSD: Berkeley Software Distribution).
 Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, sofern Urheberrechtsvermerk, Lizenzbedingungen und Haftungsausschluss erhalten bleiben \cite{HucebotG1PilotLizenz}\ev{HucebotG1PilotLizenz.01,HucebotG1PilotLizenz.02}. % Lizenzsatz auf Nils' Wunsch (03.12./09.12.)
 
@@ -196,7 +196,7 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 % 15.719 Zeilen in g1pilot/test/**/*.py, 714 Funktionen „def test_“ in g1pilot/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
 % NOTICE.md unverändert („Stand 2026-10-30 … etwa ein Zehntel“); seither nur eigener Code hinzugekommen, der Anteil ist also eher kleiner.
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
-Von den Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel  aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
+Von den rund 29.200 Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
 Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen ab und ordnet jeden Bereich einer der Stufen \emph{übernommen}, \emph{erweitert} (Grundgerüst aus G1Pilot) oder \emph{neu} zu.
 % Gutachten C11 (Nils 09.12. ja): Zählweise erklären. Regel aus der Zuordnung abgeleitet (Claude), von Nils mit den offenen Kommentaren in 5.2 zu bestätigen.
 Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Deren Anteil nennt die Bemerkung.
@@ -221,7 +221,7 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
         Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
         Bedienoberfläche, Controller, Smartphone & neu & Original: Basisklasse, Joystick, Umschalter (25 bis 80\,\%).\\\hline
         Posen, Abläufe, Arm-API & neu & Posenspeicher, Abläufe, Editor, HTTP-Schnittstelle.\\\hline
-        Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 821 Tests. Von 29.200 Zeilen etwa ein Zehntel original.\\\hline
+        Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 821 Tests\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -333,21 +333,29 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
-    \caption[Unterschiede zwischen Simulation und Realbetrieb]{Unterschiede zwischen Simulation und Realbetrieb. Nachrichten, Befehle der Bedienwege und Armregelung sind in beiden Fällen dieselben.}
+    \caption[Unterschiede zwischen Simulation und Realbetrieb]{Unterschiede zwischen Simulation und Realbetrieb. Nachrichten, Befehle der Bedienwege und der Aufbau der Armregelung sind in beiden Fällen dieselben.}
     \label{tab:sim_real}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|L|L|}\hline
         \tabkopfzeile \tabkopf{Aspekt} & \tabkopf{Simulation} & \tabkopf{Realbetrieb}\\\hline
         Verbindung & DDS-Domain 1 über Loopback & Domain 0 über Netzwerkkarte\\\hline
-        Fortbewegung & Ersatzregler (Standregler, Lauf-Policy) & Onboard-Regler\\\hline
+        Fortbewegung & Ersatzregler (Standregler, Lauf-Policy) & Onboard-Regler, Gehen erst nach Prüfung der Last auf den Beinen\\\hline
         Armübergabe & ohne Rampe, keine Rückfahrt & Rampe, geplante Rückfahrt\\\hline
-        Hände & simuliert nach Hand-Profil (Rubber, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
+        Hände & simuliert nach Hand-Profil (Rubber Hand, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
         Start & selbsttätig im Modus Greifen & Sicherheitsbestätigung, kein Selbststart\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
         Not-Halt quittieren & durch die nächste Modusauswahl & über den Startknopf (Abbildung~\ref{fig:betriebszustaende})\\\hline
+        Verstärkung Armregler & 150\,N\,m/rad, Dämpfung 12\,N\,m\,s/rad & 60\,N\,m/rad, Dämpfung 1,5\,N\,m\,s/rad (\anh*{armregler})\\\hline
+        Kollisions\-prüfung Arme & eigener Körper und Objekte der Szene & nur eigener Körper\\\hline
+        Abläufe & am Stück & Schritt für Schritt, umschaltbar\\\hline
+        Controller-Tempo & alle Stufen & Start mit der langsamsten, höchstens die mittlere\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% Ergänzt 10.12. (Gutachten 2, E5, Nils ja), G1@7fe95c5: Verstärkung manipulation_launcher.launch.py:50-56 (Sim 150/12) und bringup_real.launch.py (60/1,5, Tab. B.1);
+%   Kollision docs/20-T-Arm-Manipulation.md:338-349 (Objekte aus /scene_markers, scene_bridge nur mit Szene), tab:schutzmechanismen „Objekte nur Sim“;
+%   Abläufe docs/04-T-Umgebungsvariablen.md:118 (G1_SEQUENCE_MODE Sim auto, Real step), docs/10-A-Demo-GUI.md:195-202;
+%   Controller docs/11-A-Controller.md:49,587-588 (real Start Langsam, höchstens Normal); Last auf den Beinen: Kap. 6 navigation/ground_contact.py (Knie-Moment).
 % Fundstellen je Zeile (Doku / Code):
 % Verbindung:   Doku docs/02-T-Architektur.md "Sim ↔ Real: Ein Schalter" (Domain 1/lo gegen 0/NIC); docs/04-T-Umgebungsvariablen.md G1_SIM_MODE.
 %               Code g1pilot/utils/common.py:21-23 (SIM_DDS_DOMAIN=1, REAL_DDS_DOMAIN=0, SIM_DDS_INTERFACE="lo"), :36-40 resolve_dds, init_dds als einzige Stelle.
@@ -375,7 +383,7 @@ In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{e
 \label{sec:fortbewegungspfade}
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Warum zwei völlig verschiedene Implementierungen?“
 Stehen und Gehen laufen in der Simulation und am realen G1 über verschiedene Regler, die dieselben Befehle annehmen.
-Am realen G1 übernimmt der eingebaute, nicht quelloffene Laufregler des Herstellers \cite{Hu2026}\ev{Hu2026.01,Hu2026.02}, der Onboard-Regler, Stehen und Gehen.
+Am realen G1 übernimmt der Onboard-Regler des Herstellers Stehen und Gehen (Abschnitt~\ref{sec:g1_onboard}).
 Der Simulator unitree\_mujoco unterstützt dagegen nur die Low-Level-Entwicklung \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}, sodass dieser Regler in der Simulation fehlt.
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Warum zwei völlig verschiedene Implementierungen?“ und „loco_client“ („Bildet dieselben GUI-Topics wie loco_sim … ab“); docs/40-T-Simulation.md, „Feste Voreinstellungen“ (alte Arm-only-Sim mit festgeschweißtem Oberkörper)
@@ -405,8 +413,7 @@ Außerdem soll ein Halt den stehenden Roboter nicht zu Fall bringen.
 
 % Art G: Leitgedanke "aktiver sicherer Zustand", Rückverweis 3.4.3
 Die Umgebung hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die letzte Stufe dämpft auch die Beine.
-Anders als in der klassischen Maschinensicherheit \cite{Ding2026}\ev{Ding2026.02} führt Energieentzug beim balancierenden Humanoiden zu einem unkontrollierten Sturz, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03} (Abschnitt~\ref{sec:sicherheit_zweibeiner}).
-Sein sicherer Zustand ist nach einem nicht begutachteten Preprint ein aktiv geregelter Zustand \cite{Ding2026}\ev{Ding2026.01}.
+Grund ist der Sturz, den Energieentzug beim balancierenden Humanoiden auslöst (Abschnitt~\ref{sec:sicherheit_zweibeiner}). Sein sicherer Zustand ist deshalb ein aktiv geregelter Zustand \cite{Ding2026}\ev{Ding2026.01,Ding2026.03}.
 
 % Art G (Ding2026.08/.09, DINENISO13850.02) + Art E (Folgerung für die Umgebung)
 % Basis: G1@6a40e47 docs/51-T-Notaus.md, Abschnitt „Wer was tut“; docs/50-A-Echter-Roboter.md, Abschnitt „Notaus-Reflex“
@@ -439,8 +446,8 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}). Den Not-Halt im Sinne der Norm ersetzen sie nicht.
 In die Stoppkategorien aus Abschnitt~\ref{sec:sicherheit_grundlagen} lassen sie sich nur annähernd einordnen.
 Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \icite{DGUV2015}\ev{DGUV2015.10}.
-Kategorie~0 schaltet die Energie sofort ab, Kategorie~1 nach dem Stillstand \cite{DGUV2015}\ev{DGUV2015.10}. Beim gehenden Zweibeiner führt das Abschalten der Energie zu einem unkontrollierten Sturz \cite{Ding2026}\ev{Ding2026.03}.
-Die Einteilung passt nicht genau, weil die meisten Robotiknormen feste oder statisch stabile Systeme voraussetzen \cite{Prather2025}\ev{Prather2025.01}.
+Kategorie~0 schaltet die Energie sofort ab, Kategorie~1 nach dem Stillstand \cite{DGUV2015}\ev{DGUV2015.10}.
+Beim gehenden Zweibeiner führen beide zum Sturz (Abschnitt~\ref{sec:zustaende}). Die Einteilung passt deshalb nicht genau.
 
 \subsection{Schutzmechanismen}
 \label{sec:schutzmechanismen}
@@ -560,7 +567,7 @@ Alle Mechanismen sind Softwarefunktionen auf einem handelsüblichen PC ohne sich
 Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, die den Roboter an der Fernbedienung des Herstellers unabhängig vom PC dämpfen kann, und die Sicherung am Kran.
 Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
 Bei Entwicklung auf der unteren Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
-Den Not-Halt löst ein langer Druck auf L2 und B aus, der den G1 dämpft und langsam zu Boden sinken lässt \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
+Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 \pruefen{Bestätigen, dass die Fernbedienung im Realbetrieb mit laufender Umgebung wirkt (rt/arm\_sdk und LocoClient zählen nicht als Low-Level-Entwicklung)}
 
 \subsection{Übergabe der Arme an den Onboard-Regler}

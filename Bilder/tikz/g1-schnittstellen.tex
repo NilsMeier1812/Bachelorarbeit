@@ -14,7 +14,7 @@
   \node[col] (arm)  at (0,3.2)    {\textbf{arm\_sdk}\\[1pt] Arme und Taille mit Gewicht\\[1pt] {\footnotesize Topic \texttt{rt/arm\_sdk}}};
   \node[col] (low)  at (5.4,3.2)  {\textbf{Low-Level}\\[1pt] alle 29 Gelenke ohne Bewegungsmodus\\[1pt] {\footnotesize \texttt{rt/lowcmd}, \texttt{rt/lowstate}}};
   % Onboard-Regler (über Lauf-Dienst und arm_sdk)
-  \node[ba block, minimum width=10.0cm, minimum height=9mm] (onb) at (-2.7,-0.3) {Onboard-Software mit Laufregler (nicht quelloffen)};
+  \node[ba block, minimum width=10.0cm, minimum height=9mm] (onb) at (-2.7,-0.3) {Onboard-Software mit Onboard-Regler (nicht quelloffen)};
   % Gelenkregler und Motoren
   \node[ba block, minimum width=15.4cm, minimum height=9mm] (pd) at (0,-1.9) {Gelenkregler je Motor mit Sollwinkel, Sollgeschwindigkeit, Moment und Verstärkungen};
   \node[ba block, fill=baHellgrau!40, minimum width=15.4cm, minimum height=8mm] (mot) at (0,-3.3) {Gelenkmotoren des G1};
@@ -23,6 +23,6 @@
   \draw[ba pfeil] (loco.south) -- (loco.south |- onb.north);
   \draw[ba pfeil] (arm.south) -- (arm.south |- onb.north) node[lbl, midway] {Gewicht 0 bis 1};
   \draw[ba pfeil] (onb.south) -- (onb.south |- pd.north) node[lbl, midway] {Sollwerte};
-  \draw[ba pfeil] (low.south) -- (low |- pd.north) node[lbl, pos=0.55] {ohne Laufregler};
+  \draw[ba pfeil] (low.south) -- (low |- pd.north) node[lbl, pos=0.55] {ohne Onboard-Regler};
   \draw[ba pfeil] (pd.south) -- (mot.north);
 \end{tikzpicture}

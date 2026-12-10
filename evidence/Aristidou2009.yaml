@@ -74,3 +74,18 @@ belege:
     kernaussage: "Meist hat das IK-Problem mehr als eine Lösung (Abb. 2.4 c)."
     quelle: exzerpt
     kommentar: "Bildunterschrift Fig. 2.4 (c); Vorlage für fig:ik-mehrdeutig"
+  - id: Aristidou2009.13
+    seite: "12"
+    zitat: "The Jacobian J is a matrix of partial derivatives of the entire chain system relative to the end eﬀectors s."
+    kernaussage: "Die Jacobi-Matrix J enthält die partiellen Ableitungen der Kette nach den Endeffektorgrößen s."
+    quelle: exzerpt
+  - id: Aristidou2009.14
+    seite: "14"
+    zitat: "The pseudo-inverse gives the best possible solution to the equation J∆θ = ⃗e in the least squares sense."
+    kernaussage: "Die Pseudoinverse liefert die im Sinne kleinster Quadrate beste Lösung der Gleichung J∆θ = e."
+    quelle: exzerpt
+  - id: Aristidou2009.15
+    seite: "2"
+    zitat: "The Jacobian solutions linearly model the end eﬀectors’ movements relative to instantaneous system changes in link translation and joint angle."
+    kernaussage: "Jacobi-Verfahren modellieren die Bewegung der Endeffektoren linear in Abhängigkeit von momentanen Änderungen der Gelenkwinkel und Gliedverschiebungen."
+    quelle: exzerpt

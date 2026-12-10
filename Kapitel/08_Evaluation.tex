@@ -63,7 +63,8 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
 Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
 % Nils 09.12.: Videodreh ohne Kran.
-Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem Kran, beim Videodreh läuft er frei.
+% Nils 10.12. (Gutachten 2, E2): Kran immer locker, gespannt verhindert die Bedienoberfläche den Walk-Modus (zu wenig Last auf den Beinen).
+Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem lockeren Kran, sodass sein Gewicht auf den Beinen liegt. Beim Videodreh läuft er frei.
 In allen Versuchen am Roboter hält eine zweite Person die Fernbedienung des Herstellers.
 Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
 
@@ -102,6 +103,9 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
 Ob die Umgebung die Simulation oder den realen G1 steuert, legt ein einziger Schalter in der Konfiguration fest.
 Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programmcode, die die Betriebsart auswerten, lesen ihn zur Laufzeit. Der Wechsel ändert deshalb keinen Code.
+% Gutachten 2, E6 (Nils 10.12.: ja, will die Stelle noch ansehen): Nachzählung mit Daten/kap8/v1_betriebsart.py an G1@7fe95c5 = 63 Stellen in 11 Dateien
+%   (davon 1 in tools/eval/eval_common.py, Messwerkzeug). Zweckgruppen (Anzeige 22, Start/Übergabe/Schutz 13, ...) stammen von c50a8bf, Zeilen seither verschoben.
+Am Code-Stand \texttt{7fe95c5} werten 63 Stellen in elf Dateien die Betriebsart aus.
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt.
 Sie entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
 % DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @7fe95c5.
@@ -134,6 +138,7 @@ Abbildung~\ref{fig:videodreh} zeigt den G1 beim Ablegen der Kiste.
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Der Dreh zeigt die Umgebung in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
+Den Weg von der Simulation zum Roboter zeigt er nicht, weil die Posen am Roboter eingelernt wurden.
 
 % ======================================================================
 \section{Abbildungsgüte der Simulation}
@@ -530,7 +535,7 @@ Eine neue Aufgabe ist damit eine neue Folge in der Posendatei. Der Programmcode 
 % Nils 09.12. (M15): kombiniert nacheinander ja (Kiste beim Videodreh), Armbewegung während des Gehens bietet kein Bedienweg, kein Bedarf.
 Die Grundfähigkeiten lassen sich nacheinander kombinieren, wie das Tragen der Kiste beim Videodreh zeigt (Abschnitt~\ref{sec:eval_video}).
 Die Arme während des Gehens zu bewegen, bietet dagegen keiner der Bedienwege.
-Die Grenze sind feste Folgen ohne Wahrnehmung der Umgebung, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
+Die Grenze sind feste Folgen ohne Wahrnehmung des Umfelds, deren Posen nur gelten, wenn Roboter und Gegenstände wie beim Einlernen stehen.
 
 \subsection{Modularer Aufbau}
 \label{sec:eval_modular}
@@ -580,16 +585,16 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem er
         \anf+{echtzeit} & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & teilweise & \ref{sec:eval_echtzeit}\\\hline
         \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & teilweise & \ref{sec:eval_manipulation}\\\hline
         \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen die Umgebung & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt, Not-Halt im Gehen und Sicherheitstests offen & teilweise & \ref{sec:eval_sicherheit}\\\hline
-        \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung & erfüllt & \ref{sec:eval_bedienaufwand}\\\hline
+        \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung, Einrichtung im Terminal & teilweise & \ref{sec:eval_bedienaufwand}\\\hline
         \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Bewertung (Gutachten B1, Nils 09.12.): erfüllt = alle Kennzahlen mit Zielwert erreicht; teilweise = Ziel ohne Zahlenwert oder ein Teil offen.
 %   A3 teilweise: Lücken im Sollwertstrom des Armreglers bei V4 (sec:eval_echtzeit). A4 teilweise: Toleranz ohne Zahlenwert, Greifposen nachlernen.
-%   A5 teilweise: Sicherheitstests (\pruefen) und Not-Halt im Gehen offen. A6 erfüllt nach den gezählten Kennzahlen (Grenze in sec:eval_bedienaufwand).
+%   A5 teilweise: Sicherheitstests (\pruefen) und Not-Halt im Gehen offen. A6 teilweise (Nils 10.12., E4): Einrichtung mit Terminal und Adminrechten.
 Als erfüllt gilt eine Anforderung, wenn alle ihre Kennzahlen den Zielwert erreichen.
-Teilweise erfüllt ist die Echtzeit wegen der Lücken im Sollwertstrom des Armreglers. Bei der Übertragbarkeit hat die Toleranz keinen Zahlenwert, und Greifposen werden am Roboter nachgelernt. Beim Schutz sind die Sicherheitstests und der Not-Halt im Gehen noch offen.
+Teilweise erfüllt ist die Echtzeit wegen der Lücken im Sollwertstrom des Armreglers. Bei der Übertragbarkeit hat die Toleranz keinen Zahlenwert, und Greifposen werden am Roboter nachgelernt. Beim Schutz sind die Sicherheitstests und der Not-Halt im Gehen noch offen. Die Laienbedienung gilt für die Bedienung nach dem Start, die Einrichtung verlangt ein Terminal mit Administratorrechten.
 
 Zu jeder Anforderung bietet die Umgebung damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
 Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).

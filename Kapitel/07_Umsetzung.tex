@@ -157,17 +157,17 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Nach oben ist der Ablauf in Abbildung~\ref{fig:lockstep} auf Echtzeit begrenzt, wobei ein einstellbarer Echtzeitfaktor das Verhältnis aus simulierter und realer Zeit vorgibt \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
+Nach oben ist der Ablauf in Abbildung~\ref{fig:lockstep} auf Echtzeit begrenzt, wobei ein einstellbarer Echtzeitfaktor~$R$ das Tempo vorgibt.
 Trifft 0,2\,s lang kein Befehl ein, rechnet die Simulation trotzdem weiter, und der Armregler ist an diesen Takt nicht gebunden.
 % DB: unitree_mujoco/simulate_python/unitree_mujoco.py:186-202, :244-249 (Pacing, cycle_wall = decimation*dt/factor), :206-212 (Watchdog), :252-257 (Viewer-Thread);
 %     unitree_mujoco/simulate_python/config.py:80 (SIM_REALTIME_FACTOR), :105-108 (Watchdog 0,2 s); unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:287-298 (nur rt/lowcmd zählt cmd_seq) @c50a8bf
 
 \subsection{Szenen und Arbeitsplatzmodelle}
 \label{sec:szenen}
-Eine Szene setzt sich aus dem Roboter und einer frei gestaltbaren Umgebung aus Objekten zusammen.
+Eine Szene setzt sich aus dem Roboter und frei gestaltbaren Objekten zusammen.
 Eine neue Arbeitsumgebung erfordert so keine Änderung am Programm (\anf*{aufgaben}).
 Damit sind Szenen einer der Andockpunkte aus Abschnitt~\ref{sec:andockpunkte}, denn ein anderes Projekt kann eigene Szenen als reine Daten mitbringen.
-Die Umgebung entsteht in einem grafischen Editor, der auf einem fremden Projekt aufbaut, einem Szeneneditor für MuJoCo im Browser \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.
+Die Objekte einer Szene entstehen in einem grafischen Editor, der auf einem fremden Projekt aufbaut, einem Szeneneditor für MuJoCo im Browser \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:1-36, :96-138 (build_base), :880-971 (merge_environment, Boden/Licht verworfen); unitree_mujoco/scene_editor/README.md:5-8, :20-32 @7fe95c5
 
 Beim Start ergänzt ein Generator die gebaute Umgebung um den Roboter mit der gewählten Hand (Abschnitt~\ref{sec:haende}).
@@ -198,8 +198,8 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Inspire-Hände und eigene Hand-Profile berühren alle Objekte der Umgebung, aber nicht den eigenen Körper.
-Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Umgebung in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
+Die Inspire-Hände und eigene Hand-Profile berühren alle Objekte der Szene, aber nicht den eigenen Körper.
+Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Szene in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:955-965 (Kollisions-Bits, ENV_COLLISION_BITS = 3 :79); unitree_robots/g1/g1_29dof_inspire_ftp.xml:227 ff. (Hand-Geoms contype 2) @7fe95c5
 
 Die Objekte kennt die Steuerung über das Weltmodell, eine gemeinsame Liste aller Objekte der Szene mit ihrer Lage und ihrer Größe als Quader.
@@ -506,7 +506,7 @@ Die Prüfung gegen Objekte wirkt nur in der Simulation (Abschnitt~\ref{sec:kolli
 \section{Roboterhände}
 \label{sec:haende}
 Am G1 lassen sich die Inspire-Hände mit beweglichen Fingern oder eigene starre Handformen wie ein Haken betreiben.
-Außerdem steht die starre Standardhand zur Wahl, die für die Aufgaben dieser Arbeit keine Rolle spielt.
+Außerdem steht die starre Rubber Hand von Unitree zur Wahl, die für die Aufgaben dieser Arbeit keine Rolle spielt.
 Welche Hand montiert ist, wählt die bedienende Person beim Start, und alle Funktionsknoten rechnen dann mit dem Modell genau dieser Hand.
 Beide Seiten tragen immer dieselbe Hand, die linke gespiegelt.
 Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.

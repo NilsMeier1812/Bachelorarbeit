@@ -29,10 +29,7 @@ Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht, denn physisch
 Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}.
 Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell kann irreführende Ergebnisse liefern, ein zu komplexes verursacht unverhältnismäßigen Aufwand und sehr lange Rechenzeiten \cite{Choi2021}\ev{Choi2021.16}.
 
-Für die Kopplung von Simulation und realer Hardware gibt es eigene Begriffe.
-\qf{Virtuelle Inbetriebnahme und digitaler Zwilling: Lechler2019, VDI/VDE 3693 und Kritzinger2018 liegen nur in \_Vorschläge}
-Bei einer Hardware-in-the-Loop-Simulation (HIL) wird reale Hardware, sofern verfügbar, in die Simulationsschleife eingebunden \icite{Mihalic2022}\ev{Mihalic2022.02}.
-Bei einer Software-in-the-Loop-Lösung (SIL) laufen dagegen die Software eines Steuergeräts und das zugehörige Objektmodell ohne Steuergeräte-Hardware auf einem Personal Computer (PC) \cite{Mihalic2022}\ev{Mihalic2022.04}.
+% Gutachten 2, E10 (Nils 10.12.): HIL/SIL-Absatz gestrichen (in der Arbeit nicht weiter genutzt, SIL erklärt Kap. 7 selbst mit Afzal2021).
 
 \subsection{Sim-to-Real-Lücke}
 \label{sec:sim2real}
@@ -83,8 +80,7 @@ Der Sim2Real Correlation Coefficient (SRCC) korreliert dazu die Kennzahlen jeder
 
 Als Zwischenstufe zwischen Simulation und realem Roboter dient der Vergleich zweier Simulatoren (Sim-to-Sim).
 Humanoid-Gym prüft in Isaac Gym trainierte Policies in einer zweiten Physiksimulation auf Robustheit und Generalisierung \cite{Gu2024}\ev{Gu2024.01,Gu2024.02}.
-Dazu wird dieselbe Trajektorie in Trainings- und Testumgebung abgespielt und die Abweichung mit Kennzahlen wie dem Mean Per Joint Position Error (MPJPE) bewertet \cite{He2025}\ev{He2025.09}.
-Läuft derselbe Code unverändert in Simulation und Realität, ist eine bestandene Sim-to-Sim-Prüfung ein starkes Indiz für die Übertragbarkeit auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
+Dazu wird dieselbe Trajektorie in Trainings- und Testumgebung abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}.
 Wie schnell ein Simulator rechnet, gibt der Echtzeitfaktor~$R$ als Verhältnis von simulierter zu realer Zeit an, bei $R > 1$ läuft die Simulation schneller als Echtzeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 
 % ======================================================================
@@ -292,8 +288,8 @@ Darauf aufbauend legt sie zulässige Größen wie Mindestabstände und Belastung
 
 \subsection{Besonderheiten zweibeiniger Roboter}
 \label{sec:sicherheit_zweibeiner}
-% Ding2026 ist ein nicht begutachteter Preprint (Kennzeichnung im Literaturverzeichnis über den Eintragstyp).
-Einen dynamisch balancierenden Humanoiden setzt der Entzug der Energie nicht sicher still, sondern lässt ihn unkontrolliert stürzen \icite{Ding2026}\ev{Ding2026.03}.
+% Ding2026 ist ein nicht begutachteter Preprint. Gutachten 2, E7 (Nils 10.12.: ja): einmal hier kennzeichnen, nicht in Kap. 1.
+Nach einem noch nicht begutachteten Preprint setzt der Entzug der Energie einen dynamisch balancierenden Humanoiden nicht sicher still, sondern lässt ihn unkontrolliert stürzen \icite{Ding2026}\ev{Ding2026.03}.
 Dieser Sturz ist wiederum eine Gefährdung \icite{Ding2026}\ev{Ding2026.03}.
 Sein sicherer Zustand muss deshalb von der Regelung aktiv gehalten werden, sodass ihr Ausfall während oder nach einem Stopp eine eigene Gefährdung darstellt \cite{Ding2026}\ev{Ding2026.10}.
 Im Vergleich zu Vier- oder Sechsbeinern liegt der Schwerpunkt eines Humanoiden relativ hoch, und die konvexe Hülle seiner Füße ist klein \icite{Subburaman2023}\ev{Subburaman2023.01}.
@@ -319,7 +315,6 @@ Wie die Umgebung dieser Arbeit damit umgeht, beschreibt das Sicherheitskonzept i
 % eigene Auswertung der in 3.1 betrachteten Arbeiten (review/plan-sdt-verwandte-arbeiten.md).
 Für eine Umgebung um den G1 lassen diese Grundlagen zwei Punkte offen.
 Die Aussagekraft der Simulation ist für gelernte Regelungsstrategien und einzelne Systeme untersucht (Abschnitte~\ref{sec:sim2real} und~\ref{sec:abbildungsguete}), nicht für eine Bedienumgebung als Ganzes.
-Physisches Testen vor dem Einsatz bleibt dabei zwingend \cite{Choi2021}\ev{Choi2021.02}.
 
 Der zweite Punkt betrifft die Sicherheit im Realbetrieb.
 Die meisten Robotiknormen setzen feste oder statisch stabile Systeme voraus \cite{Prather2025}\ev{Prather2025.01}.
