@@ -305,7 +305,8 @@ Ohne Bodenkontakt kann der Onboard-Regler die Beine nicht auf den Boden bringen 
 
 Fahrbefehle begrenzt die Anbindung auf höchstens 0,4\,m/s vorwärts, 0,3\,m/s seitlich und 0,4\,rad/s Drehung.
 Das sind vorsichtig gewählte Grenzen für die Erprobung am realen Roboter, die sich als Parameter ändern lassen.
-Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt. %\qf{Wirkung der Befehlsdauer am Onboard-Regler (Unitree-Entwicklerdoku)}. Temporär ausmarkiert. falls ich vergesse es rückgängig zu machen, mach du es bitte
+Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt.
+% 10.12.2026: \qf „Wirkung der Befehlsdauer am Onboard-Regler“ gestrichen statt zurückgeholt (Nils' Vermerk): Der Satz beschreibt nur die eigene Anbindung (DB unten), keine Aussage über den Onboard-Regler.
 Diese Prüfungen und Grenzen gibt es nur im Realbetrieb. Die Simulation begrenzt allein über den Befehlsbereich der Policy.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,187-190,198-201 @7fe95c5
 
@@ -359,7 +360,8 @@ Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer 
 Der Realbetrieb ist vorsichtiger ausgelegt als die Simulation: Hand und Ellbogen bewegen sich höchstens mit 0,25 statt 0,5\,m/s, und die Arme sind weicher eingestellt.
 Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in \anh{armregler} gegenüber.
 Die Gewichtsrampe setzt das Übernehmen nach Abbildung~\ref{fig:armuebergabe} um und blendet im Realbetrieb über 2,0\,s vom Onboard-Regler zur eigenen Regelung über. In der Simulation fehlt der Onboard-Regler, sodass das Gewicht springt.
-Weil das Überblendgewicht dem Onboard-Regler nach eigener Beobachtung auch die Taille entzieht (Abschnitt~\ref{sec:armuebergabe}) \qf{Herstellerdokumentation zur Wirkung des Überblendgewichts auf die Taille (E5)}, hält der Armregler sie im Realbetrieb selbst in ihrer Stellung, auch im Not-Halt, und erst der Voll-Notaus gibt sie frei.
+Die Schnittstelle arm\_sdk umfasst auch die Taillengelenke \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}, und nach eigener Beobachtung entzieht das Überblendgewicht dem Onboard-Regler auch die Taille (Abschnitt~\ref{sec:armuebergabe}).
+Deshalb hält der Armregler die Taille im Realbetrieb selbst in ihrer Stellung, auch im Not-Halt, und erst der Voll-Notaus gibt sie frei.
 Im Not-Halt fällt die Steifigkeit der Arme auf null, nur eine Dämpfung bremst sie, und ein Einschaltbefehl wird bis zur Quittierung ignoriert.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:227,242,1155-1183,1251-1273,1309-1349,1351-1401,1463-1534,1774-1800,1821-1859,1861-1944,2223-2316 @b58d319, g1pilot/g1pilot/manipulation/waist_hold.py:1-50 @b58d319
 

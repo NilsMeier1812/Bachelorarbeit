@@ -577,7 +577,7 @@ Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{Unitree
 % Basis: G1@6a40e47 docs/20-T-Arm-Manipulation.md, Abschnitte „rt/arm_sdk-Gewichtsrampe“ und „Übergabe an den Onboard-Regler“
 Für die Übergabe der Arme zwischen Onboard-Regler und Umgebung legt die Umgebung vier Regeln fest.
 Im Realbetrieb regelt der Onboard-Regler die Arme, bis die Umgebung sie über ein Überblendgewicht übernimmt (Abschnitt~\ref{sec:g1_armsdk}).
-\qf{Herstellerdokumentation zur Überblendung per Gewicht (arm\_sdk) und ihrer Wirkung auf die Taille; nicht in Zotero (L24)}
+Die Befehle über arm\_sdk umfassen neben den Armen auch die drei Taillengelenke \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
 Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des anderen Reglers zieht. Abbildung~\ref{fig:armuebergabe} zeigt die ersten beiden schematisch.
 
 \begin{figure}[htbp]
