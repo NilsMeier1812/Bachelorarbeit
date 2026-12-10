@@ -5,7 +5,7 @@ vorher pullen. Abhaken mit `[x]`; die Antwort kann direkt in die Zeile oder in d
 Kürzel verweisen auf die Fragen im jeweiligen Plan unter `review/plan-kap<N>.md`.
 
 Umfang (Betreuerin, 23.11.2026): 60–80 Seiten inkl. Abbildungen und Tabellen, von der Einleitung bis vor das
-Literaturverzeichnis; 80 ist hart, Ziel 70–75. Entwürfe etwa Endumfang ÷ 0,6, Nils kürzt.
+Literaturverzeichnis. **Seit 10.12.2026 (Nils): 60–80 ist ein Vorschlag, harte Grenze 100 Seiten.** Kürzen optional.
 Weitere Ergebnisse des Betreuertreffens vom 23.11.: `Richtlinien-BA.md` §12.
 
 ## Ganze Arbeit – Schlussprüfung vor der Abgabe (15.12.2026)
@@ -243,7 +243,7 @@ Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
 - [ ] **D5 BA-Stable nachziehen:** Abschnitt Roboterhände beschreibt den Handtausch am realen Roboter nach Commit eb38574. Wenn die Tests durch sind und BA-Stable weiterzieht, kurz Bescheid geben, dann stelle ich die Fundstellen um.
   → Nils 27.11.: ca. 55 g je Hand, im Text eingetragen. Offen nur noch: Hand-Profil im Code (0,15 kg) angleichen oder Abweichung begründen.
 - [ ] **D5 Kurz bestätigen:** ~~nur der Ersatzregler liest die Reservefelder (Fußkräfte)~~ (erledigt 02.12.: laut Code liest sie kein Knoten, Sätze gestrichen); Kran-Beobachtung 21.10. (Knielast als Gehfreigabe); Begründung der Geh-Grenzen 0,4 / 0,3 / 0,4; Taillen-Gains real im Code als „ungeprüft“ markiert.
-- [ ] **D6 Kürzen:** Entwurf 23 S. statt Ziel 15 (Langfassung 29 S. und Kürzungsliste in `review/kap7-entwurf/`). Weitere Kandidaten: 7.7 in 7.2.2 aufgehen lassen, Tabelle Auslegungswerte Armregler, Startmenü knapper.
+- [ ] **D6 Kürzen (optional seit 10.12., Grenze 100 S.):** Entwurf 23 S. statt Ziel 15 (Langfassung 29 S. und Kürzungsliste in `review/kap7-entwurf/`). Weitere Kandidaten: 7.7 in 7.2.2 aufgehen lassen, Tabelle Auslegungswerte Armregler, Startmenü knapper.
 - [x] **D7 Not-Halt in der Simulation:** Text und Abb. Zustände Ersatzregler beschreiben schon den Zielstand (normaler Not-Halt dämpft nur den Oberkörper, Dämpfen = Voll-Notaus). Bescheid geben, wenn der Code umgebaut ist (Nils, 02.12.). *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
 - [x] **D8 Standardhand am realen Roboter:** im Text schon genannt, Code noch nicht gepusht (Nils, 02.12.). Bescheid geben, dann DB-Angabe nachziehen. *Code auf BA-Stable b58d319, DB-Angabe nachgezogen (03.12.).*
 - [x] **D9 Herkunft des Simulators:** Wer hat unitree-mujoco für den G1 angepasst? → Nils 02.12.: unitree_mujoco bringt mehrere Roboter mit, G1 wird ausgewählt und Kleinigkeiten umgestellt. UnitreeMujoco reicht als Quelle, Satz lautet jetzt „eingestellt auf den G1“.

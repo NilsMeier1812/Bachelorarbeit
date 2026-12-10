@@ -256,8 +256,8 @@ Alles, was Nils liefern, entscheiden oder durchführen muss, steht gesammelt in 
 - vor dem Arbeiten nachsehen, ob Nils dort schon etwas beantwortet hat.
 
 Umfang (Betreuerin, 23.11.2026; vorher Nils 16./17.11.): 60–80 Seiten **inklusive Abbildungen und Tabellen**, gezählt
-vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis. 80 ist harte Obergrenze,
-**Ziel ca. 70 Seiten**. Budget je Kapitel: `review/seitenbudget.md` (Nils, 24.11.). Entwürfe bewusst etwas länger als
+vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis. **Seit 10.12.2026 (Nils): 60–80 ist nur
+ein Vorschlag, harte Obergrenze 100 Seiten.** Kürzen ist erlaubt, aber nicht nötig (nur wo es inhaltlich besser wird). Budget je Kapitel: `review/seitenbudget.md` (Nils, 24.11.). Entwürfe bewusst etwas länger als
 das Kapitelziel (etwa +20–40 %, bei 7 S. mindestens 8–9), damit Nils auswählt; Gesamtziel trotzdem im Blick. Richtwerte,
 keine harte Grenze je Kapitel. Nicht das Mehrfache schreiben.
 **Gliederung ist Orientierung (Nils, 24.11.):** Alles, was noch nicht fertig geschrieben ist, darf sich ändern, auch

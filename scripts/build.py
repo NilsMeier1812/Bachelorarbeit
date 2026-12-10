@@ -172,7 +172,7 @@ def main():
     print("|---|---|---|---|---|")
     for nr, titel, s, z in zeilen:
         print(f"| {nr} | {titel[:45]} | {s:.1f} | {z[0]:g} | {z[1]} |" if z else f"| {nr} | {titel[:45]} | {s:.1f} | – | – |")
-    print(f"| | Summe Einleitung bis vor Literaturverzeichnis | {gesamt:.1f} | 69 | Obergrenze 80 |")
+    print(f"| | Summe Einleitung bis vor Literaturverzeichnis | {gesamt:.1f} | 69 | Obergrenze 100 (60–80 Vorschlag) |")
     print(f"\nLaTeX-Fehler: {len(fehler)}")
     for f in fehler:
         print("  " + f)

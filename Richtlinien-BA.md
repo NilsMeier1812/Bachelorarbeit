@@ -86,8 +86,8 @@ Systematische Vorgehensweise dokumentiert · Einsatz von Methoden/Werkzeugen · 
 Gliederung seit 2026-10-30 (mit Nils erarbeitet, Muster [BA-K]): Anforderungen A1–A7 und Forschungsfragen F1–F4 stehen als Kommentare in den Kapiteldateien 01 und 05.
 
 ### 3.2 Umfang [GS 5.2, LF 3]
-- BA gesamt: **60–80 Seiten inklusive Abbildungen und Tabellen**, gezählt vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis; Verzeichnisse, Literaturverzeichnis und Anhang zählen nicht (Betreuerin, 2026-11-23). **80 ist hart, Ziel 70–75 Seiten.**
-- **Arbeitsregel Nils (2026-11-16, präzisiert 2026-11-17):** 80 Seiten Text sind die harte Obergrenze. Ein Entwurf darf **maßvoll** länger sein als der Endumfang, etwa **Endumfang ÷ 0,6** (Beispiel: 6 Seiten Endfassung → 10–12 Seiten Entwurf); Nils kürzt dann ca. 40 %. **Nicht** ein Vielfaches (ein Entwurf mit 28 statt 10–12 Seiten ist zu lang). Agents halten das Entwurfsbudget ein und markieren Kürzungskandidaten (z. B. `% Kann`-Kommentar über dem Absatz).
+- BA gesamt: **60–80 Seiten inklusive Abbildungen und Tabellen**, gezählt vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis; Verzeichnisse, Literaturverzeichnis und Anhang zählen nicht (Betreuerin, 2026-11-23). **Seit 2026-12-10 (Nils): 60–80 ist ein Vorschlag, harte Obergrenze 100 Seiten. Kürzen optional.**
+- **Arbeitsregel Nils (2026-11-16, präzisiert 2026-11-17):** (überholt seit 2026-12-10, Obergrenze jetzt 100) Ein Entwurf darf **maßvoll** länger sein als der Endumfang, etwa **Endumfang ÷ 0,6** (Beispiel: 6 Seiten Endfassung → 10–12 Seiten Entwurf); Nils kürzt dann ca. 40 %. **Nicht** ein Vielfaches (ein Entwurf mit 28 statt 10–12 Seiten ist zu lang). Agents halten das Entwurfsbudget ein und markieren Kürzungskandidaten (z. B. `% Kann`-Kommentar über dem Absatz).
 - Stand der Technik ≈ **1/3** der Arbeit (bei praktischer Arbeit) [GS].
 - Methodik + Ergebnisse + Diskussion ≈ **2/3** der Arbeit [LF 3.7].
 - Einleitung: i. d. R. **2 Seiten, max. 3** [LF 3.2].
@@ -475,7 +475,7 @@ kommen als Zeile in `scripts/stil-begriffe.txt`.
 - 2026-11-17 Präzisierung: Entwurf ≈ Endumfang ÷ 0,6, Nils kürzt ca. 40 %; nicht das Mehrfache (§3.2).
 - 2026-11-16 Gemeinsame To-do-Liste für Nils: `review/todo-nils.md` (was Nils nachreichen oder entscheiden muss, aus allen Kapitel-Threads).
 - **2026-11-23 Betreuertreffen (verbindlich, überschreibt ältere Einträge):**
-  - **Umfang:** 60–80 Seiten inkl. Abbildungen und Tabellen, vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis. 80 ist hart, **Ziel 70–75 Seiten** (§3.2). Entwürfe weiter ≈ Endumfang ÷ 0,6.
+  - **Umfang:** 60–80 Seiten inkl. Abbildungen und Tabellen, vom ersten Wort der Einleitung bis zum letzten Wort vor dem Literaturverzeichnis. 80 war hart, seit 2026-12-10 gilt 100 als harte Grenze (§3.2). Entwürfe weiter ≈ Endumfang ÷ 0,6.
   - **Keine Nutzerstudie.** Die Arbeit ist technisch, nicht psychologisch. Eine Umfrage wäre nur sinnvoll, wenn ein bestehender Stand verbessert und der Gewinn an Nutzerfreundlichkeit gemessen würde; die Arbeit startet aber bei null, es gibt keinen Vergleich. Dass die Umgebung existiert und funktioniert, ist bereits der Erfolg. Folge: Kap. 8 schrumpft; keine Fragebögen, keine Zufriedenheitsmessung, keine Vorher-Nachher-Bewertung.
   - **Video** (Videodreh) darf als Ergebnis verwendet werden, aber sparsam: ergänzend, nicht als Hauptnachweis.
   - **Erweiterbarkeit nicht direkt belegen.** Als Entwurfsfrage führen („Wie wird die Umgebung modular?“); die Lösung bzw. das Ergebnis ist der Docker-Container. Kein eigener Erweiterbarkeitsnachweis in Kap. 8.

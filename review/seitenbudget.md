@@ -4,7 +4,8 @@ Maßgebliche Fassung mit Begründung und Kürzungshinweisen: Claude-Dokument
 https://claude.ai/artifact/2MRhMymmDq1QFDQds89JHg
 
 Rahmen (Betreuerin, 23.11.): 60–80 Seiten inkl. Abbildungen und Tabellen, Einleitung bis vor das
-Literaturverzeichnis, 80 harte Grenze. Planziel der Endfassung: ca. 70 Seiten.
+Literaturverzeichnis. **Seit 10.12.2026 (Nils): 60–80 nur Vorschlag, harte Grenze 100 Seiten.** Die Ziele unten sind
+nur noch Orientierung, Kürzen ist optional.
 
 | Kapitel | Ist 23.11. (S.) | Ziel Endfassung (S.) | Entwurf |
 |---|---|---|---|
