@@ -2,7 +2,8 @@
 % Plan als Claude-Dokument: https://claude.ai/artifact/4mAyMppsMTB2uLoj3k4X9D (Fragen E1–E5, Lücken Q1–Q2).
 % Schema Situation -> Komplikation -> Lösungsansatz (Richtlinien §3.4). Seitenbudget: Ziel 3 S., Entwurf ca. 4–4,5 S.
 % Forschungsfragen F3/F4 in der Fassung nach dem Betreuertreffen 23.11. (Vorschlag E1, passend zu P3 im Kap.-5-Dokument).
-% Bezeichnung „die Umgebung“ bis zur Wahl des Eigennamens (Favorit G1-CORVIS).
+% Eigenname G1-CORVIS (Nils 10.12.): eingeführt in 1.2 am Zielsatz. Regel: „Umgebung“ allein = G1-CORVIS (Rückverweis),
+% Umfeld des Roboters = „Umfeld“, Szenen = „Szene“, Komposita (Simulations-, Test-, Laufzeitumgebung) bleiben. Nie „CORVIS-System“.
 \chapter{Einleitung}
 \label{chap:einleitung}
 % Einstieg nach Nils (09.12.): erst ein allgemeiner Fakt zur Robotik, dann Humanoide, dann das Problem.
@@ -62,7 +63,8 @@ Sie verbindet so die risikoarme Erprobung mit dem notwendigen Versuch am realen 
 % Ziel = Arbeitstitel (main.tex \Titel) und Nils' Motto vom 29.10.2026 (Memory thesis-outline); Herleitung in Kap. 5.1.
 Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den Unitree G1.
 In ihr erproben Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter.
-Aufgabenunabhängig bedeutet hier, dass die Umgebung die Grundfähigkeiten Gehen, Armbewegung und Greifen einzeln und kombiniert bereitstellt, statt eine bestimmte Aufgabe fest abzubilden.
+Die Umgebung heißt im Folgenden G1-CORVIS (Control of Real and Virtual Systems), weil sie mit demselben Programmstand den realen und den simulierten G1 steuert.
+Aufgabenunabhängig bedeutet hier, dass G1-CORVIS die Grundfähigkeiten Gehen, Armbewegung und Greifen einzeln und kombiniert bereitstellt, statt eine bestimmte Aufgabe fest abzubilden.
 Ausgangsbasis dieser Arbeit ist das quelloffene Paket G1Pilot für das Robot Operating System~2 (ROS~2) \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\ref{sec:eigenleistung} ab.
 
@@ -82,8 +84,8 @@ Aus dem Ziel der Arbeit folgen vier Forschungsfragen, die der Handlungsbedarf in
 Der Schwerpunkt der Arbeit liegt darauf, vorhandene Systeme zu einer Umgebung zusammenzuführen und dort eigene Bausteine zu ergänzen, wo keine passenden vorliegen, etwa bei der Armplanung und der Bedienoberfläche.
 Nicht Gegenstand ist deshalb eine eigene Regelungsstrategie für die Fortbewegung, weder ihr Training noch ihre Übertragung.
 Am realen G1 regelt der Onboard-Regler des Herstellers das Stehen und Gehen, in der Simulation ein Ersatzregler aus einer veröffentlichten Lauf-Policy, also einer gelernten Regelungsstrategie für das Gehen, und einem eigenen Standregler (Abschnitt~\ref{sec:fortbewegungspfade}).
-Die Umgebung ist für den Versuchsbetrieb ausgelegt.
-Sie bringt dafür Schutzmechanismen mit, ersetzt aber keinen sicherheitstechnischen Nachweis im Sinne der Normen.
+G1-CORVIS ist für den Versuchsbetrieb ausgelegt.
+Die Umgebung bringt dafür Schutzmechanismen mit, ersetzt aber keinen sicherheitstechnischen Nachweis im Sinne der Normen.
 Die Bewertung ist technisch und stützt sich auf Messungen, Tests und Analysen des Programmstands.
 Für \frage{modularitaet} genügt die Darstellung des modularen Aufbaus. Ein eigener Erweiterungsversuch ist nicht vorgesehen.
 
@@ -109,9 +111,9 @@ Kapitel~\ref{chap:faehigkeiten} stellt Verfahren für Fortbewegung, Manipulation
 Es schließt mit dem Handlungsbedarf, der die Arbeiten am Ziel der Arbeit wertet.
 
 Kapitel~\ref{chap:konzept} legt zuerst die Anforderungen mit Kennzahlen und, wo sinnvoll, Zielwerten fest.
-Danach entwirft es die Umgebung entlang dieser Anforderungen: Ausgangsbasis und Eigenleistung, Gesamtarchitektur mit der Umschaltung zwischen Simulation und Realbetrieb, Sicherheits- und Bedienkonzept sowie den modularen Aufbau.
+Danach entwirft es G1-CORVIS entlang dieser Anforderungen: Ausgangsbasis und Eigenleistung, Gesamtarchitektur mit der Umschaltung zwischen Simulation und Realbetrieb, Sicherheits- und Bedienkonzept sowie den modularen Aufbau.
 Kapitel~\ref{chap:umsetzung} beschreibt die Umsetzung der Bausteine, von der containerisierten Bereitstellung über Simulation, Fortbewegung, Armregelung und Hände bis zu den Bedienwegen.
 Bedienschritte und Installationsbefehle stehen nicht im Haupttext, sondern in Auszügen im Anhang.
 
-Kapitel~\ref{chap:evaluation} beginnt mit dem Versuchsplan und prüft die Umgebung danach in der Simulation und am realen G1, gegliedert nach den Forschungsfragen, und diskutiert die Ergebnisse mit ihren Grenzen.
+Kapitel~\ref{chap:evaluation} beginnt mit dem Versuchsplan und prüft G1-CORVIS danach in der Simulation und am realen G1, gegliedert nach den Forschungsfragen, und diskutiert die Ergebnisse mit ihren Grenzen.
 Kapitel~\ref{chap:zusammenfassung} fasst die Antworten auf \frage*{einheitlich} bis \frage*{modularitaet} und die Beiträge der Arbeit zusammen und gibt einen Ausblick.

@@ -8,7 +8,7 @@
 % g1pilot/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
 % 10.12.2026 (Nils, N2): Grundsätze bestätigt. Reihenfolge umgestellt, damit die Anforderungen die Gliederung bestimmen
 % und die Grundsätze nicht wie eine zweite Gliederung wirken.
-Das Konzept der Umgebung leitet sich aus den Anforderungen ab, die Abschnitt~\ref{sec:anforderungen} festlegt.
+Das Konzept von G1-CORVIS leitet sich aus den Anforderungen ab, die Abschnitt~\ref{sec:anforderungen} festlegt.
 Jeder Baustein der folgenden Abschnitte wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} begründet.
 Drei Grundsätze kehren dabei in mehreren Bausteinen wieder.
 Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die kein Bedienweg umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
@@ -22,7 +22,7 @@ Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz 
 \section{Anforderungen}
 \label{sec:anforderungen}
 % --- Herleitung und Maßstab der Formulierung (Art S; Methodik Art T)
-Sieben Anforderungen legen fest, welche Eigenschaften die Umgebung nachweisbar besitzen muss.
+Sieben Anforderungen legen fest, welche Eigenschaften G1-CORVIS nachweisbar besitzen muss.
 Sie übersetzen den Handlungsbedarf aus Abschnitt~\ref{sec:handlungsbedarf}, und jede ist genau einer Forschungsfrage zugeordnet.
 Zwischen operationaler und lösungsneutraler Formulierung besteht ein Zielkonflikt, weil ein zu starkes Beharren auf eindeutigen, detaillierten Anforderungen den Lösungsfreiraum einschränkt \cite{Bender2021}\ev{Bender2021.04}.
 Jede Anforderung besteht deshalb aus einem lösungsneutralen Satz und Kennzahlen.
@@ -49,7 +49,7 @@ Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und, wo 
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\footnotesize
     \centering
-    \caption[Anforderungen an die entwickelte Umgebung mit Kennzahlen und Zielwerten]{Anforderungen an die entwickelte Umgebung mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die rechte Spalte nennt die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete}, \frage+{bedienung} und \frage+{modularitaet} und die Versuche \vers+{codevergleich}, \vers+{videodreh}, \vers+{echtzeitmessung}, \vers+{simreal}, \vers+{nothalt}, \vers+{bedienaufwand} und \vers+{aufbau}. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.11,Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
+    \caption[Anforderungen an G1-CORVIS mit Kennzahlen und Zielwerten]{Anforderungen an G1-CORVIS mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die rechte Spalte nennt die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete}, \frage+{bedienung} und \frage+{modularitaet} und die Versuche \vers+{codevergleich}, \vers+{videodreh}, \vers+{echtzeitmessung}, \vers+{simreal}, \vers+{nothalt}, \vers+{bedienaufwand} und \vers+{aufbau}. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.11,Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
     \label{tab:anforderungen}
     \begin{tabularx}{\textwidth}{|P{0.6cm}|>{\raggedright\arraybackslash}p{5.0cm}|L|P{1.6cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Anforderung} & \tabkopf{Kennzahlen $\rightarrow$ Zielwert (Nachweisart)} & \tabkopf{F, V, Abschnitt}\\\hline
@@ -129,7 +129,7 @@ Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das L
 % --- F4 -> A1, A7 (Art S; Vorbild Art T)
 \frage{modularitaet} führt zu \anf{aufgaben} und \anf{kapselung}.
 Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhalten von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
-Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung der Umgebung. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
+Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung des Umfelds. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
 Vorbild für \anf{kapselung} ist das Designprinzip der Modularität in ROS~2 \cite{Macenski2022}\ev{Macenski2022.05}.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12 (Erweiterbarkeit nicht eigens nachweisen, als Entwurfsfrage führen)
 \anf{kapselung} fordert nur die Kapselung in getrennte Einheiten mit dokumentierten Schnittstellen.
@@ -151,7 +151,7 @@ Die Abschnitte~\ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept} und~\ref{se
 \section{Ausgangsbasis und Abgrenzung}
 \label{sec:ausgangsbasis}
 % Basis: G1@6a40e47 g1pilot/NOTICE.md, Abschnitt „g1pilot (Basis dieses Pakets)“
-Die Umgebung baut auf dem quelloffenen ROS-2-Paket G1Pilot auf.
+G1-CORVIS baut auf dem quelloffenen ROS-2-Paket G1Pilot auf.
 Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang mit \anf*{aufgaben} bis \anf*{kapselung} ab und grenzt die Eigenleistung ab.
 
 \subsection{Auswahl der Ausgangsbasis}
@@ -186,7 +186,7 @@ G1Pilot bringt einen Teil der benötigten Funktionen mit, weist gemessen an \anf
 Übernommen sind Armregelung, Zielmarker, die Anbindung des Onboard-Reglers, Roboterzustand, Joystick und ein Pfadplaner.
 Im Einzelnen zeigt die eigene Analyse:
 \begin{itemize}
-  \item \textbf{Mängel (\anf[k]{programmstand}, \anf[k]{schutz}, \anf[k]{laienbedienung}):} Eine physikalische Simulation fehlt, und Stehen und Gehen bietet allein der Onboard-Regler. Die Arme werden ohne Übergang übernommen und abgegeben, eine Kollisionsprüfung gegen die Umgebung fehlt, und der einzige Not-Halt dämpft auch die Beine. Die Oberfläche zeigt alle Funktionen zugleich und keinen Roboterzustand.
+  \item \textbf{Mängel (\anf[k]{programmstand}, \anf[k]{schutz}, \anf[k]{laienbedienung}):} Eine physikalische Simulation fehlt, und Stehen und Gehen bietet allein der Onboard-Regler. Die Arme werden ohne Übergang übernommen und abgegeben, eine Kollisionsprüfung gegen das Umfeld fehlt, und der einzige Not-Halt dämpft auch die Beine. Die Oberfläche zeigt alle Funktionen zugleich und keinen Roboterzustand.
   \item \textbf{Fehlende Funktionen (\anf[k]{aufgaben}, \anf[k]{kapselung}):} Es fehlen eine Schnittstelle ohne ROS~2, ein Posenspeicher und die Anbindung der Inspire-Hände (Abschnitt~\ref{sec:g1_hardware}). %Das muss aufjedenfall noch verfeinert werden. bitte da noch nichts ändernm weil ich erst input geben will. aber sonst vergess ich es, also bitte to do liste oder errinnern
 \end{itemize}
 Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{sec:erweiterungskonzept}.
@@ -199,7 +199,7 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 % 15.719 Zeilen in g1pilot/test/**/*.py, 714 Funktionen „def test_“ in g1pilot/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
 % NOTICE.md unverändert („Stand 2026-10-30 … etwa ein Zehntel“); seither nur eigener Code hinzugekommen, der Anteil ist also eher kleiner.
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
-Von den rund 29.200 Programmzeilen der Umgebung stammt nur noch etwa ein Zehntel aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
+Von den rund 29.200 Programmzeilen von G1-CORVIS stammt nur noch etwa ein Zehntel aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
 Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen ab und ordnet jeden Bereich einer der Stufen \emph{übernommen}, \emph{erweitert} (Grundgerüst aus G1Pilot) oder \emph{neu} zu.
 % Gutachten C11 (Nils 09.12. ja): Zählweise erklären. Regel aus der Zuordnung abgeleitet (Claude), von Nils mit den offenen Kommentaren in 5.2 zu bestätigen.
 Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Deren Anteil nennt die Bemerkung.
@@ -272,7 +272,7 @@ Eine Ausnahme bildet die Fortbewegung.
 \label{sec:komponenten}
 % Basis: G1@6a40e47 docs/02-T-Architektur.md, „Gesamtbild“ und „Projektstruktur — Node-Übersicht“; docs/10-T-Demo-GUI.md, „Grundsatz“
 % 10.12.2026 (Nils): Dopplung erster/dritter Satz aufgelöst, Alternative „Logik in der Bedienoberfläche“ gestrichen.
-Die Umgebung ist in funktional getrennte Knoten zerlegt und folgt damit dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu trennen \cite{Macenski2022}\ev{Macenski2022.04}.
+G1-CORVIS ist in funktional getrennte Knoten zerlegt und folgt damit dem Prinzip, Anforderungen in funktional unabhängige Komponenten zu trennen \cite{Macenski2022}\ev{Macenski2022.04}.
 Grund sind \anf{programmstand} und \anf{kapselung}, nach denen mehrere Bedienwege und Projekte dieselbe Steuerung nutzen sollen.
 Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und die Herstellerschnittstelle.
 % Basis: G1@6a40e47 docs/11-A-Controller.md, Titel „Controller (PS4/Xbox)“ und „Statt des PS4-Controllers geht auch ein Xbox-Controller“.
@@ -283,7 +283,7 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
-  \caption[Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur der entwickelten Umgebung von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth Low Energy (BLE) an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth Low Energy (BLE) an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -458,7 +458,7 @@ Beim gehenden Zweibeiner führen beide zum Sturz (Abschnitt~\ref{sec:zustaende})
 % Art E: betrachtete Gefährdungen (eigene Zusammenstellung, keine Gefährdungsbeurteilung, N9) und Wirkprinzipien
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt „E · Guarantees, die bereits im Code stehen“; docs/51-A-Notaus.md
 % 10.12.2026 (Nils): Vierteilung ohne eigene Begründung, nur verständlicher erklären.
-Gegen Stoß, Kollision, Sturz, Loslaufen und Ausfälle setzt die Umgebung mehrere Schutzmechanismen ein.
+Gegen Stoß, Kollision, Sturz, Loslaufen und Ausfälle setzt G1-CORVIS mehrere Schutzmechanismen ein.
 Tabelle~\ref{tab:schutzmechanismen} ordnet sie nach ihrer Wirkung in vier Gruppen, die Wirkprinzipien.
 Begrenzen hält jede Bewegung in festen Grenzen, und Vermeiden lässt eine gefährliche Bewegung gar nicht erst entstehen.
 Überwachen erkennt Ausfälle und Stürze, Anhalten stoppt den Roboter, wenn eine Person eine Gefährdung erkannt hat.
@@ -473,7 +473,7 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Schutzmechanismen der entwickelten Umgebung nach Wirkprinzip]{Schutzmechanismen der entwickelten Umgebung nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
+    \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
     \label{tab:schutzmechanismen}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
     \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Wogegen} & \tabkopf{Sim/Real}\\\hline
@@ -582,7 +582,7 @@ Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{Unitree
 
 % Art E (eigene Beobachtung) + Rückverweis 2.3.3; Herstellerbeleg fehlt (L24)
 % Basis: G1@6a40e47 docs/20-T-Arm-Manipulation.md, Abschnitte „rt/arm_sdk-Gewichtsrampe“ und „Übergabe an den Onboard-Regler“
-Für die Übergabe der Arme zwischen Onboard-Regler und Umgebung legt die Umgebung vier Regeln fest.
+Für die Übergabe der Arme zwischen Onboard-Regler und G1-CORVIS legt die Umgebung vier Regeln fest.
 Im Realbetrieb regelt der Onboard-Regler die Arme, bis die Umgebung sie über ein Überblendgewicht übernimmt (Abschnitt~\ref{sec:g1_armsdk}).
 Die Befehle über arm\_sdk umfassen neben den Armen auch die drei Taillengelenke \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
 Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des anderen Reglers zieht. Abbildung~\ref{fig:armuebergabe} zeigt die ersten beiden schematisch.
@@ -618,7 +618,7 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
 
 \subsection{Leitgedanken}
 \label{sec:leitgedanken}
-Für Personen ohne Vorerfahrung setzt die Umgebung auf eine Bedienoberfläche am PC und Standard-Eingabegeräte, gestaltet nach fünf Leitgedanken.
+Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte, gestaltet nach fünf Leitgedanken.
 Teleoperation mit Motion-Capture, VR-Brillen oder Exoskeletten ist dagegen teuer und ortsgebunden \cite{Fu2024}\ev{Fu2024.01}, und das System des Herstellers verlangt von Neueinsteigern, vorab die Dokumentation zu lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
 
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
@@ -647,7 +647,7 @@ Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Bedienwege der entwickelten Umgebung mit Einsatz und Einschränkungen]{Bedienwege der entwickelten Umgebung mit Einsatz und Einschränkungen. Alle Bedienwege senden nur Ziele, die Logik liegt in den Funktionsknoten, und alle stehen in Simulation und Realbetrieb zur Verfügung.}
+    \caption[Bedienwege von G1-CORVIS mit Einsatz und Einschränkungen]{Bedienwege von G1-CORVIS mit Einsatz und Einschränkungen. Alle Bedienwege senden nur Ziele, die Logik liegt in den Funktionsknoten, und alle stehen in Simulation und Realbetrieb zur Verfügung.}
     \label{tab:bedienwege}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Einsatz} & \tabkopf{Einschränkungen}\\\hline
@@ -698,7 +698,7 @@ Die Anbindung beschreibt Abschnitt~\ref{sec:bedienwege}.
 \subsection{Posen und Abläufe als aufgabenunabhängige Bausteine}
 \label{sec:posen_ablaeufe}
 % Basis (Alternativen und Entscheidung): Plan Kap. 6, Abschnitt 5, 6.4.3; Umsetzung G1@6a40e47 docs/23-T-Posen-und-Ablaeufe.md
-Die Umgebung beschreibt eine Aufgabe als Daten aus festen Bausteinen, damit sie sich nach \anf{aufgaben} ohne Programmierung einrichten lässt.
+G1-CORVIS beschreibt eine Aufgabe als Daten aus festen Bausteinen, damit sie sich nach \anf{aufgaben} ohne Programmierung einrichten lässt.
 % 10.12.2026 (Nils): Alternativen (Skript, grafische Programmierung mit Choregraphe, Lernen aus Demonstrationen) gestrichen, hier wird keine Alternative genannt.
 
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Überblick“, „Pose speichern“; docs/23-T-Posen-und-Ablaeufe.md
@@ -728,7 +728,7 @@ Die Grenze sind feste Folgen ohne Verzweigungen oder Sensorbedingungen, deren Po
 % OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A7 (Kapselung) gegen A5 (Schutz) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 % Umstrukturiert nach Betreuergespräch (Nils, 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen,
 % sondern als Frage „Wie wird die Umgebung modular?“ gestellt; Antwort sind Container-Profile und Andockpunkte.
-Die Umgebung ist auf zwei Wegen modular.
+G1-CORVIS ist auf zwei Wegen modular.
 Sie bietet externen Projekten Andockpunkte auf mehreren Ebenen und gliedert sich selbst in Container, die sich zu Profilen zusammenstellen lassen.
 Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne den Rest anzupassen, denn nach \anf{kapselung} soll die Umgebung als Grundlage weiterer Projekte dienen.
 
@@ -743,7 +743,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/andockpunkte-ebenen}
-  \caption[Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen]{Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen der Umgebung wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
+  \caption[Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen]{Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen von G1-CORVIS wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
   \label{fig:andockpunkte}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -780,11 +780,11 @@ Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in unitree
 \subsection{Modularisierung über Container-Profile}
 \label{sec:container_profile}
 % Basis: G1@6a40e47 docker-compose.yml (Dienste, Profile, gemeinsame Basis-Konfiguration); docs/40-T-Simulation.md „Container“
-Die Umgebung läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
+G1-CORVIS läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
 Damit soll sie nach \anf{laienbedienung} und \anf{kapselung} auch auf neuen PCs laufen.
 Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Blackbox \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
 % Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + g1pilot-sim, Profil real = g1pilot-real.
-Im Simulationsprofil laufen ein Container mit der Simulation und einer mit der Umgebung.
+Im Simulationsprofil laufen ein Container mit der Simulation und einer mit G1-CORVIS.
 Im Realprofil entfällt der Simulationscontainer, sodass die im Realbetrieb nicht benötigte Simulation auch keine Rechenleistung belegt.
 % Basis: G1@6a40e47 docker-compose.yml (profiles sim/real, x-g1pilot-base: network_mode host, Quellstand als Volume);
 % docs/40-T-Simulation.md „Container“ (Simulationscontainer ohne ROS); docs/04-T-Umgebungsvariablen.md (Kopf);

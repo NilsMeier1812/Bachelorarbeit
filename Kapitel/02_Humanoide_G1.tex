@@ -5,7 +5,7 @@
 % Abb. 2.1 zeigt Grundkörper und Hände statt Indizes.
 \chapter{Humanoide Roboter und der Unitree~G1}
 \label{chap:humanoide}
-Der Unitree G1 legt mit seinem Körperbau und seinen Herstellerschnittstellen fest, was die Umgebung dieser Arbeit steuern kann und auf welchen Wegen.
+Der Unitree G1 legt mit seinem Körperbau und seinen Herstellerschnittstellen fest, was G1-CORVIS steuern kann und auf welchen Wegen.
 Abschnitt~\ref{sec:humanoide_produktion} ordnet humanoide Roboter allgemein ein und zeigt, warum ihr Einsatz in der Produktion bisher über Pilotprojekte kaum hinauskommt.
 Abschnitt~\ref{sec:g1_hardware} beschreibt die Hardware des G1, Abschnitt~\ref{sec:g1_software} die Schnittstellen, an die die Umgebung andockt.
 
@@ -31,8 +31,8 @@ Die Freiheitsgrade des Oberkörpers stehen daneben für Haltung und Handhabung z
 Wie sich die Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\ref{sec:ik}.
 
 Ein mechanisches Modell heißt voll aktuiert, wenn es so viele unabhängige Aktoren wie Freiheitsgrade hat, und unteraktuiert, wenn es weniger hat \cite{Westervelt2018}\ev{Westervelt2018.09}.
-Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seiner Umgebung. Weil seine Füße nur eine begrenzte Fläche haben, kann ein großes Knöchelmoment den Fuß abkippen lassen. Der Roboter ist dann unteraktuiert \cite{Westervelt2018}\ev{Westervelt2018.11}.
-Eine Herausforderung zweibeiniger Roboter ist entsprechend die Stabilität beim Gehen in unterschiedlichen Umgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
+Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seinem Umfeld. Weil seine Füße nur eine begrenzte Fläche haben, kann ein großes Knöchelmoment den Fuß abkippen lassen. Der Roboter ist dann unteraktuiert \cite{Westervelt2018}\ev{Westervelt2018.11}.
+Eine Herausforderung zweibeiniger Roboter ist entsprechend die Stabilität beim Gehen in unterschiedlichem Umfeld \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
 Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}.
 
 \subsection{Einsatzszenarien und Hemmnisse bei der Einführung}
@@ -41,22 +41,22 @@ Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt},
 Humanoide Roboter kommen für viele Einsatzfelder infrage, in der Produktion stehen sie aber erst am Anfang.
 Zu ihren möglichen Einsatzfeldern zählen militärische Einsätze, Industrie, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft \icite{Tong2024}\ev{Tong2024.01}.
 In der Industrie sollen Humanoide repetitive, arbeitsintensive Aufgaben übernehmen und mit Menschen bei Montage, Verpackung und Materialhandhabung zusammenarbeiten \cite{Tong2024}\ev{Tong2024.08}.
-Beine liegen nahe, wo Umgebungen für menschliches Gehen, Laufen und Klettern gestaltet sind \cite{Westervelt2018}\ev{Westervelt2018.02}, und gegenüber Radrobotern eignen sich Zweibeiner besser für die Navigation in komplexen Arbeitsumgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.15}.
+Beine liegen nahe, wo das Umfeld für menschliches Gehen, Laufen und Klettern gestaltet ist \cite{Westervelt2018}\ev{Westervelt2018.02}, und gegenüber Radrobotern eignen sich Zweibeiner besser für die Navigation in komplexen Arbeitsumgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.15}.
 
 Der Einsatz befindet sich überwiegend in der Erprobung.
 Hersteller testen Humanoide in Pilotprojekten in Fabriken, Logistikzentren und Gesundheitseinrichtungen \icite{Prather2025}\ev{Prather2025.09}.
-Solange Klassifikation, Stabilitäts- und Interaktionsnormen nicht gemeinsam entwickelt sind, bleiben Humanoide auf kontrollierte Umgebungen und Pilotprojekte beschränkt \cite{Prather2025}\ev{Prather2025.17}.
+Solange Klassifikation, Stabilitäts- und Interaktionsnormen nicht gemeinsam entwickelt sind, bleiben Humanoide auf ein kontrolliertes Umfeld und Pilotprojekte beschränkt \cite{Prather2025}\ev{Prather2025.17}.
 Die Humanoiden-Industrie befindet sich weltweit noch in einer frühen Phase der Erkundung \cite{Unitree2026}\ev{Unitree2026.12}.
 
-Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo die Umgebung dieser Arbeit ansetzt.
+Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo G1-CORVIS ansetzt.
 
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Hemmnisse beim Einsatz humanoider Roboter in der Produktion]{Hemmnisse beim Einsatz humanoider Roboter in der Produktion und Bezug zur Umgebung dieser Arbeit. Belege im Text von Abschnitt~\ref{sec:humanoide_einsatz}.}
+    \caption[Hemmnisse beim Einsatz humanoider Roboter in der Produktion]{Hemmnisse beim Einsatz humanoider Roboter in der Produktion und Bezug zu G1-CORVIS. Belege im Text von Abschnitt~\ref{sec:humanoide_einsatz}.}
     \label{tab:hemmnisse}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.4cm}|L|L|}\hline
-        \tabkopfzeile \tabkopf{Hemmnis} & \tabkopf{Kern} & \tabkopf{Bezug zur Umgebung}\\\hline
+        \tabkopfzeile \tabkopf{Hemmnis} & \tabkopf{Kern} & \tabkopf{Bezug zu G1-CORVIS}\\\hline
         Unklarer Nutzen & Kein klarer Return on Investment, weil der Wert je Aufgabe verschieden ist & Aufgaben lassen sich vor dem Einsatz in der Simulation und dann am realen Roboter erproben, um eine grobe Einschätzung der Fähigkeiten zu bekommen (Kapitel~\ref{chap:konzept})\\\hline
         Kosten & Hohe Entwicklungs- und Wartungskosten, Leistungs-Kosten-Verhältnis unter dem zweckgebundener Maschinen & Erprobung in der Simulation braucht keinen Roboter. Fehler fallen vor dem Realversuch auf, was Entwicklungskosten senken kann\\\hline
         Sicherheit & Umkippen gefährdet auch Personen ohne Kontakt, Normen für Humanoide fehlen & Halt in Stufen und Schutzfunktionen (Abschnitt~\ref{sec:sicherheitskonzept}), keine Zertifizierung\\\hline
@@ -109,7 +109,7 @@ Abbildung~\ref{fig:g1_foto} zeigt einen G1 EDU.
 Zusätzlich zum Grundkörper bringen Hände weitere Freiheitsgrade mit.
 % Gutachten 2, E8 (Nils 10.12.): Dex3-1 nur kurz, war die ursprüngliche Hand in G1Pilot. DB: g1pilot/NOTICE.md:30-31 @7fe95c5 (Dex3-Hand aus dem Original entfernt)
 Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.07} ergibt sich aus dem Grundkörper mit 29 Freiheitsgraden und zwei Dreifingerhänden Dex3-1 von Unitree mit je sieben Freiheitsgraden \cite{Unitree2026}\ev{Unitree2026.16}.
-Für diese Hand war G1Pilot ursprünglich ausgelegt, die Umgebung nutzt stattdessen andere Hände.
+Für diese Hand war G1Pilot ursprünglich ausgelegt, G1-CORVIS nutzt stattdessen andere Hände.
 Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 
 \begin{figure}[htbp]
@@ -133,7 +133,7 @@ Neben der Dex3-1 von Unitree unterstützt die Teleoperationssoftware von Unitree
 Die Hand RH56DFTP von Inspire hat zwölf Gelenke, von denen sechs als Freiheitsgrade über eigene Linearantriebe bewegt werden \icite{Inspire2024}\ev{Inspire2024.01,Inspire2024.03}.
 Angesprochen wird sie über Modbus TCP (Transmission Control Protocol) mit IP-Adresse (IP: Internet Protocol) und Port \cite{Inspire2024}\ev{Inspire2024.06}.
 
-Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09} und ist damit Voraussetzung für die Umgebung.
+Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09} und ist damit Voraussetzung für G1-CORVIS.
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.
 Die maximale Armlast steigt von etwa 2 auf etwa 3\,kg \icite{Unitree2026}\ev{Unitree2026.06}.
 Die Armlast hängt dabei stark von der Armstellung ab \icite{Unitree2026}\ev{Unitree2026.11}.
@@ -171,7 +171,7 @@ Bevor der Herstellercode auf die unterste Ebene schreibt, gibt er den aktiven Be
 Die unterste Ebene setzt also voraus, dass der Onboard-Regler abgeschaltet ist.
 Danach sind auch die Positions- und Geschwindigkeitsdaten des Lauf-Dienstes am realen Roboter nicht mehr lesbar \cite{UnitreeMujoco}\ev{UnitreeMujoco.03}.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (Eigenleistung: schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
-Am realen G1 schreibt die Umgebung deshalb nicht auf diese Ebene, sondern nutzt nur Lauf-Dienst und arm\_sdk (Abschnitt~\ref{sec:fortbewegungspfade}).
+Am realen G1 schreibt G1-CORVIS deshalb nicht auf diese Ebene, sondern nutzt nur Lauf-Dienst und arm\_sdk (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 \subsection{Onboard-Regler und Zustandsmaschine}
 \label{sec:g1_onboard}
@@ -194,7 +194,7 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
     \caption[Genutzte Zustände des Onboard-Reglers im Unitree G1]{Genutzte Zustände des Onboard-Reglers im Unitree G1 mit Nummer, Bezeichnung und Verwendung.}
     \label{tab:g1_fsm}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.2cm}|L|}\hline
-        \tabkopfzeile \tabkopf{Nummer} & \tabkopf{Bezeichnung} & \tabkopf{Verwendung in der Umgebung}\\\hline
+        \tabkopfzeile \tabkopf{Nummer} & \tabkopf{Bezeichnung} & \tabkopf{Verwendung in G1-CORVIS}\\\hline
         0 & ZeroTorque & wird erkannt, Aufstehen von dort über Zustand 4\\\hline
         1 & Damp & Voll-Notaus und Ausgangszustand vor dem Aufstehen\\\hline
         4 & Preparation & Stand vorbereiten, Roboter noch am Kran\\\hline
@@ -212,6 +212,6 @@ Der sonst ungenutzte Eintrag mit Index~29 dient als Gewicht \cite{UnitreeSDK2PyG
 Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
 Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Onboard-Reglers verrechnet, beschreiben die Herstellerquellen nicht.
 
-Die Umgebung nutzt die Schnittstelle für die Übergabe der Arme zwischen Onboard-Regler und eigener Armregelung (Abschnitt~\ref{sec:armuebergabe}).
+G1-CORVIS nutzt die Schnittstelle für die Übergabe der Arme zwischen Onboard-Regler und eigener Armregelung (Abschnitt~\ref{sec:armuebergabe}).
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:269 @7fe95c5 (Eigenleistung: waist_mode, Standard hold); g1pilot/g1pilot/manipulation/waist_hold.py:113-114 @7fe95c5 (hold = Taillenstellung beim Übernehmen)
 Weil arm\_sdk auch die Taille umfasst, hält die Umgebung beim Übernehmen der Arme zugleich die Taille, standardmäßig in der Stellung, die sie beim Übernehmen hatte.

@@ -5,7 +5,7 @@
 % Code-Bezugsstand: G1 BA-Stable @ 7fe95c5.
 \chapter{Zusammenfassung und Ausblick}
 \label{chap:zusammenfassung}
-Mit dieser Arbeit liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft. Bedienoberfläche und Standard-Eingabegeräte sind auf Personen ohne Vorerfahrung ausgelegt.
+Mit G1-CORVIS liegt für den Unitree G1 eine Umgebung vor, in der dieselbe Steuerung zuerst in der Simulation und anschließend am realen Roboter läuft. Bedienoberfläche und Standard-Eingabegeräte sind auf Personen ohne Vorerfahrung ausgelegt.
 Abschnitt~\ref{sec:zusammenfassung} ordnet dieses Ergebnis den Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} zu. Abschnitt~\ref{sec:beitraege_grenzen} nennt die Beiträge und Grenzen der Arbeit, Abschnitt~\ref{sec:ausblick} leitet aus den Grenzen Ansatzpunkte für weitere Arbeiten ab.
 
 \section{Zusammenfassung}
@@ -58,7 +58,7 @@ Abläufe lassen sich damit in der Simulation einrichten. Wo es auf wenige Zentim
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
-Zu \frage{bedienung} verbindet die Umgebung ein Sicherheitskonzept mit einem Bedienkonzept.
+Zu \frage{bedienung} verbindet G1-CORVIS ein Sicherheitskonzept mit einem Bedienkonzept.
 Sie hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die letzte Stufe dämpft auch die Beine.
 Energieentzug führt beim balancierenden Humanoiden zu einem unkontrollierten Sturz, der selbst eine Gefährdung ist \cite{Ding2026}\ev{Ding2026.03}.
 Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführt, und weil alle Bedienwege nur Ziele senden, gelten diese Mechanismen für jeden Bedienweg gleich (Abschnitte~\ref{sec:schutzmechanismen} und~\ref{sec:bedienwege_konzept}).
@@ -80,7 +80,7 @@ Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstel
 Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} für Folgeprojekte konzeptionell bleibt.
 
 % Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 10.12.: 3 erfüllt, 4 teilweise, 0 verfehlt).
-Von den sieben Anforderungen erfüllt die Umgebung drei vollständig, nämlich \anf*{aufgaben}, \anf*{programmstand} und \anf*{kapselung}, und vier teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
+Von den sieben Anforderungen erfüllt G1-CORVIS drei vollständig, nämlich \anf*{aufgaben}, \anf*{programmstand} und \anf*{kapselung}, und vier teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
 Bei der Echtzeit liegt das an den Lücken im Sollwertstrom des Armreglers, bei der Übertragbarkeit daran, dass Greifposen am Roboter nachgelernt werden.
 Beim Schutz stehen der Lauf der Sicherheitstests und ein Not-Halt im Gehen aus, und für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten.
 
@@ -117,7 +117,7 @@ Aus den Grenzen der Arbeit ergeben sich vier Ansatzpunkte für weitere Arbeiten,
 
 % 1 Policy-Transfer. Basis: UnitreeRLMjlab.03, He2025.11, Tong2024.06.
 Der naheliegende nächste Schritt ist der Transfer einer Lauf-Policy auf den realen G1.
-Die Umgebung nutzt veröffentlichte Lauf-Policies bisher nur im Ersatzregler der Simulation, obwohl Projekte wie Unitree RL Mjlab die Übertragung trainierter Policies auf reale Unitree-Roboter vorsehen \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.03}.
+G1-CORVIS nutzt veröffentlichte Lauf-Policies bisher nur im Ersatzregler der Simulation, obwohl Projekte wie Unitree RL Mjlab die Übertragung trainierter Policies auf reale Unitree-Roboter vorsehen \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.03}.
 % Satz He2025 (52,7 %) am 09.12. gestrichen (Nils, Gutachten C9).
 Der sichere Übergang aus der Simulation in die reale Welt gilt jedoch weiterhin als Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
 % Gutachten 2 (S. 96): Policy auf der unteren Ebene umgeht den Onboard-Regler, auf dem der gestufte Halt beruht.
@@ -127,10 +127,10 @@ Eine Folgearbeit könnte eine Policy am realen G1 erproben. Läuft sie auf der u
 Die in Kapitel~\ref{chap:evaluation} gemessenen Abweichungen zwischen Simulation und Roboter benennt die Arbeit, gleicht sie aber nicht aus.
 Verfahren der Offline-Systemidentifikation erfassen Realdaten und passen die Parameter der Simulation an, um in genauerer Dynamik zu trainieren \cite{He2025}\ev{He2025.02}.
 Die Messungen dieser Arbeit könnten dafür eine erste Datengrundlage bilden.
-Alternativ ließe sich der Simulator randomisieren, sodass ein Modell im Training vielen verschiedenen Umgebungen statt einer einzelnen ausgesetzt ist \cite{Tobin2017}\ev{Tobin2017.05}.
+Alternativ ließe sich der Simulator randomisieren, sodass ein Modell im Training vielen verschiedenen Simulationsumgebungen statt einer einzelnen ausgesetzt ist \cite{Tobin2017}\ev{Tobin2017.05}.
 
 % 3 Navigation. Basis: Eingrenzung Kap. 1.2, Kap. 7 (sec:navigation, aus G1Pilot übernommen, nur Sim). Eigene Einschätzung, kein Beleg nötig.
-Die Navigation ist aus G1Pilot übernommen und läuft nur in der Simulation, ohne Wahrnehmung der Umgebung (Abschnitt~\ref{sec:navigation}).
+Die Navigation ist aus G1Pilot übernommen und läuft nur in der Simulation, ohne Wahrnehmung des Umfelds (Abschnitt~\ref{sec:navigation}).
 Für den Einsatz am realen G1 bräuchte sie eine Wahrnehmung von Hindernissen und der eigenen Lage.
 Diese ließe sich über die ROS-2-Topics als weiteres Modul anbinden, ohne die Bedienwege zu ändern.
 Als Sensoren bringt der G1 dafür eine Tiefenkamera und ein 3D-LiDAR mit \cite{Unitree2026}\ev{Unitree2026.07}.

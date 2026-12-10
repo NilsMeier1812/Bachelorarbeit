@@ -19,3 +19,4 @@
 \b(?:Onboard-Laufregler|Bewegungsregler|Unitree-Regler)\w*|\beingebaute\w* Laufregler\w* | „Onboard-Regler“ | Nils 10.12.2026 (Gutachten 2, E8)
 \bLaufdienst\w* | „Lauf-Dienst“ | Nils 10.12.2026 (Gutachten 2, E8)
 \bStandardhand\w*|\bRubber-Hand\w*|\bRubber Hands\b | „Rubber Hand“ | Nils 10.12.2026 (Gutachten 2, E8)
+\bCORVIS-System\w*|\bSystem\w* G1-CORVIS\b | „G1-CORVIS“ bzw. „die Umgebung G1-CORVIS“ (S steht schon für Systems) | Nils 10.12.2026

@@ -2,7 +2,7 @@
 % Plan und Leitfragen: review/plan-kap4.md. Belege: evidence/*.yaml. Von Nils zu lesen.
 \chapter{Fähigkeiten humanoider Roboter und verwandte Arbeiten}
 \label{chap:faehigkeiten}
-Die Umgebung baut auf drei Fähigkeiten des G1 auf: Fortbewegung, Manipulation mit Armen und Händen sowie Bedienung durch Menschen.
+G1-CORVIS baut auf drei Fähigkeiten des G1 auf: Fortbewegung, Manipulation mit Armen und Händen sowie Bedienung durch Menschen.
 Den Abschluss des Kapitels bilden verwandte Arbeiten, die Simulation und realen Roboter verbinden.
 Der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} wertet diese Arbeiten am Ziel der Arbeit.
 
@@ -11,7 +11,7 @@ Der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} wertet diese Arbeiten
 \label{sec:fortbewegung_sdt}
 % Kurz halten (Vorgabe Nils): keine eigene Policy, nur Einordnung der übernommenen Policies.
 Für die Fortbewegung zweibeiniger Roboter gibt es modellbasierte Verfahren auf Basis des Zero Moment Point (ZMP) und lernbasierte Verfahren mit Reinforcement Learning (RL) \cite{Tong2024}\ev{Tong2024.03,Tong2024.04}.
-Eine Herausforderung ist dabei die Stabilität beim Gehen in verschiedenen Umgebungen \icite{Saeedvand2019}\ev{Saeedvand2019.03}.
+Eine Herausforderung ist dabei die Stabilität beim Gehen in verschiedenem Umfeld \icite{Saeedvand2019}\ev{Saeedvand2019.03}.
 Modellbasierte Verfahren bewerten die Stabilität über den ZMP, den Punkt am Boden, an dem die resultierenden Bodenreaktionskräfte angreifen \cite{Saeedvand2019}\ev{Saeedvand2019.09}.
 Derselbe Punkt heißt Druckpunkt (Center of Pressure, CoP) und wird in der Literatur zu Laufrobotern oft als ZMP bezeichnet \icite{Westervelt2018}\ev{Westervelt2018.21}.
 Das Stützpolygon ist die konvexe Hülle aller Bodenkontaktpunkte \icite{Westervelt2018}\ev{Westervelt2018.20}.
@@ -35,7 +35,7 @@ Beim dynamischen Gehen liegt die Projektion des Schwerpunkts zeitweise außerhal
 Das schließt das ZMP-Kriterium für die Planung solcher Gangarten aus \cite{Westervelt2018}\ev{Westervelt2018.12}.
 
 Lernbasierte Verfahren verbessern eine zunächst zufällige Strategie schrittweise über Belohnungen \icite{Tong2024}\ev{Tong2024.04}.
-Der Unterschied zwischen Simulation und realer Umgebung mindert jedoch ihre Praxistauglichkeit \icite{Tong2024}\ev{Tong2024.04}. \acite{Tong2024}
+Der Unterschied zwischen Simulation und realem Umfeld mindert jedoch ihre Praxistauglichkeit \icite{Tong2024}\ev{Tong2024.04}. \acite{Tong2024}
 
 Unitree liefert für seine Roboter einen eingebauten Regler für das Gehen mit, den Onboard-Regler \cite{Hu2026}\ev{Hu2026.01}.
 G1Pilot etwa überlässt den Unterkörper diesem Regler \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
@@ -197,7 +197,7 @@ Eine unteraktuierte Hand lässt passive Bewegungen zwischen den Freiheitsgraden 
 Nach dem Jahr 2000 hat der Anteil solcher vereinfachten Bauarten deutlich zugenommen \cite{Piazza2019}\ev{Piazza2019.08}.
 
 Taktile Sensoren liefern Informationen über Wechselwirkungskräfte und Oberflächeneigenschaften an den Kontaktpunkten zwischen Fingern und Gegenstand \icite{Kappassov2015}\ev{Kappassov2015.01}.
-Mit ihnen können autonome Roboterhände in unstrukturierten Umgebungen arbeiten und unbekannte Gegenstände handhaben \icite{Kappassov2015}\ev{Kappassov2015.04}. \acite{Kappassov2015}
+Mit ihnen können autonome Roboterhände in unstrukturiertem Umfeld arbeiten und unbekannte Gegenstände handhaben \icite{Kappassov2015}\ev{Kappassov2015.04}. \acite{Kappassov2015}
 
 Die Inspire-Hand RH56DFTP hat sechs Mikro-Linearservoaktoren mit Drucksensoren \icite{Inspire2024}\ev{Inspire2024.01}.
 Über einstellbare Kraftschwellen lässt sich ihre Greifkraft regeln \icite{Inspire2024}\ev{Inspire2024.01}.
@@ -229,12 +229,12 @@ Die Verhaltenssteuerung humanoider Roboter lässt sich in autonome, teilautonome
 Teleoperation verbindet die kognitiven Fähigkeiten und das Fachwissen des Menschen mit den physischen Fähigkeiten des humanoiden Roboters \icite{Darvish2023}\ev{Darvish2023.01}.
 Vollautonome Lösungen sind von kompetentem Verhalten noch weit entfernt \icite{Darvish2023}\ev{Darvish2023.03}.
 Ferngesteuerte Roboter als physische Stellvertreter von Arbeitskräften vor Ort erscheinen deshalb als naheliegendste Lösung \icite{Darvish2023}\ev{Darvish2023.03}.
-Die Komplexität humanoider Roboter erschwert die Teleoperation jedoch, besonders in unstrukturierten Umgebungen mit eingeschränkter Kommunikation \icite{Darvish2023}\ev{Darvish2023.02}. \acite{Darvish2023}
+Die Komplexität humanoider Roboter erschwert die Teleoperation jedoch, besonders in unstrukturiertem Umfeld mit eingeschränkter Kommunikation \icite{Darvish2023}\ev{Darvish2023.02}. \acite{Darvish2023}
 
 Teleoperation ist eine leistungsfähige Methode, um Daten am Roboter für das Lernen aus Demonstrationen zu sammeln \cite{Cheng2024}\ev{Cheng2024.01}.
 Leader-Follower-Ansätze bieten geringe Latenz und eine intuitive Bedienung, benötigen aber auf den Roboter zugeschnittene Hardware \icite{Zhao2025}\ev{Zhao2025.02}.
 Kamerabasierte Systeme sind flexibler, leiden aber oft unter instabilem Tracking und höherer Latenz \cite{Zhao2025}\ev{Zhao2025.03}.
-Open-TeleVision lässt den Bediener die Umgebung des Roboters immersiv, stereoskopisch und aktiv wahrnehmen \cite{Cheng2024}\ev{Cheng2024.03}.
+Open-TeleVision lässt den Bediener das Umfeld des Roboters immersiv, stereoskopisch und aktiv wahrnehmen \cite{Cheng2024}\ev{Cheng2024.03}.
 OmniH2O steuert einen Humanoiden in voller Größe wahlweise über eine VR-Brille, sprachliche Anweisungen oder eine RGB-Kamera (RGB: Rot, Grün, Blau) \cite{He2024}\ev{He2024.01}.
 Die meisten Systeme beschränken sich allerdings auf Fortbewegung oder Manipulation statt auf koordinierte Ganzkörperbewegungen \cite{Ze2025}\ev{Ze2025.01}.
 

@@ -4,7 +4,7 @@
 \chapter{Auszüge aus der Dokumentation}
 \label{anh:dokumentation}
 % DB: g1pilot/docs/0-Einstieg.md:1-17@7fe95c5, g1pilot/docs/1-Bedienung.md:4-16@7fe95c5
-Die Dokumentation der Umgebung liegt als Markdown-Dateien im Repository und lässt sich im Startmenü über einen eingebauten Betrachter öffnen.
+Die Dokumentation von G1-CORVIS liegt als Markdown-Dateien im Repository und lässt sich im Startmenü über einen eingebauten Betrachter öffnen.
 Zu jedem Thema gibt es eine Anleitung für die Bedienung und eine technische Beschreibung.
 Dieser Anhang gibt die Teile wieder, auf die der Haupttext verweist, in gekürzter Form und mit den Begriffen dieser Arbeit.
 Er gilt für den Code-Stand der Arbeit (Branch \texttt{BA-Stable}, Commit \texttt{6d519dc}).
@@ -15,7 +15,7 @@ Er gilt für den Code-Stand der Arbeit (Branch \texttt{BA-Stable}, Commit \textt
 % DB: g1pilot/docs/01-A-Installation.md:8-12,24-34@7fe95c5 (Voraussetzungen), :36-142@7fe95c5 (Schritte 1 bis 6, 5b)
 Tabelle~\ref{tab:anh_inbetriebnahme} gibt die Schritte der Installationsanleitung vom frisch eingerichteten Linux-PC bis zur laufenden Simulation wieder.
 Nach diesen Schritten zählt \vers{bedienaufwand} den Aufwand der Inbetriebnahme (Abschnitt~\ref{sec:eval_bedienaufwand}).
-Die Umgebung selbst läuft in den Containern. Auf dem PC werden Docker, Git und eine grafische Anzeige gebraucht, für den Szeneneditor zusätzlich eine eigene Python-Umgebung (Schritt 5b).
+G1-CORVIS selbst läuft in den Containern. Auf dem PC werden Docker, Git und eine grafische Anzeige gebraucht, für den Szeneneditor zusätzlich eine eigene Python-Umgebung (Schritt 5b).
 Die Anleitung nennt als Voraussetzung Ubuntu 22.04 oder 24.04 bzw. Windows mit WSL2, mindestens 8\,GB Arbeitsspeicher und etwa 10\,GB freien Speicherplatz für die Images.
 Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie macht aber die Darstellung flüssiger.
 
@@ -40,7 +40,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
 % DB: g1pilot/docs/01-A-Installation.md:94-97,126-130@7fe95c5
 Für den Realbetrieb wird in Schritt~5 zusätzlich das Image des Realbetriebs gebaut.
 Schritt~5b ist nötig, weil der Generator Hindernisse aus Dreiecksnetzen in konvexe Teilkörper zerlegt (Abschnitt~\ref{sec:szenen}).
-Fehlt diese Umgebung, baut er die Szene ohne Fehlermeldung mit nur einer konvexen Hülle je Netz.
+Fehlt diese Python-Umgebung, baut er die Szene ohne Fehlermeldung mit nur einer konvexen Hülle je Netz.
 Nach der Inbetriebnahme genügt für jeden weiteren Start das Startmenü (\anh{startmenue}).
 
 % ----------------------------------------------------------------------
@@ -58,7 +58,7 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
     \centering
     % Bildschirmfoto von Nils (10.12.2026), Startmenü am Stand BA-Stable
     \includegraphics[width=\textwidth]{Bilder/anhang-startmenue-simulation.png}
-    \caption[Startmenü, Seite Simulation]{Startmenü mit der Seite für die Simulation. Gewählt werden Umgebung, Lauf-Policy und Hände, unten steht die Zusammenfassung der Auswahl.}
+    \caption[Startmenü, Seite Simulation]{Startmenü mit der Seite für die Simulation. Gewählt werden Szene, Lauf-Policy und Hände, unten steht die Zusammenfassung der Auswahl.}
     \label{fig:anh_startmenue}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

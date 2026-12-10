@@ -9,7 +9,7 @@
 % ======================================================================
 
 % ---------------------- Kapiteleinleitung -----------------------------
-Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in einer Umgebung aus mehreren Containern.
+Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in G1-CORVIS, verteilt auf mehrere Container.
 Darin bildet ein MuJoCo-Modell den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
 Das Kapitel beginnt mit der Bereitstellung der Container und beschreibt danach die Simulation und die Funktionsknoten.
 Am Ende stehen die Bedienwege, über die Befehle in die Umgebung gelangen.
@@ -165,12 +165,12 @@ Trifft 0,2\,s lang kein Befehl ein, rechnet die Simulation trotzdem weiter, und 
 \subsection{Szenen und Arbeitsplatzmodelle}
 \label{sec:szenen}
 Eine Szene setzt sich aus dem Roboter und frei gestaltbaren Objekten zusammen.
-Eine neue Arbeitsumgebung erfordert so keine Änderung am Programm (\anf*{aufgaben}).
+Ein neuer Arbeitsplatz erfordert so keine Änderung am Programm (\anf*{aufgaben}).
 Damit sind Szenen einer der Andockpunkte aus Abschnitt~\ref{sec:andockpunkte}, denn ein anderes Projekt kann eigene Szenen als reine Daten mitbringen.
 Die Objekte einer Szene entstehen in einem grafischen Editor, der auf einem fremden Projekt aufbaut, einem Szeneneditor für MuJoCo im Browser \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:1-36, :96-138 (build_base), :880-971 (merge_environment, Boden/Licht verworfen); unitree_mujoco/scene_editor/README.md:5-8, :20-32 @7fe95c5
 
-Beim Start ergänzt ein Generator die gebaute Umgebung um den Roboter mit der gewählten Hand (Abschnitt~\ref{sec:haende}).
+Beim Start ergänzt ein Generator die gebauten Objekte um den Roboter mit der gewählten Hand (Abschnitt~\ref{sec:haende}).
 Hinzu kommen Boden, Licht und die Schweiß-Zwangsbedingung, und aus allem zusammen schreibt der Generator eine Szene im Format MJCF (Abschnitt~\ref{sec:mujoco}).
 Ob ein Objekt Hindernis, Greifobjekt, Startpunkt des Roboters oder Station ist, legt ein Vorsatz in seinem Namen fest (\anh{szenen}).
 Greifobjekte macht der Generator zu frei beweglichen Körpern, die sich in alle Richtungen verschieben und drehen können \cite{Todorov2012}\ev{Todorov2012.22}, sodass sie fallen, rutschen und beim Greifen mitgenommen werden.
@@ -412,7 +412,7 @@ Objekte kennt das Modell als Quader aus dem Weltmodell der Szene (Abschnitt~\ref
 Für jedes Paar aus Kugel und Quader liefert es den Abstand der Oberflächen, negativ bei Durchdringung, und dazu, wie sich dieser Abstand mit den Gelenkwinkeln ändert, und zwar für viele Armstellungen zugleich.
 Handkugeln dürfen Objekte berühren und Greifobjekte auch umgreifen. Die übrigen Kugeln halten Abstand (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Weil das Weltmodell nur in der Simulation aus der Szene entsteht, prüft das Modell im Realbetrieb nur den eigenen Körper und die Arme gegeneinander.
-Am realen Roboter erfasst die Umgebung ihr Umfeld nicht, weil eine Erfassung etwa per LiDAR (Light Detection and Ranging) den Rahmen der Arbeit übersteigt.
+Am realen Roboter erfasst G1-CORVIS das Umfeld nicht, weil eine Erfassung etwa per LiDAR (Light Detection and Ranging) den Rahmen der Arbeit übersteigt.
 Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % DB: Begründung Nils 27.11.2026 (keine Umfelderfassung real, LiDAR zu aufwendig)
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @7fe95c5, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @7fe95c5, unitree_mujoco/simulate_python/scene_objects.py:283-315 @7fe95c5, g1pilot/launch/bringup_sim.launch.py:125-132 @7fe95c5, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @7fe95c5
@@ -642,7 +642,7 @@ Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste wählt
   \centering
   % Bildschirmfoto von Nils (10.12.2026), Simulation, Modus Greifen, Seite Arme.
   \input{Bilder/tikz/bedienoberflaeche-bereiche}
-  \caption[Bedienoberfläche der entwickelten Umgebung im Modus Greifen]{Bedienoberfläche der entwickelten Umgebung im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste.}
+  \caption[Bedienoberfläche von G1-CORVIS im Modus Greifen]{Bedienoberfläche von G1-CORVIS im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste.}
   \label{fig:bedienoberflaeche}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
