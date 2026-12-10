@@ -4,7 +4,7 @@
 % Abschnitt Testumgebung: am 25.11.2026 aus Kap. 5 (Abschnitt 5.3.3) hierher verschoben (P6, Nils), am 06.12.2026 auf
 % BA-Stable @ 65aaaa0 (04.12.2026) aktualisiert. Docker-Angaben an 65aaaa0 geprüft (Dockerfile.sim:1,15,38,
 % Dockerfile.real:7,21,44, Dockerfile.mujoco:1,14,18).
-% Referenz-PC und Roboterstand liefert Nils (N4), bis dahin \pruefen.
+% Referenz-PC, Versionen und Roboter am 10.12.2026 von Nils geliefert (N4/AN3).
 % ----------------------------------------------------------------------
 \chapter{Testumgebung der Versuche}
 \label{anh:testumgebung}
@@ -43,7 +43,8 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
         Python & folgt dem Basis-Image, nicht festgelegt. Am Referenz-PC im Container 3.10.12\\
         % Basis: G1 git log -1 6d519dc (07.12.2026), Branch BA-Stable laut CLAUDE.md
         Code-Stand der Umgebung & Repository \texttt{G1}, Branch \texttt{BA-Stable}, Commit 6d519dc vom 07.12.2026\\
-        Roboter (Modell, Ausführung, Softwarestand) & Unitree G1 \pruefen{Ausführung und Softwarestand des Roboters von Nils.}\\
+        % Nils 10.12.2026: G1 EDU mit allen Zusatzgelenken, Softwarestand nicht angeben; Hände wechseln je Versuch, daher keine Zeile
+        Roboter & Unitree G1 EDU mit 29 Freiheitsgraden (Abschnitt~\ref{sec:g1_hardware})\\
         \bottomrule
     \end{tabularx}
 \end{table}
