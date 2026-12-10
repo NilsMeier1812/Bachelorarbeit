@@ -1,0 +1,63 @@
+citekey: Piazza2019
+zotero_key: 7N743NGQ
+belege:
+- id: Piazza2019.01
+  seite: '2'
+  zitat: while achieving perfect structural and functional anthropomorphism—i.e., resemblance to the human hand not only in appearance but also in movement and function—might be overly complex, some recent innovations in hand design aim at achieving robust, easily programmable, and economically viable robotic hands capable of performing a useful subset of the functions of human hands.
+  kernaussage: Eine vollständige Nachbildung der menschlichen Hand in Aussehen, Bewegung und Funktion kann zu aufwendig sein. Neuere Entwicklungen zielen auf robuste, einfach programmierbare und wirtschaftliche Hände, die einen nützlichen Teil der Funktionen der menschlichen Hand beherrschen.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.02
+  seite: '2'
+  zitat: a principled simplification in both design and control can sensibly reduce the system complexity in terms of number of actuators, sensors, and lines of code to program.
+  kernaussage: Eine gezielte Vereinfachung von Aufbau und Regelung kann die Systemkomplexität deutlich verringern, gemessen an der Zahl der Antriebe, Sensoren und Programmzeilen.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.03
+  seite: '2'
+  zitat: none of the humanoid robots employed in the DARPA Robotics Challenge had a fully actuated anthropomorphic hand, and more than 15 teams (out of 25 participants) used an underactuated hand with three or four fingers;
+  kernaussage: In der DARPA Robotics Challenge hatte keiner der Humanoiden eine voll aktuierte menschenähnliche Hand. Mehr als 15 von 25 Teams nutzten eine unteraktuierte Hand mit drei oder vier Fingern.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.04
+  seite: '12'
+  zitat: 'Different types of transmission architectures: fully actuated (e.g., 7), coupled (e.g., 103), and underactuated (e.g., 125).'
+  kernaussage: 'Die Übersicht unterscheidet drei Arten der Übertragungsarchitektur: voll aktuiert, gekoppelt und unteraktuiert.'
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.05
+  seite: '12'
+  zitat: A system with direct control on each joint through a dedicated actuator for each joint.
+  kernaussage: 'Voll aktuiert: jedes Gelenk direkt über einen eigenen Antrieb gesteuert.'
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.06
+  seite: '12'
+  zitat: A system in which the number of joints is higher than the number of degrees of freedom, and the movement of one joint is always proportional to the joint(s) coupled to it.
+  kernaussage: 'Gekoppelt: mehr Gelenke als Freiheitsgrade, die Bewegung eines Gelenks ist stets proportional zu den mit ihm gekoppelten Gelenken.'
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.07
+  seite: '12'
+  zitat: A system designed to allow passive movements between the degrees of freedom, which are often used to allow the adaptation of the hand shape to the grasped object.
+  kernaussage: 'Unteraktuiert: passive Bewegungen zwischen den Freiheitsgraden sind zugelassen, oft damit sich die Handform an den gegriffenen Gegenstand anpasst.'
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.08
+  seite: '12'
+  zitat: there is distinct growth after the year 2000 in the use of soft actuation systems and simplified architectures (e.g., underactuated hands).
+  kernaussage: Nach dem Jahr 2000 wächst die Nutzung weicher Antriebe und vereinfachter Architekturen wie unteraktuierter Hände deutlich.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.09
+  seite: '8'
+  zitat: Versatile but robust grippers (with two or three fingers) are usually preferred.
+  kernaussage: Für Pick-and-Place in strukturierten Industrieumgebungen werden meist vielseitige, aber robuste Greifer mit zwei oder drei Fingern bevorzugt.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: Piazza2019.10
+  seite: '12'
+  zitat: an increasing interest in open-source hardware and the increasing dissemination of rapid prototyping technologies, which enables the easy and economical fabrication of mechanical components with complex geometries.
+  kernaussage: Nach Einschätzung der Autoren tragen wachsendes Interesse an Open-Source-Hardware und die Verbreitung von Rapid Prototyping, das einfache und günstige Fertigung komplexer Bauteile erlaubt, zur stark gestiegenen Zahl neuer Hände bei.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)

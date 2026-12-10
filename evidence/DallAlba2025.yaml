@@ -1,0 +1,27 @@
+citekey: DallAlba2025
+zotero_key: MG35JFNW
+belege:
+- id: DallAlba2025.01
+  seite: '1505'
+  zitat: The gamepad offers several advantages, including ergonomics, intuitiveness, the availability of many analog and digital commands, and familiarity for many users.
+  kernaussage: Das Gamepad bietet Ergonomie, Intuitivität, viele analoge und digitale Bedienelemente und ist vielen Nutzern vertraut.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: DallAlba2025.02
+  seite: '1505'
+  zitat: Results show that the gamepad-based approach yields higher quality demonstrations than the kinesthetic method, with shorter trajectories, fewer waypoints, and reduced interaction forces. Although it requires longer programming times,
+  kernaussage: In der Studie liefert das Gamepad hochwertigere Demonstrationen als das kinästhetische Einlernen (kürzere Bahnen, weniger Wegpunkte, geringere Kräfte), braucht aber längere Programmierzeiten.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: DallAlba2025.03
+  seite: '1507'
+  zitat: Touchscreen graphical interfaces offer a versatile and user-friendly platform, allowing operators to interact with the robot through visual and touch inputs
+  kernaussage: Grafische Touchscreen-Oberflächen sind vielseitig und benutzerfreundlich, Bedienende interagieren über visuelle und Berührungseingaben mit dem Roboter.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)
+- id: DallAlba2025.04
+  seite: '1507'
+  zitat: However, touchscreen interfaces must be designed considering the specific task to be programmed and may not provide the same level of precision and haptic feedback as other solutions, which can be crucial for complex teleoperation tasks
+  kernaussage: Touchscreen-Oberflächen müssen auf die jeweilige Aufgabe zugeschnitten werden und bieten möglicherweise nicht dieselbe Präzision und haptische Rückmeldung wie andere Lösungen.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026)

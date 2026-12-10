@@ -189,8 +189,15 @@ In dieser Arbeit kommen am G1 Hände unterschiedlicher Bauart zum Einsatz (Absch
 Neben der Rubber Hand von Unitree und selbst gedruckten Greifern ist das die Inspire-Hand mit Kraft- und Taktilsensoren \cite{Inspire2024}\ev{Inspire2024.01,Inspire2024.02}.
 \pruefen{Foto (eigene Aufnahme) von Rubber Hand, Inspire FTP und gedruckter Hand nebeneinander als Abbildung einfügen, mit Verweis im Text}
 % Nils 09.11.: Vergleich Rubber Hands / Inspire FTP / selbst gedruckte Hände (Gewicht, Fähigkeiten), Funktionsweise, Grundlagen für die Schutzmechanismen. Die Funktion zum Austausch gedruckter Hände in der Sim liefert Nils nach.
-\qf{Überblick über Bauarten von Roboterhänden (passiv, aktuiert, unteraktuiert) – Piazza2019, Controzzi2014, Ma2017 sind freigegeben, aber noch ohne PDF}
-\qf{Grundlagen taktiler Sensorik in Roboterhänden – Dahiya2010, Kappassov2015 ohne PDF}
+% 10.12.2026: \qf Bauarten und taktile Sensorik mit Piazza2019 und Kappassov2015 geschlossen (PDFs von Nils).
+Nach der Übertragung der Bewegung auf die Finger lassen sich Roboterhände in drei Arten einteilen: voll aktuiert, gekoppelt und unteraktuiert \icite{Piazza2019}\ev{Piazza2019.04}.
+Eine voll aktuierte Hand steuert jedes Gelenk direkt über einen eigenen Antrieb \icite{Piazza2019}\ev{Piazza2019.05}.
+Eine gekoppelte Hand hat mehr Gelenke als Freiheitsgrade, und ein Gelenk bewegt sich stets proportional zu den mit ihm gekoppelten \icite{Piazza2019}\ev{Piazza2019.06}.
+Eine unteraktuierte Hand lässt passive Bewegungen zwischen den Freiheitsgraden zu, oft damit sich ihre Form an den gegriffenen Gegenstand anpasst \icite{Piazza2019}\ev{Piazza2019.07}.
+Nach dem Jahr 2000 hat der Anteil solcher vereinfachten Bauarten deutlich zugenommen \cite{Piazza2019}\ev{Piazza2019.08}.
+
+Taktile Sensoren liefern Informationen über Wechselwirkungskräfte und Oberflächeneigenschaften an den Kontaktpunkten zwischen Fingern und Gegenstand \icite{Kappassov2015}\ev{Kappassov2015.01}.
+Mit ihnen können autonome Roboterhände in unstrukturierten Umgebungen arbeiten und unbekannte Gegenstände handhaben \icite{Kappassov2015}\ev{Kappassov2015.04}. \acite{Kappassov2015}
 
 Die Inspire-Hand RH56DFTP hat sechs Mikro-Linearservoaktoren mit Drucksensoren \icite{Inspire2024}\ev{Inspire2024.01}.
 Über einstellbare Kraftschwellen lässt sich ihre Greifkraft regeln \icite{Inspire2024}\ev{Inspire2024.01}.
@@ -199,7 +206,14 @@ Bei zwölf Gelenken hat die Hand sechs Freiheitsgrade, sechs Kraftsensoren mit e
 Die Greifkraft aller fünf Finger beträgt 30\,N \cite{Inspire2024}\ev{Inspire2024.04}.
 \qf{Kenndaten der Rubber Hand von Unitree und gedruckter Hände zum Vergleich (Gewicht, Freiheitsgrade, Greifkraft) – Gewicht der Inspire-Hand steht nicht im Handbuch}
 
-\qf{Abwägung zwischen vielseitigen, mehrfingrigen Händen und einfachen, aufgabenspezifischen Greifern (Aufwand, Kosten, Robustheit, Steuerung gegenüber Vielseitigkeit) – Kandidaten Piazza2019, Billard2019, Controzzi2014, PDFs fehlen}
+% 10.12.2026: \qf Abwägung mit Piazza2019 und Kappassov2015 geschlossen.
+Eine Hand, die der menschlichen in Aussehen, Bewegung und Funktion vollständig gleicht, kann zu aufwendig sein \icite{Piazza2019}\ev{Piazza2019.01}.
+Neuere Entwicklungen zielen deshalb auf robuste, einfach programmierbare und wirtschaftliche Hände, die einen nützlichen Teil der Funktionen der menschlichen Hand beherrschen \icite{Piazza2019}\ev{Piazza2019.01}.
+Eine gezielte Vereinfachung von Aufbau und Regelung verringert die Zahl der Antriebe, Sensoren und Programmzeilen \icite{Piazza2019}\ev{Piazza2019.02}.
+So hatte bei der DARPA Robotics Challenge keiner der eingesetzten Humanoiden eine voll aktuierte, menschenähnliche Hand \cite{Piazza2019}\ev{Piazza2019.03}.
+In der Großserienfertigung arbeiten vorprogrammierte Roboter mit einfachen Zweifingergreifern \cite{Kappassov2015}\ev{Kappassov2015.02}, und für Pick-and-Place-Aufgaben werden meist vielseitige, aber robuste Greifer mit zwei oder drei Fingern bevorzugt \cite{Piazza2019}\ev{Piazza2019.09}.
+Mehrfingrige Hände kommen dort ins Spiel, wo kleinere Stückzahlen wechselnder Produkte anpassungsfähigere Roboter verlangen \cite{Kappassov2015}\ev{Kappassov2015.03}.
+Dass in den letzten Jahren viele neue Hände entstanden sind, führen die Autoren der Übersicht auch auf Rapid Prototyping zurück, das komplexe Bauteile einfach und günstig fertigen lässt \cite{Piazza2019}\ev{Piazza2019.10}.
 Die selbst konstruierten, gedruckten Hände dieser Arbeit sind auf einzelne Aufgaben wie das Greifen von Boxen zugeschnitten und einfacher aufgebaut als die Inspire-Hand (Abschnitt~\ref{sec:haende}).
 % Nils 16.11.: Motivation – Inspire-Hände können mehr, sind aber deutlich komplizierter; Details (Konstruktion, Gewicht, Simulation) gehören nach Kap. 7, hier nur die Vielfalt und die Nachteile ansprechen.
 
@@ -255,7 +269,11 @@ Neben der Programmierung werden Roboter auch direkt über Standard-Eingabegerät
 Controller gehören zu den verbreitetsten Steuerungen für Roboterarme und werden etwa bei Pflege- und Assistenzrobotern eingesetzt \icite{Wan2023}\ev{Wan2023.01}.
 Ihre Leistung wird auch im Vergleich mit Gesten- und Touchscreen-Steuerung untersucht \icite{Wan2023}\ev{Wan2023.02}.
 Die meisten kommerziellen Vierbeiner nutzen einen Controller als hauptsächliche Steuerung \cite{Wan2023}\ev{Wan2023.03}.
-\qf{Bedienung von Robotern über das Smartphone (Dall'Alba2025 freigegeben, PDF fehlt; Beleg zum Smartphone noch offen)}
+% 10.12.2026: \qf Smartphone über Touchscreen-Oberflächen (DallAlba2025) geschlossen, Smartphone selbst nicht eigens belegt.
+Für das Programmieren kollaborativer Roboter bietet ein Controller Ergonomie, viele analoge und digitale Bedienelemente und ist vielen Nutzern vertraut \icite{DallAlba2025}\ev{DallAlba2025.01}.
+Gegenüber dem Einlernen von Hand lieferte es in einer Studie bessere Demonstrationen, brauchte aber länger \icite{DallAlba2025}\ev{DallAlba2025.02}.
+Grafische Oberflächen auf einem Touchscreen gelten als vielseitig und benutzerfreundlich, Bedienende geben dort über Anzeige und Berührung Befehle an den Roboter \icite{DallAlba2025}\ev{DallAlba2025.03}.
+Sie müssen allerdings auf die jeweilige Aufgabe zugeschnitten sein und bieten nicht unbedingt dieselbe Präzision und haptische Rückmeldung wie andere Eingabegeräte \cite{DallAlba2025}\ev{DallAlba2025.04}.
 
 % ======================================================================
 \section{Verwandte Arbeiten}

@@ -1,0 +1,27 @@
+citekey: Kappassov2015
+zotero_key: GZDSZB3G
+belege:
+- id: Kappassov2015.01
+  seite: '1'
+  zitat: Tactile sensing is an essential element of autonomous dexterous robot hand manipulation. It provides information about forces of interaction and surface properties at points of contact between the robot ﬁngers and the objects.
+  kernaussage: Taktile Sensorik ist wesentlich für die autonome geschickte Manipulation mit Roboterhänden und liefert Wechselwirkungskräfte und Oberflächeneigenschaften an den Kontaktpunkten zwischen Fingern und Gegenstand.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026) Preprint HAL, Seiten des Manuskripts
+- id: Kappassov2015.02
+  seite: '1'
+  zitat: The car, consumer electronics, and aerospace industries, to name only a few, have used pre-programmed robotic manipulators equipped with simple two-ﬁnger grippers in large scale production lines.
+  kernaussage: In der Großserienfertigung (u. a. Automobil, Elektronik, Luftfahrt) werden vorprogrammierte Manipulatoren mit einfachen Zweifingergreifern eingesetzt.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026) Preprint HAL, Seiten des Manuskripts
+- id: Kappassov2015.03
+  seite: '1'
+  zitat: This need can be met by replacing grippers with multi-ﬁngered dexterous robot hands
+  kernaussage: Der Bedarf an anpassungsfähigeren Robotern für kleinere Stückzahlen variabler Produkte lässt sich durch mehrfingrige geschickte Hände statt Greifern decken.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026) Preprint HAL, Seiten des Manuskripts
+- id: Kappassov2015.04
+  seite: '1'
+  zitat: Tactile sensors provide robots with information about physical contact, whereby autonomous robot hands can operate in unstructured environments and manipulate unknown objects
+  kernaussage: Taktile Sensoren liefern Informationen über physischen Kontakt, sodass autonome Roboterhände in unstrukturierten Umgebungen arbeiten und unbekannte Gegenstände handhaben können.
+  quelle: exzerpt
+  kommentar: Kap. 4.3 (10.12.2026) Preprint HAL, Seiten des Manuskripts
