@@ -104,12 +104,12 @@ Am Roboter liegen je Versuch nur wenige Läufe vor, und die Armbewegung ist gege
 \section{Ausblick}
 \label{sec:ausblick}
 % Konjunktiv und Einschätzungen sind hier erlaubt (Richtlinien §3, §4.1). Belege nur aus vorhandenen evidence/-Dateien.
-Aus den Grenzen der Arbeit ergeben sich fünf Ansatzpunkte für weitere Arbeiten, die Abbildung~\ref{fig:ausblick} jeweils der Grenze zuordnet, aus der sie folgen.
+Aus den Grenzen der Arbeit ergeben sich vier Ansatzpunkte für weitere Arbeiten, die Abbildung~\ref{fig:ausblick} jeweils der Grenze zuordnet, aus der sie folgen.
 
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/ausblick-ansatzpunkte}
-  \caption[Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit]{Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit. Die linke Spalte nennt den Bezug auf die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete}, \frage+{bedienung} und \frage+{modularitaet} sowie auf die Anforderungen \anf+{aufgaben}, \anf+{uebertragbarkeit}, \anf+{schutz} und \anf+{kapselung}.}
+  \caption[Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit]{Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit. Die linke Spalte nennt den Bezug auf die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete} und \frage+{modularitaet} sowie auf die Anforderungen \anf+{aufgaben}, \anf+{uebertragbarkeit} und \anf+{kapselung}.}
   \label{fig:ausblick}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -138,9 +138,3 @@ Als Sensoren bringt der G1 dafür eine Tiefenkamera und ein 3D-LiDAR mit \cite{U
 Die Andockpunkte sind bisher nur konzeptionell erprobt.
 Ein erstes Folgeprojekt, etwa eine neue Aufgabe über die Arm-API, würde zeigen, ob die Ebenen aus Abschnitt~\ref{sec:andockpunkte} in der Praxis tragen.
 
-% 5 Sicherheitsnachweis. Basis: Ding2026.07, Ding2026.05, Tong2024.15.
-Schließlich ist offen, wie sich der Realbetrieb eines balancierenden Humanoiden sicherheitstechnisch nachweisen lässt.
-Keine eigene, harmonisierte Sicherheitsnorm für Industriehumanoide regelt die Reaktionskette eines balancierenden Zweibeiners \icite{Ding2026}\ev{Ding2026.07}.
-Ein zertifizierter Sicherheitsanspruch für die Not-Halt-Kette erfordert zudem sicherheitsbewertete Hardware, die Bordrechner des G1 sind aber handelsübliche Standardhardware \cite{Ding2026}\ev{Ding2026.05}.
-Mit zunehmender Verbreitung humanoider Roboter wächst der Bedarf an Regulierung und Standardisierung für Sicherheit und Interoperabilität \cite{Tong2024}\ev{Tong2024.15}.
-Weitere Arbeiten könnten die Schutzmechanismen der Umgebung gegen eine solche Norm bewerten, sobald sie vorliegt, und sicherheitsbewertete Hardware für den Halt ergänzen.
