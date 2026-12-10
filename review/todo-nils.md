@@ -220,7 +220,7 @@ Pflicht wird sicher verwendet, Reserve nur, wenn Platz ist.
 - [ ] **Pflicht: Demo-GUI Gesamtansicht** in der Simulation mit AP_1, Roboter steht (`demo-gui-gesamt.png`). Für 7.6.1.
 - [ ] **Pflicht: Demo-GUI mit Not-Halt und Voll-Notaus** gut sichtbar, gern im Realbetrieb (`demo-gui-notaus.png`). Für 7.6.1.
 - [ ] **Pflicht: MuJoCo-Fenster mit Szene AP_1** und daneben RViz mit demselben Weltmodell (`szene-mujoco-rviz.png`). Für 7.2.3.
-- [ ] **Pflicht: Foto des realen G1 mit Inspire-Hand und mit Haken-Hand** (`hand-inspire.jpg`, `hand-haken.jpg`). Für 7.5.
+- [x] **Pflicht: Foto des realen G1 mit Inspire-Hand und mit Haken-Hand** (`hand-inspire.jpg`, `hand-haken.jpg`). Für 7.5. Erledigt 10.12.: Fotos der Hände ohne Roboter (Inspire von vorne, Haken seitlich), zugeschnitten in Abb. 6.12.
 - [ ] **Reserve: Startmenü** mit den Umgebungs-Kacheln (`startmenue.png`). Für 7.1.
 - [ ] **Reserve: Demo-GUI Ansicht „Controller“** mit der Gamepad-Belegung (`demo-gui-controller.png`). Für 7.6.2.
 - [ ] **Reserve: Smartphone-Bedienung**, ein Bildschirm mit verbundenem Roboter (`smartphone.png`). Für 7.6.3.
