@@ -196,7 +196,7 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
 \subsection{Oberkörper-Schnittstelle arm\_sdk}
 \label{sec:g1_armsdk}
 Über die Oberkörper-Schnittstelle arm\_sdk übernimmt eigene Software Arme und Taille, ohne den Onboard-Regler abzuschalten.
-Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp LowCmd auf das eigene Topic rt/arm\_sdk \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
+Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp LowCmd auf das eigene Topic \texttt{rt/arm\_sdk} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
 Der sonst ungenutzte Eintrag mit Index~29 dient als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
 Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
 Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Onboard-Reglers verrechnet, beschreiben die Herstellerquellen nicht.

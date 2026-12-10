@@ -37,12 +37,12 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
         % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:36-39, Dockerfile.real:42-45, Dockerfile.mujoco:16-19 (Commit 7c661d27f4ae)
         Version des Hersteller-SDK & Python-SDK in einer Abspaltung (Fork), Commit 7c661d2 (in allen drei Images gleich)\\
         % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:15,81, Dockerfile.real:21,80 (rmw_cyclonedds_cpp, apt ohne Version)
-        DDS-Implementierung & Cyclone~DDS über \texttt{rmw\_cyclonedds\_cpp}, \texttt{rmw\_cyclonedds\_cpp} 1.3.4 mit Cyclone~DDS 0.10.5 aus dem Basis-Image, im MuJoCo-Image die Python-Anbindung 0.10.2\\
+        DDS-Implementierung & Cyclone~DDS über rmw\_cyclonedds\_cpp, rmw\_cyclonedds\_cpp 1.3.4 mit Cyclone~DDS 0.10.5 aus dem Basis-Image, im MuJoCo-Image die Python-Anbindung 0.10.2\\
         % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:48 (Kommentar cp310 für Ubuntu 22.04 = ros:humble)
         % Daten: meta.rechner.os in Daten/kap8/uni-2026-12-04/v4_echtzeit.zip, summary.json (faps-pc, im Container: Ubuntu 22.04.5 LTS, Python 3.10.12)
         Python & folgt dem Basis-Image, nicht festgelegt. Am Referenz-PC im Container 3.10.12\\
         % Basis: G1 git log -1 6d519dc (07.12.2026), Branch BA-Stable laut CLAUDE.md
-        Code-Stand der Umgebung & Repository \texttt{G1}, Branch \texttt{BA-Stable}, Commit 6d519dc vom 07.12.2026\\
+        Code-Stand der Umgebung & Repository G1, Branch \texttt{BA-Stable}, Commit \texttt{6d519dc} vom 07.12.2026\\
         % Nils 10.12.2026: G1 EDU mit allen Zusatzgelenken, Softwarestand nicht angeben; Hände wechseln je Versuch, daher keine Zeile
         Roboter & Unitree G1 EDU mit 29 Freiheitsgraden (Abschnitt~\ref{sec:g1_hardware})\\
         \bottomrule
@@ -64,7 +64,7 @@ Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal
 %   Dateien mit importorskip -> 45.
 %   Ohne Roboter und Simulation: g1pilot/docs/60-A-Tests.md:21; übersprungene Tests: 60-A-Tests.md:59.
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
-Am Stand 7fe95c5 umfasst sie 821 Testfunktionen in 63 Dateien, davon die Gruppe „sicherheit“ 29 Dateien mit 521 Testfunktionen.
+Am Stand \texttt{7fe95c5} umfasst sie 821 Testfunktionen in 63 Dateien, davon die Gruppe \texttt{sicherheit} 29 Dateien mit 521 Testfunktionen.
 Fehlen Abhängigkeiten, überspringt die Suite Tests ohne Fehlermeldung, und 45 der 63 Dateien setzen solche Abhängigkeiten voraus.
 Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf ohne übersprungene Tests \pruefen{Testumgebung angeben (Image oder Python-Umgebung mit Version), in der die Suite läuft}.
 

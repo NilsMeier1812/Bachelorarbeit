@@ -248,6 +248,7 @@ KTH Stockholm und Google Technical Writing.
 - Silbentrennung prüfen (Fehler wie „Maschine-nbau“) [LF 4.3.2]. LaTeX: bei Bedarf `\hyphenation{...}` oder `"-`.
 - Keine **Schusterjungen/Hurenkinder** [CS 1.8.2]. [ANNAHME LaTeX: `\widowpenalty=10000 \clubpenalty=10000` bzw. am Ende manuell prüfen.]
 - Hervorhebungen nur im Ausnahmefall; nicht unterstreichen [LF 4.1].
+- **Code-Schrift (Nils, 10.12.2026):** `\texttt{}` nur für Zeichenketten, die genau so eingetippt werden oder so im Code stehen: Befehle, Datei- und Pfadnamen, Topics, Felder und Konfigurationsschlüssel, MJCF-Elemente, Netzwerkschnittstellen (`lo`), Branch, Commit-Hash, URL/Endpunkt, Testgruppen. **Namen** von Paketen, Repositories, Schnittstellen und Nachrichtentypen in normaler Schrift (unitree\_mujoco, unitree\_sdk2, arm\_sdk, rmw\_cyclonedds\_cpp, LowCmd, LocoClient, Repository G1). Kein eigenes Makro.
 - Aufzählungszeichen: **quadratisch, FAPS-Grün**, keine runden [LF 4.1]. [REPO: per enumitem gesetzt; Ebene 2 aktuell „–“.]
 - FAPS-Grün = **RGB 151, 193, 57** [LF Abb. 4]. [REPO: `FAPSGruen`]
 
