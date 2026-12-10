@@ -331,4 +331,5 @@ Entscheidungsvorlage: https://claude.ai/artifact/D6scQssjUAgrw2oGaZR25d (Antwort
 - [x] 5.5.2 Spalte „Einsatz“ in `tab:bedienwege` nach deinen Angaben, Controller als Hauptbedienweg im Text.
 - [x] 5.5.3 Alternativen (Skript, Choregraphe, Lernen aus Demonstrationen) gestrichen.
 - [x] 7.5.2 Dokumentation der Andockpunkte: *wird separat geprüft, Marke entfernt.*
-- [ ] Offen: N2 Entwurfsgrundsätze (Kap. 5, Einleitung), Sicherheitstests 7.4.1/7.6.1/8.1 (reichst du nach).
+- [x] Sicherheitstests 7.4.1/7.6.1/8.1 und Anhang Testumgebung: *Lauf 10.12. (eb11b85 = 7fe95c5 + Dockerfiles), 621/623 bestanden, 2 nur Sim, eingetragen; Protokoll Daten/kap8/sicherheitstests_2026-12-10.txt.*
+- [ ] Offen: N2 Entwurfsgrundsätze (Kap. 5, Einleitung).

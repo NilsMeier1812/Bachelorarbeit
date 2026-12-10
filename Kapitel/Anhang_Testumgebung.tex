@@ -66,7 +66,10 @@ Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
 Am Stand \texttt{7fe95c5} umfasst sie 821 Testfunktionen in 63 Dateien, davon die Gruppe \texttt{sicherheit} 29 Dateien mit 521 Testfunktionen.
 Fehlen Abhängigkeiten, überspringt die Suite Tests ohne Fehlermeldung, und 45 der 63 Dateien setzen solche Abhängigkeiten voraus.
-Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf ohne übersprungene Tests \pruefen{Testumgebung angeben (Image oder Python-Umgebung mit Version), in der die Suite läuft}.
+Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf, in dem kein Test wegen fehlender Abhängigkeiten übersprungen wird.
+% Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026); Python 3.10 aus dem Pfad /usr/lib/python3.10 im Protokoll.
+Die Gruppe \texttt{sicherheit} lief im Image der Simulation \texttt{g1pilot-sim:v1.1.0} mit ROS~2 Humble, Python~3.10 und pytest~6.2.5.
+Dabei muss der Suchpfad \texttt{PYTHONPATH} auf das Paketverzeichnis zeigen, weil einzelne Tests das Paket in einem eigenen Prozess laden.
 
 % Basis: fakten-testumgebung.md (b); g1pilot/test/test_arm_controller_real.py (FakeG1, Stubs), test_loco_client_real.py (FakeLoco)
 Die Attrappe aus Abschnitt~\ref{sec:testumgebung} bildet für die Arme den Zustand und die Armschnittstelle des Roboters nach.

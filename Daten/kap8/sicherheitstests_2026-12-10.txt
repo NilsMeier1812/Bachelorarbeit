@@ -1,0 +1,21 @@
+Testgruppe "sicherheit" (g1pilot/test/run_tests.sh sicherheit), Lauf von Nils am 10.12.2026 auf faps-pc
+Code: G1 main eb11b85 (= BA-Stable 7fe95c5 plus PR #84, der nur Dockerfiles ändert: git diff --stat 7fe95c5 eb11b85)
+Umgebung: Docker-Image g1pilot-sim:v1.1.0, ROS 2 Humble, Python 3.10, pytest 6.2.5, QT_QPA_PLATFORM=offscreen
+Befehl:
+  docker run --rm -e QT_QPA_PLATFORM=offscreen -v "$PWD":/ros2_ws/src/g1pilot -w /ros2_ws/src/g1pilot \
+    --entrypoint bash g1pilot-sim:v1.1.0 -c "source /opt/ros/humble/setup.bash && test/run_tests.sh sicherheit"
+
+Lauf 1 (ohne PYTHONPATH), Dauer 1072,40 s:
+  1 failed, 620 passed, 2 skipped, 18 warnings
+  failed: test/test_arm_controller_real.py::test_sigterm_hands_arms_back
+          Hilfsprozess: ModuleNotFoundError: No module named 'g1pilot' (PYTHONPATH im Container nicht gesetzt)
+  SKIPPED [1] test/test_demo_gui_full_estop.py:202: Roboter zuruecksetzen gibt es nur in der Sim
+  SKIPPED [1] test/test_demo_gui_full_estop.py:238: nur Sim
+  warnings: 18x ExternalShutdownException im tf2-Listener-Thread beim Beenden (test_demo_gui_full_estop.py), kein Testfehler
+
+Lauf 2 (nur der fehlgeschlagene Test, mit -e PYTHONPATH=/ros2_ws/src/g1pilot), 15,93 s:
+  pytest -rs test/test_arm_controller_real.py -k sigterm -> 1 passed, 48 deselected
+
+Ergebnis: 621 von 623 Testfällen bestanden, 0 fehlgeschlagen, 2 übersprungen (nur Simulation, in der Real-Variante
+bewusst übersprungen, kein Skip wegen fehlender Abhängigkeit).
+Volles Protokoll von Lauf 1: auf faps-pc ~/sicherheit_2026-12-10.log
