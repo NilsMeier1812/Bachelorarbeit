@@ -640,7 +640,7 @@ Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens läss
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter. %5.5.1 noch nicht ganz happy. evtl selber nochmal neu betrachten, aber kann nicht genau sagen was mich stört
+Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
@@ -723,7 +723,6 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
   \label{fig:posen_ablaeufe}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%Abbildung begradoigen. Bedienwege hochziehen, dass es auf Einleinen höhe ist Armregelung hohch ziehen, dass es unten bündig mit der grauen box ist. ingesamt ist es immer schön, dass wen möglich alles sich außen an einer box orientiert
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Ablauf abfahren“; docs/23-T-Posen-und-Ablaeufe.md „Dateiformat“,
 % „Speicherort“; g1pilot/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
 Posen lassen sich einzeln anfahren oder als Ablauf nacheinander abspielen.
