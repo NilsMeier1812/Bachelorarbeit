@@ -629,7 +629,7 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
 \subsection{Leitgedanken}
 \label{sec:leitgedanken}
 Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte, gestaltet nach fünf Leitgedanken.
-Teleoperation mit Motion-Capture, VR-Brillen oder Exoskeletten ist dagegen teuer und ortsgebunden \cite{Fu2024}\ev{Fu2024.01}, und das System des Herstellers verlangt von Neueinsteigern, vorab die Dokumentation zu lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
+
 
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
 % docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
@@ -640,7 +640,7 @@ Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens läss
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
+Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter. %5.5.1 noch nicht ganz happy. evtl selber nochmal neu betrachten, aber kann nicht genau sagen was mich stört
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
@@ -665,7 +665,7 @@ Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar
         Controller & Hauptbedienweg, auch entfernt vom PC & kein Quittieren des Not-Halts, Posen nur anfahren (Schnellwahl), Abläufe nur weiterschalten oder stoppen\\\hline
         Smartphone & Erweiterung der Bedienoberfläche, entfernt vom PC & kein Gehen, Arme nur über gespeicherte Posen, Befehle nur in der Rolle \enquote{Bediener}\\\hline
         RViz-Marker & Entwicklung, schnelles Bewegen der Arme, Navigation & nur Zielmarker und Navigation (Simulation), kein Not-Halt\\\hline
-        Arm-API & externe Projekte ohne ROS~2 & kein Gehen, Posen nur speichern, Not-Halt nur als Abbrechen\\\hline
+        Arm-API & externe Projekte ohne ROS~2 & kein Gehen, Not-Halt nur als Abbrechen\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -694,7 +694,7 @@ Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar
 
 % Basis: G1@6a40e47 g1pilot/teleoperation/shared_state.py (Modulkommentar); docs/50-A-Echter-Roboter.md E
 % („Ein Ziel ersetzt das andere“); docs/23-A-Posen-und-Ablaeufe.md „Pose anfahren“ (manueller Vorrang)
-Gegen konkurrierende Befehle teilen sich Bedienoberfläche und Controller einen Bedienzustand, in dem je Feld die jüngste Änderung gilt, und ein neues Bewegungsziel ersetzt das vorige.
+Um konkurrierende Befehle zu vereinen, teilen sich Bedienoberfläche und Controller einen Bedienzustand, in dem je Feld die jüngste Änderung gilt, und ein neues Bewegungsziel ersetzt das vorige.
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md; docs/11-A-Controller.md (Kopf, „Echter Roboter“); docs/12-A-Handy.md
 % (Kopf, „Was das Handy nicht kann“, Hinweis „Zusammenstellen geht nur am PC“); docs/21-A-Arm-API.md „Überblick“;
 % docs/12-T-Handy.md „Aktionen und Rechte“; g1pilot/teleoperation/phone/gateway.py (Modulkommentar, ACTIONS); docs/12-A-Handy.md „Rollen“
@@ -723,13 +723,13 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
   \label{fig:posen_ablaeufe}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
+%Abbildung begradoigen. Bedienwege hochziehen, dass es auf Einleinen höhe ist Armregelung hohch ziehen, dass es unten bündig mit der grauen box ist. ingesamt ist es immer schön, dass wen möglich alles sich außen an einer box orientiert
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Ablauf abfahren“; docs/23-T-Posen-und-Ablaeufe.md „Dateiformat“,
 % „Speicherort“; g1pilot/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
-Ein Ablauf umgeht keinen Schutzmechanismus und wird in der Simulation eingerichtet.
+Ein Ablauf umgeht keinen Schutzmechanismus und wird in der Simulation eingerichtet. %Kurz checken, ob irgendwo in der Arbeit erklärt wird, warum Posen jedesmal neu berechnet werden? -> Ermöglicht außer veschiedenen Startposen. Beim neurechnen werden immer Selbst und Objekt kollision gecheckt. wenn das schon irgendwo steht, dann passt, ansonsten an der passensten stelle ergänzen
 % Basis: G1@6a40e47 docs/23-T-Posen-und-Ablaeufe.md (keine Bedingungen im Dateiformat); docs/23-A-Posen-und-Ablaeufe.md
 % „Fehlerbehebung“ (Roboter steht anders als beim Speichern), Beispiel-Abläufe „gelten genau an der jeweiligen Station“
-Die Grenze sind feste Folgen ohne Verzweigungen oder Sensorbedingungen, deren Posen nur bei gleicher Aufstellung gelten.
+%Auch noch ergänzen, das Posen sowohl einzelnt, also auch als Ablauf abgespielt werden können
 
 % Code-Stand 6.5: G1@6a40e47. Pfade in % Basis: relativ zu g1pilot/ bzw. Repo-Root.
 % N10 (Nils, 16.11.): Bisher ist kein externes Projekt angebunden; 6.5.1 ist rein konzeptionell.
