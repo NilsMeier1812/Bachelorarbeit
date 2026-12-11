@@ -11,6 +11,10 @@
     "titel": "Simulation for Robotics Test Automation: Developer Perspectives",
     "zotero_key": "V4SMZ6N6"
   },
+  "AgiBot2026": {
+    "titel": "AGIBOT A2 Ultra",
+    "zotero_key": "MHPAIJTT"
+  },
   "Ajaykumar2021": {
     "titel": "A Survey on End-User Robot Programming",
     "zotero_key": "V27QC36D"
@@ -166,6 +170,10 @@
   "He2025": {
     "titel": "ASAP: Aligning Simulation and Real-World Physics for Learning Agile Humanoid Whole-Body Skills",
     "zotero_key": "RC8F75KA"
+  },
+  "Hirzel2023": {
+    "titel": "Low-Code Programming Models",
+    "zotero_key": "WGB5NHQV"
   },
   "Hu2026": {
     "titel": "QuietWalk: Physics-Informed Reinforcement Learning for Ground Reaction Force-Aware Humanoid Locomotion Under Diverse Footwear",
@@ -366,6 +374,10 @@
   "Sekkat2024": {
     "titel": "Beyond simulation: Unlocking the frontiers of humanoid robot capability and intelligence with Pepper's open-source digital twin",
     "zotero_key": "BCDEHUNG"
+  },
+  "Shi2025": {
+    "titel": "ToddlerBot: Open-Source ML-Compatible Humanoid Platform for Loco-Manipulation",
+    "zotero_key": "48WAEV7V"
   },
   "Struhar2020": {
     "titel": "Real-Time Containers: A Survey",

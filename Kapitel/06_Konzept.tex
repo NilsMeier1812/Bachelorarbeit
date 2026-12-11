@@ -139,6 +139,7 @@ Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherhei
 \anf{laienbedienung} übernimmt das in Abschnitt~\ref{sec:laienbedienung_sdt} genannte Ziel der End-User-Roboterprogrammierung und prüft es technisch über den Bedienaufwand vom frisch eingerichteten PC bis zur ersten Arm- und Gehbewegung.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12
 % 08.12. (Nils, E2): Grenzwerte 60 min und 5 Bedienhandlungen gestrichen, Bezug ist die Oberfläche des Ausgangsstands.
+Die Bedienung soll dabei im Sinne der No-Code-Programmierung ganz ohne handgeschriebenen Programmcode auskommen (Abschnitt~\ref{sec:laienbedienung_sdt}).
 Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen zugleich zeigt (Abschnitt~\ref{sec:defizite}).
 Einen Grenzwert für die Zahl der Bedienhandlungen setzt die Arbeit nicht.
 Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das Lesen einer Entwicklerdokumentation voraussetzt.
@@ -160,6 +161,7 @@ Geprüft wird \anf*{laienbedienung} in \vers{bedienaufwand} (Abschnitt~\ref{sec:
 \end{description}
 Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhalten von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
 Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung des Umfelds. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
+Null geänderte Codezeilen je neuer Aufgabe übertragen den No-Code-Anspruch aus \anf{laienbedienung} auf neue Aufgaben.
 Vorbild für \anf{kapselung} ist das Designprinzip der Modularität in ROS~2 \cite{Macenski2022}\ev{Macenski2022.05}.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12 (Erweiterbarkeit nicht eigens nachweisen, als Entwurfsfrage führen)
 \anf{kapselung} fordert nur die Kapselung in getrennte Einheiten mit dokumentierten Schnittstellen.

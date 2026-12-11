@@ -1,0 +1,10 @@
+citekey: AgiBot2026
+zotero_key: MHPAIJTT
+# PDF: Produktseite https://www.agibot.com/products/A2_Ultra, gedruckt am 11.12.2026 (Abschnitt Product Specifications auf S. 6).
+belege:
+  - id: AgiBot2026.01
+    seite: "6"
+    zitat: "Total DOF 40 23"
+    kernaussage: "Spezifikationstabelle (Spalten A2 Ultra und A2 LITE): Der A2 Ultra hat insgesamt 40 Freiheitsgrade, die Lite-Variante 23."
+    quelle: exzerpt
+    kommentar: "Spaltenköpfe der Tabelle: Model A2 Ultra, A2 LITE (gleiche Seite)."

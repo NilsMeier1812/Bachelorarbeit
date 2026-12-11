@@ -1,0 +1,29 @@
+citekey: Hirzel2023
+zotero_key: WGB5NHQV
+# PDF: arXiv-Preprint 2205.02282v1, nicht Verlagsfassung (Commun. ACM 66(10), S. 76-85). Seiten = Preprint.
+belege:
+  - id: Hirzel2023.01
+    seite: "1"
+    zitat: "Low-code programming promises an alternative: letting citizen developers create programs using visual abstractions, demonstrations, or natural language."
+    kernaussage: "Low-Code-Programmierung soll Laienentwicklern ermöglichen, Programme über visuelle Abstraktionen, Vorführen oder natürliche Sprache zu erstellen."
+    quelle: exzerpt
+  - id: Hirzel2023.02
+    seite: "1"
+    zitat: "In contrast, low-code programming minimizes the use of a textual programming language."
+    kernaussage: "Low-Code-Programmierung minimiert den Einsatz einer textuellen Programmiersprache."
+    quelle: exzerpt
+  - id: Hirzel2023.03
+    seite: "1"
+    zitat: "No-code programming is more purist, with zero handwritten code in a textual programming language."
+    kernaussage: "No-Code-Programmierung kommt ganz ohne handgeschriebenen Code in einer textuellen Programmiersprache aus."
+    quelle: exzerpt
+  - id: Hirzel2023.04
+    seite: "1"
+    zitat: "This term is common in the academic literature and overlaps with low-code, but does not preclude the use of a textual programming language."
+    kernaussage: "End-User-Programmierung ist in der Fachliteratur verbreitet und überschneidet sich mit Low-Code, schließt textuelle Programmiersprachen aber nicht aus."
+    quelle: exzerpt
+  - id: Hirzel2023.05
+    seite: "1"
+    zitat: "A citizen developer is an amateur programmer with little professional programming education."
+    kernaussage: "Ein Citizen Developer ist ein Amateurprogrammierer mit wenig professioneller Programmierausbildung."
+    quelle: exzerpt

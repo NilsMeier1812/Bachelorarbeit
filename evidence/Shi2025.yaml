@@ -1,0 +1,20 @@
+citekey: Shi2025
+zotero_key: 48WAEV7V
+# PDF: arXiv v4 (06.10.2025), nicht Verlagsfassung (CoRL 2025). Seiten = arXiv-Fassung.
+belege:
+  - id: Shi2025.01
+    seite: "3"
+    zitat: "28 26 28 16 19 32"
+    kernaussage: "Tab. 1, Spalte Active DoFs der ersten sechs Zeilen (BD Atlas, Figure, Optimus, Digit, Unitree H1, Fourier GR1): Der Fourier GR1 hat 32 aktive Freiheitsgrade."
+    quelle: exzerpt
+    kommentar: "Tabelle spaltenweise extrahiert. Zeilenreihenfolge laut Tabelle: BD Atlas [8], Figure [9], Optimus [10], Digit [11], Unitree H1 [12], Fourier GR1 [13]; sechster Wert = Fourier GR1."
+  - id: Shi2025.02
+    seite: "3"
+    zitat: "The active degrees of freedom actuated by motors, excluding end effectors such as parallel grippers or dexterous hands."
+    kernaussage: "Aktive Freiheitsgrade in Tab. 1 sind die motorisch angetriebenen, ohne Endeffektoren wie Greifer oder Hände."
+    quelle: exzerpt
+  - id: Shi2025.03
+    seite: "3"
+    zitat: "Fourier GR1 [13]"
+    kernaussage: "Tab. 1 führt den Fourier GR1 als Vergleichsplattform."
+    quelle: exzerpt
