@@ -43,4 +43,12 @@ VDI | Verbandsname
 VDE | Verbandsname
 ABl | Amtsblatt
 IP | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
-RGB | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+PC | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+USB | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+LAN | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+WLAN | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+HTTP | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+JSON | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+QR | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+VR | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+ISO | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)

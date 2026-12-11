@@ -699,7 +699,7 @@ Das Smartphone bedient die Umgebung über eine Webseite im Browser. Das Koppeln 
 Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App nötig ist.
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen über das Attributprofil GATT (Generic Attribute Profile) kommunizieren \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
-Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code (QR: Quick Response) und als Text an.
+Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
 Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC, Hash-based Message Authentication Code) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
 Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, der die Inhalte gegen Fälschung und Wiederholung schützen soll.
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319
@@ -722,8 +722,8 @@ RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein inter
 Beim Ziehen sendet er ein Handziel auf dasselbe Topic wie Bedienoberfläche und Controller.
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @7fe95c5
 
-Die HTTP-Schnittstelle (HTTP: Hypertext Transfer Protocol) der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
-Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON (JavaScript Object Notation) an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
+Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört.
+Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @7fe95c5
 
