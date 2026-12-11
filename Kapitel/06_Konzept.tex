@@ -354,7 +354,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
         Hände & simuliert nach Hand-Profil (Rubber Hand, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
-        Verstärkung Armregler & höher & niedriger, Werte in \anh*{armregler}\\\hline
+        Verstärkung Armregler & höhere Steifigkeit und Dämpfung & niedrigere Steifigkeit und Dämpfung, Werte in \anh*{armregler}\\\hline % Sim 150/12, real 60/1,5 (Nils 11.12.: ohne Zahlen)
         Kollisions\-prüfung Arme & eigener Körper und Objekte der Szene & nur eigener Körper\\\hline
     \end{tabularx}
 \end{table}
