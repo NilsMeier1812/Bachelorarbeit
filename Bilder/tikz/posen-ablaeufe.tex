@@ -9,6 +9,7 @@
 %   docs/20-T-Arm-Manipulation.md Abschnitt "Positionsspeicher (plan-execute)" (_start_planned_motion, Planer).
 % Nicht gezeichnet: Grenzwert 0,30 m, Statusfolge accepted/executing/reached, Handy- und Gamepad-Aktionen im Detail.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/posen-ablaeufe} in einer figure-Umgebung. Nicht skalieren.
+% 11.12. (Nils): Bedienwege auf Höhe Einlernen, Armregelung unten bündig mit dem Rahmen.
 \begin{tikzpicture}[ba]
   % Raster (Nils, 23.11.2026): drei Spalten mit gleich breiten Kästen (4,2 cm), Mitten x = 2,4 | 7,5 | 13,2;
   % Datenrahmen 0..9,9 mit 0,3 cm Innenabstand, durchgezogen wie die Container in fig:architektur.
@@ -34,8 +35,8 @@
   % Ausführung, Bedienwege und Armregelung in der rechten Spalte
   \node[bst] (X) at (13.2,3.65) {Ausführung\\{\footnotesize am Stück oder Schritt für Schritt\par}};
   \draw[ba pfeil] (A.east) -- (X.west);
-  \node[kurz] (BW) at (13.2,6.15) {Bedienwege\\{\footnotesize Start, Weiter\par}};
+  \node[kurz] (BW) at (13.2,7.4) {Bedienwege\\{\footnotesize Start, Weiter\par}};
   \draw[ba pfeil] (BW.south) -- (X.north);
-  \node[bst, draw=baGruen, fill=baFlaeche] (AR) at (13.2,0.75) {Armregelung\\{\footnotesize plant jeden Schritt wie ein einzelnes Ziel, mit Kollisionsprüfung\par}};
+  \node[bst, draw=baGruen, fill=baFlaeche, anchor=south] (AR) at (13.2,0) {Armregelung\\{\footnotesize plant jeden Schritt wie ein einzelnes Ziel, mit Kollisionsprüfung\par}};
   \draw[ba pfeil] (X.south) -- node[ueb, right] {Einzelziele} (AR.north);
 \end{tikzpicture}

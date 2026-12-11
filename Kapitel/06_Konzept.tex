@@ -726,10 +726,14 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
 %Abbildung begradoigen. Bedienwege hochziehen, dass es auf Einleinen höhe ist Armregelung hohch ziehen, dass es unten bündig mit der grauen box ist. ingesamt ist es immer schön, dass wen möglich alles sich außen an einer box orientiert
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Ablauf abfahren“; docs/23-T-Posen-und-Ablaeufe.md „Dateiformat“,
 % „Speicherort“; g1pilot/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
-Ein Ablauf umgeht keinen Schutzmechanismus und wird in der Simulation eingerichtet. %Kurz checken, ob irgendwo in der Arbeit erklärt wird, warum Posen jedesmal neu berechnet werden? -> Ermöglicht außer veschiedenen Startposen. Beim neurechnen werden immer Selbst und Objekt kollision gecheckt. wenn das schon irgendwo steht, dann passt, ansonsten an der passensten stelle ergänzen
+Posen lassen sich einzeln anfahren oder als Ablauf nacheinander abspielen.
+% 11.12. (Nils): Begründung für das Neuplanen ergänzt. Basis: G1@7fe95c5 g1pilot/g1pilot/manipulation/pose_store.py:8-11
+% („Gespeichert wird NUR der Endpunkt ... JEDES MAL neu geplant ..., weil die Startpose variiert und sich Hindernisse/Greif-Objekte ... bewegt haben koennen“).
+Eine Pose speichert nur ihre Endstellung, die Bahn dorthin plant die Armregelung bei jedem Anfahren neu.
+So bleibt eine Pose aus unterschiedlichen Ausgangsstellungen erreichbar, und jede Bahn wird erneut auf Kollisionen geprüft, auch wenn sich Objekte seit dem Speichern bewegt haben (Abschnitt~\ref{sec:bahnplaner}).
+Ein Ablauf umgeht deshalb keinen Schutzmechanismus. Eingerichtet wird er in der Simulation.
 % Basis: G1@6a40e47 docs/23-T-Posen-und-Ablaeufe.md (keine Bedingungen im Dateiformat); docs/23-A-Posen-und-Ablaeufe.md
 % „Fehlerbehebung“ (Roboter steht anders als beim Speichern), Beispiel-Abläufe „gelten genau an der jeweiligen Station“
-%Auch noch ergänzen, das Posen sowohl einzelnt, also auch als Ablauf abgespielt werden können
 
 % Code-Stand 6.5: G1@6a40e47. Pfade in % Basis: relativ zu g1pilot/ bzw. Repo-Root.
 % N10 (Nils, 16.11.): Bisher ist kein externes Projekt angebunden; 6.5.1 ist rein konzeptionell.
