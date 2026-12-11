@@ -9,7 +9,7 @@
 % 10.12.2026 (Nils, N2): Grundsätze bestätigt. Reihenfolge umgestellt, damit die Anforderungen die Gliederung bestimmen
 % und die Grundsätze nicht wie eine zweite Gliederung wirken.
 Das Konzept von G1-CORVIS leitet sich aus den Anforderungen ab, die Abschnitt~\ref{sec:anforderungen} festlegt.
-Jeder Baustein der folgenden Abschnitte wird an den Anforderungen \anf*{aufgaben} bis \anf*{kapselung} begründet.
+Jeder Baustein der folgenden Abschnitte wird an den Anforderungen \anf*{programmstand} bis \anf*{kapselung} begründet.
 Drei Grundsätze kehren dabei in mehreren Bausteinen wieder.
 Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz liegen in wenigen Funktionsknoten, die kein Bedienweg umgeht, und jede Funktion ist zuerst in der Simulation ausführbar.
 
@@ -158,7 +158,7 @@ Die Abschnitte~\ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept} und~\ref{se
 \label{sec:ausgangsbasis}
 % Basis: G1@6a40e47 g1pilot/NOTICE.md, Abschnitt „g1pilot (Basis dieses Pakets)“
 G1-CORVIS baut auf dem quelloffenen ROS-2-Paket G1Pilot auf.
-Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang mit \anf*{aufgaben} bis \anf*{kapselung} ab und grenzt die Eigenleistung ab.
+Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang mit \anf*{programmstand} bis \anf*{kapselung} ab und grenzt die Eigenleistung ab.
 
 \subsection{Auswahl der Ausgangsbasis}
 \label{sec:auswahl_basis}
@@ -188,7 +188,7 @@ Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, so
 %      README.md „Instructions“ (Start über colcon build, ros2 launch).
 %  A1/A7: keine HTTP-/Socket-Schnittstelle (grep ohne Treffer); Posen nur Grundstellung „home“ in config/config.yaml;
 %      Hände nur manipulation/dx3_hand.py.
-G1Pilot bringt einen Teil der benötigten Funktionen mit, weist gemessen an \anf*{aufgaben} bis \anf*{kapselung} aber Mängel auf und lässt Funktionen vermissen.
+G1Pilot bringt einen Teil der benötigten Funktionen mit, weist gemessen an \anf*{programmstand} bis \anf*{kapselung} aber Mängel auf und lässt Funktionen vermissen.
 Übernommen sind Armregelung, Zielmarker, die Anbindung des Onboard-Reglers, Roboterzustand, Joystick und ein Pfadplaner.
 Im Einzelnen zeigt die eigene Analyse:
 \begin{itemize}
