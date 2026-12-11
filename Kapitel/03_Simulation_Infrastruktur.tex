@@ -19,11 +19,12 @@ Die Sim-to-Real-Lücke steht jedoch der Nutzung simulierter Daten auf realen Rob
 
 \subsection{Einsatzzwecke der Simulation}
 \label{sec:sim_zwecke}
-Der Großteil der Robotikforschung stützt sich auf Physiksimulatoren \icite{Collins2021}\ev{Collins2021.01}.
+Ein Großteil der Robotikforschung stützt sich auf Physiksimulatoren \icite{Collins2021}\ev{Collins2021.01}.
 Neue Methoden werden zunächst oder ausschließlich im Simulator erprobt, weil Roboter oft teuer, empfindlich und knapp sind \cite{Collins2021}\ev{Collins2021.01}.
 Die Simulation erzeugt unter anderem schnell und günstig Trainingsdaten für maschinelles Lernen, beschleunigt und verbilligt den Entwicklungszyklus und bietet eine sichere, vollständig kontrollierte Test- und Verifikationsumgebung \cite{Choi2021}\ev{Choi2021.03}.
-Regelungsstrategien (Policies), die mit Reinforcement Learning (RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \icite{Collins2021}\ev{Collins2021.11}.
-Gründe dafür sind die Stichprobenineffizienz der Algorithmen und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}.
+%Hier wäre die möglichkeit noch einen kleinen Satz zu schreibe der sowas sagt wie: Simulationen können außerdem schneller als Echtzeit laufen und je nach Hardware mehre Simulationen gleichzeitig und in erhöhter geschwindikeit laufen lassen -> Echt
+Regelungsstrategien (Policies), die mit Reinforcement Learning (RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \icite{Collins2021}\ev{Collins2021.11}. 
+Gründe dafür sind die Stichprobenineffizienz der Algorithmen und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}. %Stichprobenineffizienz ist kein echter Fachbegriff und dafür dann aber zu kompliziert. durch einfacheres tauschen
 
 Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht, denn physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}.
 Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}.
