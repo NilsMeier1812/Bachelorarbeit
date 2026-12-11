@@ -654,7 +654,8 @@ Jedes Feld trägt einen eigenen, stets über jeden gesehenen hinaus erhöhten Ze
 Posen, relative Bewegungen, Abläufe und die Zuordnung der Schnellwahlplätze stehen in einem gemeinsamen Posenspeicher (Abschnitt~\ref{sec:posen_ablaeufe}).
 Eine Pose speichert nur das zuletzt kommandierte Gelenkziel als Endpunkt, weil die Bahn beim Anfahren neu geplant wird (Abschnitt~\ref{sec:bahnplaner}).
 Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der nächste Schritt über den Armregler gesendet wird.
-Voreingestellt läuft ein Ablauf in der Simulation am Stück durch, am realen Roboter wartet er vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
+% 11.12. (Nils): Sim soll wie real Schritt für Schritt laufen, Code folgt (todo-nils), Text nimmt das vorweg.
+Voreingestellt wartet ein Ablauf vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
 Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2802-2813; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:179-201,2175-2229 @7fe95c5
 

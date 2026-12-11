@@ -192,6 +192,8 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 
 ## Kapitel 7 – Umsetzung
 
+- [ ] **U1 Code: Abläufe in der Simulation Schritt für Schritt (Durchsicht 11.12.):** In G1 voreingestellt `G1_SEQUENCE_MODE` Sim = auto. Der Text (6.x Posen/Abläufe, Tab. Sim/Real) geht schon davon aus, dass auch die Sim vor jedem Schritt auf „Weiter“ wartet. Nach der Code-Änderung BA-Stable-Hash nachziehen.
+
 Plan zum Bearbeiten und Kommentieren: [Claude-Dokument Kapitelplan Kap. 7](https://claude.ai/artifact/TTAF3ZjZz9Esuakvih5DzC),
 Entscheidungen ganz oben (Antwort direkt unter den Punkt). Markdown-Stand vom 16.11. auf Branch `claude/project-thread-jepdj5`.
 
