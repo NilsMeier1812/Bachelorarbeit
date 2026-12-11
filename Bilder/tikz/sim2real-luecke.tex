@@ -17,9 +17,10 @@
   \node[u] (u3) at (2.3,1.25) {zeitliche Dynamik};
   \node[u] (u4) at (2.3,0.3)  {Interaktion mit dem Umfeld};
   \node[l] (L) at (8.4,1.725) {Sim-to-Real-\\Lücke};
-  \foreach \k in {u1,u2,u3,u4} \draw[ba pfeil] (\k.east) -- (L.west);
-  \node[w] (w1) at (13.5,2.75) {Simulation genauer machen\\{\color{baGrau}z.\,B. gelerntes Aktormodell}};
-  \node[w] (w2) at (13.5,0.7)  {Regler robust auslegen\\{\color{baGrau}z.\,B. Domain Randomization}};
-  \draw[ba pfeil] (w1.west) -- (L.east |- w1.west) ;
-  \draw[ba pfeil] (w2.west) -- (L.east |- w2.west) ;
+  % Pfeile enden an getrennten Punkten der Blockkanten (nicht in einem Punkt, nicht neben dem Block)
+  \foreach \k/\dy in {u1/0.54,u2/0.18,u3/-0.18,u4/-0.54} \draw[ba pfeil] (\k.east) -- ([yshift=\dy cm]L.west);
+  \node[w] (w1) at (13.5,2.85) {Simulation genauer machen\\{\color{baGrau}z.\,B. gelerntes Aktormodell}};
+  \node[w] (w2) at (13.5,0.6)  {Regler robust auslegen\\{\color{baGrau}z.\,B. Domain Randomization}};
+  \draw[ba pfeil] (w1.west) -- ([yshift=0.36cm]L.east);
+  \draw[ba pfeil] (w2.west) -- ([yshift=-0.36cm]L.east);
 \end{tikzpicture}
