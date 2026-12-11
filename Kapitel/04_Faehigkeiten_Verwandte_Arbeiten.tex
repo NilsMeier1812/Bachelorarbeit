@@ -65,9 +65,7 @@ Ein vergleichbares Framework auf Basis von NVIDIA Isaac Sim ist ORBIT \cite{Mitt
 Beim Training exportiert unitree\_rl\_mjlab die Policy zusätzlich im Format Open Neural Network Exchange (ONNX) für den Einsatz auf realen Robotern \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}.
 WBC-AGILE (WBC: Whole-Body Control) in der zweiten und dritten Zeile ist ein quelloffener Ablauf von NVIDIA auf Basis von Isaac Lab, der vom neuen Roboter bis zur eingesetzten Policy reicht \icite{Zhao2026}\ev{Zhao2026.01,Zhao2026.03}.
 Er wurde auf dem G1 unter anderem mit einer Policy für Geschwindigkeitsvorgaben und einer zweiten mit zusätzlicher Vorgabe der Beckenhöhe erprobt \cite{Zhao2026}\ev{Zhao2026.04,Zhao2026.05,Zhao2026.08}.
-Weitere öffentlich verfügbare Ansätze bindet G1-CORVIS nicht ein.
-GR00T-WholeBodyControl von NVIDIA trennt die Regelung auf: RL für den Unterkörper und inverse Kinematik (IK) für den Oberkörper \cite{NvidiaGR00TWBC}\ev{NvidiaGR00TWBC.02}.
-OpenWBT von Galbot ist dagegen auf Teleoperation ausgelegt und läuft auf realen Robotern und in der Simulation \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01}.
+
 
 % Nils 09.11.: Liste = die aktuell im Code verfügbaren Policies (g1_wholebody aus unitree_rl_mjlab, agile_velocity_g1, agile_velocity_height_g1).
 % GR00T-WBC und OpenWBT nur aufnehmen, wenn Nils sie bei der Suche betrachtet hat. Auswahlbegründung gehört nach Kap. 6.2.3.
