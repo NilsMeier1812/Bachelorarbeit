@@ -628,19 +628,26 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
 
 \subsection{Leitgedanken}
 \label{sec:leitgedanken}
-Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte, gestaltet nach fünf Leitgedanken.
+Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte.
+Ihre Gestaltung folgt einigen Leitgedanken.
 
-
+% 12.12. (Nils, E1 Variante B): Fließtext, ohne Zählung „erstens … fünftens“ und ohne Anzahl der Leitgedanken.
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
 % docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
-Erstens trifft die bedienende Person jeweils nur eine Entscheidung: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv und nur dessen Funktionen sind sichtbar.
+% Kopfleiste: G1@7fe95c5 g1pilot/docs/10-A-Demo-GUI.md Tabelle „Aufbau“ (Kopfleiste: SIM/REAL-Kennung, Modus-Umschalter GEHEN | GREIFEN)
+Die bedienende Person soll jeweils nur eine Entscheidung treffen: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv, und nur dessen Funktionen sind sichtbar.
 % 10.12.2026: \qf Modusfehler durch vorhandenen Beleg zur vorgegebenen Auswahl ersetzt (Ajaykumar2021.05, auch Kap. 4).
 Grafische Oberflächen für Endnutzer bieten ebenfalls meist vorgegebene Optionen statt offener Eingaben \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
-Zweitens wird der Zustand sichtbar, bevor eine Eingabe wirkt, und drittens lässt sich jede Bedienung vorher gefahrlos in der Simulation üben.
+Außerdem ist der Zustand der Umgebung sichtbar, bevor eine Eingabe wirkt.
+Die Kopfleiste der Bedienoberfläche zeigt dazu stets, ob Simulation oder Realbetrieb läuft und welcher Modus aktiv ist.
+Jede Bedienung lässt sich zudem vorher gefahrlos in der Simulation üben.
+
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Viertens wirkt der Not-Halt auf jedem Bedienweg, über den Bedienende den Roboter steuern, und fünftens bewegt sich im Realbetrieb nichts ohne Bedienhandlung. Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
+Für die Sicherheit gilt, dass der Not-Halt auf jedem Bedienweg wirkt, über den Bedienende den Roboter steuern.
+Im Realbetrieb bewegt sich außerdem nichts ohne Bedienhandlung.
+Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
