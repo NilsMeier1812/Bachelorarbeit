@@ -81,7 +81,7 @@ Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum B
 **Angaben und Material**
 - [ ] Overleaf `zotero.bib` aktualisieren: siehe Kap. 5 (Afzal2021 wird jetzt auch in Kap. 1 zitiert).
 - [ ] **D1 Einstieg der Einleitung (dein Overleaf-Kommentar, Durchsicht 11.12.):** erstes Drittel separat überarbeiten, damit es den Leser besser abholt. Auf deinen Wunsch noch nichts geändert, gesonderte Runde mit dir.
-- [ ] **D2 Rückfragen aus der Durchsicht bis 5.1 (11.12.):** [Claude-Dokument Rückfragen](https://claude.ai/artifact/FApQHfsP6metCHeSsqMvKq), R1–R5 (Abkürzungen, MuJoCo-Langform, Datum Maschinenverordnung, No-Code, Atlas) beantworten, P1–P6 gegenlesen.
+- [ ] **D2 Rückfragen aus der Durchsicht bis 5.1 (11.12.):** [Claude-Dokument Rückfragen](https://claude.ai/artifact/FApQHfsP6metCHeSsqMvKq), R1–R5 beantwortet und eingebaut (11.12.), offen nur P1–P6 gegenlesen.
 
 ## Kapitel 2 – Humanoide Roboter und der Unitree G1
 
@@ -159,7 +159,8 @@ Plan: `review/plan-kap6.md` (Fragen in Abschnitt 8).
 
 **Angaben und Material**
 - [ ] **K3 Quellenlücken ganze Arbeit (Suche 09.12., Thread Konzept):** (a) Overleaf: `zotero.bib` aktualisieren und pushen (neu: HucebotG1PilotLizenz, Zhang2025, Cadene2026, Kritzinger2018, Lechler2019). (b) Freigeben oder verwerfen in `_Vorschläge`: Berx 2022 und Liu 2022 (Kap. 1, Hürden bei der Robotik-Einführung, nur Cobots), Wan 2023 und Dall'Alba 2025 (Kap. 4, Gamepad-Bedienung), Sarter 1995 und Norman 1983 (Kap. 5, Modusfehler). (c) PDFs über FAU/Browser ins Quellen-Repo: Lechler2019, Kritzinger2018 (beide frei), VDI/VDE 3693, ISO 10218-1/-2:2025, ISO/TS 15066, Piazza2019 (frei), Controzzi2014, Ma2017, Dahiya2010, Kappassov2015. (d) Unitree-Support als PDF drucken: Fernbedienung/Dämpfung (L23), arm_sdk-Gewicht und Taille (L24/E5), Rubber Hands, Sicherheitshinweise G1.
-- [ ] **K4 No-Code/Low-Code vor 5.1 einführen (dein Overleaf-Kommentar, Durchsicht 11.12.):** braucht eine Quelle, in Zotero gibt es keine. Freigabe für Recherche (Vorschlag in `_Vorschläge`), danach 2–3 Sätze in Kap. 3/4 und Bezug in 5.1. Rückfrage R4 im Doc oben (Kap. 1, D2).
+- [x] **K4 No-Code/Low-Code vor 5.1 einführen:** erledigt 11.12. mit Hirzel2023 (Abschnitt Laienbedienung in Kap. 4, Bezug in 5.1).
+- [ ] **K5 Overleaf `zotero.bib` aktualisieren und pushen (11.12.):** neu Hirzel2023, Shi2025, AgiBot2026, sonst stehen im PDF nur die Keys.
 - [ ] **K1 „Fehlende Funktionen“ in 5.2.2 verfeinern (dein Overleaf-Kommentar 03.12.):** dein Input, was dort stehen soll. Bis dahin bleibt der Punkt unverändert.
 - [x] **K2 BSD-3-Clause erklären:** *ja, Lizenztext als Quelle HucebotG1PilotLizenz direkt freigegeben (09.12.), Satz in 5.2.1 eingebaut.*
 - [x] **N5 Liste der Lauf-Policies** *(10.12.: keine verworfen, Text sagt nur das, ohne Gründe oder Liste)*, die du gefunden und verworfen hast, je Policy kurz: Herkunft, warum genommen
