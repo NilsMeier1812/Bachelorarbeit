@@ -11,21 +11,21 @@
                    minimum height=12mm, inner xsep=3pt, inner ysep=1.2pt, font=\footnotesize, text=black},
   }
   % ---------------- a) Ausgangslage ----------------
-  \node[k, minimum width=30mm] (A1) at (1.5,3.9) {Anwender ohne\\Robotikerfahrung};
+  \node[k, minimum width=30mm] (A1) at (1.5,3.9) {Anwender};
   \node[k, minimum width=36mm] (A2) at (8.9,3.9) {realer G1};
   \node[risiko, minimum width=40mm] (AR) at (13.8,3.9)
-    {\textcolor{baAkzent}{\textbullet}~hohe Kosten\\\textcolor{baAkzent}{\textbullet}~Sturz bei Fehlbedienung\\\textcolor{baAkzent}{\textbullet}~Fachwissen nötig};
+    {\textcolor{baAkzent}{\textbullet}~hohe Kosten\\\textcolor{baAkzent}{\textbullet}~Sturz bei Fehlbedienung\\\textcolor{baAkzent}{\textbullet}~Fachwissen nötig}; %Bulletpoint weg, einfach drei zeilen. außerdem box leicht größer, dass text mehr padding hat. ist fast am clippen
   \draw[ba pfeil] (A1.east) -- node[above, klein] {Programmierung} (A2.west);
   \draw[baAkzent, ba normal, dash pattern=on 3pt off 2pt] (A2.east) -- (AR.west);
   \node[ba teiltitel] at (7.9,2.95) {a) Ausgangslage: Erprobung direkt am realen Roboter};
   % Trennlinie zwischen den Teilen
   \draw[ba trenner] (0,1.95) -- (15.8,1.95);
   % ---------------- b) Lösungsansatz ----------------
-  \node[k, minimum width=30mm] (B1) at (1.5,0) {Anwender ohne\\Robotikerfahrung};
+  \node[k, minimum width=30mm] (B1) at (1.5,0) {Anwender}; %Ja es geht um Nutzer ohne erfahrung, aber die grafik gilt auch für nutzer mit erfahrung, also einfach nur Anwender
   \node[k, minimum width=30mm] (B2) at (5.1,0) {Bedienwege ohne\\Programmierung};
   \node[ba block hervor, minimum height=29mm, minimum width=36mm] (B3) at (8.9,0) {Umgebung\\dieser Arbeit\\[4pt](ein gemeinsamer\\Programmstand)};
-  \node[k, minimum width=40mm] (B4) at (13.8,0.85) {1. zuerst: Simulation};
-  \node[k, minimum width=40mm] (B5) at (13.8,-0.85) {2. danach: realer G1};
+  \node[k, minimum width=40mm] (B4) at (13.8,0.85) {1. Simulation};
+  \node[k, minimum width=40mm] (B5) at (13.8,-0.85) {2. realer G1};
   \draw[ba pfeil] (B1.east) -- (B2.west);
   \draw[ba pfeil] (B2.east) -- (B3.west);
   \draw[ba pfeil] (B3.east |- B4.west) -- (B4.west);

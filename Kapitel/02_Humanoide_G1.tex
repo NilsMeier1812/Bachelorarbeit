@@ -18,12 +18,12 @@ Durch Form und Bewegung nach menschlichem Vorbild können sie menschliche Werkze
 \subsection{Aufbau und Freiheitsgrade humanoider Roboter}
 \label{sec:humanoide_aufbau}
 Ein Humanoider gliedert sich wie der menschliche Körper.
-Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
+Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}. %Gelenke am Roboter drehen eigentlich immer nur in eine richtung.. es ist ja nirgends ein kugel gelenkt was wirklich zb roll und pitch gleichzeitig macht..
 
 % Nils 07.12.: „mindestens 20“ ist Saeedvand2019 (Tab. 2). Beispiele mit 30/34 statt einer Spanne 30–50, die keine Quelle trägt.
-Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade um sinnvoll alle Bewegungen ausführen zu können \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 Ausgeführte Humanoide können deutlich mehr haben, so hat HRP-2 30 Freiheitsgrade \cite{Westervelt2018}\ev{Westervelt2018.22} und Atlas 34 \cite{Schulman2014}\ev{Schulman2014.04}.
-Mit der Zahl der Freiheitsgrade wachsen tendenziell Baugröße, Rechen- und Energiebedarf und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Mit der Zahl der Freiheitsgrade wachsen aber tendenziell Baugröße, Rechen- und Energiebedarf, Komplexität und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}. %HRP-2 ist ein Roboter aus 2002. nimm hier bitte lieber einen aktuelleren Roboter der vergleichabrer ist. Jeweil mit Firma nennen. und Atlas von der Firma Boston Dynamics. Das ist hier im Text wichtig, dass der bezug zu anderen firmen klar ist
 
 % Gutachten 2, E9 (Nils 10.12.): Beine werden zum Gehen gebraucht, Aussage auf den Oberkörper beschränkt
 Im Kern bringt der Roboter beim Gehen seinen Schwerpunkt von einem Ort zum anderen \cite{Westervelt2018}\ev{Westervelt2018.10}.
@@ -33,20 +33,22 @@ Wie sich die Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\r
 Ein mechanisches Modell heißt voll aktuiert, wenn es so viele unabhängige Aktoren wie Freiheitsgrade hat, und unteraktuiert, wenn es weniger hat \cite{Westervelt2018}\ev{Westervelt2018.09}.
 Anders als ein fest montierter Manipulator bewegt sich ein Zweibeiner gegenüber seinem Umfeld. Weil seine Füße nur eine begrenzte Fläche haben, kann ein großes Knöchelmoment den Fuß abkippen lassen. Der Roboter ist dann unteraktuiert \cite{Westervelt2018}\ev{Westervelt2018.11}.
 Eine Herausforderung zweibeiniger Roboter ist entsprechend die Stabilität beim Gehen in unterschiedlichem Umfeld \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
-Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}.
+Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}. %dieser und der Abschnitt davor nochmal neu schreiben. Der satz "Im Kern bringt der Roboter.." kommt völlig ohne Überleitung und klingt, also würde er auf einem vorherigen satz aufbauen. quasi als argument. aber es gibt keinen vorherigen satz
+%Dann ist im ersten Teil kurz was zu gehen und dann im zweiten teil etwas das er sich gegenüber dem umfeld bewegt. zusammeführen und sauber verknüpfen
+%also ab "Im Kern bringt der Roboter bis hier neu sauber aufbauen. inhalt soll grob der selbe sein, aber weniger holprig
 
 \subsection{Einsatzszenarien und Hemmnisse bei der Einführung}
 \label{sec:humanoide_einsatz}
 % Kann: erster Absatz auf zwei Sätze kürzen, falls Kap. 1 die Einsatzfelder schon nennt.
-Humanoide Roboter kommen für viele Einsatzfelder infrage, in der Produktion stehen sie aber erst am Anfang.
-Zu ihren möglichen Einsatzfeldern zählen militärische Einsätze, Industrie, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft \icite{Tong2024}\ev{Tong2024.01}.
-In der Industrie sollen Humanoide repetitive, arbeitsintensive Aufgaben übernehmen und mit Menschen bei Montage, Verpackung und Materialhandhabung zusammenarbeiten \cite{Tong2024}\ev{Tong2024.08}.
-Beine liegen nahe, wo das Umfeld für menschliches Gehen, Laufen und Klettern gestaltet ist \cite{Westervelt2018}\ev{Westervelt2018.02}, und gegenüber Radrobotern eignen sich Zweibeiner besser für die Navigation in komplexen Arbeitsumgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.15}.
+Humanoide Roboter kommen für viele Einsatzfelder theoretisch infrage, in der Produktion stehen sie aber noch am Anfang.
+Zu ihren möglichen Einsatzfeldern zählen militärische Einsätze, Industrie, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft \icite{Tong2024}\ev{Tong2024.01}. %ist fast wort für wort der selbe satz wie in der einleitung. inhaltlich ist das voll ok, weil es in beiden kapitel berechtigung hat, aber evtl einen von beiden leicht anpassen
+In der Industrie sollen Humanoide repetitive, arbeitsintensive Aufgaben übernehmen und mit Menschen bei Montage, Verpackung und Materialhandhabung zusammenarbeiten \cite{Tong2024}\ev{Tong2024.08}. %selbiges wie satz davor
+Humanoide liegen nahe, wo das Umfeld für menschliches Gehen, Laufen und Klettern gestaltet ist \cite{Westervelt2018}\ev{Westervelt2018.02}, und gegenüber Radrobotern eignen sich Zweibeiner besser für die Navigation in komplexen Arbeitsumgebungen \cite{Saeedvand2019}\ev{Saeedvand2019.15}.
 
-Der Einsatz befindet sich überwiegend in der Erprobung.
+Der Einsatz befindet sich jedoch überwiegend in der Erprobung.
 Hersteller testen Humanoide in Pilotprojekten in Fabriken, Logistikzentren und Gesundheitseinrichtungen \icite{Prather2025}\ev{Prather2025.09}.
 Solange Klassifikation, Stabilitäts- und Interaktionsnormen nicht gemeinsam entwickelt sind, bleiben Humanoide auf ein kontrolliertes Umfeld und Pilotprojekte beschränkt \cite{Prather2025}\ev{Prather2025.17}.
-Die Humanoiden-Industrie befindet sich weltweit noch in einer frühen Phase der Erkundung \cite{Unitree2026}\ev{Unitree2026.12}.
+Die Humanoiden-Industrie befindet sich weltweit noch in einer frühen Phase der Erkundung \cite{Unitree2026}\ev{Unitree2026.12}. %Der absatz sind aktuell 4 sehr holprige Sätze. würde sich lohnen die nochmal sauber neu zu schreiben. 
 
 Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo G1-CORVIS ansetzt.
 
@@ -67,14 +69,15 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulär
 
 Das erste Hemmnis ist der unklare Nutzen.
 Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Zeit, bis sich die Anschaffung bezahlt macht \cite{Prather2025}\ev{Prather2025.11}.
-Für Humanoide bleibt der Return on Investment dagegen unklar. Sie sollen viele Aufgaben mit jeweils unterschiedlichem Wert für den Betreiber übernehmen \cite{Prather2025}\ev{Prather2025.10}.
+Für Humanoide bleibt der Return on Investment dagegen unklar. Sie sollen viele Aufgaben mit jeweils unterschiedlichem Wert für den Betreiber übernehmen \cite{Prather2025}\ev{Prather2025.10}. %sollen viele Aufgaben [..], aber"
+%Hier fehlt der argumentpunkt. also warum humanoide eben diesen return of invest nicht haben. Im text steht nur unklar und dann was er machen soll. aber wenigstens ein, "macht er halt nicht" fehlt
 
 Eng damit verbunden sind die Kosten.
 Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung \cite{Tong2024}\ev{Tong2024.09}, und für einen breiten Umstieg muss das Leistungs-Kosten-Verhältnis von Humanoiden das zweckgebundener Maschinen übertreffen \cite{Prather2025}\ev{Prather2025.12}.
 Leistung, Sicherheit und Kosten müssen dabei zu den Anforderungen des jeweiligen Einsatzbereichs passen \cite{Tong2024}\ev{Tong2024.10}.
 
 Bei der Sicherheit unterscheiden sich Humanoide von den bisher eingesetzten Robotern.
-Sie ähneln kollaborierenden Robotern, können aber umkippen und dabei auch eine Person in der Nähe verletzen, die sie nicht berühren \icite{Prather2025}\ev{Prather2025.13}.
+Sie ähneln kollaborierenden Robotern, können aber umkippen und dabei auch eine Person in der Nähe verletzen \icite{Prather2025}\ev{Prather2025.13}. %Die sie nicht berühren entfernt, weil berührt ja dann offensichlich. satz passt auch so
 Für Montage und Maschinenbeschickung sind physische Sicherheit, Zuverlässigkeit und ergonomische Grenzen wesentliche Hürden, und die Feinmotorik bleibt eine große Einschränkung \cite{Prather2025}\ev{Prather2025.14}.
 Die Normenlage dazu behandelt Abschnitt~\ref{sec:normen}.
 
@@ -123,30 +126,32 @@ Schulter und Hüfte haben je drei Drehachsen, Knie und Ellbogen je eine \cite{Un
 In Taille und Handgelenk hat die Grundausführung nur eine der drei Achsen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.22}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-41 @7fe95c5 (Eigenleistung: Onboard-Zustände; Damp = Voll-Notaus); g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (rt/arm_sdk)
 Die Beine führt der Onboard-Regler des Herstellers (Abschnitt~\ref{sec:g1_onboard}).
-Ausgenommen sind nur der gedämpfte und der momentfreie Zustand, etwa nach einem Voll-Notaus oder vor dem Aufstehen.
-Die beiden Arme mit je sieben Freiheitsgraden kann die Umgebung übernehmen und dann selbst regeln (Abschnitt~\ref{sec:armuebergabe}).
+Ausgenommen sind nur der gedämpfte und der momentfreie Zustand, etwa nach einem Voll-Notaus oder vor dem Aufstehen.%Prüfen ob das in dem Kapitel korrekt ist.. Kapitel heißt Hardware des g1 und dann kommt plötzlich der onboard regler. Ich hab auch kein problem wenn er hier bleiben soll, aber bin mir nicht sicher. Warscheinlich passt es trotzdem, aber dann den übergang besser ausformulieren. grade kommt das beine führen recht aus dem nichts
+Die beiden Arme mit je sieben Freiheitsgraden kann die Umgebung übernehmen und dann selbst regeln (Abschnitt~\ref{sec:armuebergabe}).% Der satz macht nur mit dem vorherigen sinn, also mit prüfen
 
 % DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @7fe95c5 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
-Die Umgebung behandelt die Hand als austauschbares Endglied am Handgelenk.
+Die Umgebung behandelt die Hand als austauschbares Endglied am Handgelenk. %Hier glaube ich eher CORVIS statt umgebung
 Ein Handwechsel ändert den Grundkörper daher nicht (Abschnitt~\ref{sec:hand_profile}).
-Neben der Dex3-1 von Unitree unterstützt die Teleoperationssoftware von Unitree auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}.
+Neben der Dex3-1 von Unitree werden auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo, unterstützt \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}. 
 Die Hand RH56DFTP von Inspire hat zwölf Gelenke, von denen sechs als Freiheitsgrade über eigene Linearantriebe bewegt werden \icite{Inspire2024}\ev{Inspire2024.01,Inspire2024.03}.
 Angesprochen wird sie über Modbus TCP (Transmission Control Protocol) mit IP-Adresse (IP: Internet Protocol) und Port \cite{Inspire2024}\ev{Inspire2024.06}.
 
-Nur der G1 EDU unterstützt eigene Software \cite{Unitree2026}\ev{Unitree2026.09} und ist damit Voraussetzung für G1-CORVIS.
+Ein weiterer Unterschied der G1 Versionen ist, dass nur der G1 EDU eigene Software unterstützt \cite{Unitree2026}\ev{Unitree2026.09}. Er ist somit Voraussetzung für G1-CORVIS und alle weiteren Forschungsprojekte.
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.
 Die maximale Armlast steigt von etwa 2 auf etwa 3\,kg \icite{Unitree2026}\ev{Unitree2026.06}.
-Die Armlast hängt dabei stark von der Armstellung ab \icite{Unitree2026}\ev{Unitree2026.11}.
+Die Armlast hängt dabei allerdings stark von der Armstellung ab \icite{Unitree2026}\ev{Unitree2026.11}.
 Die Gelenke haben große Bewegungsbereiche, das Knie etwa von 0 bis 165° und die Taille um die Hochachse ±155° \cite{Unitree2026}\ev{Unitree2026.14}.
 Der Akku reicht für etwa 2\,h Betrieb \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.10}.
 
-Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}.
+Der wichtigste Sensor eines Humanoiden ist wegen des zweibeinigen Gangs die inertiale Messeinheit (IMU) \cite{Saeedvand2019}\ev{Saeedvand2019.06}. %zweiter satz was die denn macht. jemand der keine ahnung hat was eine IMU macht versteht das nicht. sowas wie "Die IMU misst die Orientierung und neigung des roboters und wird vorallem zum erfolgreichen balancieren verwendet"
 Beim G1 liefert der Low-Level-Zustand neben den Motorzuständen auch die Lagewinkel der IMU \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.25}. Eine zweite IMU im Rumpf meldet sich auf einem eigenen Topic \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 
 \section{Software-Schnittstellen des Unitree G1}
 \label{sec:g1_software}
-Der G1 bietet eigener Software drei Zugriffsebenen, die sich darin unterscheiden, wie viel der Onboard-Regler weiterhin selbst übernimmt.
-Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander. Die folgenden Unterabschnitte beschreiben sie von unten nach oben.
+Der G1 EDU, nachfolgend einfach G1 genannt, bietet eigener Software drei Zugriffsebenen, die sich darin unterscheiden, wie viel der Onboard-Regler weiterhin selbst übernimmt.
+Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander. Die folgenden Unterabschnitte beschreiben sie von unten nach oben. %Nicht erkennbar was jetzt oben und unten ist. in der grafik ist das auch nicht erkennbar. auch wenn dann in 2.3.1 auf die grafik verwiesen wird, weiß man gar nicht wo jetzt oben und unten ist
+
+%Vorschlag "oben" und "unten" verwerfen und einfach einen Satz mit 2.3.1 beschreibt Low-Level 2.3.2 Lauf-Dienst. Dann braucht es die einordnung überhaupt nicht
 
 \begin{figure}[htbp]
   \centering
@@ -158,14 +163,15 @@ Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander. Die folge
 
 \subsection{Unitree SDK2 und DDS-Kommunikation}
 \label{sec:g1_sdk}
-Eigene Software greift über das Unitree SDK2 auf den Roboter zu, das den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
+Eigene Software greift über das Unitree SDK2 (Software Development Kit) auf den Roboter zu, das den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Für die Low-Level-Kommunikation nutzt der G1 die Nachrichtendefinition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.06}, deren Typen als DDS-Datentypen vorliegen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.23}.
-Die Python-Schnittstelle des Software Development Kit (SDK) setzt dafür Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}, das auch die Umgebung für ROS~2 verwendet (Abschnitt~\ref{sec:dds}).
-Auf der untersten Ebene sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
+Die Python-Schnittstelle des SDK setzt dafür Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}, das auch G1-CORVIS für ROS~2 verwendet (Abschnitt~\ref{sec:dds}).
+Auf der untersten Ebene, siehe Abbildung 2.3 Low-level, sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}. %siehe Abbildung durch echte ref ersetzen
+%Lowcmd und LowState hier nicht texttt? gewollt?
 
-Ein Motorbefehl enthält je Gelenk die Felder \texttt{mode}, \texttt{q}, \texttt{dq}, \texttt{tau}, \texttt{kp} und \texttt{kd} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.14}.
+%Satz entfernt, da genaue felddefinitionen für leser ansich unwichtig sind
 Den Regler auf Gelenkebene führt der Roboter selbst aus \icite{Luo2026}\ev{Luo2026.03}. Eine übergeordnete Policy übergibt ihm nur Soll-Gelenkwinkel \cite{Luo2026}\ev{Luo2026.03}.
-Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.05}.
+Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.05}. %bisher sonst immer in Hz angegeben.. würde ich hier auch machen
 
 Bevor der Herstellercode auf die unterste Ebene schreibt, gibt er den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.06}.
 Die unterste Ebene setzt also voraus, dass der Onboard-Regler abgeschaltet ist.
@@ -175,18 +181,19 @@ Am realen G1 schreibt G1-CORVIS deshalb nicht auf diese Ebene, sondern nutzt nur
 
 \subsection{Onboard-Regler und Zustandsmaschine}
 \label{sec:g1_onboard}
-Stehen und Gehen übernimmt beim G1 ein eingebauter Regler des Herstellers, der Onboard-Regler, den eigene Software nur über Zustände und Sollgeschwindigkeiten anspricht.
-Seine Implementierung ist nicht quelloffen. Eine Arbeit ordnet ihm deshalb keine inneren Mechanismen zu und nutzt ihn nur als Referenz von außen \cite{Hu2026}\ev{Hu2026.02}.
+Stehen und Gehen übernimmt beim G1 ein eingebauter Regler des Herstellers, der Onboard-Regler, den eigene Software nur über Zustände und Sollgeschwindigkeiten anspricht.% siehe Abbildung 2.3 Lauf-Dienst
+%Oboard-Regler wird hier eigentlich zum ersten mal erklärt, obwohl der Begriff das erste mal unerklärt in 1.2 auftaucht. den nebensatz "eingebauter Regler des Herstellers" evtl nach 1.2 verschieben
+Seine Implementierung ist nicht quelloffen. Eine Arbeit ordnet ihm deshalb keine inneren Mechanismen zu und nutzt ihn nur als Referenz von außen \cite{Hu2026}\ev{Hu2026.02}. %Eine Arbeit? Meine Arbeit? 
 
-Eigene Software spricht den Onboard-Regler über einen Client an.
+Diesen Onboard-Regler kann eigene Software über einen Client ansprechen.
 Dieser wählt einen Zustand der Zustandsmaschine über dessen Nummer an und übergibt Sollgeschwindigkeiten \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.13}.
 Tabelle~\ref{tab:g1_fsm} listet die Zustände, die die Umgebung verwendet.
 Für die Zustände 0, 1 und 500 bietet der Client des Herstellers eigene Aufrufe wie Damp oder Start \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.12}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @7fe95c5 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
-Für die Zustände 4 und 501 gibt es keinen solchen Aufruf.
+Für die Zustände 4 und 501 gibt es keinen solchen Aufruf. %Das stimmt doch nicht? finde ich auch nicht relevant. den satz streichen und den davor umbauen, dass er einfach alle nenent, die verwendet werden
 Die Umgebung wählt sie direkt über ihre Nummer an.
 Dass sie wie in Tabelle~\ref{tab:g1_fsm} beschrieben wirken, ist am realen Roboter getestet.
-Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \icite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}. Das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
+Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkeit mit einer Dauer \icite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}. Das Anhalten setzt alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}. %Stimmt das? werden geschwindikeiten wirklich in Längs und Quer getrennt? und selbst wenn ja ist das hier wichtig?
 
 \begin{table}[htbp]
     \tabstil
@@ -206,7 +213,7 @@ Geschwindigkeiten übergibt der Client als Längs-, Quer- und Drehgeschwindigkei
 
 \subsection{Oberkörper-Schnittstelle}
 \label{sec:g1_armsdk}
-Über die Oberkörper-Schnittstelle arm\_sdk übernimmt eigene Software Arme und Taille, ohne den Onboard-Regler abzuschalten.
+Über die Oberkörper-Schnittstelle arm\_sdk übernimmt eigene Software Arme und Taille, ohne den Onboard-Regler abzuschalten. %siehe Abbildung 2.3 arm_sdk
 Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp LowCmd auf das eigene Topic \texttt{rt/arm\_sdk} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
 Der sonst ungenutzte Eintrag mit Index~29 dient als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
 Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.

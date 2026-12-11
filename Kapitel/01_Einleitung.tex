@@ -12,42 +12,42 @@ Auch die humanoide Robotik ist in den letzten Jahren deutlich gewachsen, getrage
 Ob sich ein humanoider Roboter für eine bestimmte Aufgabe in der Produktion eignet, lässt sich vor einem Einsatz jedoch nur mit Aufwand und Risiko prüfen.
 Die vorliegende Arbeit stellt für den humanoiden Roboter Unitree G1 eine Umgebung bereit, in der sich seine Funktionen zuerst in der Simulation und danach am realen Roboter erproben lassen.
 Abschnitt~\ref{sec:motivation} begründet den Bedarf, Abschnitt~\ref{sec:zielsetzung} nennt Ziel, Forschungsfragen und Eingrenzung, und Abschnitt~\ref{sec:aufbau} beschreibt Vorgehen und Aufbau der Arbeit.
+%Einleitung bin ich immernoch nicht happy mit. Diese 1/3 muss den Leser direkt Abholen und Interesse für die Arbeit schaffen. Das fehlt irgendwie noch... Änder erstmal nix, aber da muss nochmal seperat dran gearbeitet werden
 
 \section{Motivation}
 \label{sec:motivation}
 % Situation
 Humanoide Roboter haben ein breites Anwendungspotenzial, das neben Militär, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft auch die Industrie umfasst \icite{Tong2024}\ev{Tong2024.01}.
-Dort können sie repetitive und arbeitsintensive Aufgaben übernehmen und mit Menschen zusammenarbeiten, etwa bei Montage, Verpackung und Materialhandhabung \cite{Tong2024}\ev{Tong2024.08}.
+Dort können sie vorallem repetitive und arbeitsintensive Aufgaben übernehmen und mit Menschen zusammenarbeiten, etwa bei Montage, Verpackung und Materialhandhabung \cite{Tong2024}\ev{Tong2024.08}.
 Zunehmend werden sie für industrielle Aufgaben vorgeschlagen, die auf den menschlichen Körper ausgelegt sind, und erste Pilotprojekte in der Industrie gibt es bereits \cite{Ding2026}\ev{Ding2026.11,Ding2026.07}.
 
 % Komplikation: Kosten, unklarer Nutzen, Sicherheit, Fachwissen
-Dem Potenzial stehen Hemmnisse gegenüber, die eine Erprobung am realen Roboter aufwendig machen.
-Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung humanoider Roboter \cite{Tong2024}\ev{Tong2024.09}.
-Schon bei kollaborierenden Robotern bleibt die Verbreitung gering, obwohl ihr Potenzial als unbestritten gilt \icite{Berx2022}\ev{Berx2022.01}.
-Als wichtigste Hürde nennt eine Studie zu ihrer Einführung fehlendes Wissen, gefolgt unter anderem von technischen Eigenschaften, Sicherheit und Kosten \cite{Berx2022}\ev{Berx2022.02}.
-Die Erprobung im Feld ist zudem zeitaufwendig, teuer, fehleranfällig und potenziell gefährlich und erst möglich, wenn Software und Hardware ausgereift sind \cite{Afzal2021}\ev{Afzal2021.01}.
-Für humanoide Roboter stellt sich die Frage der Sicherheit besonders: Die meisten bestehenden Robotiknormen setzen feste oder statisch stabile Systeme voraus und berücksichtigen die inhärent instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
+Dem Potenzial stehen jedoch Hemmnisse gegenüber, die einen Einsatz in vielen Anwendungsbereichen, erschweren. %Satz muss noch sauber gemacht werden, aber vom inhalt ist die Erprobung hier falsch, sondern erstmal allgemeiner Einsatz. Hemmnisse führt zu problemen. Werden in den nächsten Sätzen erklärt was für Probleme.
+Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung humanoider Roboter zusätzlich \cite{Tong2024}\ev{Tong2024.09}.
+Schon bei kollaborierenden Robotern, also Robotern, die mit dem Menschen zusammenarbeiten sollen, bleibt die Verbreitung gering, obwohl ihr hohes Anwendungspotenzial als unbestritten gilt \icite{Berx2022}\ev{Berx2022.01}.
+Als wichtigste Hürde, zu deren Einführung, nennt eine Studie aus dem Jahr 2022 fehlendes Wissen, gefolgt unter anderem von technischen Eigenschaften, Sicherheit und Kosten \cite{Berx2022}\ev{Berx2022.02}.
+Die Erprobung im Feld ist zudem zeitaufwendig, teuer, fehleranfällig und potenziell gefährlich und erst möglich, wenn Software und Hardware ausgereift sind \cite{Afzal2021}\ev{Afzal2021.01}. %Feld hier ersetzen. ich weiß genau was gemeint ist, aber lieber etwas wie Praxis.. oder sowas ähnliches. Feld klingt immernoch nach forschung und hier geht es ja auch um normale consumer
+Für humanoide Roboter stellt sich die Frage der Sicherheit besonders: Die meisten bestehenden Robotiknormen setzen feste oder statisch stabile Systeme voraus und berücksichtigen die instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
 % Ding2026.02 spricht von „protective stop“ und Stoppkategorie 0, daher neutral „Stopp durch Energieentzug“ statt „Not-Halt“ (Nils 09.12., Rückmeldung im Thread).
-Ein weiteres Problem betrifft das Anhalten.
-Ein Stopp durch Energieentzug bringt eine klassische Maschine in einen ungefährlichen Stillstand, ein laufender Zweibeiner stürzt dabei dagegen unkontrolliert, und dieser Sturz ist selbst eine Gefährdung \cite{Ding2026}\ev{Ding2026.02,Ding2026.03}.
+Ein weiteres Problem für die Sicherheit betrifft das Anhalten, z.B. im Fall eines Nothaltes.
+Ein Stopp durch Energieentzug bringt eine klassische Maschine in einen ungefährlichen Stillstand, ein laufender Zweibeiner hingehen stürzt dabei unkontrolliert. Dieses Unkontrollierte Abschalten führt selber wiederum zu einer Gefahr \cite{Ding2026}\ev{Ding2026.02,Ding2026.03}.
 
 % Komplikation: Vorwissen
-Hinzu kommt ein hohes Maß an notwendigem Vorwissen.
+Hinzu kommt für Humanoide ein hohes Maß an notwendigem Vorwissen.
 Wirksame Roboterprogrammierung setzt neben allgemeinen Programmierkenntnissen Wissen aus mehreren Disziplinen von der Regelungstechnik bis zur Mechatronik voraus \icite{Ajaykumar2021}\ev{Ajaykumar2021.02}.
 Die End-User-Roboterprogrammierung verfolgt deshalb das Ziel, diese Komplexität in Methoden zu überführen, die auch ohne umfangreiche Robotikerfahrung zugänglich sind \cite{Ajaykumar2021}\ev{Ajaykumar2021.03}.
 
 % Lösungsansatz: Simulation, aber nicht allein. Überleitung und Kürzung nach Nils (09.12.): ein Satz zu Kosten und Sicherheit, ein Satz zum Endnutzer.
 Kosten und Risiko der Erprobung lassen sich senken, indem ein Teil davon in die Simulation verlagert wird.
-Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als manuelles Testen im Feld \cite{Afzal2021}\ev{Afzal2021.02}.
-Für Endnutzer kann das Programmieren an einer Simulation des Roboters zudem die Wartezeit auf einen verfügbaren Roboter verringern \cite{Ajaykumar2021}\ev{Ajaykumar2021.07,Ajaykumar2021.08}.
+Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als manuelles Testen mit echter Hardware \cite{Afzal2021}\ev{Afzal2021.02}.
 
 Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht.
 Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}, und der sichere Übergang von der Simulation in die reale Welt bleibt trotz der Fortschritte der Simulation eine Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
-Ein Grund ist die Lücke zwischen Simulation und Realität, die durch Modellabweichungen zwischen simuliertem und realem System entsteht \icite{Tan2018}\ev{Tan2018.01}.
+Ein Grund ist die Lücke zwischen Simulation und Realität (auch Sim-to-Real-Lücke genannt), die durch Modellabweichungen zwischen simuliertem und realem System entsteht \icite{Tan2018}\ev{Tan2018.01}.
 Dazu tragen unter anderem nicht modellierte Dynamik, falsche Simulationsparameter und numerische Fehler bei \cite{Tan2018}\ev{Tan2018.01}.
-In einer Arbeit zum G1 läuft derselbe Code unverändert in der Simulation und am realen Roboter \icite{Durrani2026}\ev{Durrani2026.02,Durrani2026.03}.
+In einer Arbeit zum G1 läuft derselbe Code unverändert in der Simulation und am realen Roboter \icite{Durrani2026}\ev{Durrani2026.02,Durrani2026.03}. %Welche Arbeit? Der satz steht hier sehr komisch, weil man nicht weiß ob jetzt meine Arbeit gemeint ist? und hier würde ich auch allgemine bleiben und nicht eine einzige Arbeit benennen
 Eine bestandene Prüfung in der Simulation gilt dort deshalb als starkes Indiz dafür, dass die Übertragung auf die Hardware gelingt \cite{Durrani2026}\ev{Durrani2026.03}.
-Daraus folgt der Ansatz dieser Arbeit: Eine Umgebung führt dieselben Funktionen zuerst in der Simulation und danach am realen Roboter aus.
+Daraus folgt der Ansatz dieser Arbeit: Eine Umgebung führt dieselben Funktionen gleichmaßen zuerst in der Simulation und danach am realen Roboter aus.
 Sie verbindet so die risikoarme Erprobung mit dem notwendigen Versuch am realen System, wie Abbildung~\ref{fig:einleitung_ansatz} im Vergleich mit der Ausgangslage zeigt.
 
 \begin{figure}[htbp]
@@ -58,12 +58,13 @@ Sie verbindet so die risikoarme Erprobung mit dem notwendigen Versuch am realen 
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
+
 \section{Zielsetzung und Forschungsfragen}
 \label{sec:zielsetzung}
 % Ziel = Arbeitstitel (main.tex \Titel) und Nils' Motto vom 29.10.2026 (Memory thesis-outline); Herleitung in Kap. 5.1.
 Ziel der Arbeit ist eine aufgabenunabhängige Simulations- und Ausführungsumgebung für den Unitree G1.
-In ihr erproben Personen ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter.
-Die Umgebung heißt im Folgenden G1-CORVIS (Control of Real and Virtual Systems), weil sie mit demselben Programmstand den realen und den simulierten G1 steuert.
+In ihr erproben Nutzer ohne Robotikerfahrung Funktionen des Roboters ohne Programmierung zuerst in der Simulation und danach am realen Roboter.
+Das Projekt dieser Arbeit wird im Folgenden G1-CORVIS (Control of Real and Virtual Systems) genannt, oder weiterhin Umgebung.
 Aufgabenunabhängig bedeutet hier, dass G1-CORVIS die Grundfähigkeiten Gehen, Armbewegung und Greifen einzeln und kombiniert bereitstellt, statt eine bestimmte Aufgabe fest abzubilden.
 Ausgangsbasis dieser Arbeit ist das quelloffene Paket G1Pilot für das Robot Operating System~2 (ROS~2) \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\ref{sec:eigenleistung} ab.
@@ -71,7 +72,7 @@ Welche Teile übernommen sind und welche die Arbeit ergänzt, grenzt Abschnitt~\
 % F1 neu gefasst (Nils 09.12.): Konfiguration ist Teil der Antwort, nicht der Frage. F3 in zwei Sätze geteilt, bleibt eine Frage.
 % OFFEN (Gutachten C7, Nils 09.12. „vermerken“): bei der Korrektur von Kap. 1 klären: Kurzlabels der F (z. B. „einheitliche Ausführung“) tauchen hier noch nicht auf,
 %   F3 enthält zwei Teilfragen (sicher + ohne Vorerfahrung), „kombiniert“ in 1.2 unklar (gemeint: nacheinander, siehe sec:eval_aufgaben).
-Aus dem Ziel der Arbeit folgen vier Forschungsfragen, die der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} begründet:
+Aus dem Ziel der Arbeit bilden sich vier Forschungsfragen, die der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} begründet:
 \begin{description}
   \item[\frage*{einheitlich}] Wie lässt sich zwischen der Simulation und dem realen G1 wechseln, ohne dass Nutzer dafür den Code ändern müssen?
   \item[\frage*{abbildungsguete}] Wie gut bildet die Simulation das Verhalten des G1 ab, und wo liegen ihre Grenzen?
@@ -81,11 +82,11 @@ Aus dem Ziel der Arbeit folgen vier Forschungsfragen, die der Handlungsbedarf in
 
 % Eingrenzung: Kap. 5.1 (Schluss), Kap. 6.2.3 (Ersatzregler), Richtlinien §12 (Betreuerin 23.11.: keine Nutzerstudie, Erweiterbarkeit nicht eigens nachweisen).
 % Navigation (nur Sim) steht nicht mehr hier (Nils 09.12.), sondern in den Grenzen in Kap. 8.
-Der Schwerpunkt der Arbeit liegt darauf, vorhandene Systeme zu einer Umgebung zusammenzuführen und dort eigene Bausteine zu ergänzen, wo keine passenden vorliegen, etwa bei der Armplanung und der Bedienoberfläche.
+Der Schwerpunkt der Arbeit liegt darauf, vorhandene Systeme zu einer Umgebung zusammenzuführen und dort eigene Bausteine zu ergänzen, wo keine passenden vorliegen, etwa bei der Armplanung und der Bedienoberfläche. %Schwerpunkt klingt zu stark. "Ein Teil der Arbeit" trifft es besser. hab aber keine genaue formulierung im kopf. der folg satz ist aber gut
 Nicht Gegenstand ist deshalb eine eigene Regelungsstrategie für die Fortbewegung, weder ihr Training noch ihre Übertragung.
-Am realen G1 regelt der Onboard-Regler des Herstellers das Stehen und Gehen, in der Simulation ein Ersatzregler aus einer veröffentlichten Lauf-Policy, also einer gelernten Regelungsstrategie für das Gehen, und einem eigenen Standregler (Abschnitt~\ref{sec:fortbewegungspfade}).
-G1-CORVIS ist für den Versuchsbetrieb ausgelegt.
-Die Umgebung bringt dafür Schutzmechanismen mit, ersetzt aber keinen sicherheitstechnischen Nachweis im Sinne der Normen.
+Am realen G1 regelt der Onboard-Regler des Herstellers das Stehen und Gehen und wird von G1-CORVIS nur angesteuert. In der Simulation hingegen wird ein Ersatzregler aus einer bereits fertig trainierten Lauf-Policy, also einer gelernten Regelungsstrategie für das Gehen, und einem eigenen Standregler, eingesetzt      (Abschnitt~\ref{sec:fortbewegungspfade}). %Der Satz ist sehr chaotisch. den bitte fixen, aber eher so wie ich ihn jetzt formuliert hab
+G1-CORVIS ist für den Versuchsbetrieb ausgelegt. %Der satz steht sehr alleine entweder streichen oder durch nebensatz ergänzen
+Die Umgebung bringt dafür Schutzmechanismen mit, ersetzt aber keinen sicherheitstechnischen Nachweis im Sinne der Normen. %"dafür Schutzmechanismen" wofür?
 Die Bewertung ist technisch und stützt sich auf Messungen, Tests und Analysen des Programmstands.
 Für \frage{modularitaet} genügt die Darstellung des modularen Aufbaus. Ein eigener Erweiterungsversuch ist nicht vorgesehen.
 
@@ -116,4 +117,4 @@ Kapitel~\ref{chap:umsetzung} beschreibt die Umsetzung der Bausteine, von der con
 Bedienschritte und Installationsbefehle stehen nicht im Haupttext, sondern in Auszügen im Anhang.
 
 Kapitel~\ref{chap:evaluation} beginnt mit dem Versuchsplan und prüft G1-CORVIS danach in der Simulation und am realen G1, gegliedert nach den Forschungsfragen, und diskutiert die Ergebnisse mit ihren Grenzen.
-Kapitel~\ref{chap:zusammenfassung} fasst die Antworten auf \frage*{einheitlich} bis \frage*{modularitaet} und die Beiträge der Arbeit zusammen und gibt einen Ausblick.
+Kapitel~\ref{chap:zusammenfassung} fasst die Antworten auf \frage*{einheitlich} bis \frage*{modularitaet} und die Beiträge der Arbeit zusammen und gibt einen Ausblick. %Top, find ich gut
