@@ -738,7 +738,6 @@ Ein Ablauf umgeht deshalb keinen Schutzmechanismus. Eingerichtet wird er in der 
 % N10 (Nils, 16.11.): Bisher ist kein externes Projekt angebunden; 6.5.1 ist rein konzeptionell.
 \section{Modularer Aufbau}
 \label{sec:erweiterungskonzept}
-% OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A7 (Kapselung) gegen A5 (Schutz) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 % Umstrukturiert nach Betreuergespräch (Nils, 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen,
 % sondern als Frage „Wie wird die Umgebung modular?“ gestellt; Antwort sind Container-Profile und Andockpunkte.
 G1-CORVIS ist auf zwei Wegen modular.
@@ -750,7 +749,8 @@ Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne
 % Basis: G1@6a40e47 docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Sicherheit“,
 % „Ohne eigenen HTTP-Client: direkt über DDS“
 Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, sodass es Andockpunkte auf mehreren Ebenen gibt.
-Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt (Abbildung~\ref{fig:andockpunkte}).
+Abbildung~\ref{fig:andockpunkte} ordnet sie von oben nach unten nach ihrer Tiefe.
+Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt, wie der Pfeil am linken Rand andeutet.
 
 % Rein konzeptionell, bisher ist kein externes Projekt angebunden (N10).
 \begin{figure}[htbp]
@@ -785,7 +785,32 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 % docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Architektur“, „Sicherheit“, „Parameter“; launch/manipulation_launcher.launch.py (arm_api_host 127.0.0.1)
 % Basis: G1@6a40e47 docs/02-T-Architektur.md „Zwei Kommunikationsebenen“; docs/31-T-Navigation.md „joy_mux / joy_to_cmdvel“;
 % docs/12-T-Handy.md „Aktionen und Rechte“; docs/21-T-Arm-API.md „Ohne eigenen HTTP-Client: direkt über DDS“; docs/02-T-Architektur.md „Sim ↔ Real: Ein Schalter“
-Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in unitree\_mujoco \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, gegen die Simulation der Umgebung aber ohne deren Schutz.
+% 12.12. (Nils: „5.6.1 viel zu kurz, Abbildung im Text beschreiben“). Basis @7fe95c5: g1pilot/docs/21-A-Arm-API.md „Überblick“, Endpunkte /arm/joints;
+% docs/31-T-Navigation.md „Warum der Umweg über einen Fake-Joystick?“; docs/21-T-Arm-API.md „Ohne eigenen HTTP-Client: direkt über DDS“;
+% unitree_mujoco/scene_editor/README.md „Hindernis vs. Greif-Objekt“; docs/25-T-Eigene-Haende.md „Idee“; docs/30-T-Stehen-und-Gehen.md „Policy wechseln“.
+Die oberste Ebene ist die Arm-API.
+Sie nimmt Zielposen und Gelenkwinkel als HTTP-Anfragen entgegen und gibt sie als Armbefehle weiter, sodass ein Projekt weder ROS~2 noch den inneren Aufbau von G1-CORVIS kennen muss.
+Für ihre Befehle gelten dieselben Schutzmechanismen wie für die Bedienoberfläche, also Not-Halt, Übernahme der Arme, Kollisionsprüfung und Gelenkgrenzen (Abschnitt~\ref{sec:entwickler_api}).
+
+Eine Ebene tiefer sendet ein Projekt seine Ziele über die ROS-2-Kanäle, die auch die Bedienwege nutzen.
+So gibt die Navigation ihre Fahrbefehle über einen virtuellen Joystick aus und nimmt damit denselben Weg wie die Bedienung von Hand, einschließlich Geschwindigkeitsgrenzen und Not-Halt.
+Ein zweiter, ungeprüfter Steuerweg zum Roboter entsteht dadurch nicht.
+
+Auf der untersten Ebene spricht ein Projekt den Roboter direkt über das SDK des Herstellers an.
+Mit dem SDK entwickelte Programme lassen sich auch in unitree\_mujoco einbinden \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}.
+Gegen die Simulation von G1-CORVIS genügt es dafür, die eigene DDS-Verbindung vom Netzwerk des Roboters auf das der Simulation umzustellen.
+Dieser Weg umgeht aber die gesamte Armregelung mit allen Schutzmechanismen und eignet sich nur für Projekte mit eigenem, vollständigem Regler.
+Die Abbildung hebt diese Ebene deshalb orange hervor.
+Wer die Schutzmechanismen behalten will, dockt weiter oben an, und nur wer bewusst tiefer geht, verzichtet auf sie.
+So löst die Ordnung in Ebenen den Konflikt zwischen \anf{kapselung} und \anf{schutz} aus Abschnitt~\ref{sec:anforderungen}.
+
+Quer zu den drei Ebenen steht der Kasten \enquote{Daten} rechts in der Abbildung.
+Viele Erweiterungen brauchen keinen eigenen Code, sondern nur Dateien in einem festen Format.
+Szenen für die Simulation sind MuJoCo-Modelle, in denen Objekte mit dem Namensanfang \texttt{grasp\_} als greifbar gelten und alle übrigen als Hindernisse (Abschnitt~\ref{sec:szenen}).
+Ein Hand-Profil besteht aus einer Beschreibungsdatei und einem Oberflächenmodell der Hand, aus denen ein Modell für die Simulation und eines für die Armregelung entstehen (Abschnitt~\ref{sec:hand_profile}).
+Eine Lauf-Policy liegt als eigener Ordner mit Beschreibungsdatei vor und wird im Startmenü gewählt (Abschnitt~\ref{sec:ersatzregler}).
+Posen und Abläufe legt die bedienende Person selbst über die Bedienoberfläche an (Abschnitt~\ref{sec:posen_ablaeufe}).
+Diese Daten verarbeiten nur die vorhandenen Funktionsknoten, sodass die Schutzmechanismen für sie weiter gelten.
 % Basis: Plan Kap. 6, Abschnitt 5, 6.5.1 (N10)
 % N10 entfällt (Betreuergespräch 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen; Andockpunkte bleiben Konzept.
 % Umsetzung: sec:entwickler_api, sec:szenen, sec:ersatzregler; sec:hand_profile ergänzen, sobald Kap. 7 es vergibt.
