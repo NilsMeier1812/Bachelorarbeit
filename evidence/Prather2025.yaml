@@ -108,3 +108,21 @@ belege:
   zitat: "The second reference is the standard for collaborative operations using industrial robots: ISO/TS 15066:2016 “Robots and robotic devices — Collaborative robots”. The main clear mismatch for humanoids is that the scope of the standard is limited to robots fixed on the ground"
   kernaussage: "Bei ISO/TS 15066:2016 liegt die Hauptabweichung für Humanoide darin, dass der Geltungsbereich auf am Boden fixierte Roboter beschränkt ist."
   quelle: exzerpt
+- id: Prather2025.19
+  seite: "7"
+  zitat: "Compare this to an industrial robot deployed into a specific task like spray painting a car body or assembling a circuit board for an 8-hour shift - this work is measurable and quantifiable."
+  kernaussage: "Bei einem Industrieroboter mit einer festen Aufgabe (z. B. Karosserie lackieren über eine 8-h-Schicht) ist die Arbeit messbar und quantifizierbar."
+  quelle: exzerpt
+  kommentar: "Kap. 2.1.2 ROI-Argument (Nils 11.12.) (gedruckte Berichtsseite: 6)"
+- id: Prather2025.20
+  seite: "8"
+  zitat: "The difficulty in determining the value of a humanoid robot comes when you realize that a dynamically balancing humanoid robot is an order of magnitude more complex than the state-of-the-art industrial systems or wheeled autonomous mobile robots (AMRs) in production today."
+  kernaussage: "Den Wert eines Humanoiden zu bestimmen ist schwierig, weil ein dynamisch balancierender Humanoider um eine Größenordnung komplexer ist als heutige Industriesysteme oder fahrende mobile Roboter."
+  quelle: exzerpt
+  kommentar: "Kap. 2.1.2 ROI-Argument (Nils 11.12.) (gedruckte Berichtsseite: 7)"
+- id: Prather2025.21
+  seite: "36"
+  zitat: "Beyond these general safety standards, ISO and other SDOs have produced several safety standards that address more subcategories of robots. However, these standards make an unwritten assumption that the base of the robots being considered is either fixed or has a statically stable base."
+  kernaussage: "Die Sicherheitsnormen für Unterklassen von Robotern setzen stillschweigend eine feste oder statisch stabile Basis voraus."
+  quelle: exzerpt
+  kommentar: "Kap. 3.4.1 Normentabelle, ISO 13482 (Nils 11.12.: Normen gründlich prüfen); Fortsetzung Prather2025.03 (gedruckte Berichtsseite: 35)"

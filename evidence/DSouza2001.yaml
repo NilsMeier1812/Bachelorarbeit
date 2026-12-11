@@ -56,3 +56,21 @@ belege:
     kernaussage: "Nach 1 Minute zusätzlichem Lernen auf der Aufgabe war das System im Versuch so genau wie die analytische Lösung."
     quelle: exzerpt
     kommentar: "Kap. 4.2.1 (Ergebnis, 30-DoF-Humanoid, Achter-Bahn)"
+  - id: DSouza2001.10
+    seite: "298"
+    zitat: "If we define the intrinsic coordinates of a manipulator as the n-dimensional vector of joint angles"
+    kernaussage: "n bezeichnet die Zahl der Gelenkwinkel (Gelenkkoordinaten) des Manipulators."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Redundanz erklären (Nils 11.12.)"
+  - id: DSouza2001.11
+    seite: "298"
+    zitat: "the position and orientation of the manipulator's end effector as the m-dimensional vector"
+    kernaussage: "m bezeichnet die Dimension von Position und Orientierung des Endeffektors."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Redundanz erklären (Nils 11.12.)"
+  - id: DSouza2001.12
+    seite: "298"
+    zitat: "For redundant manipulators, i.e., n > m, solutions to Eq. (2) are usually non-unique"
+    kernaussage: "Ein Manipulator ist redundant, wenn er mehr Gelenkkoordinaten als Dimensionen der Endeffektorlage hat (n > m); die IK-Lösungen sind dann meist nicht eindeutig."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Redundanz erklären (Nils 11.12.)"

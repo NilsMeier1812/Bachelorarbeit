@@ -91,3 +91,9 @@ belege:
     zitat: "Humanoid robots with a bipedal locomotion system offer different advantages over wheeled robots. Bipedal robots are more suitable for navigating in a complex workplace, and they are more adaptable"
     kernaussage: "Zweibeinige Humanoide haben Vorteile gegenüber Radrobotern, sie eignen sich besser für die Navigation in komplexen Arbeitsumgebungen."
     quelle: exzerpt
+  - id: Saeedvand2019.16
+    seite: "8"
+    zitat: "On humanoid robots, the IMU usually is attached to the upper body and measures the angles and angular velocities against the ground in sagittal and frontal planes (Cho et al., 2011). The produced data from IMUs firstly are arranged through filtering algorithms, then walk engines are used for development"
+    kernaussage: "Die IMU sitzt bei Humanoiden meist im Oberkörper und misst Winkel und Winkelgeschwindigkeiten gegenüber dem Boden in Sagittal- und Frontalebene; die Daten werden gefiltert und dann von der Laufsteuerung genutzt."
+    quelle: exzerpt
+    kommentar: "Kap. 2.2 IMU erklären (Nils 11.12.)"

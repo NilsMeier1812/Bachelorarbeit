@@ -25,3 +25,9 @@ belege:
   kernaussage: Der Nutzer teleoperiert den Humanoiden und gibt das Ziel über Schnittstellen vor; Schnittstellen sind das Mittel der Interaktion zwischen Nutzer und Roboter.
   quelle: exzerpt
   kommentar: Kap. 4.3.1; Vorlage fig:teleop ist Fig. 2 (S. 2)
+- id: Darvish2023.05
+  seite: "3"
+  zitat: "hence the human can be considered as master or leader, and the robot as slave or follower."
+  kernaussage: "In der Teleoperation gilt der Mensch als Leader (Master), der Roboter als Follower (Slave)."
+  quelle: exzerpt
+  kommentar: "Kap. 4.3.1 Leader-Follower erklären (Nils 11.12.)"

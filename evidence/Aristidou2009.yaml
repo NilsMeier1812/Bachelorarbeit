@@ -89,3 +89,27 @@ belege:
     zitat: "The Jacobian solutions linearly model the end eﬀectors’ movements relative to instantaneous system changes in link translation and joint angle."
     kernaussage: "Jacobi-Verfahren modellieren die Bewegung der Endeffektoren linear in Abhängigkeit von momentanen Änderungen der Gelenkwinkel und Gliedverschiebungen."
     quelle: exzerpt
+  - id: Aristidou2009.16
+    seite: "13"
+    zitat: "Singularities occur when no change in joint angle can achieve a desired change in chain end position."
+    kernaussage: "Eine Singularität liegt vor, wenn keine Änderung der Gelenkwinkel die gewünschte Bewegung des Kettenendes bewirken kann."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Singularität erklären (Nils 11.12.)"
+  - id: Aristidou2009.17
+    seite: "9"
+    zitat: "The FK problem has a unique solution, and its success depends on whether the joints are allowed to do the desired transformation."
+    kernaussage: "Die Vorwärtskinematik hat eine eindeutige Lösung."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 eindeutige Lösung der Vorwärtskinematik (Nils 11.12.)"
+  - id: Aristidou2009.18
+    seite: "14"
+    zitat: "for any vector φ and still obtain a value for ∆θ which minimises the value J∆θ − ⃗e."
+    kernaussage: "Zur Pseudoinversen-Lösung kann ein beliebiger Anteil im Nullraum addiert werden, die Lösung minimiert weiterhin den Fehler J∆θ − e."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Nullraum in Worten (Nils 11.12.), Fortsetzung von Aristidou2009.05"
+  - id: Aristidou2009.19
+    seite: "14"
+    zitat: "in this version a local minimum value of a function is tracked as a secondary objective."
+    kernaussage: "In der erweiterten Jacobi-Methode wird ein lokales Minimum einer Funktion als sekundäres Ziel verfolgt."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Nullraum in Worten (Nils 11.12.)"

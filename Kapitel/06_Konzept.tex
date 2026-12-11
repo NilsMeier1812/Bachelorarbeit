@@ -16,7 +16,7 @@ Simulation und Roboter teilen eine Herstellerschnittstelle, Bewegung und Schutz 
 % ======================================================================
 % Seit 06.12.2026 (Nils 25.11./06.12.: Kap. 5 aufgelöst, Datei 05 wird nicht mehr eingebunden): Anforderungen aus dem
 % früheren Kap. 5.2 (Commit d8cab3c, freigegeben 25.11. mit P1–P6), sprachlich an Richtlinien §4.2/§4.7 angepasst.
-% Labels sec:anforderungen, tab:anforderungen, fig:schutzzeiten unverändert (fig:handtoleranz 09.12. gestrichen).
+% Labels sec:anforderungen, fig:schutzzeiten (tab:anforderungen 11.12. aufgelöst) unverändert (fig:handtoleranz 09.12. gestrichen).
 % Hilfsdefinition für die Tabellen (vorher Kap. 5): linksbündige Spalte fester Breite mit Silbentrennung.
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
 \section{Anforderungen}
@@ -31,69 +31,82 @@ Wie die Umgebung sie erfüllt, legen erst die folgenden Abschnitte fest.
 % --- Verbindlichkeit (Art S)
 % 08.12.2026 (Nils, Evaluation neu gedacht, E2): Zielwerte nur noch, wo eine Quelle oder die Anforderung selbst sie vorgibt.
 % Gestrichen: K3.1 >= 0,95, K3.2 >= 95 %, K4.2 <= 2 cm, K5.3 <= 100 ms, K5.4 <= 1 s (jetzt ja/nein), K6.2 <= 5 (alle Setzungen ohne Beleg).
-Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt, etwa null geänderte Zeilen Programmcode. %Führ bitte irgendwo vorher das Konzept von No Code und Low Code ein und verwende das in der Arbeit an den stelen wo gesagt wird, dass kein Code geändert wird. Vorallem in der Evaluation ist teile "geänderte Zeilen -> 0" das wirkt irgendwie komisch. wenn man dem einfach den begriff No Code zuordnet wirkt das besser
+% 11.12.2026 (Nils): Tabelle tab:anforderungen aufgelöst, Anforderungen als Stichpunkte je Forschungsfrage (wie F1–F4 in Kap. 1),
+% Inhalt der Tabelle unverändert übernommen (Kennzahlen, Zielwerte, Nachweisart, Versuche). Alte Tabelle in der git-Historie (main vor 11.12.).
+Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt, etwa null geänderte Zeilen Programmcode.
 Die übrigen Kennzahlen beschreiben das Verhalten, und Maßstab ist dann der Ausgangsstand aus Abschnitt~\ref{sec:defizite}.
+Die folgenden Absätze führen die Anforderungen nach Forschungsfragen geordnet auf.
+Unter jeder Anforderung stehen ihre Kennzahlen mit der Nachweisart in Klammern und, wo vorhanden, dem Zielwert nach dem Pfeil.
 Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
-Tabelle~\ref{tab:anforderungen} stellt die Anforderungen mit Kennzahlen und, wo sinnvoll, Zielwerten zusammen.
-
-% ----------------------------------------------------------------------
-% tab:anforderungen  (seit 06.12. erster Abschnitt des Konzepts, vorher Kap. 5.2) – enthält seit der Kürzung 17.11. auch den Inhalt von tab:kennzahlen
-% (Größe, Einheit, Nachweisart je Kennzahl). Setzungen (Art S). Zielwerte mit [V] sind Vorschläge vom 16.11.
-% Basis: review/plan-kap5.md Abschnitt 6 (A1-A7) und 7.1. Lösungsneutral: keine Komponenten, Bedienwege oder
-% Auslegungswerte der Schutzmechanismen. Reihenfolge A1-A7 (Nummernfolge).
-% 25.11.: Semikolons der Zellen durch Zeilenumbrüche bzw. Punkte ersetzt (Richtlinien §4.3), K6.4 gestrichen (P1),
-% A7 neu (P3, lösungsneutral, Nachweis nur Analyse des Aufbaus, keine Containernamen), V6/V10 entfallen (P5).
-% ----------------------------------------------------------------------
-% 09.12. (Nils: „wesentlich kompakter“): eine Zeile je Anforderung statt Kopf- und Kennzahlzeile, Kennzahlen gekürzt,
-% Nachweisart in Klammern. Inhalt unverändert gegenüber der Fassung vom 08.12. (Langfassung in git-Historie).
-\begin{table}[htbp]
-    \setstretch{1.0}\tabstil\setlength{\tabcolsep}{3pt}\footnotesize
-    \centering
-    \caption[Anforderungen an G1-CORVIS mit Kennzahlen und Zielwerten]{Anforderungen an G1-CORVIS mit Kennzahlen, Zielwert nach dem Pfeil und Nachweisart in Klammern. Die rechte Spalte nennt die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete}, \frage+{bedienung} und \frage+{modularitaet} und die Versuche \vers+{codevergleich}, \vers+{videodreh}, \vers+{echtzeitmessung}, \vers+{simreal}, \vers+{nothalt}, \vers+{bedienaufwand} und \vers+{aufbau}. Die Handgeschwindigkeit orientiert sich ohne Normerfüllung an \cite{Villani2018}\ev{Villani2018.11,Villani2018.09} und \cite{DGUV2015}\ev{DGUV2015.04}.}
-    \label{tab:anforderungen}
-    \begin{tabularx}{\textwidth}{|P{0.6cm}|>{\raggedright\arraybackslash}p{5.0cm}|L|P{1.6cm}|}\hline
-        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Anforderung} & \tabkopf{Kennzahlen $\rightarrow$ Zielwert (Nachweisart)} & \tabkopf{F, V, Abschnitt}\\\hline
-        \anf*{aufgaben} & \textbf{\anfsw{aufgaben}}: Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes. & \textbullet~Grundfähigkeiten abgedeckt $\rightarrow$~\textbf{alle} (Analyse)\newline \textbullet~geänderte Codezeilen je neuer Aufgabe $\rightarrow$~\textbf{0} (Analyse) & \frage*{modularitaet}, \vers*{aufbau}\newline \ref{sec:eval_aufgaben}\\\hline
-        \anf*{programmstand} & \textbf{\anfsw{programmstand}}: Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration. & \textbullet~geänderte Codezeilen beim Wechsel $\rightarrow$~\textbf{0} (Analyse)\newline \textbullet~Stellen mit abweichendem Verhalten $\rightarrow$~\textbf{erfasst und begründet} (Analyse)\newline \textbullet~Funktionen mit gleicher Bedienung $\rightarrow$~\textbf{alle außer den ausgewiesenen} (Demonstration) & \frage*{einheitlich}, \vers*{codevergleich}, \vers*{videodreh}\newline \ref{sec:eval_code}, \ref{sec:eval_video}\\\hline
-        \anf*{echtzeit} & \textbf{\anfsw{echtzeit}}: Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit. & \textbullet~Echtzeitfaktor, simulierte je verstrichene Zeit (Messung)\newline \textbullet~Takttreue, erreichte je Sollrate in \% (Messung) & \frage*{abbildungsguete}, \vers*{echtzeitmessung}\newline \ref{sec:eval_echtzeit}\\\hline
-        \anf*{uebertragbarkeit} & \textbf{\anfsw{uebertragbarkeit}}: Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz. & \textbullet~Abweichung der Gelenkwinkel über der Zeit in Grad (Messung)\newline \textbullet~Abweichung der Hand am Ende jeder Bewegung in mm (Messung) & \frage*{abbildungsguete}, \vers*{simreal}\newline \ref{sec:eval_manipulation}\\\hline
-        \anf*{schutz} & \textbf{\anfsw{schutz}}: Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz. & \textbullet~Handgeschwindigkeit real $\rightarrow$~\textbf{höchstens 250\,mm/s} (Messung)\newline \textbullet~Not-Halt je Bedienweg für Bedienende und Zustand auslösbar $\rightarrow$~\textbf{alle} (Demonstration)\newline \textbullet~Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in ms (Messung)\newline \textbullet~Halt bei Ausfall eines Bedienwegs $\rightarrow$~\textbf{ja} (Test)\newline \textbullet~Sicherheitstests $\rightarrow$~\textbf{alle bestanden, keiner übersprungen} (Test)\newline \textbullet~Roboter bleibt nach Not-Halt stehen $\rightarrow$~\textbf{ja} (Demonstration) & \frage*{bedienung}, \vers*{nothalt}\newline \ref{sec:eval_sicherheit}\\\hline
-        \anf*{laienbedienung} & \textbf{\anfsw{laienbedienung}}: Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus. & \textbullet~Schritte der Inbetriebnahme bis zur ersten Bewegung (Analyse)\newline \textbullet~Bedienhandlungen bis zur ersten Arm- und Gehbewegung (Analyse)\newline \textbullet~Grundfähigkeiten ohne Code und Befehlszeile $\rightarrow$~\textbf{ja} (Analyse) & \frage*{bedienung}, \vers*{bedienaufwand}\newline \ref{sec:eval_bedienaufwand}\\\hline
-        \anf*{kapselung} & \textbf{\anfsw{kapselung}}: Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt. & \textbullet~Funktionen in einzeln startbaren Einheiten $\rightarrow$~\textbf{alle} (Analyse)\newline \textbullet~Schnittstellen dokumentiert $\rightarrow$~\textbf{ja} (Analyse) & \frage*{modularitaet}, \vers*{aufbau}\newline \ref{sec:eval_modular}\\\hline
-    \end{tabularx}
-\end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
-%Jetzt etwas größerer Umbau:
-%Die Tabelle komplett auflösen und in Stichpunkte zulegen. So wie bei F1 - F4 auch. Die tabelle soll übersicht schaffen, ist aber selber so unüersichtlich, dass es nicht bringt. nimm also bitte die ganze tabelle auseinander und veretzil es zusammen mit den nächsten absätzen komplett neu. die wichtigen punkt aus der tabelle in den text
 
 % --- F1 -> A2 (Art S; Übertragungsargument Art T)
-Für \anf{programmstand} zu \frage{einheitlich} spricht die Übertragbarkeit von Prüfergebnissen.
+\frage{einheitlich} führt zu einer Anforderung:
+\begin{description}
+  \item[\anf+{programmstand}] Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration.
+  \begin{itemize}
+    \item geänderte Codezeilen beim Wechsel $\rightarrow$~\textbf{0} (Analyse)
+    \item Stellen mit abweichendem Verhalten $\rightarrow$~\textbf{erfasst und begründet} (Analyse)
+    \item Funktionen mit gleicher Bedienung $\rightarrow$~\textbf{alle außer den ausgewiesenen} (Demonstration)
+  \end{itemize}
+\end{description}
+Für \anf{programmstand} spricht die Übertragbarkeit von Prüfergebnissen.
 Läuft derselbe Retargeting-Code unverändert in Simulation und am realen Roboter, gilt eine bestandene Sim-to-Sim-Prüfung als starkes Indiz für die erfolgreiche Übertragung auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
 Stellen mit unterschiedlichem Verhalten sind zulässig, werden aber gezählt und begründet.
 So bleibt sichtbar, wo ein Simulationsergebnis nicht unmittelbar für den Realbetrieb gilt.
+Geprüft wird \anf*{programmstand} in \vers{codevergleich} und \vers{videodreh} (Abschnitte~\ref{sec:eval_code} und~\ref{sec:eval_video}).
 
 % --- F2 -> A3 (Art S; Definition Echtzeitfaktor Art T)
-\frage{abbildungsguete} stützt sich auf \anf{echtzeit} und \anf{uebertragbarkeit}. \anf{echtzeit} verlangt Echtzeit, weil sich die Bedienung sonst zeitlich anders verhält als im Realbetrieb und der Vergleich nach \anf{uebertragbarkeit} seine Grundlage verliert.
+\frage{abbildungsguete} stützt sich auf zwei Anforderungen:
+\begin{description}
+  \item[\anf+{echtzeit}] Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit.
+  \begin{itemize}
+    \item Echtzeitfaktor, simulierte je verstrichene Zeit (Messung)
+    \item Takttreue, erreichte je Sollrate in \% (Messung)
+  \end{itemize}
+  \item[\anf+{uebertragbarkeit}] Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz.
+  \begin{itemize}
+    \item Abweichung der Gelenkwinkel über der Zeit in Grad (Messung)
+    \item Abweichung der Hand am Ende jeder Bewegung in mm (Messung)
+  \end{itemize}
+\end{description}
+\anf{echtzeit} verlangt Echtzeit, weil sich die Bedienung sonst zeitlich anders verhält als im Realbetrieb und der Vergleich nach \anf{uebertragbarkeit} seine Grundlage verliert.
 % Gutachten 2, E1 (Nils 10.12.): Definition steht in Kap. 3, hier nur kurz wiederholt
 Als Maß dient der Echtzeitfaktor~$R$, das Verhältnis von simulierter zu realer Zeit \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 % Basis: G1@6a40e47 unitree_mujoco/simulate_python/unitree_mujoco.py:166-178 (SIM_REALTIME_FACTOR nur Soll-Deckel),
 % config.py:102 (Lockstep), docker-compose.yml:40,43 (SIM_REALTIME_FACTOR=1.0, SIM_LOCKSTEP=1); fakten-testumgebung.md (d), (e) V4.
 % Gegen 25d5c1a unverändert (git diff ohne Änderung in unitree_mujoco/simulate_python). Kein Messwert.
 Da die Simulation in der verwendeten Konfiguration nach oben auf Echtzeit begrenzt ist (Abschnitt~\ref{sec:zeitschritt}), bestimmt die Messung, wie weit der Echtzeitfaktor im Mittel unter~1 liegt.
-Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in der Simulation zeitlich so abläuft wie am Roboter. Die Sollraten für die Takttreue nennt Kapitel~\ref{chap:umsetzung}.
+Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in der Simulation zeitlich so abläuft wie am Roboter. Die Sollraten für die Takttreue nennt Kapitel~\ref{chap:umsetzung}. Geprüft wird \anf*{echtzeit} in \vers{echtzeitmessung} (Abschnitt~\ref{sec:eval_echtzeit}).
 
 % --- F2 -> A4 (Art S)
 \anf{uebertragbarkeit} grenzt „realitätsnah“ auf benannte Größen ein.
 Für die Arme werden die Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb über der Zeit verglichen.
 Eine zweite Kennzahl vergleicht die daraus berechnete Handposition am Ende jeder Bewegung.
 Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. Die Abweichung der Handposition zeigt deshalb, wie weit eine in der Simulation eingelernte Pose am Roboter abweicht und ob sich diese Abweichung wiederholt.
+Geprüft wird \anf*{uebertragbarkeit} in \vers{simreal} (Abschnitt~\ref{sec:eval_manipulation}).
 
 % Abbildung fig:handtoleranz (Bilder/tikz/handtoleranz.tex) am 09.12. gestrichen (Nils, Gutachten C5), Datei bleibt liegen.
 
 
 % --- F3 -> A5 (Art S; Orientierung an Rechtsrahmen und Normen, Art T)
-\frage{bedienung} führt zu \anf{schutz} und \anf{laienbedienung}.
+\frage{bedienung} führt zu zwei Anforderungen:
+\begin{description}
+  \item[\anf+{schutz}] Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz.
+  \begin{itemize}
+    \item Handgeschwindigkeit real $\rightarrow$~\textbf{höchstens 250\,mm/s} (Messung)
+    \item Not-Halt je Bedienweg für Bedienende und Zustand auslösbar $\rightarrow$~\textbf{alle} (Demonstration)
+    \item Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in ms (Messung)
+    \item Halt bei Ausfall eines Bedienwegs $\rightarrow$~\textbf{ja} (Test)
+    \item Sicherheitstests $\rightarrow$~\textbf{alle bestanden, keiner übersprungen} (Test)
+    \item Roboter bleibt nach Not-Halt stehen $\rightarrow$~\textbf{ja} (Demonstration)
+  \end{itemize}
+  \item[\anf+{laienbedienung}] Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus.
+  \begin{itemize}
+    \item Schritte der Inbetriebnahme bis zur ersten Bewegung (Analyse)
+    \item Bedienhandlungen bis zur ersten Arm- und Gehbewegung (Analyse)
+    \item Grundfähigkeiten ohne Code und Befehlszeile $\rightarrow$~\textbf{ja} (Analyse)
+  \end{itemize}
+\end{description}
 \anf{schutz} orientiert sich am Rechtsrahmen aus Abschnitt~\ref{sec:schutzfunktionen}, ohne dessen Erfüllung zu beanspruchen: Nach der Maschinenrichtlinie muss die Not-Halt-Funktion unabhängig von der Betriebsart jederzeit verfügbar und betriebsbereit sein \cite{MRL2006}\ev{MRL2006.09}.
 Beim Zweibeiner kann gerade ein zu abrupter Halt eine Störung jenseits der Erholungsgrenze des Balancereglers einbringen und einen Sturz auslösen \cite{Ding2026}\ev{Ding2026.09}. Deshalb fordert \anf{schutz}, dass der stehende Roboter nach einem Not-Halt der Arme stehen bleibt.
 
@@ -119,6 +132,7 @@ Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält.
 Teil~a) der Abbildung zeigt, dass die gemessene Zeit nur den vorderen Teil der Anhaltezeit erfasst.
 Teil~b) zeigt den Halt nach Ausfall eines Bedienwegs. Bis dahin bewegt sich die Hand höchstens mit 250\,mm/s.
 Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegungswerte, die Abschnitt~\ref{sec:schutzmechanismen} festlegt.
+Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherheit}).
 
 % --- F3 -> A6 (Art S; Herleitung Art T)
 % Keine Nutzerstudie (P1, Betreuerin 23.11., Richtlinien §12): K6.4 und der Prüfhinweis zu N3 entfallen.
@@ -128,15 +142,29 @@ Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegun
 Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen zugleich zeigt (Abschnitt~\ref{sec:defizite}).
 Einen Grenzwert für die Zahl der Bedienhandlungen setzt die Arbeit nicht.
 Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das Lesen einer Entwicklerdokumentation voraussetzt.
+Geprüft wird \anf*{laienbedienung} in \vers{bedienaufwand} (Abschnitt~\ref{sec:eval_bedienaufwand}).
 
 % --- F4 -> A1, A7 (Art S; Vorbild Art T)
-\frage{modularitaet} führt zu \anf{aufgaben} und \anf{kapselung}.
+\frage{modularitaet} führt zu zwei Anforderungen:
+\begin{description}
+  \item[\anf+{aufgaben}] Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.
+  \begin{itemize}
+    \item Grundfähigkeiten abgedeckt $\rightarrow$~\textbf{alle} (Analyse)
+    \item geänderte Codezeilen je neuer Aufgabe $\rightarrow$~\textbf{0} (Analyse)
+  \end{itemize}
+  \item[\anf+{kapselung}] Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt.
+  \begin{itemize}
+    \item Funktionen in einzeln startbaren Einheiten $\rightarrow$~\textbf{alle} (Analyse)
+    \item Schnittstellen dokumentiert $\rightarrow$~\textbf{ja} (Analyse)
+  \end{itemize}
+\end{description}
 Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhalten von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
 Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung des Umfelds. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
 Vorbild für \anf{kapselung} ist das Designprinzip der Modularität in ROS~2 \cite{Macenski2022}\ev{Macenski2022.05}.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12 (Erweiterbarkeit nicht eigens nachweisen, als Entwurfsfrage führen)
 \anf{kapselung} fordert nur die Kapselung in getrennte Einheiten mit dokumentierten Schnittstellen.
 Geprüft wird sie am Aufbau der Umgebung aus Abschnitt~\ref{sec:erweiterungskonzept}, nicht an einem angebundenen Projekt.
+Beide Anforderungen prüft \vers{aufbau} (Abschnitte~\ref{sec:eval_aufgaben} und~\ref{sec:eval_modular}).
 
 % --- Randbedingungen und Zielkonflikte (Art S, Vorverweis auf Kap. 6)
 Als Randbedingung verwendet die Umgebung neben Firmware und Onboard-Regler des Herstellers ausschließlich quelloffene Werkzeuge, damit Folgeprojekte sie weiterverwenden und ändern können.

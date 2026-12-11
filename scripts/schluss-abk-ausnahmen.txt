@@ -42,3 +42,5 @@ AWI | Normstadium ISO/AWI
 VDI | Verbandsname
 VDE | Verbandsname
 ABl | Amtsblatt
+IP | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)
+RGB | allgemein bekannt, nur im Abkürzungsverzeichnis (Nils 11.12.)

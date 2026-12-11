@@ -56,3 +56,9 @@ belege:
     kernaussage: "Für Manipulatoren aus Drehgelenken liefert die inverse Kinematik in der Regel mehrere Lösungen."
     quelle: exzerpt
     kommentar: "Kap. 4.2.1"
+  - id: Kucuk2006.10
+    seite: "119"
+    zitat: "A manipulator is composed of serial links which are affixed to each other revolute or prismatic joints from the base frame through the end-effector."
+    kernaussage: "Ein Manipulator besteht aus seriell über Dreh- oder Schubgelenke verbundenen Gliedern von der Basis bis zum Endeffektor."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Endeffektor erklären (Nils 11.12.)"

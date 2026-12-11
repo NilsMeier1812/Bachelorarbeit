@@ -68,3 +68,21 @@ belege:
     kernaussage: "Gelenkgrenzen werden u. a. über Aufgabenpriorisierung und Nullraumprojektion der Jacobi-Matrix berücksichtigt."
     quelle: exzerpt
     kommentar: "Kap. 4.2.1 / 7.4.1 Gelenkgrenzen"
+  - id: Aristidou2018.12
+    seite: "38"
+    zitat: "In addition, closed-form solutions are preferred for motion planning due to their low computational cost."
+    kernaussage: "Geschlossene (analytische) Lösungen werden wegen geringen Rechenaufwands für die Bewegungsplanung bevorzugt."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 analytische Lösung erklären (Nils 11.12.)"
+  - id: Aristidou2018.13
+    seite: "39"
+    zitat: "They are mainly used for mechanisms with low DoF, and are not scalable enough to meet the demands of modern computerbased IK problems."
+    kernaussage: "Analytische Verfahren werden vor allem für Mechanismen mit wenigen Freiheitsgraden genutzt und skalieren nicht genug."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 (Nils 11.12.)"
+  - id: Aristidou2018.14
+    seite: "39"
+    zitat: "scholars search for alternative methods to iteratively approximate a good solution to the problem; such methods are presented in the next section and are based on a numerical approximation of the non-linear problem."
+    kernaussage: "Alternativ wird eine gute Lösung iterativ numerisch angenähert."
+    quelle: exzerpt
+    kommentar: "Kap. 4.2.1 Übergang zu numerischen Verfahren (Nils 11.12.)"

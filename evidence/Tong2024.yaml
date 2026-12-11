@@ -104,3 +104,9 @@ belege:
     kernaussage: "Die humanoide Robotik ist laut den Autoren in den letzten Jahren deutlich gewachsen, getragen von gestiegenem Interesse, Investitionen und Fortschritten in der Forschung."
     quelle: exzerpt
     kommentar: "Kap. 1 Einstieg (Nils 09.12.)"
+  - id: Tong2024.18
+    seite: "306"
+    zitat: "Optimus Prime 2023 Tesla, USA 40 56 1.73 Biped Yes"
+    kernaussage: "Tab. I: Optimus Prime (Tesla, USA, 2023) hat 40 Freiheitsgrade, 56 kg Masse und 1,73 m Höhe, zweibeinig."
+    quelle: exzerpt
+    kommentar: "Kap. 2.1.1, aktueller Humanoide statt HRP-2 (Nils 11.12.)"
