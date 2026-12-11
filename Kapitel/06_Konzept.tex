@@ -200,7 +200,7 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 % 15.719 Zeilen in g1pilot/test/**/*.py, 714 Funktionen „def test_“ in g1pilot/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
 % NOTICE.md unverändert („Stand 2026-10-30 … etwa ein Zehntel“); seither nur eigener Code hinzugekommen, der Anteil ist also eher kleiner.
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
-Von den rund 29.200 Programmzeilen von G1-CORVIS stammt nur noch etwa ein Zehntel aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. 
+Von den rund 30.000 Programmzeilen von G1-CORVIS stammt nur noch etwa ein Zehntel aus G1Pilot. Die meisten Funktionsbereiche sind erweitert oder neu. %rund 29.200 kann auch auf 30k gerundet werden. Außerdem prüfen, ob es wirklich 30000 sind. Doku zählt nicht als Code. Im Zweifelsfall lieber keine Zahl nennen. Prüfen von Haiku machen lassen 
 Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen ab und ordnet jeden Bereich einer der Stufen \emph{übernommen}, \emph{erweitert} (Grundgerüst aus G1Pilot) oder \emph{neu} zu.
 % Gutachten C11 (Nils 09.12. ja): Zählweise erklären. Regel aus der Zuordnung abgeleitet (Claude), von Nils mit den offenen Kommentaren in 5.2 zu bestätigen.
 Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Deren Anteil nennt die Bemerkung.
@@ -228,6 +228,9 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
         Bereitstellung, Tests, Dokumentation & neu & Container, Startmenü, 821 Tests\\\hline
     \end{tabularx}
 \end{table}
+
+%Letzte Zeile stimmt nicht ganz. Container waren ja vorher schon da. und die 821 Tests will ich eigentlich nicht nennen. die sind ja eher für interne prüfung
+%Insgesamt keine Prozentangabe. einfach nur nennen was neu ist. also prozent machen keinen sinn wenn die spanne 35 - 80 % ist
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 % Fundstellen je Zeile (Stand G1@6a40e47, Pfade relativ zu g1pilot/; Nummern der Langfassung, dort 14 Zeilen):
 % Zählung Zeile 14 neu am 24.11.2026 an G1@6a40e47: g1pilot/g1pilot/**/*.py = 29.180 Zeilen; test/*.py = 15.719 Zeilen;
@@ -288,6 +291,9 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%Herstellerschnittstelle bisschen schmäler um platz für "Modbus TCP für Insprie Hand (Realbetrieb)" zu machen. den kasten dann größer
+%Außerdem "Container G1-CORVIS" weg. ja ist richtig, aber nimmt vertikalen platz weg und der ist hier wichtig. also höhe bisschen schrumpen
+
 
 % Basis: G1@6a40e47 docs/10-T-Demo-GUI.md, „Grundsatz“; docs/21-T-Arm-API.md, „Architektur“; docs/31-T-Navigation.md, „Warum der Umweg über einen ‚Fake-Joystick‘?“;
 % docs/02-T-Architektur.md, „Joint-Layout (29 DOF)“; docs/30-T-Stehen-und-Gehen.md, „Zuständigkeit der Gelenke“; docs/50-A-Echter-Roboter.md, Abschnitt E „Taille wird mitgehalten“
@@ -326,6 +332,8 @@ Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnitt
   \label{fig:sim_real_schalter}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%Abstand Umschalter nach oben und unten gleich viel. 
+
 
 Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fortbewegung und Schutzfunktionen.
 
@@ -355,6 +363,16 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+%Prüfen ob die Tabelle sop groß sein muss:
+%Start ist denke ich unnötig
+%Not-Halt unwichtig. ja der unterschied existiert, aber muiss nicht genannat werden
+%Verstärkung Armregler. Weiß nicht ob ich die Werte im Text haben will. Sind ja schon im Anhang
+%Abläufe bitte rausnehmen... wusste ich nicht, dass es da sim real unterschied gibt und weder das noch in der sim nachziehen. Code ändere ich noch, aber tu bitte im text trotdzem schon davon ausgehen, dass sim auch schritt für schritt kann. todo liste 
+%Controller Tempo auch raus. 
+%Tabelle wird dadurch merkbar kompakter
+
+
 % Ergänzt 10.12. (Gutachten 2, E5, Nils ja), G1@7fe95c5: Verstärkung manipulation_launcher.launch.py:50-56 (Sim 150/12) und bringup_real.launch.py (60/1,5, Tab. B.1);
 %   Kollision docs/20-T-Arm-Manipulation.md:338-349 (Objekte aus /scene_markers, scene_bridge nur mit Szene), tab:schutzmechanismen „Objekte nur Sim“;
 %   Abläufe docs/04-T-Umgebungsvariablen.md:118 (G1_SEQUENCE_MODE Sim auto, Real step), docs/10-A-Demo-GUI.md:195-202;
@@ -390,15 +408,15 @@ Am realen G1 übernimmt der Onboard-Regler des Herstellers Stehen und Gehen (Abs
 Der Simulator unitree\_mujoco unterstützt dagegen nur die Low-Level-Entwicklung \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}, sodass dieser Regler in der Simulation fehlt.
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Warum zwei völlig verschiedene Implementierungen?“ und „loco_client“ („Bildet dieselben GUI-Topics wie loco_sim … ab“); docs/40-T-Simulation.md, „Feste Voreinstellungen“ (alte Arm-only-Sim mit festgeschweißtem Oberkörper)
-Damit Stehen und Gehen trotzdem in der Simulation prüfbar sind (\anf*{programmstand}), braucht es einen Ersatz: Ein festgehaltener Rumpf lässt weder Gehen noch Balancieren prüfen, und eigenes Training schließt die Eingrenzung der Arbeit aus (Abschnitt~\ref{sec:zielsetzung}).
+Damit Stehen und Gehen trotzdem in der Simulation prüfbar sind (\anf*{programmstand}), braucht es einen Ersatz. Ein festgehaltener Rumpf lässt weder Gehen noch Balancieren prüfen, und eigenes Training schließt die Eingrenzung der Arbeit aus (Abschnitt~\ref{sec:zielsetzung}).
 Gewählt ist ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt wie der Onboard-Regler.
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Zwei kombinierte Regler“ (Grund für die Kombination) und „Bekannte Einschränkungen“ (reserve[], „nicht für den Realeinsatz gedacht“);
 % Tabelle „Beteiligte Dateien“ (policies/*)
-Der Standregler ergänzt die Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
+Der Standregler ergänzt die gewählten Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
 Die beiden Policies von NVIDIA stammen aus AGILE, einem quelloffenen Ablauf auf Basis von Isaac Lab und RSL-RL \icite{Zhao2026}\ev{Zhao2026.03}.
 Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit steigendem Schwierigkeitsgrad trainiert \cite{Zhao2026}\ev{Zhao2026.07}.
 % 10.12.2026 (Nils, N5): keine Policy verworfen, ohne weitere Begründung oder Liste.
-Verworfen wurde keine dieser Policies.
+
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Bekannte Einschränkungen“ (Sim-Stellvertreter; Abweichung der AGILE-Policy vom Isaac-Lab-Training)
 Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler, nicht für den Onboard-Regler, dessen innere Mechanismen nicht bekannt sind \cite{Hu2026}\ev{Hu2026.02}.
@@ -412,12 +430,12 @@ Das Sicherheitskonzept besteht aus Halt-Stufen, gestaffelten Schutzmechanismen u
 Nach \anf{schutz} soll keine Eingabe am realen Roboter eine Bewegung auslösen, die zu schnell ist oder den Roboter mit sich selbst kollidieren lässt. Dazu prüft die Umgebung jedes Ziel, bevor sie es ausführt.
 Außerdem soll ein Halt den stehenden Roboter nicht zu Fall bringen.
 
-\subsection{Betriebszustände und Übergänge}
+\subsection{Betriebszustände und Übergänge} %macht die Überschrift sinn? eigentlich gehts ja hautpsächlich um nothalt. "Nothalt und Sicherheit bei Fehlfunktion"? oder so ähnlich?
 \label{sec:zustaende}
 
 % Art G: Leitgedanke "aktiver sicherer Zustand", Rückverweis 3.4.3
 Die Umgebung hält in Stufen an, statt dem Roboter die Energie zu entziehen, und erst die letzte Stufe dämpft auch die Beine.
-Grund ist der Sturz, den Energieentzug beim balancierenden Humanoiden auslöst (Abschnitt~\ref{sec:sicherheit_zweibeiner}). Sein sicherer Zustand ist deshalb ein aktiv geregelter Zustand \cite{Ding2026}\ev{Ding2026.01,Ding2026.03}.
+Grund ist der Sturz, den Energieentzug beim balancierenden Humanoiden auslöst (Abschnitt~\ref{sec:sicherheit_zweibeiner}). Sein sicherer Zustand ist deshalb ein aktiv geregelter Zustand \cite{Ding2026}\ev{Ding2026.01,Ding2026.03}. %neu schreiben. "Grund ist der Sturz" wirkt holprig. am besten den nächsten satz noch mit integrieren, oder entfernen. eigentlich sag er nichts neues und sagt genau das gleiche was ich schon selber gesagt hab
 
 % Art G (Ding2026.08/.09, DINENISO13850.02) + Art E (Folgerung für die Umgebung)
 % Basis: G1@6a40e47 docs/51-T-Notaus.md, Abschnitt „Wer was tut“; docs/50-A-Echter-Roboter.md, Abschnitt „Notaus-Reflex“
@@ -431,10 +449,10 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Die Funktionen „Stopp“ und „Gehen stoppen“ beenden nur die laufende Bewegung und brauchen keine Quittierung.
-Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine.
+Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine und stoppt somit jede Bewegung.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
-Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt der Voll-Notaus.
-Er schaltet die Energie nicht ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
+Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt somit der Voll-Notaus.
+Auch er  schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
 Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 
@@ -445,6 +463,9 @@ Ausgelöst wird er an der Bedienoberfläche oder am Controller.
   \label{fig:betriebszustaende}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+%Grafik bisschen vertikal kompimieren, wenn das geht
+%"Quittierung notwendig" falls der text bei Nothat zu viel platz einnimmt
+%bei Voll-Nothalt Pfeil nach innen zeiehen, dann kann der quitieren text rechts daneben, bzw direkt zum kreuz
 
 % Nils 09.12. (Gutachten B9/C1/D3): Begriffe Not-Halt und Voll-Notaus behalten, aber einordnen; Rückbezug auf Normen und Humanoide (Kap. 3).
 Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}). Den Not-Halt im Sinne der Norm ersetzen sie nicht.
@@ -477,19 +498,21 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
     \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
     \label{tab:schutzmechanismen}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
-    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Wogegen} & \tabkopf{Sim/Real}\\\hline
+    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Schütz vor} & \tabkopf{Sim/Real}\\\hline
     % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
     Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
-     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Loslaufen & real\\\hline
+     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Fehlfunktion des Onboard-Regler & real\\\hline
     Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
      & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
-    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung & beide\\\cline{2-4}
+    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung, Versehentliche Bedienung & beide\\\cline{2-4}
      & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
      & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
     Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+%"Wogegen" gefällt mir überhaupt nicht. Schützt vor?
 % Gekürzt nach Rückmeldung Nils 23.11.2026 (P14): Zahlenwerte und Spalte Abschnitt entfallen, die Werte gehören nach Kap. 7 (mit Kap.-7-Thread abzustimmen).
 % Bisherige Fassung mit Auslegungswerten: Commit 9bc95b0 bzw. review/kap6-entwurf/06_Konzept_Langfassung.tex; Fundstellen der Werte unten bleiben als Quelle für Kap. 7.
 % Fundstellen je Zeile (Doku UND Code; bei Abweichung gilt der Code, Abweichungen stehen im Bericht). Nummern der Langfassung (16 Zeilen):
@@ -574,7 +597,7 @@ Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{
 Alle Mechanismen sind Softwarefunktionen auf einem handelsüblichen PC ohne sicherheitstechnische Bewertung, und die bestehenden Normen lassen sich nicht direkt auf Humanoide anwenden \cite{Prather2025}\ev{Prather2025.06}.
 Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, die den Roboter an der Fernbedienung des Herstellers unabhängig vom PC dämpfen kann, und die Sicherung am Kran.
 Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
-Bei Entwicklung auf der unteren Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
+Bei Entwicklung auf der Low-Level Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
 Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 % 10.12.2026 (Nils): Fernbedienung wirkt im Realbetrieb mit laufender Umgebung (rt/arm_sdk und LocoClient sind keine Low-Level-Entwicklung).
 
@@ -600,8 +623,8 @@ Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des 
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Übernehmen ohne Bewegung“, „Zurückgeben ohne Schwung“, „Programmende“);
 %        docs/20-T-Arm-Manipulation.md, Abschnitte „Übergabe an den Onboard-Regler“, „E-Stop-Semantik“;
 %        Code g1pilot/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
-Beim \emph{Übernehmen} wird zuerst die gemessene Armstellung kommandiert, dann das Gewicht erhöht. Beim \emph{Zurückgeben} fährt der Arm erst in diese gemerkte Pose.
-Im \emph{Not-Halt} bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führen würde. Am \emph{Programmende} fahren sie kurz zur gemerkten Pose.
+Bei a) Übernehmen wird zuerst die gemessene Armstellung kommandiert, dann das Gewicht erhöht. Bei b) Zurückgeben fährt der Arm erst in diese gemerkte Pose.
+Im Not-Halt bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führen würde. Am Programmende fahren sie kurz zur gemerkten Pose.
 
 % Art E + N6 (Realtest als Begründung, ohne Datum)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Taille wird mitgehalten“); docs/51-T-Notaus.md, Abschnitt „Wer was tut“;
