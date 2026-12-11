@@ -85,7 +85,7 @@ Geprüft wird \anf*{uebertragbarkeit} in \vers{simreal} (Abschnitt~\ref{sec:eval
   \item[\anf+{laienbedienung}] Eine Person ohne Robotik- und Programmiererfahrung nimmt die Umgebung in Betrieb und führt die Grundfähigkeiten ohne Programmcode aus.
   Per Analyse werden die Schritte der Inbetriebnahme bis zur ersten Bewegung und die Bedienhandlungen bis zur ersten Arm- und Gehbewegung gezählt. Geprüft wird außerdem, dass alle Grundfähigkeiten ohne Code und Befehlszeile erreichbar sind.
 \end{description}
-\anf{schutz} orientiert sich am Rechtsrahmen aus Abschnitt~\ref{sec:schutzfunktionen}, ohne dessen Erfüllung zu beanspruchen: Nach der Maschinenrichtlinie muss die Not-Halt-Funktion unabhängig von der Betriebsart jederzeit verfügbar und betriebsbereit sein \cite{MRL2006}\ev{MRL2006.09}.
+\anf{schutz} orientiert sich am Rechtsrahmen aus Abschnitt~\ref{sec:schutzfunktionen}, ohne dessen Erfüllung zu beanspruchen: Nach der Maschinenrichtlinie muss die Not-Halt-Funktion unabhängig von der Betriebsart jederzeit verfügbar und betriebsbereit sein \cite{MRL2006}\ev{MRL2006.09}. %Prüfen ob das nicht eine dopplung zu dem absatz in A4 ist. ODer verschieben, dass es nicht nach A5 kommt
 Beim Zweibeiner kann gerade ein zu abrupter Halt eine Störung jenseits der Erholungsgrenze des Balancereglers einbringen und einen Sturz auslösen \cite{Ding2026}\ev{Ding2026.09}. Deshalb fordert \anf{schutz}, dass der stehende Roboter nach einem Not-Halt der Arme stehen bleibt.
 
 % Gutachten 2, E1 (Nils 10.12.): Normangaben stehen ausführlich in Kap. 3, hier nur der Zahlenwert als Argument
@@ -95,7 +95,7 @@ Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrige
 
 % Basis: Nachrecherche Not-Halt-Zeit 16.11.2026 (review/plan-kap5.md Abschnitt 9; belegpruefung.md L17); Negativbefund mit Geltungsbereich, nicht zitierbar
 Einen festen Höchstwert für die Anhaltezeit nennen die ausgewerteten Quellen nicht.
-Die Zeit vom Auslösen bis zum geänderten Befehl an der Herstellerschnittstelle trägt deshalb keinen Zielwert. Maßstab ist der Ausgangsstand, dessen einziger Not-Halt auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
+Die Zeit vom Auslösen bis zum geänderten Befehl an der Herstellerschnittstelle trägt deshalb keinen Zielwert. Maßstab ist der Ausgangsstand von Unitree, dessen einziger Not-Halt auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält. Abbildung~\ref{fig:schutzzeiten} ordnet beide Kennzahlen in den Ablauf eines Halts ein.
 
 % Eigene Darstellung (Erweiterung Abbildungen, 17.11.2026); schematisch, keine Auslegungswerte.
@@ -106,6 +106,8 @@ Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält.
   \label{fig:schutzzeiten}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+%Prüfen ob 5.1 sinnvoll ist. Über Bremsweg wird kaum geredt. Könnte potential zum striechen haben.. Vorallem teil b sagt ja eigentlich fast nichts.... Prüfen und dann falls entfernt den text glattziehen, dass er ohne abbildung funktioniert
 
 Teil~a) der Abbildung zeigt, dass die gemessene Zeit nur den vorderen Teil der Anhaltezeit erfasst.
 Teil~b) zeigt den Halt nach Ausfall eines Bedienwegs. Bis dahin bewegt sich die Hand höchstens mit 250\,mm/s.
