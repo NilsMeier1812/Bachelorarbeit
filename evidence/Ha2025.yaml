@@ -86,3 +86,8 @@ belege:
     kernaussage: "Laut Autoren gibt es Arbeiten, die die Simulationsgenauigkeit mit realen Daten verbessern, indem die Übergangsfunktion der Simulation erweitert wird; mit der erweiterten Simulation trainierte Policies zeigen laut den zitierten Arbeiten besseren Sim-to-Real-Transfer."
     quelle: exzerpt
     kommentar: "Kap. 3.1.2 (L5); Real-to-Sim bzw. Simulationsanpassung; Sekundäraussage, verweist auf Golemo et al. (2018), Jeong et al. (2019), Jiang et al. (2021)"
+  - id: Ha2025.15
+    seite: "15"
+    zitat: "In particular, Unitree has unveiled its new humanoid G1 with an incredibly low price, on par with manipulator arms. This marks the starting point of a new era where many research laboratories will have access to humanoid robots."
+    kernaussage: "Unitree hat den G1 zu einem sehr niedrigen Preis auf dem Niveau von Roboterarmen vorgestellt. Nach Einschätzung der Autoren beginnt damit eine Zeit, in der viele Forschungslabore Zugang zu Humanoiden haben."
+    quelle: exzerpt
