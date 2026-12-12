@@ -80,7 +80,8 @@ Entwurf: `Kapitel/01_Einleitung.tex` (25.11.2026). Plan mit Fragen E1–E5 zum B
 
 **Angaben und Material**
 - [ ] Overleaf `zotero.bib` aktualisieren: siehe Kap. 5 (Afzal2021 wird jetzt auch in Kap. 1 zitiert).
-- [ ] **D1 Einstieg der Einleitung (dein Overleaf-Kommentar, Durchsicht 11.12.):** erstes Drittel separat überarbeiten, damit es den Leser besser abholt. Auf deinen Wunsch noch nichts geändert, gesonderte Runde mit dir.
+- [x] **D1 Einstieg der Einleitung:** *erledigt 12.12., deine Fassung von V8b (Halbmarathon-Rekord) eingebaut, Varianten-Doc https://claude.ai/artifact/4wEAHdE5tcT3DaNH8j7GBo.*
+- [ ] **D1a Quellen Rekordlauf:** (1) in Overleaf `zotero.bib` aktualisieren (WorldAthletics2026, Beijing2026 fehlen), (2) Seite https://english.beijing.gov.cn/latest/news/202604/t20260419_4593508.html als PDF ins Quellen-Repo, danach legt Claude den Beleg an und das `\qf` im ersten Satz verschwindet.
 - [ ] **D2 Rückfragen aus der Durchsicht bis 5.1 (11.12.):** [Claude-Dokument Rückfragen](https://claude.ai/artifact/FApQHfsP6metCHeSsqMvKq), R1–R5 beantwortet und eingebaut (11.12.), offen nur P1–P6 gegenlesen.
 
 ## Kapitel 2 – Humanoide Roboter und der Unitree G1

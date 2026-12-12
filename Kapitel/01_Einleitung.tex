@@ -6,11 +6,14 @@
 % Umfeld des Roboters = „Umfeld“, Szenen = „Szene“, Komposita (Simulations-, Test-, Laufzeitumgebung) bleiben. Nie „CORVIS-System“.
 \chapter{Einleitung}
 \label{chap:einleitung}
-% Einstieg nach Nils (09.12.): erst ein allgemeiner Fakt zur Robotik, dann Humanoide, dann das Problem.
-Die Zahl der Roboter wächst in vielen Bereichen, vom Haushalt bis zur Fabrikhalle \cite{Ajaykumar2021}\ev{Ajaykumar2021.13}.
-Auch die humanoide Robotik ist in den letzten Jahren deutlich gewachsen, getragen von gestiegenem Interesse, von Investitionen und von Fortschritten in der Forschung \cite{Tong2024}\ev{Tong2024.17}.
-Ob sich ein humanoider Roboter für eine bestimmte Aufgabe in der Produktion eignet, lässt sich vor einem Einsatz jedoch nur mit Aufwand und Risiko prüfen.
-Die vorliegende Arbeit stellt für den humanoiden Roboter Unitree G1 eine Umgebung bereit, in der sich seine Funktionen zuerst in der Simulation und danach am realen Roboter erproben lassen.
+% Einstieg nach Nils (12.12., Variante V8b umgebaut, Doc https://claude.ai/artifact/4wEAHdE5tcT3DaNH8j7GBo): Rekord, trotzdem nur Pilotprojekte, G1, Nutzen unklar, Risiko.
+Im April 2026 lief ein humanoider Roboter in Peking einen Halbmarathon in 50 Minuten und 26 Sekunden, fast sieben Minuten unter dem damaligen menschlichen Weltrekord \qf{Beleg Beijing2026 (Siegerzeit 50:26 min): PDF der Seite fehlt noch im Quellen-Repo} \cite{WorldAthletics2026}\ev{WorldAthletics2026.01}.
+Investitionen in humanoide Roboter nehmen weltweit zu, und doch kommen sie bislang kaum über einzelne Pilotprojekte in Fabriken und Logistikzentren hinaus \cite{Prather2025}\ev{Prather2025.09,Prather2025.15}.
+Der Unitree G1 gehört dabei zu den Plattformen, die dynamisches Gehen auf zwei Beinen und geschickte Manipulation breit zugänglich gemacht haben \cite{Ding2026}\ev{Ding2026.11}.
+Für Betreiber ist der Nutzen eines Humanoiden jedoch unklar \icite{Prather2025}\ev{Prather2025.10}.
+Er soll viele verschiedene Aufgaben übernehmen, und jede davon hat einen anderen Wert \icite{Prather2025}\ev{Prather2025.10}.
+Hinzu kommt das Risiko: Ein Humanoid kann umkippen und Menschen in der Nähe verletzen, auch ohne direkten Kontakt \cite{Prather2025}\ev{Prather2025.13}.
+Die vorliegende Arbeit stellt für den G1 eine Umgebung bereit, in der sich seine Funktionen zuerst in der Simulation und danach am realen Roboter erproben lassen.
 Abschnitt~\ref{sec:motivation} begründet den Bedarf, Abschnitt~\ref{sec:zielsetzung} nennt Ziel, Forschungsfragen und Eingrenzung, und Abschnitt~\ref{sec:aufbau} beschreibt Vorgehen und Aufbau der Arbeit.
 
 \section{Motivation}
@@ -18,7 +21,7 @@ Abschnitt~\ref{sec:motivation} begründet den Bedarf, Abschnitt~\ref{sec:zielset
 % Situation
 Humanoide Roboter haben ein breites Anwendungspotenzial, das neben Militär, Rettung, Gesundheitswesen, Bildung, Assistenz, Unterhaltung und Landwirtschaft auch die Industrie umfasst \icite{Tong2024}\ev{Tong2024.01}.
 Dort können sie vor allem repetitive und arbeitsintensive Aufgaben übernehmen und mit Menschen zusammenarbeiten, etwa bei Montage, Verpackung und Materialhandhabung \cite{Tong2024}\ev{Tong2024.08}.
-Zunehmend werden sie für industrielle Aufgaben vorgeschlagen, die auf den menschlichen Körper ausgelegt sind, und erste Pilotprojekte in der Industrie gibt es bereits \cite{Ding2026}\ev{Ding2026.11,Ding2026.07}.
+Zunehmend werden sie für industrielle Aufgaben vorgeschlagen, die auf den menschlichen Körper ausgelegt sind \cite{Ding2026}\ev{Ding2026.11}.
 
 % Komplikation: Kosten, unklarer Nutzen, Sicherheit, Fachwissen
 Dem Potenzial stehen jedoch mehrere Hemmnisse gegenüber, die den Einsatz humanoider Roboter in vielen Bereichen erschweren.
