@@ -1,0 +1,14 @@
+citekey: Beijing2026
+zotero_key: 6JQJS8QA
+belege:
+  - id: Beijing2026.01
+    seite: "1"
+    zitat: "The 2026 Beijing E-Town Half-Marathon and Humanoid Robot Half-Marathon was held today, with over 100 teams competing on"
+    kernaussage: "Der Humanoid Robot Half-Marathon 2026 in Peking (Beijing E-Town) fand am Erscheinungstag 19.04.2026 statt, mit über 100 Teams."
+    quelle: exzerpt
+    kommentar: "PDF ist ein Browserdruck von Nils ohne Textebene, Text per OCR (tesseract). Rechter Rand im Druck abgeschnitten."
+  - id: Beijing2026.02
+    seite: "1"
+    zitat: "clocked a time of 50 minutes and 26 seconds and was the winner."
+    kernaussage: "Der Siegerroboter („Shandian“, Team Monkey King) lief den Halbmarathon in 50 min 26 s."
+    quelle: exzerpt
