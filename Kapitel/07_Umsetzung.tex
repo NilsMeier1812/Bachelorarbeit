@@ -36,7 +36,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 Der Simulationscontainer in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2. Die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
-Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu, der Container der Simulation nur, wenn der Controller beim Start gewählt ist.
+Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu.
 % DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50; g1pilot/docker-compose.yml:173-174,258 (real immer); g1pilot/docker-compose.ps4.yml:1-30, g1pilot/start.sh:533-540 (Sim bei G1_PS4_ARMS=1) @7fe95c5
 
 Welche Betriebsart läuft, entscheidet allein das gestartete Profil.
@@ -125,7 +125,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der IMU.
+Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der simulierten IMU.
 % DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:501-571 (PublishLowState) @7fe95c5; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :191-214, :568-571) liest kein Knoten (grep 02.12.), daher nicht im Text
 
 Die Kopplungsschicht hält den Roboter außerdem über eine Schweiß-Zwangsbedingung fest, solange der Ersatzregler in Bereitschaft ist. Sie verschweißt Rumpf und Welt und unterdrückt alle Freiheitsgrade zwischen beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.03}.
@@ -199,7 +199,7 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Inspire-Hände und eigene Hand-Profile berühren alle Objekte der Szene, aber nicht den eigenen Körper.
-Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Szene in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
+Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Szene in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}. %Den Absatz versteh ich nicht. 1. erklär ihn mir. 2. schau selber ob er veständlich ist. 3. nur vorschlag für umbauen, nicht einfach machen
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:955-965 (Kollisions-Bits, ENV_COLLISION_BITS = 3 :79); unitree_robots/g1/g1_29dof_inspire_ftp.xml:227 ff. (Hand-Geoms contype 2) @7fe95c5
 
 Die Objekte kennt die Steuerung über das Weltmodell, eine gemeinsame Liste aller Objekte der Szene mit ihrer Lage und ihrer Größe als Quader.
@@ -220,7 +220,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
   \label{fig:szene}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-
+%Bild oben ungefähr 5% croppen, damit es weniger vertikal ist. der bereich oben ist nicht so wichtig
 Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen, auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
 In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
 % DB: g1pilot/g1pilot/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @7fe95c5
@@ -247,8 +247,8 @@ Ihn wählt die Bedienoberfläche nur im Modus Greifen, weil die Arme dann auf ei
 Im Modus Gehen arbeitet dagegen die Policy, die den Roboter auch bei der Geschwindigkeit null aufrecht und am Platz hält.
 Zwischen beiden wechselt der Ersatzregler auf Befehl, eine Geschwindigkeitsvorgabe im Stehen bewegt den Roboter also nicht.
 Selbsttätig wechselt er nur beim Abfangen und ins Dämpfen, nach einem Sturz oder einem Fehler in der Regelschleife.
-Beim Abfangen geht er kurz vom Stehen ins Gehen, wie die beiden orangen Bögen in Abbildung~\ref{fig:ersatzregler_zustaende} zeigen.
-Sobald der Roboter ruhig ist, kehrt er selbsttätig ins Stehen zurück, spätestens nach 3\,s.
+Abfangen wird dann ausgelöst, wenn der Standregler es nicht schafft den Roboter aufrecht zuhalten, oder Schritte zu machen. Dafür geht er kurz vom Stehen ins Gehen, wie die beiden orangen Bögen in Abbildung~\ref{fig:ersatzregler_zustaende} zeigen.
+Sobald der wieder Roboter ruhig ist, kehrt er selbsttätig ins Stehen zurück, spätestens nach 3\,s.
 Das Dämpfen ist zugleich der Zustand des Voll-Notaus (Abbildung~\ref{fig:betriebszustaende}) und schaltet den Armregler ab.
 Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine bleiben aktiv.
 % DB: Not-Halt nur Oberkörper, Voll-Notaus dämpft alles: g1pilot/g1pilot/navigation/loco_sim.py:531-568 @7fe95c5
@@ -264,13 +264,13 @@ Der normale Not-Halt dämpft wie im Realbetrieb nur den Oberkörper, die Beine b
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Den selbsttätigen Übergang ins Dämpfen (Abbildung~\ref{fig:ersatzregler_zustaende}) löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}.
-Sie spricht an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60° liegt.
+Sie springt an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60° liegt.
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:159-162,644-652,826-830,864-870 @7fe95c5
 
 Im Zustand Stehen übernimmt der Standregler.
 Kommt der Roboter aus dem Gehen, bremst zuerst die Policy.
 Sie übergibt an den Standregler, sobald der Roboter 0,3\,s lang ruhig ist.
-Das dauert mindestens 0,6\,s und höchstens 3\,s.
+Das dauert mindestens 0,6\,s und höchstens 3\,s. %Irreführend, dass es 0,3 sec aber mindestens 0,6 dauert. ja sind verschiedenen dinge, aber direkt nacheinander irreführend
 Der Standregler hält die Beine dann mit deutlich erhöhter Steifigkeit in der Pose, in der die Policy den Roboter abgestellt hat.
 Aus Bereitschaft und Dämpfen stellt er dagegen die Standpose ein.
 Zusätzlich richtet er den Roboter über Momente an Knöchel und Hüfte auf, die aus Neigung und Drehrate der IMU folgen.
@@ -306,16 +306,16 @@ Ohne Bodenkontakt kann der Onboard-Regler die Beine nicht auf den Boden bringen 
 % DB: g1pilot/g1pilot/navigation/ground_contact.py:3-22,27-79; g1pilot/g1pilot/navigation/loco_client.py:419-436,764-811 @7fe95c5; Beobachtung am Kran: Nils, Realtest 21.10.2026 (bestätigt 27.11.2026)
 
 Fahrbefehle begrenzt die Anbindung auf höchstens 0,4\,m/s vorwärts, 0,3\,m/s seitlich und 0,4\,rad/s Drehung.
-Das sind vorsichtig gewählte Grenzen für die Erprobung am realen Roboter, die sich als Parameter ändern lassen.
+Das sind vorsichtig gewählte Grenzen für die Erprobung am realen Roboter, die sich als Parameter im Startmenü ändern lassen.
 Die Anbindung erneuert die Fahrbefehle mit 20\,Hz und sendet einen Halt, wenn der Befehlsstrom länger als 0,5\,s ausbleibt.
 % 10.12.2026: \qf „Wirkung der Befehlsdauer am Onboard-Regler“ gestrichen statt zurückgeholt (Nils' Vermerk): Der Satz beschreibt nur die eigene Anbindung (DB unten), keine Aussage über den Onboard-Regler.
 Diese Prüfungen und Grenzen gibt es nur im Realbetrieb. Die Simulation begrenzt allein über den Befehlsbereich der Policy.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:141-149,160,638-655,696-711,1021-1046; g1pilot/launch/bringup_real.launch.py:67-73,187-190,198-201 @7fe95c5
 
 Halt-Befehle haben Vorrang vor laufenden Aufrufen.
-Der Not-Halt sendet die Geschwindigkeit null und dämpft die Beine nur, wenn das eingestellt ist. Voreingestellt ist das aus.
+Der Not-Halt sendet die Geschwindigkeit null und dämpft die Beine nicht. %Voreinstellung ist hier nicht relevant. Der Not-Halt ist so designed, dass es die beine nicht dämpft. bitte den und den nächsten satz neu schreiben und besser verknüfpen
 Der Voll-Notaus wählt zuerst den Dämpfungszustand (Abbildung~\ref{fig:betriebszustaende}).
-Beide warten höchstens 0,5\,s auf einen laufenden Aufruf.
+Beide warten höchstens 0,5\,s auf einen laufenden Aufruf. %Was heißt das? versteh ich nciht
 % DB: g1pilot/g1pilot/navigation/loco_client.py:88-92,116,163,264-277,383-397,438-524,538-573; g1pilot/launch/bringup_real.launch.py:196-197 @7fe95c5
 
 Der Onboard-Regler kennt mehrere Betriebsarten wie Dämpfen, Vorbereitung und Gehen (Tabelle~\ref{tab:g1_fsm}), die sich auch an der Fernbedienung des Herstellers umschalten lassen.
