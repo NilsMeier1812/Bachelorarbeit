@@ -198,8 +198,12 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Inspire-Hände und eigene Hand-Profile berühren alle Objekte der Szene, aber nicht den eigenen Körper.
-Dafür liegen Körper und Hände des Roboters in getrennten Kollisionsgruppen und die Objekte der Szene in beiden \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
+% 12.12. (Nils, E2 abgenommen): Absatz beginnt mit dem Warum. Grund laut build_env_scene.py:954-958 („damit sie nicht am eigenen Koerper haengen bleiben“, „sonst greifen die Haende durch Box und Tisch hindurch“).
+% „Gemeinsame Gruppe“ = Filter aus MujocoDoku2026.15, weil hier überall contype = conaffinity gesetzt ist (Körper 1, Hände 2, Umgebung 3).
+Damit die Hände in der Simulation nicht ständig am eigenen Handgelenk anstoßen und dort hängen bleiben, berühren die Inspire-Hände und eigene Hand-Profile den eigenen Körper nicht.
+MuJoCo prüft zwei Teile nur dann auf Berührung, wenn sie mindestens eine gemeinsame Kollisionsgruppe haben \cite{MujocoDoku2026}\ev{MujocoDoku2026.15}.
+Körper und Hände des Roboters liegen deshalb in verschiedenen Gruppen.
+Die Objekte der Szene liegen in beiden, sodass Körper und Hände an Tisch und Greifobjekte stoßen, statt durch sie hindurchzugreifen.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:955-965 (Kollisions-Bits, ENV_COLLISION_BITS = 3 :79); unitree_robots/g1/g1_29dof_inspire_ftp.xml:227 ff. (Hand-Geoms contype 2) @7fe95c5
 
 Die Objekte kennt die Steuerung über das Weltmodell, eine gemeinsame Liste aller Objekte der Szene mit ihrer Lage und ihrer Größe als Quader.
