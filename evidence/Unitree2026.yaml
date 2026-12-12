@@ -97,3 +97,9 @@ belege:
     zitat: "Waist Degrees of Freedom 1 1+(Optional 2 additional waist degrees of freedom) Single Arm Degrees of Freedom 5 5 Single Hand Degrees of Freedom / 7（Optional Force control of three-fingered hand）+2(Optional 2 additional wrist degrees of freedom) *Three-fingered dexterous hand Dex3-1"
     kernaussage: "Datenblatt (Spalten G1 / G1 EDU): Taille 1 bzw. 1+2 optional, Arm je 5, beim EDU optional die kraftgeregelte Dreifingerhand Dex3-1 (7 Freiheitsgrade) und 2 zusätzliche Handgelenk-Freiheitsgrade."
     quelle: exzerpt
+  - id: Unitree2026.17
+    seite: "1"
+    zitat: "Price from $13.5K"
+    kernaussage: "Laut Herstellerseite kostet der G1 ab 13.500 US-Dollar."
+    quelle: exzerpt
+    kommentar: "S. 13 Tabelle: Preis ohne Steuern und Versand, G1 US $13.5K, G1 EDU Contact sales (Abruf 25.11.2026). Kap. 1 Einstieg, Kap. 2.2 (Nils 12.12.)"
