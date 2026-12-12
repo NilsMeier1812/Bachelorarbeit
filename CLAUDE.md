@@ -244,6 +244,15 @@ werden zu `\qf{}`, nicht zu Text. **Stopp:** Nils liest den Entwurf.
 
 Am Ende jedes Schritts kurzer Bericht an Nils: was erledigt ist, was offen ist, welche Entscheidung ansteht.
 
+### Zentrales Stand-Doc (seit 12.12.2026, Nils)
+
+Bis zum Ende der Arbeit gibt es **ein** zentrales Claude-Doc mit dem aktuellen Stand: „Durchsicht der ganzen Arbeit:
+offene Punkte“ (https://claude.ai/artifact/FApQHfsP6metCHeSsqMvKq). Oben steht nur Offenes (Entscheidung, Aufgabe für Nils,
+gegenlesen), Beantwortetes oder Gelöstes kommt sofort nach „Erledigt“, die Stand-Zeile wird bei jeder Änderung aktualisiert.
+Einzelne Themen dürfen in eigenen Docs bearbeitet werden (z. B. Varianten für den Einstieg der Einleitung), aber **jeder
+Thread trägt Ergebnis und offene Punkte zusätzlich ins zentrale Doc ein** (mit Link aufs Einzel-Doc). Antworten von Nils im
+Doc vor dem Arbeiten lesen. `review/todo-nils.md` bleibt als Liste im Repo.
+
 ### Nachreich-Liste für Nils (seit 16.11.2026)
 
 Alles, was Nils liefern, entscheiden oder durchführen muss, steht gesammelt in **`review/todo-nils.md`** auf `main`
