@@ -333,6 +333,10 @@ die Funde nummeriert in einem Bild je Abbildung. Die Werte in Klammern sind die 
   zwischen Teilbildern). Linien hinter einem gefüllten Kasten zählen nicht.
 
 **Raster (Warnungen, jede am Bild prüfen und begründet beheben oder bewusst lassen):**
+- **Gemeinsame Grundlinie (Nils, 13.12.2026):** Wörter, die zusammengehören, aber als getrennte Knoten stehen (z. B.
+  links und rechts eines Pfeils, „letztes | Gelenkziel“), stehen immer auf derselben Grundlinie. In TikZ mit
+  `anchor=base east`/`base west` am selben Punkt setzen (z. B. `at ([yshift=-0.7ex]x,y)`), nie mit `anchor=east`/`west`,
+  weil die Mitte von Ober- und Unterlängen abhängt. Keine Rechnung wie `y-0.7ex` in der Koordinate (die Zahl wird dann pt).
 - **Innenabstand:** Text hält zum eigenen Kastenrand mindestens 2 pt (der Stil `ba block` hat `inner sep` 3 pt).
 - **Zentrierung im Kasten:** Text steht senkrecht mittig (oben und unten höchstens 2 pt verschieden), bei zentriertem
   Text auch waagerecht. Linksbündiger mehrzeiliger Text ist erlaubt, wenn alle Zeilen bündig beginnen.
