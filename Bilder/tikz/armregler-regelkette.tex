@@ -37,9 +37,12 @@
   \draw[ba pfeil] (EIK.south) -- (IK.north);
   \draw[ba pfeil] (EPL.south) -- (PL.north);
   \draw[ba pfeil] (3.9,3.05) -- (3.9,2.2);
-  \node[pl] at (4.0,2.625) {letztes Gelenkziel};
+  % 13.12. (Nils): Beschriftung um den Pfeil herum, links und rechts davon.
+  \node[pl, anchor=east] at (3.8,2.625) {letztes};
+  \node[pl] at (4.0,2.625) {Gelenkziel};
   \draw[ba pfeil] (11.7,3.05) -- (11.7,2.2);
-  \node[pl] at (11.8,2.625) {zeitparametrierte Bahn};
+  \node[pl, anchor=east] at (11.6,2.625) {zeitparametrierte};
+  \node[pl] at (11.8,2.625) {Bahn};
   \end{scope}
   % ---------------- Regeltakt: alle acht Glieder in einer Gruppe ----------------
   % Box im Stil des Host-PCs aus fig:verteilung (Nils, 02.12.); Eingänge enden mit Pfeil an der Oberkante, Ausgang verlässt sie unten.
