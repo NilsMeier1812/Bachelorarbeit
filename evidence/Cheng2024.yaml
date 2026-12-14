@@ -21,13 +21,13 @@ belege:
     quelle: exzerpt
     kommentar: "Kap. 4.3 VR-Teleoperation"
   - id: Cheng2024.04
-    seite: "11"
+    seite: "8"
     zitat: "To collect realworld data, teleoperation has emerged as the mainstream approach using RGB cameras [6, 7, 8], mocap gloves [9, 10, 11], and VR devices [3, 2]."
     kernaussage: "Zur Sammlung realer Daten hat sich Teleoperation mit RGB-Kameras, Mocap-Handschuhen und VR-Geräten als Hauptansatz etabliert."
     quelle: exzerpt
     kommentar: "Kap. 4.3 Eingabegeräte der Teleoperation"
   - id: Cheng2024.05
-    seite: "12"
+    seite: "8"
     zitat: "there is still a lack of other forms of feedback, such as haptic feedback"
     kernaussage: "Dem System fehlen laut Autoren weitere Rückmeldungsformen wie haptisches Feedback."
     quelle: exzerpt
