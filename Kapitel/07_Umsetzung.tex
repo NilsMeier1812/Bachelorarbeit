@@ -698,10 +698,10 @@ Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 \subsection{Controller}
 \label{sec:controller}
 Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, bedient Arme, Hände und Gehen über drei getrennte Programme.
-Das erste spricht das Gerät an und ordnet Tasten und Achsen beider Controller-Typen einer festen Belegung zu, sodass die Programme dahinter nicht wissen, welcher Controller angeschlossen ist.
-Ohne Verbindung sendet es nichts, auch keinen eingefrorenen Wert, damit ein Ausfall als ausbleibende Nachricht beim Empfänger ankommt.
+Das erste spricht das Gerät an und ordnet Tasten und Achsen beider Controller-Typen einer festen Belegung zu, sodass die Programme dahinter nicht wissen, welcher Controller angeschlossen ist. %"Das erste"?! was?
+Ohne Verbindung sendet es nichts, auch keinen eingefrorenen Wert, damit ein Ausfall als ausbleibende Nachricht beim Empfänger ankommt. %Was ist "es"? nicht der controller, oder? was ist dann es?
 Darauf setzen je ein Programm für Arme und Hände und eines für das Gehen auf.
-Weil die Bedienlogik dieser beiden Programme vom Gerät getrennt ist, lässt sie sich mit simulierten Tastendrücken ohne angeschlossenen Controller testen.
+Weil die Bedienlogik dieser beiden Programme vom Gerät getrennt ist, lässt sie sich mit simulierten Tastendrücken ohne angeschlossenen Controller testen.%Der ganze absatz ist irgendwie komisch
 % DB: g1pilot/g1pilot/teleoperation/ps4_layout.py:1-20; g1pilot/g1pilot/teleoperation/ps4_joystick.py:1-48,381-398; g1pilot/g1pilot/teleoperation/ps4_walk.py:68-73 (WalkLogic ohne ROS);
 %     g1pilot/docs/11-T-Controller.md:9-12,23-30 (Tests mit simuliertem Gerät) @c50a8bf
 
