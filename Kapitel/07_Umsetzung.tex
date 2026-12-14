@@ -713,12 +713,13 @@ Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 
 \subsection{Controller}
 \label{sec:controller}
-Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, bedient Arme, Hände und Gehen über drei getrennte Programme.
-Das erste ist ein Geräteprogramm, das den Controller ausliest und Tasten und Achsen beider Controller-Typen in eine gemeinsame Belegung übersetzt.
-Die beiden anderen Programme, eines für Arme und Hände und eines für das Gehen, erhalten nur diese Belegung und wissen deshalb nicht, welcher Controller angeschlossen ist.
-Ist kein Controller verbunden, sendet das Geräteprogramm nichts, auch nicht den zuletzt gelesenen Tastenzustand.
-So kommt ein Verbindungsabbruch beim Empfänger als ausbleibende Nachricht an und nicht als scheinbar gültiger, eingefrorener Wert.
-Weil die Bedienlogik der beiden anderen Programme vom Gerät getrennt ist, lässt sie sich mit simulierten Tastendrücken ohne angeschlossenen Controller testen.
+Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, ist per USB oder Bluetooth mit dem Bedienrechner verbunden und bedient Arme, Hände und Gehen.
+Auf dem Bedienrechner verarbeiten drei Programme seine Eingaben, in Abbildung~\ref{fig:bedienwege_signal} zusammengefasst als Controller-Programme.
+Das erste liest Tasten und Sticks aus und übersetzt sie in eine Belegung, die für beide Controller-Typen gleich ist.
+Die beiden anderen, eines für Arme und Hände und eines für das Gehen, erhalten nur diese Belegung und wissen deshalb nicht, welcher Controller angeschlossen ist.
+Bricht die Verbindung zum Controller ab, sendet das erste Programm nichts mehr, auch nicht den zuletzt gelesenen Zustand.
+Die beiden anderen Programme bemerken den Abbruch so an der ausbleibenden Nachricht und arbeiten nicht mit einem eingefrorenen Wert weiter, etwa einem dauerhaft ausgelenkten Stick.
+Weil ihre Bedienlogik vom Gerät getrennt ist, lässt sie sich außerdem mit simulierten Tastendrücken ohne angeschlossenen Controller testen.
 % DB: g1pilot/g1pilot/teleoperation/ps4_layout.py:1-20; g1pilot/g1pilot/teleoperation/ps4_joystick.py:1-48,381-398; g1pilot/g1pilot/teleoperation/ps4_walk.py:68-73 (WalkLogic ohne ROS);
 %     g1pilot/docs/11-T-Controller.md:9-12,23-30 (Tests mit simuliertem Gerät) @c50a8bf
 
