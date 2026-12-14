@@ -703,7 +703,8 @@ Voreingestellt wartet ein Ablauf vor jedem Schritt auf ein Weiter von Bedienober
 Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2802-2813; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:179-201,2175-2229 @7fe95c5
 
-Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, die Navigation und den Auto-Start ab. %gehen wird nicht weichgeschaltet. %Auto-Start abbrechen?
+% Nils 14.12.: Gehen wird nicht weich geschaltet, Auto-Start gestrichen. DB: g1pilot/teleoperation/demo_gui.py:2673-2695@7fe95c5, docs/51-A-Notaus.md:13,35-37
+Der Not-Halt-Knopf schaltet die Arme weich, hält den Roboter stehend an und bricht laufende Abläufe und die Navigation ab.
 Der Voll-Notaus wirkt dagegen auf den ganzen Roboter einschließlich der Beine (Abschnitt~\ref{sec:zustaende}) und ist deshalb ein Haltetaster.
 Schon das Drücken löst den normalen Not-Halt aus. Erst das Halten über 1,5\,s löst den Voll-Notaus aus, sodass ein versehentliches Antippen den Roboter nicht fallen lässt.
 Quittiert wird real über den Startknopf und in der Simulation über die nächste Modusauswahl, und nach einem quittierten Voll-Notaus bleibt der reale Roboter gedämpft.
@@ -730,21 +731,18 @@ Am realen Roboter beginnt der Controller mit der niedrigsten Stufe und erlaubt h
 
 Für das Gehen sendet der Controller nur, solange die Totmanntaste gehalten wird, und zwar auf einem eigenen Befehlsweg.
 Seine drei Tempostufen entsprechen 35, 65 und 100\,\% der Geschwindigkeitsgrenze des jeweiligen Reglers (Abschnitt~\ref{sec:onboard_anbindung}).
-%Das stimmt doch nicht. ich kann gehen und greifen am controller im real wechseln
 % DB: g1pilot/g1pilot/teleoperation/ps4_walk.py:6-20,29-46,212-229; g1pilot/g1pilot/navigation/loco_client.py:714-735; g1pilot/g1pilot/navigation/loco_sim.py:625-631 @7fe95c5
 
 Die vollständige Belegung zeigt \anh{controller}.
 
-Posen können am Controller über eine Posen-Schnellwahl gesteuert werden. Insgesamt gibt es 16 Plätze, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest. 
+Gespeicherte Posen lassen sich am Controller über eine Pose-Schnellwahl anfahren. Sie hat 16 Plätze, deren Zuordnung der Controller bei jedem Druck frisch aus dem Posenspeicher liest.
 Er fordert die Pose auf demselben Weg wie die Bedienoberfläche an, sodass die Bahn geplant und geprüft wird.
-Der Controller kann außerdem per Knopfdruck gesperrt werden, um versehentliche Befehle zu verherindern. Not-Halt und Voll-Notaus sind allerdings auch im gesperrent Modus verfügbar.
-
-
+Der Controller lässt sich außerdem per Knopfdruck sperren, um versehentliche Befehle zu verhindern. Not-Halt und Voll-Notaus wirken auch am gesperrten Controller.
 % DB: Haltezeit Voll-Notaus 1,5 s, Funkabriss bis 4 s überbrückt: g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:149-157,251,627-647,676-730,1299-1337; g1pilot/g1pilot/manipulation/pose_store.py:51-57,110-126 @7fe95c5
 
 \subsection{Smartphone}
 \label{sec:smartphone}
-Das Smartphone bedient die Umgebung über eine Webseite im Browser. 
+Das Smartphone bedient die Umgebung über eine Webseite im Browser.
 Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App nötig ist.
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen kommunizieren können \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
@@ -772,7 +770,8 @@ RViz ist die 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}, und ein inter
 Beim Ziehen sendet er ein Handziel auf dasselbe Topic wie Bedienoberfläche und Controller.
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @7fe95c5
 
-Die HTTP-Schnittstelle der Arme ist ein eigener Prozess ohne Regellogik, weil in den schnellen Takt des Armreglers kein Webserver gehört. %Das klingt zu umgangssprachlich.  "gehört da nicht in". sachlich das problem nenne. sowas wie würde aus dem takt reisen
+% DB: g1pilot/docs/21-T-Arm-API.md:23-28@7fe95c5 (eigener Node, Armregler 250 Hz, keine Kontrolllogik)
+Die HTTP-Schnittstelle der Arme läuft als eigener Prozess ohne Regellogik. Der Armregler rechnet mit dem Sollwert 250\,Hz, und das Bearbeiten von Webanfragen im selben Prozess könnte diesen Takt verzögern.
 Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @7fe95c5
@@ -786,7 +785,7 @@ Dieser Weg umgeht Armregler, Kollisionsprüfung und Begrenzer und ist für Proje
 \label{sec:navigation}
 % Basis: Doku 31-T-Navigation.md (Wegweiser), NOTICE.md; Code navigation/*.py.
 Die autonome Navigation ermöglicht es, dem Roboter in der Simulation einen Zielpunkt zu geben, den er dann selbständig anläuft.
-Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot, das eine Navigation mit MOLA-Odometrie und Pfadplaner mitbringt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}. 
+Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot, das eine Navigation mit MOLA-Odometrie und Pfadplaner mitbringt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
 Der Planer sucht im Belegungsraster einen kurzen Weg mit wenigen Kurven und einem Sicherheitsabstand von 0,30\,m um Objekte, und der Folger erzeugt daraus Befehle eines virtuellen Controllers.
 Diese gehen über dieselben Kanäle wie die Befehle der Bedienwege an den Ersatzregler (Abschnitt~\ref{sec:ersatzregler}), sodass Zeitüberwachung, Grenzen und Not-Halt auch für die Navigation gelten.
 % DB: g1pilot/NOTICE.md:15-22; g1pilot/g1pilot/navigation/dijkstra_planner.py:42-64,157-166; g1pilot/g1pilot/navigation/nav2point.py:15-35; g1pilot/g1pilot/teleoperation/joy_mux.py:17-70,157-170;

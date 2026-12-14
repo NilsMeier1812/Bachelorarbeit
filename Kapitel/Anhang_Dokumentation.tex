@@ -232,7 +232,7 @@ Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
 
 % DB: g1pilot/docs/11-A-Controller.md:49,587-588@7fe95c5 (Real Start Langsam, höchstens Normal), :106-111,583-586 (Beine nie umgeschaltet), :309-315 (kein Quittieren am Controller), :405-411,443-444 (Xbox)
 Am realen Roboter beginnt der Controller mit der langsamsten Stufe und erlaubt höchstens die mittlere.
-Gehen ist dort nur möglich, wenn der Roboter schon an der Bedienoberfläche in den Gehmodus geschaltet wurde.
+Zwischen Gehen und Greifen schaltet er dort wie in der Simulation um. Gehen ist aber nur möglich, wenn der Onboard-Regler schon über die Bedienoberfläche in den Walk-Modus geschaltet wurde, denn diesen Zustand der Beine ändert der Controller nie selbst.
 Einen Not-Halt kann der Controller absichtlich nicht quittieren.
 Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung nur über RViz und Vibration kommt.
 Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch in einem eigenen Fenster (Abbildung~\ref{fig:anh_belegung_fenster}).
