@@ -15,7 +15,7 @@ Die Abschnitte~\ref{sec:physiksimulatoren} bis~\ref{sec:sicherheit_grundlagen} b
 \section{Simulation in der Robotik}
 \label{sec:sim_robotik}
 In der Simulation lassen sich Robotikfunktionen wiederholbar und ohne Risiko für Mensch und Hardware erproben \cite{Choi2021}\ev{Choi2021.05}.
-Die Sim-to-Real-Lücke steht jedoch der Nutzung simulierter Daten auf realen Robotern im Weg \cite{Tobin2017}\ev{Tobin2017.04}.
+Wo die Simulation von der Realität abweicht, behandelt Abschnitt~\ref{sec:sim2real}.
 
 \subsection{Einsatzzwecke der Simulation}
 \label{sec:sim_zwecke}
@@ -25,10 +25,9 @@ Die Simulation erzeugt unter anderem schnell und günstig Trainingsdaten für ma
 % Nils 11.12.: Echtzeitfaktor aus dem gestrichenen Abschnitt Abbildungsgüte hierher gezogen.
 Eine Simulation kann zudem schneller als in Echtzeit laufen. Das Verhältnis von simulierter zu realer Zeit heißt Echtzeitfaktor~$R$, bei $R > 1$ läuft die Simulation schneller als die Realität \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 Ein Humanoidenmodell mit 27 Freiheitsgraden und zehn Kontakten kann MuJoCo beispielsweise auf einem einzelnen Prozessorkern 100-mal schneller als in Echtzeit simulieren \cite{Todorov2014}\ev{Todorov2014.02}.
-Regelungsstrategien (Policies), die mit Reinforcement Learning (RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \icite{Collins2021}\ev{Collins2021.11}.
-Gründe dafür sind, dass die Lernverfahren sehr viele Versuche benötigen, und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}.
+Regelungsstrategien (Policies), die mit Deep Reinforcement Learning (Deep RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \icite{Collins2021}\ev{Collins2021.11}.
+Gründe sind der hohe Bedarf der Lernverfahren an Versuchen und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}.
 
-Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht, denn physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}.
 Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}.
 Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell kann irreführende Ergebnisse liefern, ein zu komplexes verursacht unverhältnismäßigen Aufwand und sehr lange Rechenzeiten \cite{Choi2021}\ev{Choi2021.16}.
 
@@ -38,7 +37,7 @@ Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell ka
 \label{sec:sim2real}
 Grundsätzlich kann eine Simulation aus zwei Gründen von der Realität abweichen: wegen numerischer Integrationsfehler und wegen Modellfehlern \cite{Erez2015}\ev{Erez2015.13}.
 Die Sim-to-Real-Lücke entsteht durch Modellabweichungen zwischen simuliertem und realem System \cite{Tan2018}\ev{Tan2018.01}.
-Sie bildet die Barriere für die Nutzung simulierter Daten auf realen Robotern \cite{Tobin2017}\ev{Tobin2017.04}.
+Sie bildet eine Barriere für die Nutzung simulierter Daten auf realen Robotern \cite{Tobin2017}\ev{Tobin2017.04}.
 In der Simulation gelernte Policies verschlechtern sich bei der Übertragung auf Hardware typischerweise \cite{Collins2021}\ev{Collins2021.12} und können Eigenheiten der Simulation ausnutzen, die in der Realität fehlen \cite{Ha2025}\ev{Ha2025.06}.
 Die Lücken entstehen hauptsächlich bei den Aktoren, den Sensoren, der zeitlichen Dynamik und der Physik der Interaktion zwischen Roboter und Umfeld \cite{Collins2019}\ev{Collins2019.02}.
 
@@ -101,9 +100,9 @@ Sie soll Forschung und Entwicklung unter anderem in Robotik, Biomechanik und mas
 Seit Oktober 2021 ist MuJoCo frei verfügbar und seit Mai 2022 Open Source \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02}.
 Starre Kontakte nähert MuJoCo konvex an und macht sie durch eine Regularisierung weich \icite{Acosta2022}\ev{Acosta2022.04}.
 Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt \icite{Acosta2022}\ev{Acosta2022.05}. Die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
-Der Zeitschritt ist wohl der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
+Der Zeitschritt ist vielleicht der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit, ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
 
-Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem Format der Extensible Markup Language (XML), und lädt auch Dateien im Unified Robot Description Format (URDF) \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
+Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch Dateien im Unified Robot Description Format (URDF) \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
 Aktuatoren lassen sich als direkte Kraftvorgabe oder als Positions- bzw.\ Geschwindigkeitsservo modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}.
 MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
 Eigene Software bindet MuJoCo über Python-Bindings an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}.
@@ -148,7 +147,7 @@ Die gesamte Software läuft dabei in Docker-Containern.
 \subsection{Robot Operating System 2}
 \label{sec:ros2}
 ROS~2 ist eine Softwareplattform zur Entwicklung von Robotikanwendungen \icite{Macenski2022}\ev{Macenski2022.03}.
-Sie baut auf dem Data Distribution Service (DDS) auf, einem offenen Kommunikationsstandard \icite{Macenski2022}\ev{Macenski2022.01}.
+Sie baut auf DDS auf, einem offenen Kommunikationsstandard \icite{Macenski2022}\ev{Macenski2022.01}.
 Nach dem Designprinzip der Verteilung trennt ROS~2 Anforderungen in funktional unabhängige Komponenten wie Gerätetreiber, Wahrnehmung und Regelung \icite{Macenski2022}\ev{Macenski2022.04}.
 Die Kommunikation ist in Knoten (Nodes) mit den Mustern Topics, Services und Actions organisiert \icite{Macenski2022}\ev{Macenski2022.07}.
 Topics sind das häufigste Muster und übertragen Nachrichten asynchron \icite{Macenski2022}\ev{Macenski2022.08}.
@@ -170,7 +169,7 @@ Bei der Zuverlässigkeit „best-effort“ versucht der Publisher die Zustellung
 In Messungen mit Cyclone DDS bleibt die Latenz selbst bei Kommunikation zwischen getrennten Prozessen, der langsamsten untersuchten Variante, bis zu einer Nachrichtengröße von 1\,MB unter 1\,ms \cite{Macenski2022}\ev{Macenski2022.17,Macenski2022.18}.
 
 Auch das Unitree SDK kommuniziert über DDS-Datentypen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.23} und setzt in seiner Python-Schnittstelle die Python-Bindung von Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}.
-Für die Low-Level-Kommunikation nutzt der G1 die Nachrichten \texttt{LowCmd} für Motorbefehle und \texttt{LowState} für Motorzustände \icite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
+Für die Low-Level-Kommunikation nutzt der G1 die Nachrichten LowCmd für Motorbefehle und LowState für Motorzustände \icite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 Der Simulator unitree\_mujoco verwendet die Domain~1 und empfiehlt, sie vom realen Roboter mit seiner Voreinstellung Domain~0 zu unterscheiden \icite{UnitreeMujoco}\ev{UnitreeMujoco.07}.
 Als Netzwerkschnittstelle der Simulation empfiehlt er das lokale Loopback \texttt{lo} \cite{UnitreeMujoco}\ev{UnitreeMujoco.08}.
 % DB: g1pilot/g1pilot/utils/common.py:21-23,43 @7fe95c5 (Eigenleistung: Domain 1 mit lo in der Simulation, Domain 0 real)
@@ -215,7 +214,7 @@ Die inhärent instabile Fortbewegung eines Humanoiden berücksichtigen sie nicht
 
 \subsection{Rechtsrahmen und Normen}
 \label{sec:normen}
-Die wichtigste europäische Rechtsvorschrift für Gesundheits- und Sicherheitsanforderungen an Maschinen ist die Richtlinie 2006/42/EG, auch Maschinenrichtlinie genannt \cite{Villani2018}\ev{Villani2018.01} \cite{MRL2006}\ev{*}.
+Die wichtigste europäische Rechtsvorschrift für Gesundheits- und Sicherheitsanforderungen an Maschinen ist die Richtlinie 2006/42/EG, auch Maschinenrichtlinie genannt \cite{Villani2018}\ev{Villani2018.01}.
 Ausgenommen sind Maschinen, die speziell für Forschungszwecke konstruiert und gebaut wurden und zur vorübergehenden Verwendung in Laboratorien bestimmt sind \cite{MRL2006}\ev{MRL2006.02}.
 % 10.12.2026 (Nils): Ausnahme nur nennen, ob sie für den G1 am Lehrstuhl gilt, wird im Text nicht aufgegriffen.
 % 10.12.2026 (Nils): Arbeit endet am 17.12.2026, das genaue Datum ist deshalb nicht nötig. Die Berichtigung ABl. L 169/35
@@ -279,7 +278,7 @@ Nur in Kategorie~2 bleibt die Energie nach dem Stillstand erhalten, in Abbildung
 Für Arbeiten nahe am Roboter schreibt ISO 10218-1 Industrierobotern zudem eigene Betriebsarten vor \icite{DGUV2015}\ev{DGUV2015.03}.
 In der Betriebsart manuell reduzierte Geschwindigkeit (T1), etwa zum Einrichten und Programmieren, dürfen Schutzeinrichtungen unwirksam sein \icite{DGUV2015}\ev{DGUV2015.04}.
 Voraussetzung sind eine gesonderte Stellung des Betriebsartenwahlschalters und höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \icite{DGUV2015}\ev{DGUV2015.04}.
-Eine Zustimmeinrichtung, auch als Totmannschalter bekannt, ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.
+Eine Zustimmungseinrichtung (Zustimmungsschalter) ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.
 Für den kollaborativen Betrieb nimmt ISO/TS~15066 eine sicher reduzierte Geschwindigkeit von höchstens 250\,mm/s an \icite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 Darauf aufbauend legt sie zulässige Größen wie Mindestabstände und Belastungsgrenzen für den menschlichen Körper fest \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 
@@ -293,7 +292,7 @@ In der klassischen Maschinensicherheit entzieht ein Schutzstopp die Energie, und
 Bei einem dynamisch balancierenden Humanoiden kehrt sich diese Annahme um: Der Entzug der Energie lässt ihn unkontrolliert stürzen, und dieser Sturz ist selbst eine Gefährdung \cite{Ding2026}\ev{Ding2026.03}.
 Sein sicherer Zustand muss deshalb von der Regelung aktiv gehalten werden. Fällt sie während oder nach einem Stopp aus, entsteht daraus eine eigene Gefährdung \cite{Ding2026}\ev{Ding2026.10}.
 
-Ein Humanoider stürzt zudem leichter als andere Laufroboter \icite{Subburaman2023}\ev{Subburaman2023.01}.
+Ein humanoider Roboter stürzt zudem leichter als andere Laufroboter \icite{Subburaman2023}\ev{Subburaman2023.01}.
 Im Vergleich zu Vier- oder Sechsbeinern liegt sein Schwerpunkt relativ hoch, und die konvexe Hülle seiner Füße ist klein \icite{Subburaman2023}\ev{Subburaman2023.01}.
 Strategien zur Sturzvermeidung haben nur begrenzten Erfolg, sodass das Sturzproblem unvermeidbar und ungelöst bleibt \icite{Subburaman2023}\ev{Subburaman2023.02}.
 Befinden sich Menschen um den Roboter, kann ein Sturz auf sie schwere Verletzungen verursachen \icite{Subburaman2023}\ev{Subburaman2023.10}. \acite{Subburaman2023}
@@ -307,7 +306,7 @@ Dazu werden an der Fernbedienung L2 und B länger als 5\,s gedrückt, worauf der
 Ein solcher Sturz kann den Roboter beschädigen, und gerade bei großen Humanoiden verursachen schwere Schäden hohe Reparaturkosten \cite{Subburaman2023}\ev{Subburaman2023.07}.
 Unitree empfiehlt zudem, den eingeschalteten G1 bei längerem Stehen an einen Schutzrahmen zu hängen und in Bewegung das Umfeld freizuhalten oder ein Sicherungsseil zu verwenden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.03}.
 % Eigenleistung (Argumentation), Bezug Kap. 5 Sicherheitskonzept
-Ein Humanoider braucht also zwei Stufen, einen kontrollierten Halt im Stand für den Regelfall und einen vollständigen Halt für den Notfall.
+Ein humanoider Roboter braucht also zwei Stufen, einen kontrollierten Halt im Stand für den Regelfall und einen vollständigen Halt für den Notfall.
 Wie G1-CORVIS beide Stufen als Not-Halt und Voll-Notaus umsetzt, beschreibt das Sicherheitskonzept in Abschnitt~\ref{sec:sicherheitskonzept}.
 
 % ======================================================================

@@ -45,7 +45,7 @@ Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
   Gemessen wird per Analyse die Zahl der beim Wechsel geänderten Codezeilen mit dem Zielwert null. Stellen mit abweichendem Verhalten werden erfasst und begründet. Per Demonstration wird gezeigt, dass alle Funktionen außer den ausgewiesenen gleich bedient werden.
 \end{description}
 Für \anf{programmstand} spricht die Übertragbarkeit von Prüfergebnissen.
-Läuft derselbe Retargeting-Code unverändert in Simulation und am realen Roboter, gilt eine bestandene Sim-to-Sim-Prüfung als starkes Indiz für die erfolgreiche Übertragung auf die Hardware \cite{Durrani2026}\ev{Durrani2026.03}.
+Bei einem Teleoperationssystem für den G1 gilt eine bestandene Prüfung in der Simulation als starkes Indiz für die Übertragung auf die Hardware, weil derselbe Code in beiden läuft \cite{Durrani2026}\ev{Durrani2026.03}.
 Stellen mit unterschiedlichem Verhalten sind zulässig, werden aber gezählt und begründet.
 So bleibt sichtbar, wo ein Simulationsergebnis nicht unmittelbar für den Realbetrieb gilt.
 Geprüft wird \anf*{programmstand} in \vers{codevergleich} und \vers{videodreh} (Abschnitte~\ref{sec:eval_code} und~\ref{sec:eval_video}).
@@ -96,7 +96,7 @@ Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrige
 % Basis: Nachrecherche Not-Halt-Zeit 16.11.2026 (review/plan-kap5.md Abschnitt 9; belegpruefung.md L17); Negativbefund mit Geltungsbereich, nicht zitierbar
 Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}.
 Einen festen Höchstwert für sie nennen die ausgewerteten Quellen nicht.
-Gemessen wird nur ihr vorderer Teil, die Zeit vom Auslösen bis zum geänderten Befehl an der Herstellerschnittstelle, und zwar ohne Zielwert. Maßstab ist der Ausgangsstand von Unitree, dessen einziger Not-Halt auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
+Gemessen wird nur ihr vorderer Teil, die Zeit bis zum geänderten Befehl an der Herstellerschnittstelle, und zwar ohne Zielwert. Bei Controller und Bedienoberfläche beginnt sie mit dem Eintreffen der Not-Halt-Nachricht. Maßstab ist die Dämpf-Funktion der Hersteller-Fernbedienung, die auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält. Bis dahin bewegt sich die Hand höchstens mit 250\,mm/s.
 Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegungswerte, die Abschnitt~\ref{sec:schutzmechanismen} festlegt.
 Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherheit}).
@@ -122,7 +122,7 @@ Geprüft wird \anf*{laienbedienung} in \vers{bedienaufwand} (Abschnitt~\ref{sec:
   \item[\anf+{aufgaben}] Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.
   Per Analyse wird geprüft, dass alle Grundfähigkeiten abgedeckt sind und eine neue Aufgabe null geänderte Codezeilen erfordert.
 \end{description}
-Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhalten von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
+Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhaltensweisen von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
 Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung des Umfelds. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
 Null geänderte Codezeilen je neuer Aufgabe übertragen den No-Code-Anspruch aus \anf{laienbedienung} auf neue Aufgaben.
 Geprüft wird \anf*{aufgaben} in \vers{aufbau} (Abschnitt~\ref{sec:eval_aufgaben}).
@@ -287,7 +287,7 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 \begin{figure}[htbp]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
-  \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über Bluetooth Low Energy (BLE) an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über BLE an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
   \label{fig:architektur}
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -402,7 +402,7 @@ Damit Stehen und Gehen trotzdem in der Simulation prüfbar sind (\anf*{programms
 Gewählt ist ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt wie der Onboard-Regler.
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Zwei kombinierte Regler“ (Grund für die Kombination) und „Bekannte Einschränkungen“ (reserve[], „nicht für den Realeinsatz gedacht“);
 % Tabelle „Beteiligte Dateien“ (policies/*)
-Der Standregler ergänzt die gewählten Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
+Der Standregler ergänzt die gewählte Policy, weil diese im Stand Ausgleichsschritte macht, die Füße beim Greifen aber stehen bleiben sollen. Zur Wahl stehen drei Policies (Tabelle~\ref{tab:policies}).
 Die beiden Policies von NVIDIA stammen aus AGILE, einem quelloffenen Ablauf auf Basis von Isaac Lab und RSL-RL \icite{Zhao2026}\ev{Zhao2026.03}.
 Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit steigendem Schwierigkeitsgrad trainiert \cite{Zhao2026}\ev{Zhao2026.07}.
 % 10.12.2026 (Nils, N5): keine Policy verworfen, ohne weitere Begründung oder Liste.
@@ -429,7 +429,7 @@ Erst die letzte Stufe dämpft auch die Beine.
 
 % Art G (Ding2026.08/.09, DINENISO13850.02) + Art E (Folgerung für die Umgebung)
 % Basis: G1@6a40e47 docs/51-T-Notaus.md, Abschnitt „Wer was tut“; docs/50-A-Echter-Roboter.md, Abschnitt „Notaus-Reflex“
-In einer Fallstudie mit dem G1 schalten die Autoren deshalb nicht ab, sondern befehlen einen kontrollierten Halt im Stand, bei dem die Regelung zum Balancieren erhalten bleibt \cite{Ding2026}\ev{Ding2026.05,Ding2026.08}.
+Eine Fallstudie mit dem G1 schaltet deshalb nicht ab, sondern befiehlt einen kontrollierten Halt im Stand, bei dem die Regelung zum Balancieren erhalten bleibt \cite{Ding2026}\ev{Ding2026.05,Ding2026.08}.
 Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt die Beine unter der Regelung des Onboard-Reglers stehen.
 
 % Art E: Halt-Stufen als Diagramm (vereinfacht nach Rückmeldung Nils 23.11.2026, P12/P13; ersetzt Zustandsdiagramm und tab:haltstufen).
@@ -439,7 +439,7 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Die Funktionen „Stopp“ und „Gehen stoppen“ beenden nur die laufende Bewegung und brauchen keine Quittierung.
-Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Erst der Voll-Notaus dämpft auch die Beine und stoppt somit jede Bewegung.
+Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Der Voll-Notaus stoppt dagegen jede Bewegung.
 % Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
 Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt somit der Voll-Notaus.
 Auch er schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
@@ -459,7 +459,7 @@ Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktion
 In die Stoppkategorien aus Abschnitt~\ref{sec:sicherheit_grundlagen} lassen sie sich nur annähernd einordnen.
 Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \icite{DGUV2015}\ev{DGUV2015.10}.
 Kategorie~0 schaltet die Energie sofort ab, Kategorie~1 nach dem Stillstand \cite{DGUV2015}\ev{DGUV2015.10}.
-Beim gehenden Zweibeiner führen beide zum Sturz (Abschnitt~\ref{sec:zustaende}). Die Einteilung passt deshalb nicht genau.
+Beim balancierenden Humanoiden führen beide zum Sturz (Abschnitt~\ref{sec:sicherheit_zweibeiner}). Die Einteilung passt deshalb nicht genau.
 
 \subsection{Schutzmechanismen}
 \label{sec:schutzmechanismen}
@@ -573,7 +573,8 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
 Die Mechanismen orientieren sich an Vorgaben für Industrieroboter und Maschinen.
 Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
-Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
+Sie verlangsamt damit auch die Bewegungen einer Aufgabe und löst so den Konflikt zwischen \anf{schutz} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} zugunsten des Schutzes.
+Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmungseinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
 Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
 Mit dem Not-Halt an Bedienoberfläche, Controller und Smartphone folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
 Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
@@ -624,6 +625,7 @@ Da das Gewicht beim G1 auch die Taille aus der Regelung des Onboard-Reglers nimm
 \label{sec:bedienkonzept}
 % OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A6 (Laienbedienung) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 Das Bedienkonzept verbindet die Bedienung ohne Vorerfahrung nach \anf{laienbedienung} mit dem sicheren Realbetrieb nach \anf{schutz}.
+Den Konflikt zwischen \anf{laienbedienung} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} löst es, indem nicht jeder Bedienweg alle Funktionen anbietet (Tabelle~\ref{tab:bedienwege}).
 Einzelne Bedienschritte stehen in \anh{dokumentation}.
 
 \subsection{Leitgedanken}
@@ -645,17 +647,17 @@ Jede Bedienung lässt sich zudem vorher gefahrlos in der Simulation üben.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Für die Sicherheit gilt, dass der Not-Halt auf jedem Bedienweg wirkt, über den Bedienende den Roboter steuern.
+Für die Sicherheit gilt, dass der Not-Halt an Bedienoberfläche, Controller und Smartphone wirkt, den Bedienwegen für Personen ohne Vorerfahrung.
 Im Realbetrieb bewegt sich außerdem nichts ohne Bedienhandlung.
 Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
 
 \subsection{Bedienwege und geteilter Bedienzustand}
 \label{sec:bedienwege_konzept}
 % Basis: G1@6a40e47 docs/10-T-Demo-GUI.md „Grundsatz“; docs/12-A-Handy.md (Kopf: „Der PC rechnet weiter alles“)
-Die Umgebung bietet mehrere Bedienwege an, die nur Ziele senden, sodass die Schutzmechanismen für alle gleich gelten. Als Schnittstellen sind sie das Mittel der Interaktion zwischen Nutzer und Roboter \cite{Darvish2023}\ev{Darvish2023.04}.
+Die Umgebung bietet mehrere Bedienwege an, die nur Ziele senden, sodass die Schutzmechanismen für alle gleich gelten. Als Schnittstellen sind sie das Mittel der Interaktion zwischen Bedienenden und Roboter \cite{Darvish2023}\ev{Darvish2023.04}.
 % 10.12.2026 (Nils): Spalte Einsatz nach seinen Angaben, Controller ist der vorgesehene Hauptbedienweg.
 Tabelle~\ref{tab:bedienwege} nennt je Bedienweg den Einsatz und die Einschränkungen.
-Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar ist. Der RViz-Marker ist ein Zielmarker in RViz, der 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}. Die einzelnen Bedienschritte stehen in \anh{dokumentation}.
+Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar ist. Der RViz-Marker ist ein Zielmarker in RViz, der 3D-Anzeige von ROS~2 \cite{Ros2Rviz}\ev{Ros2Rviz.01}. 
 
 % ----------------------------------------------------------------------
 % Tabelle 5: Bedienwege (Abschnitt 6.4.2); ersetzt die Entwurfstabelle in Kapitel/07_Umsetzung.tex
@@ -701,7 +703,7 @@ Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar
 
 % Basis: G1@6a40e47 g1pilot/teleoperation/shared_state.py (Modulkommentar); docs/50-A-Echter-Roboter.md E
 % („Ein Ziel ersetzt das andere“); docs/23-A-Posen-und-Ablaeufe.md „Pose anfahren“ (manueller Vorrang)
-Um konkurrierende Befehle zu vereinen, teilen sich Bedienoberfläche und Controller einen Bedienzustand, in dem je Feld die jüngste Änderung gilt, und ein neues Bewegungsziel ersetzt das vorige.
+Um konkurrierende Befehle aufzulösen, teilen sich Bedienoberfläche und Controller einen Bedienzustand, in dem je Feld die jüngste Änderung gilt. Ein neues Bewegungsziel ersetzt das vorige.
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md; docs/11-A-Controller.md (Kopf, „Echter Roboter“); docs/12-A-Handy.md
 % (Kopf, „Was das Handy nicht kann“, Hinweis „Zusammenstellen geht nur am PC“); docs/21-A-Arm-API.md „Überblick“;
 % docs/12-T-Handy.md „Aktionen und Rechte“; g1pilot/teleoperation/phone/gateway.py (Modulkommentar, ACTIONS); docs/12-A-Handy.md „Rollen“
@@ -747,7 +749,7 @@ Ein Ablauf umgeht deshalb keinen Schutzmechanismus. Eingerichtet wird er in der 
 \label{sec:erweiterungskonzept}
 % Umstrukturiert nach Betreuergespräch (Nils, 23.11.2026): Erweiterbarkeit wird nicht nachgewiesen,
 % sondern als Frage „Wie wird die Umgebung modular?“ gestellt; Antwort sind Container-Profile und Andockpunkte.
-G1-CORVIS ist auf zwei Wegen modular.
+Die Umgebung ist auf zwei Wegen modular.
 Sie bietet externen Projekten Andockpunkte auf mehreren Ebenen und gliedert sich selbst in Container, die sich zu Profilen zusammenstellen lassen.
 Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne den Rest anzupassen, denn nach \anf{kapselung} soll die Umgebung als Grundlage weiterer Projekte dienen.
 
@@ -800,7 +802,7 @@ Sie nimmt Zielposen und Gelenkwinkel als HTTP-Anfragen entgegen und gibt sie als
 Für ihre Befehle gelten dieselben Schutzmechanismen wie für die Bedienoberfläche, also Not-Halt, Übernahme der Arme, Kollisionsprüfung und Gelenkgrenzen (Abschnitt~\ref{sec:entwickler_api}).
 
 Eine Ebene tiefer sendet ein Projekt seine Ziele über die ROS-2-Kanäle, die auch die Bedienwege nutzen.
-So gibt die Navigation ihre Fahrbefehle über einen virtuellen Joystick aus und nimmt damit denselben Weg wie die Bedienung von Hand, einschließlich Geschwindigkeitsgrenzen und Not-Halt.
+So gibt die Navigation ihre Fahrbefehle über einen virtuellen Controller aus und nimmt damit denselben Weg wie die Bedienung von Hand, einschließlich Geschwindigkeitsgrenzen und Not-Halt.
 Ein zweiter, ungeprüfter Steuerweg zum Roboter entsteht dadurch nicht.
 
 Auf der untersten Ebene spricht ein Projekt den Roboter direkt über das SDK des Herstellers an.
@@ -826,7 +828,7 @@ Diese Daten verarbeiten nur die vorhandenen Funktionsknoten, sodass die Schutzme
 \label{sec:container_profile}
 % Basis: G1@6a40e47 docker-compose.yml (Dienste, Profile, gemeinsame Basis-Konfiguration); docs/40-T-Simulation.md „Container“
 G1-CORVIS läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
-Damit soll sie nach \anf{laienbedienung} und \anf{kapselung} auch auf neuen PCs laufen.
+Damit soll die Umgebung nach \anf{laienbedienung} und \anf{kapselung} auch auf neuen PCs laufen.
 Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Blackbox \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
 % Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + g1pilot-sim, Profil real = g1pilot-real.
 Im Simulationsprofil laufen ein Container mit der Simulation und einer mit G1-CORVIS.

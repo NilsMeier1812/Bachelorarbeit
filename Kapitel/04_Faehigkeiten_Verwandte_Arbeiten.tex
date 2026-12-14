@@ -10,12 +10,11 @@ Der Handlungsbedarf in Abschnitt~\ref{sec:handlungsbedarf} wertet diese Arbeiten
 \section{Fortbewegung}
 \label{sec:fortbewegung_sdt}
 % Kurz halten (Vorgabe Nils): keine eigene Policy, nur Einordnung der übernommenen Policies.
-Für die Fortbewegung zweibeiniger Roboter gibt es modellbasierte Verfahren auf Basis des Zero Moment Point (ZMP, Abbildung~\ref{fig:zmp}) und lernbasierte Verfahren mit Reinforcement Learning (RL) \cite{Tong2024}\ev{Tong2024.03,Tong2024.04}.
-Eine Herausforderung ist dabei die Stabilität beim Gehen in verschiedenem Umfeld \icite{Saeedvand2019}\ev{Saeedvand2019.03}.
+Für die Fortbewegung zweibeiniger Roboter gibt es Verfahren auf Basis des Zero Moment Point (ZMP, Abbildung~\ref{fig:zmp}) und lernbasierte Verfahren mit RL \cite{Tong2024}\ev{Tong2024.03,Tong2024.04}.
 Modellbasierte Verfahren bewerten die Stabilität über den ZMP, den Punkt am Boden, an dem die resultierenden Bodenreaktionskräfte angreifen \cite{Saeedvand2019}\ev{Saeedvand2019.09}.
 Derselbe Punkt heißt Druckpunkt (Center of Pressure, CoP) und wird in der Literatur zu Laufrobotern oft als ZMP bezeichnet \icite{Westervelt2018}\ev{Westervelt2018.21}.
 Das Stützpolygon ist die konvexe Hülle aller Bodenkontaktpunkte \icite{Westervelt2018}\ev{Westervelt2018.20}.
-Bei einem statisch stabilen Gang verlässt der Schwerpunkt dieses Polygon nicht \icite{Westervelt2018}\ev{Westervelt2018.20}.
+Bei einem statisch stabilen Gang verlässt die Bodenprojektion des Schwerpunkts dieses Polygon nicht \icite{Westervelt2018}\ev{Westervelt2018.20}.
 Solange der ZMP im Inneren des Stützpolygons liegt, kippt der Roboter nach diesem Kriterium nicht \cite{Westervelt2018}\ev{Westervelt2018.16}.
 Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel idealisierten Roboters.
 
@@ -37,8 +36,7 @@ Das schließt das ZMP-Kriterium für die Planung solcher Gangarten aus \cite{Wes
 Lernbasierte Verfahren verbessern eine zunächst zufällige Strategie schrittweise über Belohnungen \icite{Tong2024}\ev{Tong2024.04}.
 Der Unterschied zwischen Simulation und realem Umfeld mindert jedoch ihre Praxistauglichkeit \icite{Tong2024}\ev{Tong2024.04}. \acite{Tong2024}
 
-Unitree liefert für seine Roboter einen eingebauten Regler für das Gehen mit, den Onboard-Regler \icite{Hu2026}\ev{Hu2026.01}.
-Die Implementierung des Reglers ist nicht quelloffen \cite{Hu2026}\ev{Hu2026.02}.
+Unitree liefert für seine Roboter einen eingebauten Regler für das Gehen mit, den Onboard-Regler \cite{Hu2026}\ev{Hu2026.01}.
 Allgemein ist kommerziell verfügbare Humanoid-Hardware überwiegend teuer, nicht quelloffen und intransparent \cite{Chi2025}\ev{Chi2025.01}.
 Für die Simulation des G1 werden daher öffentlich verfügbare Policies benötigt.
 Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simulation einbindet, nach Training, Ansteuerung und Bereitstellung gegenüber.
@@ -52,9 +50,9 @@ Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simula
     \label{tab:policies}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|L|L|L|}\hline
         \tabkopfzeile \tabkopf{Policy und Quelle} & \tabkopf{Training} & \tabkopf{Ansteuerung} & \tabkopf{Bereitstellung}\\\hline
-        \texttt{g1\_wholebody} aus unitree\_rl\_\allowbreak mjlab (Unitree) & RL in MuJoCo auf Basis von mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} & Geschwindigkeitsvorgabe \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.05} & Export als ONNX für reale Roboter \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}\\\hline
-        \texttt{agile\_velocity\_g1} aus WBC-AGILE (NVIDIA) & RL mit Isaac Lab und RSL-RL \cite{Zhao2026}\ev{Zhao2026.03} & Geschwindigkeit \cite{Zhao2026}\ev{Zhao2026.04} & Export mit Beschreibung der Ein- und Ausgänge \cite{Zhao2026}\ev{Zhao2026.06}\\\hline
-        \texttt{agile\_velocity\_\allowbreak height\_g1} aus WBC-AGILE (NVIDIA) & RL mit Isaac Lab und RSL-RL \cite{Zhao2026}\ev{Zhao2026.03} & Geschwindigkeit und Beckenhöhe \cite{Zhao2026}\ev{Zhao2026.05} & Export mit Beschreibung der Ein- und Ausgänge \cite{Zhao2026}\ev{Zhao2026.06}\\\hline
+        \texttt{g1\_wholebody} aus unitree\_rl\_\allowbreak mjlab (Unitree) & RL in MuJoCo auf Basis von mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} & Geschwindigkeitsvorgabe \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.05} & Export als Modelldatei (ONNX) für reale Roboter \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.04}\\\hline
+        \texttt{agile\_velocity\_g1} aus WBC-AGILE (NVIDIA) & RL mit Isaac Lab und RSL-RL \cite{Zhao2026}\ev{Zhao2026.03} & Geschwindigkeitsvorgabe \cite{Zhao2026}\ev{Zhao2026.04} & Export mit Beschreibung der Ein- und Ausgänge \cite{Zhao2026}\ev{Zhao2026.06}\\\hline
+        \texttt{agile\_velocity\_\allowbreak height\_g1} aus WBC-AGILE (NVIDIA) & RL mit Isaac Lab und RSL-RL \cite{Zhao2026}\ev{Zhao2026.03} & Geschwindigkeits- und Beckenhöhenvorgabe \cite{Zhao2026}\ev{Zhao2026.05} & Export mit Beschreibung der Ein- und Ausgänge \cite{Zhao2026}\ev{Zhao2026.06}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
@@ -151,7 +149,7 @@ Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für st
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
-Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
+Die Flexible Collision Library (FCL) \cite{Pan2012}\ev{Pan2012.03} vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.01}.
 In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
 Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
 Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
@@ -186,7 +184,7 @@ Ein Verfahren dafür erzeugt die zeitoptimale Trajektorie entlang eines Gelenkra
 Nicht differenzierbare Pfade macht es durch eingefügte Kreisbögen differenzierbar \cite{Kunz2012}\ev{Kunz2012.02}.
 
 Frameworks bündeln diese Bausteine.
-Die Open Motion Planning Library (OMPL) stellt Implementierungen vieler sampling-basierter Planungsalgorithmen bereit \cite{Sucan2012}\ev{Sucan2012.01} und ist auch über ROS nutzbar \cite{Sucan2012}\ev{Sucan2012.02}.
+Die Open Motion Planning Library (OMPL) stellt Implementierungen vieler sampling-basierter Planungsalgorithmen bereit \cite{Sucan2012}\ev{Sucan2012.01}.
 MoveIt! ist ein quelloffenes Werkzeug für mobile Manipulation in ROS \icite{Coleman2014}\ev{Coleman2014.01}.
 Es bindet Bewegungsplanung, Kollisionserkennung und Kinematik als Plugins ein, zum Zeitpunkt der Veröffentlichung OMPL und FCL \icite{Coleman2014}\ev{Coleman2014.02}.
 Ein leistungsfähiges Framework nützt allerdings wenig, wenn die Einstiegshürden für Konfiguration und Nutzung zu hoch sind \cite{Coleman2014}\ev{Coleman2014.04}.
@@ -195,7 +193,7 @@ Ein leistungsfähiges Framework nützt allerdings wenig, wenn die Einstiegshürd
 \label{sec:haende_sdt}
 In dieser Arbeit kommen am G1 Hände unterschiedlicher Bauart zum Einsatz (Abschnitt~\ref{sec:haende}).
 % Eigenleistung: Rubber Hand nicht ansteuerbar, gedruckte Greifer (Abschnitt sec:haende)
-Neben der nicht ansteuerbaren Rubber Hand von Unitree und selbst gedruckten Greifern ist das die Inspire-Hand, die Aktoren sowie Kraft- und Taktilsensoren hat \cite{Inspire2024}\ev{Inspire2024.01,Inspire2024.02}.
+Neben der nicht ansteuerbaren Rubber Hand von Unitree und selbst gedruckten Greifern (Abschnitt~\ref{sec:haende}) ist das die Inspire-Hand, die Aktoren mit Drucksensoren sowie Taktilsensoren hat \cite{Inspire2024}\ev{Inspire2024.01,Inspire2024.02}.
 % 10.12.2026 (Nils): kein eigenes Handfoto hier, die Fotos stehen in Abschnitt sec:haende (fig:haende, kein Vorwärtsverweis auf die Abbildung).
 % Nils 09.11.: Vergleich Rubber Hands / Inspire FTP / selbst gedruckte Hände (Gewicht, Fähigkeiten), Funktionsweise, Grundlagen für die Schutzmechanismen. Die Funktion zum Austausch gedruckter Hände in der Sim liefert Nils nach.
 % 10.12.2026: \qf Bauarten und taktile Sensorik mit Piazza2019 und Kappassov2015 geschlossen (PDFs von Nils).
@@ -209,7 +207,7 @@ Eine unteraktuierte Hand lässt passive Bewegungen zwischen den Freiheitsgraden 
 Taktile Sensoren liefern Informationen über Wechselwirkungskräfte und Oberflächeneigenschaften an den Kontaktpunkten zwischen Fingern und Gegenstand \icite{Kappassov2015}\ev{Kappassov2015.01}.
 Mit ihnen können autonome Roboterhände in unstrukturiertem Umfeld arbeiten und unbekannte Gegenstände handhaben \icite{Kappassov2015}\ev{Kappassov2015.04}. \acite{Kappassov2015}
 
-Die Inspire-Hand RH56DFTP von Inspire-Robotics hat sechs Mikro-Linearservoaktoren mit Drucksensoren \icite{Inspire2024}\ev{Inspire2024.01}.
+Die Inspire-Hand RH56DFTP von Inspire Robots hat sechs Mikro-Linearservoaktoren mit Drucksensoren \icite{Inspire2024}\ev{Inspire2024.01}.
 Über einstellbare Kraftschwellen lässt sich ihre Greifkraft regeln \icite{Inspire2024}\ev{Inspire2024.01}.
 Taktilsensoren in Fingerspitzen, Fingerballen und Handfläche melden die Greifinformationen in Echtzeit \icite{Inspire2024}\ev{Inspire2024.02}.
 % Nils 11.12.: „5–17 Taktilsensoren“ gestrichen, das Handbuch erklärt die Spanne nicht (Rückfrage-Doc).
@@ -259,7 +257,6 @@ Der Werkzeugtransport gelang in 100\,\% und das Streichen in 80\,\% der Versuche
 \subsection{Bedienung durch Nutzer ohne Robotikerfahrung}
 \label{sec:laienbedienung_sdt}
 Die End-User-Roboterprogrammierung ermöglicht Nutzern ohne Erfahrung in der Roboterprogrammierung, Roboter an ihre eigenen Anforderungen anzupassen \icite{Ajaykumar2021}\ev{Ajaykumar2021.01}.
-Ihr Ziel ist, die Komplexität der Roboterprogrammierung in Methoden zu überführen, die auch ohne umfangreiche Robotikerfahrung zugänglich sind \icite{Ajaykumar2021}\ev{Ajaykumar2021.03}.
 Grafische Oberflächen bieten meist vorgegebene Optionen statt offener Eingaben, und manche Systeme binden eine Simulation des Roboters zur Visualisierung und Programmierung ein \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
 Die Offline-Programmierung an einer virtuellen Simulation des Roboters \cite{Ajaykumar2021}\ev{Ajaykumar2021.07} kann Nutzeraufwand, Kosten und Wartezeiten auf einen verfügbaren Roboter verringern \cite{Ajaykumar2021}\ev{Ajaykumar2021.08}.
 Die direkte Steuerung von Robotern durch Endnutzer bleibt in dieser Übersicht allerdings ausgeklammert \cite{Ajaykumar2021}\ev{Ajaykumar2021.04}.
@@ -280,7 +277,7 @@ Ihre Leistung wird auch im Vergleich mit Gesten- und Touchscreen-Steuerung unter
 Die meisten kommerziellen Vierbeiner nutzen einen Controller als hauptsächliche Steuerung \cite{Wan2023}\ev{Wan2023.03}.
 % 10.12.2026: \qf Smartphone über Touchscreen-Oberflächen (DallAlba2025) geschlossen, Smartphone selbst nicht eigens belegt.
 Für das Programmieren kollaborativer Roboter bietet ein Controller Ergonomie, viele analoge und digitale Bedienelemente und ist vielen Nutzern vertraut \icite{DallAlba2025}\ev{DallAlba2025.01}.
-Gegenüber dem Einlernen von Hand lieferte es in einer Studie bessere Demonstrationen, brauchte aber länger \icite{DallAlba2025}\ev{DallAlba2025.02}.
+Gegenüber dem Einlernen von Hand lieferte er in einer Studie bessere Demonstrationen, brauchte aber länger \icite{DallAlba2025}\ev{DallAlba2025.02}.
 Grafische Oberflächen auf einem Touchscreen gelten als vielseitig und benutzerfreundlich, Bedienende geben dort über Anzeige und Berührung Befehle an den Roboter \icite{DallAlba2025}\ev{DallAlba2025.03}.
 Sie müssen allerdings auf die jeweilige Aufgabe zugeschnitten sein und bieten nicht unbedingt dieselbe Präzision und haptische Rückmeldung wie andere Eingabegeräte \cite{DallAlba2025}\ev{DallAlba2025.04}.
 
@@ -293,14 +290,14 @@ MuJoCo wird dafür wegen seiner genauen Dynamik gewählt \icite{Gu2024}\ev{Gu202
 Im untersuchten Fall liegt die Dynamik in MuJoCo näher an der Realität als in Isaac Gym \cite{Gu2024}\ev{Gu2024.04}.
 Das oben genannte Ganzkörper-Teleoperationssystem für den G1 wird zuerst in MuJoCo validiert und danach ohne Änderung am realen Roboter eingesetzt \icite{Durrani2026}\ev{Durrani2026.02}.
 Weil derselbe Retargeting-Code in Simulation und Realität läuft, gilt dort eine bestandene Prüfung in der Simulation als starkes Indiz für eine erfolgreiche Übertragung \icite{Durrani2026}\ev{Durrani2026.03}.
-Die Stabilität auf niedriger Ebene übernehmen dabei die Onboard-Regler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
+Die Stabilität auf niedriger Ebene übernehmen dabei die Servoregler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
 
 Der Hersteller stellt mit unitree\_mujoco einen Simulator auf Basis von unitree\_sdk2 und MuJoCo bereit, in den mit dem SDK entwickelte Steuerprogramme eingebunden werden können \icite{UnitreeMujoco}\ev{UnitreeMujoco.01}.
 Er unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Sim-to-Real-Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
 Vor der Nutzung von xr\_teleoperate sollen Neueinsteiger die offizielle Dokumentation mindestens bis zum Kapitel zur Anwendungsentwicklung lesen \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.02}.
 G1Pilot ist ein quelloffenes ROS-2-Paket für den G1 \icite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Es überlässt den Unterkörper dem Onboard-Regler von Unitree und stellt Werkzeuge für die Oberkörpersteuerung und Teleoperation bereit \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
-Es setzt auf einen Docker-basierten, reproduzierbaren Ablauf \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.03} und bindet eine Navigation mit MOLA-Odometrie und Pfadplaner ein \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
+Es setzt auf einen Docker-basierten, reproduzierbaren Ablauf \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.03} und bindet eine Navigation mit Odometrie und Pfadplaner ein \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
 OpenWBT unterstützt den realen G1 ebenso wie eine Simulationsumgebung \cite{GalbotOpenWBT}\ev{GalbotOpenWBT.01}.
 
 Simulationsumgebungen für andere Humanoide verfolgen ähnliche Ziele.
@@ -344,7 +341,7 @@ Diese Lücke greift der Handlungsbedarf im folgenden Abschnitt auf.
 % und ohne Wiederholung der Einzelbefunde. Belege L2–L13 in review/kap5-entwurf/belegpruefung.md.
 % Betrachtungsumfang: in Kap. 3 und 4 dargestellte Arbeiten, Recherche Stand November 2026.
 Gemessen am Ziel aus Abschnitt~\ref{sec:zielsetzung} bleiben die betrachteten Arbeiten in vier Punkten hinter dem Bedarf zurück.
-Die Bewertung gilt für die Arbeiten und Werkzeuge aus den Kapiteln~\ref{chap:simulation} und~\ref{chap:faehigkeiten} nach dem Stand der Recherche im November~2026.
+Die Bewertung gilt für die Arbeiten und Werkzeuge aus den Kapiteln~\ref{chap:simulation} und~\ref{chap:faehigkeiten} nach dem Stand der Recherche im Dezember~2026.
 
 % Negativbefund G1Pilot: README vom 09.11.2026 (Commit 5346e52) ohne Treffer für sim/gazebo/mujoco (HucebotG1Pilot.05).
 Erstens sind Simulation und Realbetrieb nur für Teile des Funktionsumfangs durchgängig.
@@ -360,7 +357,7 @@ Für diese Kombination liegt unter den betrachteten Arbeiten keine Bewertung der
 % Choregraphe das einzige humanoid-spezifische Werkzeug (eigene Auswertung).
 Drittens setzt die Bedienung Spezialhardware oder Vorwissen voraus.
 Die Teleoperation des Herstellers steuert Unitree-Humanoide über XR-Geräte \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.01}.
-Unter den betrachteten Arbeiten bietet nur Choregraphe für den Roboter Nao eine grafische Oberfläche, mit der jeder komplexe Verhaltensweisen umsetzen können soll \cite{Pot2009}\ev{Pot2009.01,Pot2009.08}.
+Unter den betrachteten Arbeiten zu Humanoiden bietet nur Choregraphe für den Roboter Nao eine grafische Oberfläche für Laien, mit der jeder komplexe Verhaltensweisen umsetzen können soll \cite{Pot2009}\ev{Pot2009.01,Pot2009.08}.
 Für den Realbetrieb kommen Schutzmechanismen hinzu, die den Sturz eines Zweibeiners beim Halt berücksichtigen (Abschnitt~\ref{sec:fazit_simulation}).
 
 % Wertung „keine gemeinsame Grundlage zum Andocken eigener Aufgaben“: eigene Auswertung (L12 teilweise).

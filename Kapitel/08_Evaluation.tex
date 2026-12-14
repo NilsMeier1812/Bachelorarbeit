@@ -10,7 +10,7 @@
 
 Die Evaluation prüft, was G1-CORVIS gegenüber dem Ausgangsstand neu oder besser kann und ob diese Funktionen ihren Zweck erfüllen.
 Ausgangsstand ist G1Pilot mit den Mängeln aus Abschnitt~\ref{sec:defizite}.
-Messungen belegen dabei, dass eine Funktion wirkt und wo ihre Grenzen liegen.
+Messungen belegen dabei, dass eine Funktion wirkt und in welcher Größenordnung ihre Werte liegen.
 Abschnitt~\ref{sec:versuchsplan} legt das Vorgehen fest, die Abschnitte~\ref{sec:eval_f1} bis~\ref{sec:eval_f4} folgen den Forschungsfragen, und Abschnitt~\ref{sec:diskussion} stellt Ausgangsstand und Ergebnis gegenüber.
 
 % ======================================================================
@@ -45,10 +45,10 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
 \begin{table}[htbp]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
-    \caption[Versuchsplan der Evaluation mit Prüfebene, Anforderung und Umfang]{Versuchsplan der Evaluation mit Prüfebene, Anforderung, Umfang und Abschnitt der Auswertung.}
+    \caption[Versuchsplan der Evaluation mit Nachweisart, Anforderung und Umfang]{Versuchsplan der Evaluation mit Nachweisart, Anforderung, Umfang und Abschnitt der Auswertung.}
     \label{tab:versuchsplan}
     \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.3cm}|P{1.45cm}|}\hline
-        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Prüfebene} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
+        \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Nachweisart} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
         \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
         \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
@@ -81,7 +81,6 @@ Erstens beziehen sich die gemessenen Abweichungen von Gelenkwinkeln und Handposi
 Die Handposition wird aus diesen Winkeln über das kinematische Modell berechnet. Weicht ein Gelenk von seinem Geber oder das Modell vom Roboter ab, ist das im Vergleich nicht sichtbar.
 Eine Simulation kann zudem wegen Modellfehlern von der Realität abweichen \cite{Erez2015}\ev{Erez2015.13}. Ob eine gemessene Abweichung aus der Simulation oder vom Roboter stammt, trennt der Vergleich nicht.
 Zweitens erfassen die Zählungen in \vers*{bedienaufwand} den Bedienaufwand, nicht die Gebrauchstauglichkeit.
-Wie gut Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, zeigen sie nicht.
 Drittens zeigen Tests gegen die Attrappe die Logik der Programme, nicht das Verhalten der Mechanik.
 Wie der reale Roboter in einem so geprüften Fehlerfall reagiert, zeigen sie nicht.
 Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
@@ -98,14 +97,14 @@ Die Analyse des Programmcodes zeigt, wo und wozu sich das Verhalten unterscheide
 \subsection{Vergleich von Code und Konfiguration}
 \label{sec:eval_code}
 % Nils 08.12.: auf 2-3 Sätze gekürzt (vorher Versuchsaufbau/Ergebnisse/Diskussion mit fig:betriebsart, Bilder/tikz/betriebsart-abfragen.tex bleibt liegen).
-% DB: Skript Daten/kap8/v1_betriebsart.py, Ergebnis Daten/kap8/v1_betriebsart.csv: 60 Stellen in 10 Dateien, 7 Zweckgruppen
-%     (Anzeige 22, Start/Übergabe/Schutz 13, Fortbewegung 8, Taille 7, Diagnose 4, Verbindung 3, Hände 3), @c50a8bf.
+% DB: Skript Daten/kap8/v1_betriebsart.py, Ergebnis Daten/kap8/v1_betriebsart.csv: 63 Stellen in 11 Dateien, 8 Zweckgruppen
+%     (Anzeige 23, Start/Übergabe/Schutz 14, Fortbewegung 8, Taille 7, Diagnose 4, Verbindung 3, Hände 3, Messwerkzeug 1), @7fe95c5 (neu erzeugt 14.12.).
 % DB: utils/common.py:26-28 is_sim_mode() liest G1_SIM_MODE; start.sh:222 und :410 setzen G1_SIM_MODE; docker-compose.yml:84 und :172.
 Ob G1-CORVIS die Simulation oder den realen G1 steuert, legt ein einziger Schalter in der Konfiguration fest.
 Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programmcode, die die Betriebsart auswerten, lesen ihn zur Laufzeit. Der Wechsel ändert deshalb keinen Code.
 % Gutachten 2, E6 (Nils 10.12.: ja, will die Stelle noch ansehen): Nachzählung mit Daten/kap8/v1_betriebsart.py an G1@7fe95c5 = 63 Stellen in 11 Dateien
 %   (davon 1 in tools/eval/eval_common.py, Messwerkzeug). Zweckgruppen (Anzeige 22, Start/Übergabe/Schutz 13, ...) stammen von c50a8bf, Zeilen seither verschoben.
-Am Code-Stand \texttt{7fe95c5} werten 63 Stellen in elf Dateien die Betriebsart aus.
+Am Code-Stand \texttt{7fe95c5} werten 63 Stellen in elf Dateien die Betriebsart aus. Fünf davon liegen in Diagnose- und Messwerkzeugen, die nur für die Simulation oder die Auswertung dienen.
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt.
 Sie entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
 % DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @7fe95c5.
@@ -161,13 +160,12 @@ Gemessen wurde je zehn Minuten im Stand, während Armfahrten und beim Gehen.
 Weil Latenzen stark von Hardware und Energiesparfunktionen abhängen \cite{Kronauer2021}\ev{Kronauer2021.12,Kronauer2021.13}, gelten die Werte nur für den PC aus \anh{testumgebung}.
 In allen drei Fällen lag der Echtzeitfaktor bei 0,98 bis 0,99.
 Der Ersatzregler der Fortbewegung hielt seinen Takt von 50\,Hz in Simulationszeit.
-Der Armregler erreichte im Stand und beim Gehen rund 248 seiner 250\,Hz, während der Armfahrten nur 216\,Hz (Einzelwerte in \anh{messechtzeit}).
-Die Simulation läuft damit praktisch so schnell wie die Wirklichkeit.
+Der Armregler erreichte im Stand und beim Gehen rund 248 bis 249 seiner 250\,Hz, während der Armfahrten nur 216\,Hz (Einzelwerte in \anh{messechtzeit}).
 % Daten: v7_sim_real.zip, soll.csv der 10 Simulationsläufe, Fahrt zu Pose 1: 44–47 Lücken > 50 ms im Sollwertstrom (55–110 ms), Zeitverlust je Fahrt 1,13–1,38 s
 %   (Summe der Lücken über 50 ms), Roboterläufe 0–6 Lücken, Verlust ≤ 0,14 s. Code: arm_controller.py, arm_controller.py:4090@7fe95c5 (tick = min(0.05, …), Zweig _planned_motion_active, Auswertung 09.12.).
 Anders bei den Armfahrten für den Vergleich mit dem Roboter (\vers*{simreal}): Dort kamen die Sollwerte des Armreglers in der Simulation über weite Strecken nur rund zehnmal je Sekunde. Zwischen ihnen lagen 55 bis 110\,ms statt 4\,ms.
 In der Echtzeitmessung trat das nicht auf. Sie lief an einem anderen Tag mit anderen Fahrten.
-Da er die geplante Bahn je Takt um höchstens 50\,ms weiterführt, geht dabei Zeit verloren, und die Fahrten dauern länger als am Roboter.
+Da der Armregler die geplante Bahn je Takt um höchstens 50\,ms weiterführt, geht dabei Zeit verloren, und die Fahrten dauern länger als am Roboter.
 Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
 
 \subsection{Armbewegung in Simulation und am Roboter}
@@ -283,7 +281,7 @@ Nach Tabelle~\ref{tab:v7} trifft die Simulation die Ziele deutlich genauer als d
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
 % DB: g1pilot/launch/manipulation_launcher.launch.py:50-54@7fe95c5 (Kommentar: Defaults = Sim-Tuning, MuJoCo braucht hohe Dämpfung, bringup_real überschreibt mit den Unitree-Beispielwerten kp=60, kd=1.5)
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60\,N\,m/rad statt 150\,N\,m/rad wie in der Simulation.
-Die Werte am Roboter stammen aus den Beispielen des Herstellers und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (\anh{armregler}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
+Die Werte am Roboter stammen aus dem Armbeispiel g1\_arm7\_sdk des Herstellers und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (\anh{armregler}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
@@ -311,7 +309,7 @@ Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abs
 Im erreichten Stand schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
 % DB: g1pilot/teleoperation/ps4_arm_teleop.py:150@7fe95c5 (FULL_ESTOP_HOLD_S = 1.5), g1pilot/teleoperation/demo_gui.py:155 und :1344-1345@7fe95c5 (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
-Der Voll-Notaus löst aus, wenn die Taste am Controller oder der Knopf in der Bedienoberfläche 1,5\,s gehalten wird.
+Der Voll-Notaus löst aus, wenn am Controller die Tastenkombination R1, L1 und PS oder in der Bedienoberfläche der Knopf 1,5\,s gehalten wird.
 An der Fernbedienung des Herstellers müssen dafür L2 und B länger als 5\,s gedrückt werden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 Der Not-Halt ist über Bedienoberfläche, Controller und Smartphone erreichbar.
 Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse.
@@ -344,14 +342,14 @@ Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht brau
 Ob geplante Armbahnen Tisch und Hindernisse meiden, prüfen zwei Messreihen zum Bahnplaner. Die erste ruft den Planer in der Simulation ohne die übrigen Knoten auf.
 Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
 Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
-% DB: Planer-Tischstudie 26.11.2026, Bericht /mnt/project-files/kap7/planer-studie-2026-11-26.md, Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
+% DB: Planer-Tischstudie 26.11.2026, Bericht Daten/kap8/planer-studie-2026-11-26.md (seit 14.12. im Repo, Rohdaten nicht erhalten), Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
 %     Code G1 BA-Stable @ c50a8bf (enthält PR #62: Zielprüfung an exakter Geometrie, 1-cm-Bewegungen, Startbahn 30 cm).
 %     Tisch wie Arbeitsplatz 1 (Platte 4 cm, 70 x 120 cm), Kisten 9 x 23 cm Grundfläche. 84 Fälle, einer ungültig (Start in der hohen Kiste) -> 83.
 %     Rohdaten und Skripte noch nicht im Repo (Ziel: Daten/kap8/planer/), siehe todo-nils.md M11.
 
 \paragraph*{Ergebnisse}
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026, G1 main eb11b85 = BA-Stable 7fe95c5 + nur Dockerfiles, Image g1pilot-sim:v1.1.0).
-Die Testgruppe „sicherheit“ lief einmal vollständig gegen die Attrappe. Von 623 Testfällen bestanden 621, keiner schlug fehl.
+Nach Behebung eines Fehlers in der Testumgebung lief die Testgruppe „sicherheit“ vollständig gegen die Attrappe. Ihre 521 Testfunktionen ergeben durch Parametrisierung 623 Testfälle, davon bestanden 621, keiner schlug fehl.
 Die zwei übrigen Testfälle gelten nur für die Simulation und werden in der Variante für den Realbetrieb bewusst übersprungen.
 Ein Test scheiterte im ersten Lauf, weil sein Hilfsprozess das Paket ohne gesetzten Suchpfad nicht fand. Mit gesetztem Suchpfad bestand er.
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
@@ -434,11 +432,12 @@ Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachr
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
 % DB: g1pilot/teleoperation/demo_gui.py:2607-2613@7fe95c5 (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), g1pilot/teleoperation/ps4_arm_teleop.py:1464-1467@7fe95c5 (PS-Taste: Not-Halt direkt), g1pilot/teleoperation/phone/link.py:215-218@7fe95c5 (Handy ruft denselben Not-Halt der Bedienoberfläche)
 Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
-Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist. Belegt ist sie nicht.
+Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist als die Bedienoberfläche. Belegt ist sie nicht.
 
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
 % DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), g1pilot/teleoperation/phone/link.py:44@7fe95c5 (TICK_MS = 50)
-Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil immer nur ein Vorgang gleichzeitig laufen kann.
+% DB: g1pilot/g1pilot/teleoperation/phone/web/app.js:45-46@7fe95c5 (Kommentar: Web Bluetooth kann nur einen GATT-Zugriff gleichzeitig)
+Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil Web Bluetooth laut Projektdokumentation immer nur einen Vorgang gleichzeitig zulässt.
 Der Not-Halt stellt sich nicht hinten an, muss aber trotzdem einen laufenden Vorgang, etwa das Lesen des Roboterzustands, noch abwarten.
 Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
 Der Weg über Bluetooth selbst ist mit rund 30\,ms der kleinste Anteil.
@@ -604,15 +603,15 @@ Bei der Kapselung ist der Aufbau nur analysiert, weil kein externes Projekt ange
 % Nils 14.12. (Prüfbericht, E8): A7 teilweise statt erfüllt.
 
 Zu jeder Anforderung bietet G1-CORVIS damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
-Die Simulation läuft in Echtzeit und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
+Die Simulation läuft im Mittel in Echtzeit (Faktor 0,98 bis 0,99), mit Lücken im Sollwertstrom des Armreglers, und bildet die Armbewegung bis auf wenige Zentimeter ab, sodass sich Abläufe dort einrichten und am Roboter wiederholt ausführen lassen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege für Bedienende, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Die Tests der Schutzmechanismen gegen die Attrappe laufen ohne Fehler.
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
 
 \subsection{Einordnung in den Stand der Technik}
 \label{sec:einordnung}
-Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} validiert ein Teleoperationssystem für den G1 zuerst in MuJoCo und setzt es danach ohne Änderung am realen Roboter ein \icite{Durrani2026}\ev{Durrani2026.02}.
-Die Stabilität auf niedriger Ebene übernehmen dort wie hier die Onboard-Regler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
+Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} wird ein Teleoperationssystem für den G1 zuerst in MuJoCo geprüft und danach unverändert am realen Roboter eingesetzt \icite{Durrani2026}\ev{Durrani2026.02}.
+Die Stabilität auf niedriger Ebene übernehmen dort die Servoregler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
 G1-CORVIS geht denselben Weg für Arme, Hände und Bedienung und weist zusätzlich aus, wo sich Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:eval_code}).
 Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
 Die Umgebung setzt auf ihm auf und ergänzt Fortbewegung, Bedienoberfläche und Schutzmechanismen.
@@ -630,7 +629,7 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   %Entfernt weil das so nicht stimmt. Bei den tests ja, aber ich hab beim Videodreh den Not-Halt einmal getriggert und er ist dann stehen geblieben
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
 % DB: G1@7fe95c5 g1pilot/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
-  \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
+  \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht laut Projektdokumentation deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
 \end{itemize}
 Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}.

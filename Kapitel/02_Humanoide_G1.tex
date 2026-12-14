@@ -17,13 +17,13 @@ Durch Form und Bewegung nach menschlichem Vorbild können sie menschliche Werkze
 
 \subsection{Aufbau und Freiheitsgrade humanoider Roboter}
 \label{sec:humanoide_aufbau}
-Ein Humanoider gliedert sich wie der menschliche Körper.
+Ein humanoider Roboter gliedert sich wie der menschliche Körper.
 Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit Füßen. Jedes seiner Gelenke dreht um höchstens drei zueinander senkrechte Achsen, die Roll-, Pitch- und Yaw-Achse \cite{Saeedvand2019}\ev{Saeedvand2019.04}.
 % Nils 11.12.: reale Gelenke drehen um eine Achse. Gelenk im Sinne der Quelle = Körpergelenk wie Schulter, technisch mehrere Drehgelenke (beim G1 je Achse ein Gelenkindex, UnitreeSDK2PyG1.19/.20 in 2.2).
 Technisch besteht ein solches Gelenk beim G1 aus mehreren Drehgelenken mit je einer Achse, die Schulter etwa aus dreien (Abschnitt~\ref{sec:g1_hardware}).
 
 % Nils 07.12.: „mindestens 20“ ist Saeedvand2019 (Tab. 2). Beispiele statt einer Spanne 30–50, die keine Quelle trägt. 11.12. (Nils): Atlas ersetzt durch AgiBot A2 Ultra und Fourier GR1 (neuere Roboter).
-Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade um sinnvoll alle Bewegungen ausführen zu können \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 Ausgeführte Humanoide können deutlich mehr haben. So hat der Optimus von Tesla 40 Freiheitsgrade \cite{Tong2024}\ev{Tong2024.18} und der A2 Ultra von AgiBot ebenfalls 40 \cite{AgiBot2026}\ev{AgiBot2026.01}. Der GR1 von Fourier hat 32 motorisch angetriebene Freiheitsgrade, die Hände nicht mitgezählt \cite{Shi2025}\ev{Shi2025.01,Shi2025.02,Shi2025.03}.
 Mit der Zahl der Freiheitsgrade wachsen aber tendenziell Baugröße, Rechen- und Energiebedarf, Komplexität und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 
@@ -36,13 +36,13 @@ Wie sich die Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\r
 Beim Gehen bewegt sich ein Zweibeiner, anders als ein fest montierter Manipulator, gegenüber seinem Umfeld \icite{Westervelt2018}\ev{Westervelt2018.11}.
 Er steht dabei nur auf Füßen mit begrenzter Fläche, sodass ein großes Moment im Knöchel den Fuß abkippen lassen kann \icite{Westervelt2018}\ev{Westervelt2018.11}.
 Der Roboter ist dann unteraktuiert, hat also weniger unabhängige Aktoren als Freiheitsgrade \cite{Westervelt2018}\ev{Westervelt2018.09,Westervelt2018.11}.
-Entsprechend gilt die Stabilität beim Gehen in unterschiedlichem Umfeld als Herausforderung zweibeiniger Roboter \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
+Als Herausforderung zweibeiniger Roboter gilt die Stabilität beim Gehen in unterschiedlichem Umfeld \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
 Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}.
 
 \subsection{Einsatzszenarien und Hemmnisse bei der Einführung}
 \label{sec:humanoide_einsatz}
 % Kann: erster Absatz auf zwei Sätze kürzen, falls Kap. 1 die Einsatzfelder schon nennt.
-Humanoide Roboter kommen für viele Einsatzfelder theoretisch infrage, in der Produktion stehen sie aber noch am Anfang.
+Humanoide Roboter kommen für viele Einsatzfelder infrage, in der Produktion stehen sie aber noch am Anfang.
 % Nils 11.12.: Wortlaut gegenüber Kap. 1.1 abgewandelt, Inhalt gleich.
 Neben Rettung, Gesundheitswesen oder Landwirtschaft zählt auch die Industrie zu ihren möglichen Einsatzfeldern \icite{Tong2024}\ev{Tong2024.01}.
 Dort sollen sie Produktivität und Effizienz steigern, indem sie sich wiederholende Arbeiten übernehmen und Menschen etwa bei Montage, Verpackung und Materialhandhabung unterstützen \cite{Tong2024}\ev{Tong2024.08}.
@@ -98,7 +98,7 @@ Der Unitree G1 ist ein Humanoider von etwa 1,3\,m Größe und wiegt mit Akku etw
 % Nils 12.12.: Zugänglichkeit des G1 (Preis), passend zum Einstieg der Einleitung.
 Unitree stellte den G1 zu einem Preis auf dem Niveau von Roboterarmen vor \icite{Ha2025}\ev{Ha2025.15}.
 Damit beginnt eine Zeit, in der viele Forschungslabore Zugang zu humanoiden Robotern haben \cite{Ha2025}\ev{Ha2025.15}.
-Inzwischen kostet die Grundausführung beim Hersteller ab 13.500 US-Dollar ohne Steuern und Versand, und auch Privatpersonen können sie kaufen \cite{Unitree2026}\ev{Unitree2026.17,Unitree2026.12}.
+Die Grundausführung kostet beim Hersteller ab 13.500 US-Dollar \cite{Unitree2026}\ev{Unitree2026.17}.
 Bei den Freiheitsgraden ist zwischen dem Grundkörper und den Händen zu unterscheiden.
 Die Grundausführung hat 23 Freiheitsgrade, je sechs in den Beinen, einen in der Taille und je fünf in den Armen \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.06} \cite{Unitree2026}\ev{Unitree2026.03}.
 Beim G1 EDU sind zwei weitere Freiheitsgrade in der Taille und je Arm zwei weitere im Handgelenk als Option erhältlich \cite{Unitree2026}\ev{Unitree2026.16}.
@@ -141,11 +141,11 @@ Die beiden Arme mit je sieben Freiheitsgraden kann G1-CORVIS dagegen vom Onboard
 % DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @7fe95c5 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
 G1-CORVIS behandelt die Hand als austauschbares Endglied am Handgelenk.
 Ein Handwechsel ändert den Grundkörper daher nicht (Abschnitt~\ref{sec:hand_profile}).
-Neben der Dex3-1 von Unitree werden auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo, unterstützt \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}. 
+Die Teleoperationssoftware von Unitree unterstützt neben der Dex3-1 auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}. 
 Die Hand RH56DFTP von Inspire hat zwölf Gelenke, von denen sechs als Freiheitsgrade über eigene Linearantriebe bewegt werden \icite{Inspire2024}\ev{Inspire2024.01,Inspire2024.03}.
 Angesprochen wird sie über Modbus TCP (Transmission Control Protocol) mit IP-Adresse und Port \cite{Inspire2024}\ev{Inspire2024.06}.
 
-Ein weiterer Unterschied der G1 Versionen ist, dass nur der G1 EDU eigene Software unterstützt \cite{Unitree2026}\ev{Unitree2026.09}. Er ist somit Voraussetzung für G1-CORVIS und alle weiteren Forschungsprojekte.
+Ein weiterer Unterschied der G1-Versionen ist, dass nur der G1 EDU eigene Software unterstützt \cite{Unitree2026}\ev{Unitree2026.09}. Er ist somit Voraussetzung für G1-CORVIS und andere Projekte mit eigener Software.
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.
 Die maximale Armlast steigt von etwa 2 auf etwa 3\,kg \icite{Unitree2026}\ev{Unitree2026.06}.
 Die Armlast hängt dabei allerdings stark von der Armstellung ab \icite{Unitree2026}\ev{Unitree2026.11}.
@@ -175,7 +175,7 @@ Abschnitt~\ref{sec:g1_sdk} beschreibt die Low-Level-Ebene, Abschnitt~\ref{sec:g1
 Eigene Software greift über das Unitree SDK2 (Software Development Kit) auf den Roboter zu, das den Roboterzustand über Topics oder über Anfrage und Antwort erfasst und steuert \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
 Für die Low-Level-Kommunikation nutzt der G1 die Nachrichtendefinition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.06}, deren Typen als DDS-Datentypen vorliegen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.23}.
 Die Python-Schnittstelle des SDK setzt dafür Cyclone DDS voraus \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.02}, das auch G1-CORVIS für ROS~2 verwendet (Abschnitt~\ref{sec:dds}).
-Auf der Low-Level-Ebene in Abbildung~\ref{fig:g1_schnittstellen} sendet eigene Software Motorbefehle der Nachricht \texttt{LowCmd} und empfängt Motorzustände der Nachricht \texttt{LowState} \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
+Auf der Low-Level-Ebene in Abbildung~\ref{fig:g1_schnittstellen} sendet eigene Software Motorbefehle der Nachricht LowCmd und empfängt Motorzustände der Nachricht LowState \cite{UnitreeMujoco}\ev{UnitreeMujoco.05}.
 Den Regler auf Gelenkebene führt der Roboter selbst aus \icite{Luo2026}\ev{Luo2026.03}. Eine übergeordnete Policy übergibt ihm nur Soll-Gelenkwinkel \cite{Luo2026}\ev{Luo2026.03}.
 Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms, also mit 500\,Hz \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.05}.
 
@@ -190,8 +190,7 @@ Am realen G1 schreibt G1-CORVIS deshalb nicht auf diese Ebene, sondern nutzt nur
 Stehen und Gehen übernimmt beim G1 der Onboard-Regler, den eigene Software nur über den Lauf-Dienst in Abbildung~\ref{fig:g1_schnittstellen} mit Zuständen und Sollgeschwindigkeiten anspricht.
 Seine Implementierung ist nicht quelloffen, seine inneren Abläufe sind also nicht einsehbar \cite{Hu2026}\ev{Hu2026.02}.
 
-Diesen Onboard-Regler kann eigene Software über einen Client ansprechen.
-Dieser wählt einen Zustand der Zustandsmaschine über dessen Nummer an und übergibt Sollgeschwindigkeiten \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.13}.
+Der Client des Lauf-Dienstes wählt einen Zustand der Zustandsmaschine über dessen Nummer an und übergibt Sollgeschwindigkeiten \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.13}.
 Tabelle~\ref{tab:g1_fsm} listet die Zustände, die G1-CORVIS verwendet.
 Für einige davon bietet der Client des Herstellers eigene Aufrufe wie Damp oder Start \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.11,UnitreeSDK2PyG1.12}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-38 @7fe95c5 (Eigenleistung: FSM 4 = Preparation, 501 = Walk mit Taille, Realtest Nils 19.10.2026)
@@ -218,7 +217,7 @@ Die Sollgeschwindigkeit besteht aus Vorwärts-, Seitwärts- und Drehgeschwindigk
 \subsection{Oberkörper-Schnittstelle}
 \label{sec:g1_armsdk}
 Über die Oberkörper-Schnittstelle arm\_sdk in Abbildung~\ref{fig:g1_schnittstellen} übernimmt eigene Software Arme und Taille, ohne den Onboard-Regler abzuschalten.
-Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp \texttt{LowCmd} auf das eigene Topic \texttt{rt/arm\_sdk} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
+Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp LowCmd auf das eigene Topic \texttt{rt/arm\_sdk} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
 Der sonst ungenutzte Eintrag mit Index~29 dient als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
 Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
 Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Onboard-Reglers verrechnet, beschreiben die Herstellerquellen nicht.

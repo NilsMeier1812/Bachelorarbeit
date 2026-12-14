@@ -14,7 +14,7 @@ Tabelle~\ref{tab:arm_auslegung} ergänzt Abschnitt~\ref{sec:regelkette} um die A
   \label{tab:arm_auslegung}
   \begin{tabularx}{\textwidth}{L>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}}
     \toprule
-    \tabkopf{Größe} & \tabkopf{Simulation} & \tabkopf{Realbetrieb} & \tabkopf{Obergrenze real}\\
+    \tabkopf{Größe} & \tabkopf{Simulation} & \tabkopf{Realbetrieb} & \tabkopf{Grenze real}\\
     \midrule
     Gelenkgeschwindigkeit & 1,5\,rad/s & 1,5\,rad/s & höchstens 1,5\,rad/s\\
     Geschwindigkeit von Hand und Ellbogen & 0,5\,m/s & 0,25\,m/s & höchstens 0,25\,m/s\\
@@ -46,7 +46,7 @@ Tabelle~\ref{tab:bedienwege_umsetzung} ergänzt Abschnitt~\ref{sec:bedienwege} u
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.7cm}|>{\raggedright\arraybackslash}p{3.0cm}|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Eingabegerät und Transport} & \tabkopf{Schnittstelle zum System} & \tabkopf{Zeitüberwachung}\\\hline
         Bedienober\-fläche & Bildschirm mit Maus oder Touch & Befehle und Ziele auf Topics & Fahrbefehl mit 30\,Hz, Voll-Notaus 1,5\,s halten, zweiter Tipp innerhalb von 4\,s, Ablaufschritt ohne Antwort nach 4\,s abgebrochen, Auto-Start (nur Simulation) alle 1,5\,s bis 120\,s.\\\hline
-        Controller & PS4- oder Xbox-Controller über USB oder Bluetooth & Topic mit fester Belegung und eigener Gehbefehlsweg & Gehen stoppt nach 0,3\,s, Hand nach 0,5\,s ohne Daten. Totmanntaste ab halbem Trigger, Voll-Notaus 1,5\,s halten, Schnellwahl 1,5\,s und 3\,s. Real zusätzlich Abschnitt~\ref{sec:onboard_anbindung}.\\\hline
+        Controller & PS4- oder Xbox-Controller über USB oder Bluetooth & Topic mit fester Belegung und eigener Gehbefehlsweg & Gehen stoppt nach 0,3\,s, Hand nach 0,5\,s ohne Daten. Totmanntaste ab halbem Trigger, Voll-Notaus 1,5\,s halten, Schnellwahl: zweite Taste innerhalb von 1,5\,s, Warten auf die Taille höchstens 3\,s. Real zusätzlich Abschnitt~\ref{sec:onboard_anbindung}.\\\hline
         Smartphone & Browser über \ac{BLE} & Vermittlungs\-schicht ruft Funktionen der Bedienoberfläche auf & Herzschlag 5\,Hz, Steuerhoheit nach 2\,s ohne Herzschlag entzogen, Sitzung nach 4\,s beendet, Anzeige ab 1,5\,s gesperrt, Befehl höchstens 3\,s nach Status.\\\hline
         RViz-Marker & Maus in RViz & Handziele auf dem Topic der Bedienoberfläche & Marker folgt nach 30\,s ohne Rückmeldung wieder der Hand.\\\hline
         Arm-API & Fremdes Programm über HTTP, JSON, nur lokal & Format geprüft, Befehle auf dem Topic der Arme & Antwort innerhalb von 2\,s, Warten höchstens 300\,s.\\\hline

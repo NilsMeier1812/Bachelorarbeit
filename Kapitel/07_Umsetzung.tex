@@ -58,7 +58,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
-In der Simulation sind die beiden Container über DDS und einen UDP-Kanal (UDP: User Datagram Protocol) verbunden.
+In der Simulation sind die beiden Container über DDS und einen UDP-Kanal (User Datagram Protocol) verbunden.
 Über DDS laufen wie am realen Roboter Befehle und Zustände der Herstellerschnittstelle. Über UDP sendet die Simulation die Objekte der Szene (Abschnitt~\ref{sec:szenen}) und empfängt in Gegenrichtung einfache Befehle, etwa zum Zurücksetzen der Szene oder für einen Stoß gegen den Roboter.
 % DB: UDP-Ports unitree_mujoco/simulate_python/config.py:50,199,204,214; push_listener.py:1-20; scene_reset.py:14,27; scene_state_publisher.py:52,163; g1pilot/g1pilot/navigation/loco_sim.py:299,306; g1pilot/g1pilot/navigation/scene_bridge.py:40,72 @7fe95c5
 Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DDS und die Inspire-Hände per Modbus TCP (Abschnitt~\ref{sec:haende}).
@@ -67,9 +67,9 @@ Im Realbetrieb erreicht die Steuerung über die Netzwerkkarte den Roboter per DD
 
 Das Startmenü ist eine grafische Oberfläche auf dem Host und erledigt die Schritte vor dem Start, für die sonst ein Terminal nötig wäre.
 Für die Simulation baut es die gewählte Szene zusammen (Abschnitt~\ref{sec:szenen}), für den Realbetrieb prüft es laufend die Verbindung zu Roboter und Händen und richtet die Netzwerkkarte bei Bedarf ein.
-Den Realbetrieb gibt es erst frei, wenn die bedienende Person bei jedem Start neu bestätigt, die Sicherheitshinweise gelesen zu haben und dass der Bereich frei ist.
+Den Realbetrieb gibt es erst frei, wenn die bedienende Person bei jedem Start neu bestätigt, dass sie die Sicherheitshinweise gelesen hat und der Bereich frei ist.
 Auch danach bewegt sich der reale Roboter erst, wenn er an der Bedienoberfläche gestartet wird (Abschnitt~\ref{sec:bedienoberflaeche}).
-Die Simulation startet dagegen selbsttätig, weil dort keine weiteren Sicherheitsmechanismen nötig sind.
+Die Simulation startet dagegen selbsttätig, weil in der Simulation keine Person gefährdet ist.
 Die Bedienschritte beschreibt \anh{startmenue}.
 % DB: g1pilot/g1_gui.py:1-23; g1pilot/start_gui/views.py:131-260 (SimView), :423-471 (RealView), :423-425 („Die Bestaetigung wird NIE gemerkt“), :519-544, :631-636;
 %     g1pilot/start_gui/network.py:1-9, :26 (POLL_MS = 3000), :34-98; g1pilot/start_gui/netsetup.py:1-13; g1pilot/start_gui/core.py:290-295 (G1_REAL_CONFIRM);
@@ -180,13 +180,13 @@ Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) u
 
 Für die Kollision ersetzt MuJoCo jedes Netz durch seine konvexe Hülle \icite{MujocoDoku2026}\ev{MujocoDoku2026.17}. Nicht konvexe Objekte sind als Vereinigung konvexer Teile an einem Körper zu modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.18}.
 Ein Arbeitsplatz aus einem einzigen Netz wäre für MuJoCo also ein voller Block, in dem abgelegte Objekte stecken.
-Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD (Hierarchical Approximate Convex Decomposition) in bis zu 64 nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung.
+Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung. Die Zerlegung ist dabei auf 64 Teile begrenzt.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @7fe95c5
 
 Dasselbe gilt für Greifobjekte mit Hohlräumen wie einen \ac{KLT}, dessen Innenraum und Grifftaschen in der konvexen Hülle verschlossen wären.
 Er kollidiert deshalb über viele kleine achsparallele Quader, die Wände und Grifftaschen maßhaltig nachbilden, und sein Netz dient nur der Darstellung.
 Die Quader entstehen aus einem Gitter mit höchstens 4\,mm Kantenlänge, das an den geraden Wandflächen ausgerichtet ist.
-Gerade Wände bleiben dadurch glatt, nur schräge oder runde Flächen werden zu kleinen Stufen.
+Ebene Wände bleiben dadurch glatt, nur schräge oder runde Flächen werden zu kleinen Stufen.
 Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen \ac{KLT} gegenüber.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:486-534 (Begründung Wand-Gitter, GRASP_VOXEL 0.004), :727-828 (_grasp_boxes), :853-877 (add_grasp_collision, konvex -> keine Quader) @7fe95c5
 
@@ -422,7 +422,7 @@ Objekte kennt das Modell als Quader aus dem Weltmodell der Szene (Abschnitt~\ref
 Für jedes Paar aus Kugel und Quader liefert es den Abstand der Oberflächen, negativ bei Durchdringung, und dazu, wie sich dieser Abstand mit den Gelenkwinkeln ändert, und zwar für viele Armstellungen zugleich.
 Handkugeln dürfen Objekte berühren und Greifobjekte auch umgreifen. Die übrigen Kugeln halten Abstand (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Weil das Weltmodell nur in der Simulation aus der Szene entsteht, prüft das Modell im Realbetrieb nur den eigenen Körper und die Arme gegeneinander.
-Am realen Roboter erfasst G1-CORVIS das Umfeld nicht, weil eine Erfassung etwa per LiDAR (Light Detection and Ranging) den Rahmen der Arbeit übersteigt.
+Am realen Roboter erfasst G1-CORVIS das Umfeld nicht, weil eine Erfassung etwa per LiDAR den Rahmen der Arbeit übersteigt.
 Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % DB: Begründung Nils 27.11.2026 (keine Umfelderfassung real, LiDAR zu aufwendig)
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @7fe95c5, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @7fe95c5, unitree_mujoco/simulate_python/scene_objects.py:283-315 @7fe95c5, g1pilot/launch/bringup_sim.launch.py:125-132 @7fe95c5, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @7fe95c5
@@ -496,7 +496,7 @@ Sie bildet die Kollisionsprüfung zur Laufzeit aus Tabelle~\ref{tab:schutzmechan
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:1761-1793,4127-4140 @65aaaa0
 
 % Umgebung: Untergrenzen, Projektion, Verlangsamung.
-Zu Objekten gilt je Paar aus Kugel und Objekt eine Untergrenze, 0\,cm für Handkugeln, damit die Hand aufsetzen darf, und 1\,cm für die übrigen Armkugeln, gegenüber Greifobjekten gilt für Handkugeln keine.
+Zu Objekten gilt je Paar aus Kugel und Objekt eine Untergrenze: 0\,cm für Handkugeln, damit die Hand aufsetzen darf, und 1\,cm für die übrigen Armkugeln. Gegenüber Greifobjekten gilt für Handkugeln keine Untergrenze.
 Würde ein Schritt ein Paar unter seine Untergrenze bringen, entfernt die Überwachung nur den Anteil des Schritts, der auf das Objekt zuführt.
 Die Hand gleitet so an der Fläche entlang, und erst wenn auch der verbleibende Schritt eine Untergrenze verletzt, hält der Arm an.
 Beim reaktiven Nachführen verkleinert die Überwachung außerdem Schritte, die sich einem Objekt auf weniger als 5\,cm über der Untergrenze nähern, bis auf 25\,\%.
@@ -597,7 +597,7 @@ Weil die Kollisionserkennung des Physikmodells mit der konvexen Hülle eines Net
 
 Abbildung~\ref{fig:handprofil} zeigt den Weg vom Profil zu den Modellen und ihren Nutzern.
 Das erzeugte Physikmodell nutzen die Simulation und das Schwerpunktmodell des Ersatzreglers.
-Das Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt nutzen inverse Kinematik, Kollisionsmodell (Abschnitt~\ref{sec:kollisionsmodell}), Selbstkollisionsprüfung, Schwerkraftvorsteuerung und Anzeige, in der Simulation wie am realen Roboter.
+Inverse Kinematik, Kollisionsmodell (Abschnitt~\ref{sec:kollisionsmodell}), Selbstkollisionsprüfung, Schwerkraftvorsteuerung und Anzeige nutzen dasselbe Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt, in der Simulation wie am realen Roboter.
 Ein neues Profil wirkt so ohne Änderung am Code auf alle diese Teile.
 Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @7fe95c5
@@ -716,7 +716,8 @@ Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 
 \subsection{Controller}
 \label{sec:controller}
-Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, ist per USB oder Bluetooth mit dem Bedienrechner verbunden und bedient Arme, Hände und Gehen.
+Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, ist per USB oder Bluetooth mit dem Bedienrechner verbunden und bedient Arme, Hände, Taille und Gehen.
+% DB: g1pilot/docs/11-A-Controller.md:61-62@7fe95c5 (R2 halten + rechter Stick dreht die Hüfte/Taille, R2 + R3 zur Mitte)
 Auf dem Bedienrechner verarbeiten drei Programme seine Eingaben, in Abbildung~\ref{fig:bedienwege_signal} zusammengefasst als Controller-Programme.
 Das erste liest Tasten und Sticks aus und übersetzt sie in eine Belegung, die für beide Controller-Typen gleich ist.
 Die beiden anderen, eines für Arme und Hände und eines für das Gehen, erhalten nur diese Belegung und wissen deshalb nicht, welcher Controller angeschlossen ist.
@@ -749,7 +750,7 @@ Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App n�
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen kommunizieren können \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
 Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
-Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC, Hash-based Message Authentication Code) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
+Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
 Das Koppeln beschreibt \anh{smartphone}.
 Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, der die Inhalte gegen Fälschung und Wiederholung schützen soll.
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319
@@ -787,7 +788,7 @@ Dieser Weg umgeht Armregler, Kollisionsprüfung und Begrenzer und ist für Proje
 \label{sec:navigation}
 % Basis: Doku 31-T-Navigation.md (Wegweiser), NOTICE.md; Code navigation/*.py.
 Die autonome Navigation ermöglicht es, dem Roboter in der Simulation einen Zielpunkt zu geben, den er dann selbständig anläuft.
-Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot, das eine Navigation mit MOLA-Odometrie und Pfadplaner mitbringt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
+Pfadplaner, Pfadfolger und Kartenerzeugung stammen in ihrem Kern aus G1Pilot, das eine Navigation mit Odometrie und Pfadplaner mitbringt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.04}.
 Der Planer sucht im Belegungsraster einen kurzen Weg mit wenigen Kurven und einem Sicherheitsabstand von 0,30\,m um Objekte, und der Folger erzeugt daraus Befehle eines virtuellen Controllers.
 Diese gehen über dieselben Kanäle wie die Befehle der Bedienwege an den Ersatzregler (Abschnitt~\ref{sec:ersatzregler}), sodass Zeitüberwachung, Grenzen und Not-Halt auch für die Navigation gelten.
 % DB: g1pilot/NOTICE.md:15-22; g1pilot/g1pilot/navigation/dijkstra_planner.py:42-64,157-166; g1pilot/g1pilot/navigation/nav2point.py:15-35; g1pilot/g1pilot/teleoperation/joy_mux.py:17-70,157-170;

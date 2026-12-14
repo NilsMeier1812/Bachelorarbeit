@@ -13,3 +13,9 @@ belege:
   kernaussage: FCL bietet diskrete und kontinuierliche Kollisionserkennung, Abstandsberechnung und Eindringtiefenschätzung.
   quelle: exzerpt
   kommentar: Kap. 4.2.2
+- id: Pan2012.03
+  seite: '1'
+  zitat: We present a new collision checking library, labeled FCL (Flexible Collision Library), which provides a unified interface to perform different proximity queries.
+  kernaussage: FCL steht für Flexible Collision Library und bietet eine einheitliche Schnittstelle für verschiedene Abstandsabfragen.
+  quelle: exzerpt
+  kommentar: Langform FCL (Prüfbericht K4-10, 14.12.)
