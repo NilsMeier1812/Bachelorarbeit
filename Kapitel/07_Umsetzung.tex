@@ -555,13 +555,16 @@ Ihre Kenndaten nennt Abschnitt~\ref{sec:haende_sdt}.
 Jeder ihrer sechs Freiheitsgrade \cite{Inspire2024}\ev{Inspire2024.03} nimmt einen Winkelwert von 0 bis 1000 an \cite{Inspire2024}\ev{Inspire2024.07}, wobei der Wert 1000 für den ganz geöffneten Finger steht \cite{Inspire2024}\ev{Inspire2024.09}.
 Die Umgebung bildet jeden dieser Werte auf die gekoppelten Gelenke ab.
 Die gemeinsame Schnittstelle läuft mit 50\,Hz, nimmt Fingerziele aus Posen und Bedienoberfläche an und gibt die Winkel als Gelenkzustand und Kräfte und Taktilwerte in einer eigenen Statusnachricht zurück.
-Hinter ihr stehen drei austauschbare Anbindungen: eine reine Anzeige ohne Physik und Kraft, deren Finger dem Sollwert mit begrenzter Geschwindigkeit folgen, die Kontaktphysik in der Simulation und Modbus TCP im Realbetrieb. %Austauschbar passt hier nicht ganz, oder? sim nd real sind austauschbar, aber die reine Anzeige ist ja immer da. Dann kann man auch besser zwischen: immer da -> anzeigge , austauschbar sim real unterscheiden
+% 14.12. (Nils: „austauschbar“ passt nicht). Laut bridge.py:46-63,127-157 @7fe95c5 läuft immer genau eine Anbindung (Parameter backend), die reine Anzeige ist nicht immer da, sondern Rückfall ohne Physik.
+Hinter ihr steht je nach Betriebsart eine von zwei Anbindungen, in der Simulation die Kontaktphysik und im Realbetrieb Modbus TCP.
+Als dritte Anbindung gibt es eine reine Anzeige ohne Physik und Kraft, deren Finger dem Sollwert mit begrenzter Geschwindigkeit folgen.
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/joint_map.py:1-61 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/bridge.py:45,49,195-208 @7fe95c5,
 %     g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:51-108,111-387,390-515,518-564 @c50a8bf, g1pilot/launch/bringup_sim.launch.py:171-183 @c50a8bf, g1pilot/launch/bringup_real.launch.py:197-210 @c50a8bf, unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:61-90,403-416 @c50a8bf
 
 Die in der Simulation voreingestellte Kontaktphysik bewegt die Finger je Hand über 12 Positionsservos, deren Verstärkung das Physikmodell festlegt \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.02}.
 Berührungssensoren \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.08} in 17 Taktilzonen je Hand messen den Kontakt, und die Summe der Zonen eines Fingers ergibt seine Kraft.
-Übersteigt die Kraft eines Fingers die eingestellte Grenze, voreingestellt 500\,g Gewichtskraft (rund 4,9\,N), öffnet die Anbindung ihn im Verhältnis zur Überschreitung. %Der satz passt noch nicht ganz. evtl in zwei sätze tennen und geanuer erläutern, dass die finger austomatisch wieder geofnet werden, wenn ein kraft zu hoch ist
+Für jeden Finger gilt eine Kraftgrenze, voreingestellt 500\,g Gewichtskraft (rund 4,9\,N).
+Drückt ein Finger stärker, öffnet die Anbindung ihn selbsttätig ein Stück, und zwar umso weiter, je stärker die Grenze überschritten ist.
 Sie bildet so die reale Hand nach, deren Greifkraft sich ebenfalls über Kraftschwellen einstellen lässt \cite{Inspire2024}\ev{Inspire2024.01}.
 % DB: g1pilot/g1pilot/manipulation/inspire_ftp/backends.py:111-387 @7fe95c5, g1pilot/g1pilot/manipulation/inspire_ftp/model.py:18-35 @7fe95c5
 
@@ -574,7 +577,7 @@ Ein Not-Halt schaltet in Simulation und Realbetrieb beide Hände ab, und die rea
 \subsection{Austauschbare Hand-Profile}
 \label{sec:hand_profile}
 % Basis: Code unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py, g1pilot/g1pilot/utils/hand_profile.py, g1pilot/start.sh @eb38574.
-Eigene Hände und andere Endeffektoren lassen sich in G1-CORVIS ohne Änderung am Programm anbauen, weil ein Hand-Profil sie beschreibt. %Weil ein Hand-Profil sie beschreibt klingt klobig und ist ja auch nicht ganz der grund warum es kkeinen code braucht. eher sowas wie: ,weil sie durch ein vereinheitliches Handprofil breschrieben werden
+Eigene Hände und andere Endeffektoren lassen sich in G1-CORVIS ohne Änderung am Programm anbauen, weil sie durch ein einheitliches Hand-Profil beschrieben werden.
 Das gilt in der Simulation wie am realen Roboter (Abschnitt~\ref{sec:andockpunkte}).
 Ein Profil besteht aus einer Beschreibungsdatei und einem Netz der Handform, aus denen ein Generator alle Modelle erzeugt, die die Umgebung braucht.
 Die Beschreibung nennt Masse, Montage am Handgelenk, Werkzeugpunkt und die erlaubte Zahl konvexer Teile.
@@ -615,10 +618,11 @@ Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die An
 % ======================================================================
 \section{Bedienwege}
 \label{sec:bedienwege}
-Die Bedienwege senden nur Befehle, sodass Bewegungslogik und Schutzmechanismen in den Funktionsknoten liegen. %Nur befehle an wen? grade macht der satz keinen sinn und erklärt es nicht wirklich. Vorschlag:
-%Die Bedienwege sind die Bereiche in den der Nutzer den Roboter steuern kann. Sie führen aber selber keine Bewegungen aus, sondern senden nur Befehle an die Funktionsknoten. Das führt dazu, dass Bewegunglogik und Schützmechanismen in den Funktionsknoten nicht umgangen werden können
-
-Ausgenommen ist allein der direkte Zugang über DDS, im Low-Level Modus, der die Funktionsknoten bewusst umgeht (Abschnitt~\ref{sec:entwickler_api}).
+% 14.12. nach Nils' Vorschlag.
+Über die Bedienwege steuern Bedienende den Roboter.
+Sie führen selbst keine Bewegung aus, sondern senden nur Befehle an die Funktionsknoten.
+So liegen Bewegungslogik und Schutzmechanismen allein in den Funktionsknoten und lassen sich über die Bedienwege nicht umgehen.
+Ausgenommen ist allein der direkte Zugang über DDS im Low-Level-Modus, der die Funktionsknoten bewusst umgeht (Abschnitt~\ref{sec:entwickler_api}).
 Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zur Herstellerschnittstelle, der die Aufteilung aus Abschnitt~\ref{sec:bedienwege_konzept} umsetzt.
 % DB: g1pilot/docs/10-T-Demo-GUI.md (Grundsatz), g1pilot/g1pilot/teleoperation/demo_gui.py:1174 (Anbindung des Smartphones an die Bedienoberfläche), g1pilot/g1pilot/manipulation/arm_api.py:3-30 (Brücke ohne Regellogik) @7fe95c5
 
@@ -630,9 +634,7 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
-%Diese Abbildung bitte nochmal h gründlich prüfen ob da alles passt. Was bedeutet die strichel linie um Bedienoberfläche und Vermittlungsschicht
-%Auch auf vollständigkeit und richtigkeit prüfen. Wurde ein knoten vergessen?
-%Absatz drunter bis anfang 6.6.1 noch nicht gelesen. ändert sich ja evtl mit abb 6.14. bitte markieren und erinnern danach zu lesen
+% 14.12. (Nils): Prüfung der Abbildung und offene Lesestelle (bis 6.6.1) stehen im Stand-Doc (E5, P8).
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Topics (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
 Die Bedienwege überwachen, ob ihre Eingaben rechtzeitig eintreffen, damit ein Ausfall von Gerät oder Verbindung zum Halt führt.
@@ -647,9 +649,16 @@ Nur der direkte Zugang über DDS hat keine Zeitüberwachung, weil er die Funktio
 
 \subsection{Bedienoberfläche}
 \label{sec:bedienoberflaeche}
-Die Bedienoberfläche ist ein Fenster, das Befehle sendet und Zustände anzeigt (Abschnitt~\ref{sec:komponenten}).
-Sie rechnet höchstens Handziele aus den Tasten. Gelenkwinkel und Bahnen rechnet erst der Armregler. %Der satz stegt völlig alleine und out of context. bzw vorher mindestens noch einen satz mehr zur Bedienoberfläche bevor einschränkungen kommen
-Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste (Bereich 1) wählt Modus (Gehen oder Greifen) und die Ansicht der Bedienoberfläche. Außerdem lassen sich noch die Controller Belegung anzeigen und die Verbindung zum Smartphone aufbauen. Die Arbeitsfläche (Bereich 2) enthält immer nur die Funktionen des ausgewähltem Modus. Die Seitenleiste (Bereich 3) zeigt zu jeder Zeit den Not-Halt und Voll-Notaus (siehe Anforderung X Nothalt immer da). In der Statusleiste (Bereich 4) meldet die Umgebung Zustand und Verlauf. %Prüfen und verweis korrekt setzen. 
+% 14.12. (Nils): Bereiche nach seinem Text, Kopfleiste geprüft an G1@7fe95c5 g1pilot/docs/10-A-Demo-GUI.md „Aufbau“ und „Kopfleiste rechts“ (Controller-Belegung nur bei aktivem Controller, Handy startet Bluetooth und Koppeln).
+Die Bedienoberfläche ist ein Fenster am PC, über das die bedienende Person den Roboter ohne Programmcode bedient (Abschnitt~\ref{sec:komponenten}).
+Abbildung~\ref{fig:bedienoberflaeche} zeigt ihre vier Bereiche.
+In der Kopfleiste (1) wählt die bedienende Person den Modus, Gehen oder Greifen, und die Ansicht der Oberfläche.
+Dort lassen sich außerdem die Tastenbelegung eines angeschlossenen Controllers anzeigen und die Verbindung zum Smartphone aufbauen.
+Die Arbeitsfläche (2) enthält immer nur die Funktionen des gewählten Modus.
+Die Seitenleiste (3) zeigt Not-Halt und Voll-Notaus jederzeit an, damit ein Halt nach \anf{schutz} immer erreichbar ist.
+In der Statusleiste (4) meldet die Umgebung Zustand und Verlauf.
+Die Oberfläche selbst sendet nur Befehle und zeigt Zustände an.
+Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet erst der Armregler.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1195-1201,1370-1431 @7fe95c5
 
 \begin{figure}[htbp]
@@ -662,15 +671,20 @@ Abbildung~\ref{fig:bedienoberflaeche} zeigt vier Bereiche: Die Kopfleiste (Berei
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 Die Wahl von Modus, Handauswahl und Tempostufen in Abbildung~\ref{fig:bedienoberflaeche} teilen sich Bedienoberfläche und Controller über eine gehaltene Zustandsmeldung, die auch später startenden Teilnehmern zugestellt wird \cite{Macenski2022}\ev{Macenski2022.15}.
-Jedes Feld trägt einen eigenen, stets über jeden gesehenen hinaus erhöhten Zeitstempel, sodass der neueste Stand gilt und Uhrabweichungen zwischen Prozessen keine Wahl verdrängen. %Der satz ist super verwirrend
+% 14.12. (Nils: Satz verwirrend) neu formuliert, Inhalt gleich.
+Ändern beide dieselbe Wahl kurz nacheinander, gilt immer die zuletzt getroffene.
+Dafür bekommt jede Wahl einen Zeitstempel, der stets höher ist als jeder bisher gesehene, sodass auch abweichende Uhren der Prozesse die Reihenfolge nicht verfälschen.
 % DB: g1pilot/g1pilot/teleoperation/shared_state.py:3-28,43,47-53,60-107 @b58d319
 
+% 14.12. (Nils): Bezug zur Bedienoberfläche ergänzt, Basis tab:bedienwege (Einsatz und Einschränkungen je Bedienweg).
+Posen und Abläufe legt die bedienende Person auf der Bedienoberfläche an und startet sie dort.
+Das Smartphone fährt gespeicherte Posen an, und der Controller ruft Posen über eine Schnellwahl ab und schaltet Abläufe weiter.
 Posen, relative Bewegungen, Abläufe und die Zuordnung der Schnellwahlplätze stehen in einem gemeinsamen Posenspeicher (Abschnitt~\ref{sec:posen_ablaeufe}).
 Eine Pose speichert nur das zuletzt kommandierte Gelenkziel als Endpunkt, weil die Bahn beim Anfahren neu geplant wird (Abschnitt~\ref{sec:bahnplaner}).
 Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der nächste Schritt über den Armregler gesendet wird.
 % 11.12. (Nils): Sim soll wie real Schritt für Schritt laufen, Code folgt (todo-nils), Text nimmt das vorweg.
 Voreingestellt wartet ein Ablauf vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
-Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf. %Ich bin mir bei dem Abschnitt ein wenig unsicher. Irgendwie fehlt der bezug zur Bedienoberfläche. Also inhaltliich super, aber ein neuer leser weiß ja zb noch gar nicht so richtig, dass man Posen aus der Bedienoberfläche startet. Das fehlt hier bisschen
+Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2802-2813; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:179-201,2175-2229 @7fe95c5
 
 Der Not-Halt-Knopf schaltet Arme und Gehen weich und bricht laufende Abläufe, die Navigation und den Auto-Start ab.
@@ -679,7 +693,8 @@ Schon das Drücken löst den normalen Not-Halt aus. Erst das Halten über 1,5\,s
 Quittiert wird real über den Startknopf und in der Simulation über die nächste Modusauswahl, und nach einem quittierten Voll-Notaus bleibt der reale Roboter gedämpft.
 Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:153,1303-1321,1795-1810,2480-2559 @b58d319
-%Idee Prüfen: jede Funktion die genannt wird, als einzel scrennshots (also zb nur not-halt und voll-notaus) in den anhang und immer verlinken. im text weiter ein beispiel bild und im anhangh alle genannten funktionen als kleinen auschnitt
+% 14.12. (Nils): Idee Einzel-Screenshots im Anhang steht als E6 im Stand-Doc.
+
 \subsection{Controller}
 \label{sec:controller}
 Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, bedient Arme, Hände und Gehen über drei getrennte Programme.
