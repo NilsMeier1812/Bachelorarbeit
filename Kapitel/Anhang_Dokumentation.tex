@@ -154,6 +154,42 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
 
 % ----------------------------------------------------------------------
+\section{Ansichten der Bedienoberfläche}
+\label{anh:oberflaeche}
+% DB: g1pilot/docs/10-A-Demo-GUI.md:52-75@7fe95c5 (Ansicht Touch | Controller, Inhalte je Modus, Pose-Schnellwahl), :138-167 (GEHEN: Manuell gehen, Tempo, AUTO NAV, Stationen)
+% Bildschirmfotos von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+Die Bedienoberfläche (Abschnitt~\ref{sec:bedienoberflaeche}) zeigt in der Arbeitsfläche nur die Funktionen des gewählten Modus.
+Abbildung~\ref{fig:anh_gehen} zeigt den Modus Gehen in der Simulation.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-gehen.png}
+    \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts).}
+    \label{fig:anh_gehen}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Links wird der Roboter über einen Knopf zum Ziehen oder über Pfeile gesteuert, die gedrückt gehalten werden müssen. Beim Loslassen bleibt er stehen.
+Die Tempostufen Langsam und Normal wirken als Faktor auf die Geschwindigkeit, die schnellste Stufe ist nur am Controller wählbar.
+Rechts schaltet AUTO NAV die autonome Navigation ein, deren Ziel in RViz gesetzt oder als Station der Szene gewählt wird.
+
+In der Kopfleiste schaltet die bedienende Person außerdem zwischen den Ansichten Touch und Controller um.
+Dabei ändert sich nur die Anzeige, Modus und Schutzmechanismen bleiben gleich.
+Abbildung~\ref{fig:anh_controller_ansicht} zeigt den Modus Greifen in der Ansicht Controller.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-greifen-controller.png}
+    \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen in der Ansicht Controller mit Zustand des Controllers, Posen und Belegung (links) sowie Pose-Schnellwahl und Abläufen (rechts).}
+    \label{fig:anh_controller_ansicht}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+In dieser Ansicht fehlen die Bedienelemente, die ohnehin am Controller liegen, etwa die Joysticks auf dem Bildschirm.
+Die Karte Controller zeigt, welche Hand, welche Stickfunktion und welches Tempo am Controller gerade gewählt sind.
+Die Pose-Schnellwahl zeigt die 16 Plätze mit den zugeordneten Posen. Die Zeile entspricht der ersten Richtung am Steuerkreuz, die Spalte der zweiten.
+
+% ----------------------------------------------------------------------
 \section{Belegung des Controllers}
 \label{anh:controller}
 % DB: g1pilot/docs/11-A-Controller.md:3-10,39-65@7fe95c5 (Belegung), :58-59,87-114,253-275 (GEHEN, Geh-Tempo nur R1/L1 seit PR #82), :218-251 (Schnellwahl), :403-434 (Xbox), :573-600 (Realbetrieb)
@@ -180,6 +216,19 @@ Am realen Roboter beginnt der Controller mit der langsamsten Stufe und erlaubt h
 Gehen ist dort nur möglich, wenn der Roboter schon an der Bedienoberfläche in den Gehmodus geschaltet wurde.
 Einen Not-Halt kann der Controller absichtlich nicht quittieren.
 Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung nur über RViz und Vibration kommt.
+Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch in einem eigenen Fenster (Abbildung~\ref{fig:anh_belegung_fenster}).
+
+% DB: g1pilot/docs/10-A-Demo-GUI.md:106-107@7fe95c5 (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
+\begin{figure}[htbp]
+    \centering
+    % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-belegung.png}
+    \caption[Fenster mit der Belegung des PS4-Controllers]{Fenster der Bedienoberfläche mit der Belegung des PS4-Controllers, gegliedert nach Aufgaben.}
+    \label{fig:anh_belegung_fenster}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und bewegen, Modus und Gehen, Hüfte, Abläufe und Posen sowie Sicherheit.
 
 % ----------------------------------------------------------------------
 \section{Smartphone koppeln}
@@ -194,6 +243,21 @@ Gekoppelt wird einmalig in vier Schritten:
     \item Auf dem Smartphone Name und Code eingeben und in der Geräteauswahl des Browsers den Roboter wählen.
     \item Für jede Sitzung danach „Mit G1 verbinden“ und zum Bedienen „Bedienen“ tippen, um die Steuerhoheit zu übernehmen.
 \end{enumerate}
+Abbildung~\ref{fig:anh_handy_zugang} zeigt das Fenster der Bedienoberfläche für diese Schritte.
+
+% DB: g1pilot/docs/12-A-Handy.md:29-55@7fe95c5 (Einrichten und Koppeln)
+\begin{figure}[htbp]
+    \centering
+    % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+    \includegraphics[width=0.5\textwidth]{Bilder/kap7/gui-handy-zugang.png}
+    \caption[Fenster zum Koppeln des Smartphones]{Fenster der Bedienoberfläche zum Koppeln des Smartphones mit Verbindungsstand, QR-Code der Webseite, Kopplung als Bediener oder nur zur Ansicht und den gekoppelten Geräten.}
+    \label{fig:anh_handy_zugang}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Oben zeigt das Fenster, ob der Bedienrechner über Bluetooth erreichbar und ein Smartphone verbunden ist.
+Darunter folgen der QR-Code für Schritt 1 und die beiden Arten der Kopplung für Schritt 2.
+Unten stehen die gekoppelten Smartphones, die sich dort auch wieder entfernen lassen.
 Abbildung~\ref{fig:anh_smartphone} zeigt die Seite auf dem Smartphone.
 
 \begin{figure}[htbp]

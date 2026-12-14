@@ -679,6 +679,22 @@ Dafür bekommt jede Wahl einen Zeitstempel, der stets höher ist als jeder bishe
 % 14.12. (Nils): Bezug zur Bedienoberfläche ergänzt, Basis tab:bedienwege (Einsatz und Einschränkungen je Bedienweg).
 Posen und Abläufe legt die bedienende Person auf der Bedienoberfläche an und startet sie dort.
 Das Smartphone fährt gespeicherte Posen an, und der Controller ruft Posen über eine Schnellwahl ab und schaltet Abläufe weiter.
+Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung~\ref{fig:posen_editor}).
+
+% DB: g1pilot/docs/10-A-Demo-GUI.md:215-229@7fe95c5 (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), g1pilot/docs/23-A-Posen-und-Ablaeufe.md:9-14@7fe95c5 (Pose, relative Bewegung, Ablauf)
+% Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
+  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}
+  \label{fig:posen_editor}
+\end{figure}
+\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+
+Links in Abbildung~\ref{fig:posen_editor} stehen die gespeicherten Abläufe, in der Mitte die Schritte des gewählten Ablaufs in ihrer Reihenfolge.
+Rechts stehen alle Posen nach Kategorien geordnet und darüber die relativen Bewegungen.
+Eine relative Bewegung verschiebt die Hände um einen festen Betrag ab ihrer aktuellen Stellung, im Beispiel um 5\,cm nach unten.
+Jeder Schritt verweist nur auf eine Pose oder eine relative Bewegung, sodass dieselbe Pose in mehreren Abläufen und auch mehrfach in einem Ablauf stehen kann.
 Posen, relative Bewegungen, Abläufe und die Zuordnung der Schnellwahlplätze stehen in einem gemeinsamen Posenspeicher (Abschnitt~\ref{sec:posen_ablaeufe}).
 Eine Pose speichert nur das zuletzt kommandierte Gelenkziel als Endpunkt, weil die Bahn beim Anfahren neu geplant wird (Abschnitt~\ref{sec:bahnplaner}).
 Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der nächste Schritt über den Armregler gesendet wird.
@@ -698,10 +714,11 @@ Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 \subsection{Controller}
 \label{sec:controller}
 Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, bedient Arme, Hände und Gehen über drei getrennte Programme.
-Das erste spricht das Gerät an und ordnet Tasten und Achsen beider Controller-Typen einer festen Belegung zu, sodass die Programme dahinter nicht wissen, welcher Controller angeschlossen ist. %"Das erste"?! was?
-Ohne Verbindung sendet es nichts, auch keinen eingefrorenen Wert, damit ein Ausfall als ausbleibende Nachricht beim Empfänger ankommt. %Was ist "es"? nicht der controller, oder? was ist dann es?
-Darauf setzen je ein Programm für Arme und Hände und eines für das Gehen auf.
-Weil die Bedienlogik dieser beiden Programme vom Gerät getrennt ist, lässt sie sich mit simulierten Tastendrücken ohne angeschlossenen Controller testen.%Der ganze absatz ist irgendwie komisch
+Das erste ist ein Geräteprogramm, das den Controller ausliest und Tasten und Achsen beider Controller-Typen in eine gemeinsame Belegung übersetzt.
+Die beiden anderen Programme, eines für Arme und Hände und eines für das Gehen, erhalten nur diese Belegung und wissen deshalb nicht, welcher Controller angeschlossen ist.
+Ist kein Controller verbunden, sendet das Geräteprogramm nichts, auch nicht den zuletzt gelesenen Tastenzustand.
+So kommt ein Verbindungsabbruch beim Empfänger als ausbleibende Nachricht an und nicht als scheinbar gültiger, eingefrorener Wert.
+Weil die Bedienlogik der beiden anderen Programme vom Gerät getrennt ist, lässt sie sich mit simulierten Tastendrücken ohne angeschlossenen Controller testen.
 % DB: g1pilot/g1pilot/teleoperation/ps4_layout.py:1-20; g1pilot/g1pilot/teleoperation/ps4_joystick.py:1-48,381-398; g1pilot/g1pilot/teleoperation/ps4_walk.py:68-73 (WalkLogic ohne ROS);
 %     g1pilot/docs/11-T-Controller.md:9-12,23-30 (Tests mit simuliertem Gerät) @c50a8bf
 
