@@ -5,15 +5,15 @@
 % Stand PR #62 (vor Merge, nach Merge BA-Stable-Hash eintragen): Zielprüfung an der exakten Geometrie (:733-744),
 % Startbahn "30 cm anheben" (:780-783).
 \begin{tikzpicture}[ba, node distance=6mm,
-    stufe/.style={ba block, minimum width=21mm, text width=19mm, minimum height=24mm, font=\footnotesize},
-    ende/.style={ba block, minimum width=21mm, text width=19mm, minimum height=8mm, font=\footnotesize}]
+    stufe/.style={ba block, minimum width=21mm, text width=19mm, minimum height=27mm, font=\footnotesize},
+    ende/.style={ba block, minimum width=21mm, text width=19mm, minimum height=27mm, font=\footnotesize}]
   % Stufen in Prüfreihenfolge
   \node[stufe] (z) {\textbf{Vorab}\\ Zielprüfung: Eigenkollision, Eindringtiefe};
   \node[stufe, right=of z] (s1) {\textbf{Stufe 1}\\ Gerade im Gelenkraum};
   \node[stufe, right=of s1] (s2) {\textbf{Stufe 2}\\ Optimierung, vier Startbahnen, Abstand $C$};
   \node[stufe, right=of s2] (s3) {\textbf{Stufe 3}\\ RRT-Connect mit $C_\mathrm{min}$, dann Glättung};
   \node[stufe, right=of s3] (s4) {\textbf{Stufe 4}\\ kleinerer Abstand, auch über Lauf-Pose};
-  \node[ende, right=of s4, draw=baAkzent, text=baAkzent] (nw) {kein Weg\\ gefunden};
+  \node[ende, right=of s4, draw=baAkzent, text=baAkzent] (nw) {kein Weg\\ gefunden,\\ Zeit\\ abgelaufen\\ oder\\ abgebrochen};
   % „Ziel abgelehnt“ genau so hoch wie der Kasten „Abschlussprüfung“ (Oberkante 8 mm, Unterkante 18 mm unter den Stufen)
   \coordinate (aba) at ($(z.south west)+(0,-8mm)$);
   \coordinate (abb) at ($(z.south east)+(0,-18mm)$);
@@ -37,6 +37,10 @@
   \draw[ba block hervor] (zpa) rectangle (zpb);
   \node[font=\footnotesize, align=center] (zp) at ($(zpa)!0.5!(zpb)$)
         {\textbf{Abschlussprüfung bestanden}\\ $\rightarrow$ Zeitparametrierung $\rightarrow$ Bahn an den Armregler};
-  \foreach \s in {s1, s2, s3, s4}
+  % 14.12. (Nils, E4): Abwärtspfeile mit „gültig“ beschriften, ggf. wieder entfernen
+  \foreach \s in {s1, s2, s3, s4} {
     \draw[ba pfeil] (\s.south) -- (\s.south |- zpa);
+    \path (\s.south) -- (\s.south |- zpa) coordinate[pos=0.5] (gm);
+    \node[font=\footnotesize, text=baGrau, anchor=west, inner xsep=1.5mm] at (gm) {gültig};
+  }
 \end{tikzpicture}

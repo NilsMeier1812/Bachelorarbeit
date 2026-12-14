@@ -17,8 +17,8 @@
   % ---------------- Spaltenköpfe ----------------
   \node[kopf] at (1.45,0.85) {Eingabe};
   \node[kopf] at (5.2,0.85)  {Bedienprogramm};
-  \node[kopf] at (9.05,0.85) {Befehls-Topics};
-  \node[kopf] at (13.15,0.85) {Zielprogramme mit\\Schutzmechanismen};
+  \node[kopf] at (9.45,0.85) {Befehls-Topics};
+  \node[kopf] at (13.45,0.85) {Zielprogramme mit\\Schutzmechanismen};
   % ---------------- Eingabe und Bedienprogramme (Zeilen y = 0, -1,2, ... -4,8) ----------------
   \node[ein]  (E1) at (1.45,0)    {Bildschirm,\\Maus};
   \node[ein]  (E2) at (1.45,-1.2) {Smartphone\\(Browser, BLE)};
@@ -33,30 +33,34 @@
   % Bedienoberfläche und Vermittlungsschicht laufen in einem Prozess
   \draw[ba gruppe] (3.3,0.675) rectangle (7.1,-1.875);
   % ---------------- Befehlsthemen ----------------
-  \draw[ba gruppe] (7.5,0.675) rectangle (10.6,-5.475);
+  % 14.12. (Nils, E5): Topics-Rahmen grau durchgezogen (Gruppe), Prozessrahmen bleibt gestrichelt
+  \draw[draw=baGrau, ba normal, rounded corners=3pt] (7.9,0.675) rectangle (11.0,-5.475);
   % 03.12. (Nils): Not-Halt nicht mehr auf Höhe der HTTP-Brücke. Zielmarker und HTTP-Brücke senden nur Armziele
   %   (interactive_marker.py:102-103, arm_api.py:89-95 @c50a8bf), deshalb stehen die Ziele unten auf ihrer Höhe.
   % 03.12. (Code-Prüfung): Jede Zeile eines Bedienprogramms zeigt auf ein Thema, das es wirklich sendet.
   %   Smartphone sendet keine Fahrbefehle (phone/link.py:210-316), deshalb Modus und Freigabe auf seiner Höhe.
-  \node[thema] at (9.05,0)    {Not-Halt};
-  \node[thema] at (9.05,-1.2) {Modus und\\Freigabe};
-  \node[thema] at (9.05,-2.4) {Fahrbefehle};
-  \node[thema, minimum height=21.5mm] at (9.05,-4.2) {Ziele für Arme\\und Hände};
+  \node[thema] at (9.45,0)    {Not-Halt};
+  \node[thema] at (9.45,-1.2) {Modus und\\Freigabe};
+  \node[thema] at (9.45,-2.4) {Fahrbefehle};
+  \node[thema, minimum height=21.5mm] at (9.45,-4.2) {Ziele für Arme\\und Hände};
   % ---------------- Zielprogramme (07.12., Nils: Herstellerschnittstelle in dieser Spalte, spart eine Zeile) ----------------
   % Zielprogramme auf den Zeilen 0, -1,2, -2,4. Die Pfeile von den Befehlsthemen treffen die Lücken zwischen den Kästen,
   % damit keine Zuordnung Thema -> Zielprogramm behauptet wird (jedes Zielprogramm abonniert nur seine Themen).
-  \draw[ba gruppe] (11.3,0.675) rectangle (15.0,-3.075);
-  \node[ziel] (Z1) at (13.15,0)    {Armregler};
-  \node[ziel] (Z2) at (13.15,-1.2) {Fortbewegung};
-  \node[ziel] (Z3) at (13.15,-2.4) {Hände};
+  \draw[ba gruppe] (11.6,0.675) rectangle (15.3,-3.075);
+  \node[ziel] (Z1) at (13.45,0)    {Armregler};
+  \node[ziel] (Z2) at (13.45,-1.2) {Fortbewegung};
+  \node[ziel] (Z3) at (13.45,-2.4) {Hände};
   % ---------------- Herstellerschnittstelle (unten in der Spalte, Zeile der HTTP-Brücke) ----------------
-  \node[ba block, fill=baHellgrau!40, font=\footnotesize, minimum width=31mm, minimum height=9.5mm, text width=28mm] (HS) at (13.15,-4.8)
+  \node[ba block, fill=baHellgrau!40, font=\footnotesize, minimum width=31mm, minimum height=9.5mm, text width=28mm] (HS) at (13.45,-4.8)
     {Herstellerschnitt-\\stelle (DDS)};
   % ---------------- Pfeile ----------------
   \foreach \i in {1,2,3,4,5} {\draw[ba pfeil] (E\i.east) -- (P\i.west);}
-  \draw[ba pfeil] (7.1,0)    -- (7.5,0);
-  \draw[ba pfeil] (7.1,-1.2) -- (7.5,-1.2);
-  \foreach \i in {3,4,5} {\draw[ba pfeil] (P\i.east) -- (P\i -| 7.5,0);}
-  \foreach \y in {-0.6,-1.8} {\draw[ba pfeil] (10.6,\y) -- (11.3,\y);}
-  \draw[ba pfeil] (13.15,-3.075) -- (HS.north);
+  % Pfeile leicht zur Mitte des Topics-Rahmens (y = -2.4) geneigt, Endpunkt = Start + 0,2 * Abstand zur Mitte
+  \draw[ba pfeil] (7.1,0)    -- (7.9,-0.48);
+  \draw[ba pfeil] (7.1,-1.2) -- (7.9,-1.44);
+  \draw[ba pfeil] (P3.east) -- (7.9,-2.4);
+  \draw[ba pfeil] (P4.east) -- (7.9,-3.36);
+  \draw[ba pfeil] (P5.east) -- (7.9,-4.32);
+  \foreach \y in {-0.6,-1.8} {\draw[ba pfeil] (11.0,\y) -- (11.6,\y);}
+  \draw[ba pfeil] (13.45,-3.075) -- (HS.north);
 \end{tikzpicture}
