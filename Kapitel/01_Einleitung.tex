@@ -25,28 +25,28 @@ Dort können sie vor allem repetitive und arbeitsintensive Aufgaben übernehmen 
 Zunehmend werden sie für industrielle Aufgaben vorgeschlagen, die auf den menschlichen Körper ausgelegt sind \cite{Ding2026}\ev{Ding2026.11}.
 
 % Komplikation: Kosten, unklarer Nutzen, Sicherheit, Fachwissen
-Dem Potenzial stehen jedoch mehrere Hemmnisse gegenüber, die den Einsatz humanoider Roboter in vielen Bereichen erschweren.
+Dem Potenzial stehen jedoch mehrere Hindernisse gegenüber, die den Einsatz humanoider Roboter in vielen Bereichen erschweren.
 Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung humanoider Roboter \cite{Tong2024}\ev{Tong2024.09}.
 Schon bei kollaborierenden Robotern (Roboter für die Zusammenarbeit mit dem Menschen) bleibt die Verbreitung gering, obwohl ihr hohes Anwendungspotenzial als unbestritten gilt \icite{Berx2022}\ev{Berx2022.01}.
 Als wichtigste Hürde für ihre Einführung nennt eine Studie aus dem Jahr 2022 fehlendes Wissen, gefolgt unter anderem von technischen Eigenschaften, Sicherheit und Kosten \cite{Berx2022}\ev{Berx2022.02}.
-Die Erprobung im realen Einsatz ist zudem zeitaufwendig, teuer, fehleranfällig und potenziell gefährlich und erst möglich, wenn Software und Hardware ausgereift sind \cite{Afzal2021}\ev{Afzal2021.01}.
-Für humanoide Roboter stellt sich die Frage der Sicherheit besonders: Die meisten bestehenden Robotiknormen setzen feste oder statisch stabile Systeme voraus und berücksichtigen die instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
+Die Erprobung im realen Einsatz ist zudem zeitaufwendig, teuer, fehleranfällig, potenziell gefährlich und erst möglich, wenn Software und Hardware ausgereift sind \cite{Afzal2021}\ev{Afzal2021.01}.
+Besonders für humanoide Roboter stellt sich die Frage der Sicherheit: Die meisten bestehenden Robotiknormen setzen feste oder statisch stabile Systeme voraus und berücksichtigen die instabile Fortbewegung eines Humanoiden nicht \cite{Prather2025}\ev{Prather2025.01}.
 % Ding2026.02 spricht von „protective stop“ und Stoppkategorie 0, daher neutral „Stopp durch Energieentzug“ statt „Not-Halt“ (Nils 09.12., Rückmeldung im Thread).
 Ein weiteres Problem für die Sicherheit betrifft das Anhalten, etwa bei einem Not-Halt.
 Ein Stopp durch Energieentzug bringt eine klassische Maschine in einen ungefährlichen Stillstand, ein laufender Zweibeiner hingegen stürzt dabei unkontrolliert. Dieser Sturz ist selbst wiederum eine Gefährdung \cite{Ding2026}\ev{Ding2026.02,Ding2026.03}.
 
 % Komplikation: Vorwissen
 Hinzu kommt für Humanoide ein hohes Maß an notwendigem Vorwissen.
-Wirksame Roboterprogrammierung setzt neben allgemeinen Programmierkenntnissen Wissen aus mehreren Disziplinen von der Regelungstechnik bis zur Mechatronik voraus \icite{Ajaykumar2021}\ev{Ajaykumar2021.02}.
+Wirksame Roboterprogrammierung setzt neben allgemeinen Programmierkenntnissen, Wissen aus mehreren Disziplinen, von der Regelungstechnik bis zur Mechatronik voraus \icite{Ajaykumar2021}\ev{Ajaykumar2021.02}.
 Die End-User-Roboterprogrammierung verfolgt deshalb das Ziel, diese Komplexität in Methoden zu überführen, die auch ohne umfangreiche Robotikerfahrung zugänglich sind \cite{Ajaykumar2021}\ev{Ajaykumar2021.03}.
 
 % Lösungsansatz: Simulation, aber nicht allein. Überleitung und Kürzung nach Nils (09.12.): ein Satz zu Kosten und Sicherheit, ein Satz zum Endnutzer.
 Kosten und Risiko der Erprobung lassen sich senken, indem ein Teil davon in die Simulation verlagert wird.
-Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als manuelles Testen mit echter Hardware \cite{Afzal2021}\ev{Afzal2021.02}.
+Simulationsbasiertes Testen gilt als vielversprechende Methode, die günstiger, sicherer und besser skalierbar ist als, manuelles Testen mit echter Hardware \cite{Afzal2021}\ev{Afzal2021.02}.
 
 Die Simulation ersetzt den Versuch am realen Roboter jedoch nicht.
-Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}, und der sichere Übergang von der Simulation in die reale Welt bleibt trotz der Fortschritte der Simulation eine Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
-Ein Grund ist die Lücke zwischen Simulation und Realität (auch Sim-to-Real-Lücke genannt), die durch Modellabweichungen zwischen simuliertem und realem System entsteht \icite{Tan2018}\ev{Tan2018.01}.
+Physisches Testen vor dem Einsatz bleibt zwingend \cite{Choi2021}\ev{Choi2021.02}, und der sichere Übergang von der Simulation in die reale Welt bleibt, trotz der Fortschritte der Simulation, eine Herausforderung \cite{Tong2024}\ev{Tong2024.06}.
+Ein Grund ist die Lücke zwischen Simulation und Realität (auch Sim-to-Real-Lücke genannt), die durch Modellabweichungen zwischen simulierten und realen Systemen entsteht \icite{Tan2018}\ev{Tan2018.01}.
 Dazu tragen unter anderem nicht modellierte Dynamik, falsche Simulationsparameter und numerische Fehler bei \cite{Tan2018}\ev{Tan2018.01}.
 Läuft derselbe Code unverändert in der Simulation und am realen Roboter, gilt eine bestandene Prüfung in der Simulation als starkes Indiz dafür, dass die Übertragung auf die Hardware gelingt \cite{Durrani2026}\ev{Durrani2026.03}.
 Daraus folgt der Ansatz dieser Arbeit: Eine Umgebung führt dieselben Funktionen zuerst in der Simulation und danach am realen Roboter aus.
