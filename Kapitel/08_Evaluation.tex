@@ -30,7 +30,7 @@ Eine Analyse wertet Programmcode und Konfiguration aus, und ein Test prüft auto
 Eine Messung liefert eine Größe mit Einheit aus aufgezeichneten Daten.
 Eine Demonstration führt eine Funktion nach festem Protokoll aus und hält fest, ob sie gelingt.
 % Nils 09.12.: Satz Afzal2021 (Tests im Feld) gestrichen, Versuche am Roboter liefen auch in der Sim, aber nicht zwingend vorher.
-Alle Versuche am Roboter liefen auch in der Simulation.
+Außer dem Videodreh liefen alle Versuche am Roboter auch in der Simulation.
 Fehlerfälle, die sich am Roboter nicht gefahrlos auslösen lassen, prüfen automatische Tests gegen eine Attrappe des Roboters.
 Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
@@ -66,12 +66,12 @@ Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{no
 % Nils 10.12. (Gutachten 2, E2): Kran immer locker, gespannt verhindert die Bedienoberfläche den Walk-Modus (zu wenig Last auf den Beinen).
 Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem lockeren Kran, sodass sein Gewicht auf den Beinen liegt. Beim Videodreh läuft er frei.
 In allen Versuchen am Roboter hält eine zweite Person die Fernbedienung des Herstellers.
-Diese Fernbedienung ist allen anderen Bedienwegen als Not-Halt übergeordnet.
+Mit ihr lässt sich der Roboter unabhängig vom PC dämpfen (Abschnitt~\ref{sec:schutzmechanismen}).
 
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_Testumgebung.tex
 % (anh:testumgebung). Label sec:testumgebung zeigt auf diesen Absatz (Kap. 8 verweist mehrfach darauf).
-Alle Versuche nutzen denselben Referenz-PC, dieselben Softwarestände und denselben Roboter (\anh{testumgebung}).
+Alle Versuche nutzen denselben Referenz-PC und denselben Roboter. Die Softwarestände nennt \anh{testumgebung}.
 % Basis: G1@65aaaa0 g1pilot/test/test_arm_controller_real.py (FakeG1), test_loco_client_real.py (FakeLoco)
 Die Attrappe ist ein Programm, das sich wie die Herstellerschnittstelle des G1 verhält, aber keinen Roboter ansteuert.
 In den Tests ersetzt sie nur diese Schnittstelle, die Programme des Realbetriebs laufen unverändert.
@@ -443,7 +443,7 @@ Der Not-Halt stellt sich nicht hinten an, muss aber trotzdem einen laufenden Vor
 Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
 Der Weg über Bluetooth selbst ist mit rund 30\,ms der kleinste Anteil.
 Insgesamt ist das Smartphone mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als zusätzlicher Not-Halt geeignet.
-Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die allen Bedienwegen übergeordnet ist (Abschnitt~\ref{sec:versuchsplan}).
+Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die unabhängig vom PC wirkt (Abschnitt~\ref{sec:versuchsplan}).
 
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
 Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht. Der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
@@ -543,7 +543,8 @@ Die Grenze sind feste Folgen ohne Wahrnehmung des Umfelds, deren Posen nur gelte
 \subsection{Modularer Aufbau}
 \label{sec:eval_modular}
 % Keine eigene Versuchsreihe (Betreuerin 23.11., Seitenbudget 24.11.: nur kurzer Punkt). Eigenleistung (Analyse am Code-Stand).
-G1-CORVIS ist in drei Container gegliedert, die sich zu zwei Profilen zusammenstellen lassen (Abbildung~\ref{fig:container_inhalt}), und bietet externen Projekten vier Andockpunkte (Abbildung~\ref{fig:andockpunkte}).
+G1-CORVIS ist in drei Container gegliedert, die sich zu zwei Profilen zusammenstellen lassen (Abbildung~\ref{fig:container_inhalt}).
+Externen Projekten bietet die Umgebung Andockpunkte auf drei Ebenen sowie über Daten wie Szenen und Posen (Abbildung~\ref{fig:andockpunkte}).
 % Tabelle tab:modular am 09.12. gestrichen (Nils), Inhalt steht in fig:container_inhalt und fig:andockpunkte.
 
 % DB: docker-compose.yml Dienste mujoco-sim (:25, profiles ["sim"]), g1pilot-sim (:67, ["sim"]), g1pilot-real (:159, ["real"]);
@@ -590,7 +591,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem er
         \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen das Umfeld & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt, Sicherheitstests ohne Fehler, Not-Halt im Gehen offen & teilweise & \ref{sec:eval_sicherheit}\\\hline
         \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung, Einrichtung im Terminal & teilweise & \ref{sec:eval_bedienaufwand}\\\hline
         \anf+{aufgaben} & nur Grundstellung, keine Posen oder Abläufe & Aufgaben als Daten, neue Aufgabe ohne Änderung am Code & erfüllt & \ref{sec:eval_aufgaben}\\\hline
-        \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, vier Andockpunkte, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
+        \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, Andockpunkte auf drei Ebenen, 19 einzeln startbare Funktionsknoten & erfüllt & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
 \FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)

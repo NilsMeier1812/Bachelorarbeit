@@ -575,7 +575,7 @@ Die Mechanismen orientieren sich an Vorgaben für Industrieroboter und Maschinen
 Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
 Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
 Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
-Mit dem Not-Halt auf jedem Bedienweg folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
+Mit dem Not-Halt an Bedienoberfläche, Controller und Smartphone folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
 Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
 
 % Art G (Ding2026.05, Prather2025.06) + Art E: Einordnung, unabhängige Ebene (N9: keine Aussage zu einer Gefährdungsbeurteilung)
@@ -584,7 +584,7 @@ Alle Mechanismen sind Softwarefunktionen auf einem handelsüblichen PC ohne sich
 Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, die den Roboter an der Fernbedienung des Herstellers unabhängig vom PC dämpfen kann, und die Sicherung am Kran.
 Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
 Bei Entwicklung auf der Low-Level-Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
-Ihr Not-Halt dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
+Ihre Notaus-Funktion dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 % 10.12.2026 (Nils): Fernbedienung wirkt im Realbetrieb mit laufender Umgebung (rt/arm_sdk und LocoClient sind keine Low-Level-Entwicklung).
 
 \subsection{Übergabe der Arme an den Onboard-Regler}
