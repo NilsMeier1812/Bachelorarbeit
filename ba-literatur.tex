@@ -69,7 +69,8 @@
     % Gilt für alle Einträge mit Verlag arXiv (Zotero: Repository/Publisher "arXiv").
     \map[overwrite]{
       \step[fieldsource=publisher, match=\regexp{\AarXiv\z}, final]
-      \step[fieldset=note, fieldvalue={Preprint}]
+      % „Preprint“ vor der DOI (Feld version), damit die DOI am Ende steht
+      \step[fieldset=version, fieldvalue={Preprint}]
     }
     % Version des Handbuchs (stand in Zotero unter "Extra")
     \map[overwrite]{
@@ -82,6 +83,8 @@
 % Ausgabe wie im FAPS-Leitfaden: "[Zugriff am: 20. Oktober 2015]. Verfügbar unter: URL"
 % Monatsnamen beim Zugriffsdatum ausgeschrieben, wie im Leitfaden.
 \ExecuteBibliographyOptions{urldate=long}
+% LF 5.5.2 (Nils 15.12.): „nach dem DOI folgt kein Punkt“. Endet der Eintrag mit der DOI, entfällt der Schlusspunkt.
+\renewcommand{\finentrypunct}{\iffieldundef{doi}{\addperiod}{\iffieldundef{note}{}{\addperiod}}}
 % Nils 15.12.: ab 5 Autoren nur die ersten 3 und „u. a.“
 \ExecuteBibliographyOptions{maxbibnames=4,minbibnames=3}
 \DefineBibliographyStrings{ngerman}{%
