@@ -9,7 +9,6 @@ GR00T | Projektname NVIDIA
 AGILE | Teil des Projektnamens WBC-AGILE
 NVIDIA | Firmenname
 MATLAB | Produktname
-MJX | Produktname (MuJoCo XLA)
 PICO | Produktname
 ORBIT | Projektname
 R2S2 | Projektname
