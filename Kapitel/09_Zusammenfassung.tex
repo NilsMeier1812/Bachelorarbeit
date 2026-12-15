@@ -42,8 +42,8 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
 % F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
 Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
 Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand.
-% Basis: Kap. 7, sec:eval_code (63 Stellen in elf Dateien @7fe95c5, Daten/kap8/v1_betriebsart.py).
-Die Analyse des Programmcodes bestätigt das. Im Code werten 63 Stellen die Betriebsart aus, und alle lesen denselben Schalter der Konfiguration zur Laufzeit. Der Wechsel ändert deshalb keinen Code (Abschnitt~\ref{sec:eval_code}).
+% Basis: Kap. 7, sec:eval_code (58 Stellen in sechs Dateien @7fe95c5, ohne Diagnose- und Messwerkzeuge, Daten/kap8/v1_betriebsart.py).
+Die Analyse des Programmcodes bestätigt das. Im Code werten 58 Stellen die Betriebsart aus, und alle lesen denselben Schalter der Konfiguration zur Laufzeit. Der Wechsel ändert deshalb keinen Code (Abschnitt~\ref{sec:eval_code}).
 Die Stellen betreffen vor allem die Anzeige, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille. Derselbe Programmstand bedeutet deshalb nicht dasselbe Verhalten.
 Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen.
 In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
@@ -65,7 +65,7 @@ Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführ
 Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
 % Basis: Kap. 7 sec:eval_sicherheit (tab:nothalt_real, Bahnplaner), sec:eval_bedienaufwand (tab:bedienaufwand).
 Am Roboter schaltet der Not-Halt die Arme über alle drei Bedienwege kraftlos, im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht und beim Smartphone rund 0,3\,s nach dem Druck (Abschnitt~\ref{sec:eval_sicherheit}).
-Der G1 blieb dabei jedes Mal aufrecht stehen, ausgelöst wurde der Not-Halt allerdings nur im Stand.
+Der G1 blieb dabei jedes Mal aufrecht stehen, auch bei einer Auslösung während des Gehens.
 Der Bahnplaner fand für jedes vorgegebene Ziel eine Bahn, die Tisch und Hindernisse unterwegs nicht berührt.
 Bis zur ersten Arm- oder Gehbewegung braucht es ein bis fünf Bedienhandlungen. Nur die einmalige Einrichtung des PCs verlangt sieben Schritte in einem Terminal (Abschnitt~\ref{sec:eval_bedienaufwand}).
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt
@@ -79,10 +79,10 @@ Externe Projekte docken auf drei Ebenen an, von der Arm-API über die ROS-2-Topi
 Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen (Abschnitt~\ref{sec:container_profile}).
 Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} für Folgeprojekte konzeptionell bleibt.
 
-% Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 14.12.: 2 erfüllt, 5 teilweise, 0 verfehlt; A7 teilweise nach Nils/Prüfbericht).
-Von den sieben Anforderungen erfüllt G1-CORVIS zwei vollständig, nämlich \anf*{aufgaben} und \anf*{programmstand}, und fünf teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
+% Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 15.12.: 3 erfüllt, 4 teilweise, 0 verfehlt; A7 teilweise nach Nils/Prüfbericht, A5 erfüllt nach Nils: Not-Halt im Gehen geprüft).
+Von den sieben Anforderungen erfüllt G1-CORVIS drei vollständig, nämlich \anf*{programmstand}, \anf*{schutz} und \anf*{aufgaben}, und vier teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
 Bei der Echtzeit liegt das an den Lücken im Sollwertstrom des Armreglers, bei der Übertragbarkeit daran, dass die Toleranz keinen Zahlenwert hat und Greifposen am Roboter nachgelernt werden.
-Beim Schutz steht ein Not-Halt im Gehen aus, und für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten. Bei der Kapselung fehlt die Anbindung eines externen Projekts.
+Für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten. Bei der Kapselung fehlt die Anbindung eines externen Projekts.
 
 % Beiträge: aus Kap. 6.1.3 (tab:eigenleistung, Stufen „erweitert“ und „neu“). Richtlinien §3: Beiträge ausdrücklich benennen.
 \section{Beiträge und Grenzen der Arbeit}
@@ -136,7 +136,7 @@ Diese ließe sich über die ROS-2-Topics als weiteres Modul anbinden, ohne die B
 Als Sensoren bringt der G1 dafür eine Tiefenkamera und ein 3D-LiDAR mit \cite{Unitree2026}\ev{Unitree2026.07}.
 
 % 4 Externes Projekt. Basis: Kap. 5 (A7 konzeptionell). Nils 09.12. (Gutachten B8): Nutzerstudie nirgends nennen.
-Offen bleiben aus Kapitel~\ref{chap:evaluation} zudem die Ursache der Lücken im Sollwertstrom des Armreglers in der Simulation (Abschnitt~\ref{sec:eval_echtzeit}), ein Not-Halt im Gehen und eine Einrichtung ohne Terminal.
+Offen bleiben aus Kapitel~\ref{chap:evaluation} zudem die Ursache der Lücken im Sollwertstrom des Armreglers in der Simulation (Abschnitt~\ref{sec:eval_echtzeit}) und eine Einrichtung ohne Terminal.
 Die Andockpunkte sind bisher nicht mit einem externen Projekt erprobt.
 Ein erstes Folgeprojekt, etwa eine neue Aufgabe über die Arm-API, würde zeigen, ob die Ebenen aus Abschnitt~\ref{sec:andockpunkte} in der Praxis tragen.
 

@@ -571,10 +571,10 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 %        Code g1pilot/manipulation/arm_controller.py (REAL_MAX_EE_VEL; Kommentare Z. 167/1586/3888 „reduced speed nach ISO 10218-1 / ISO TS 15066“);
 %        Code g1pilot/teleoperation/ps4_walk.py (Docstring: L2 gibt frei, Sticks geben vor; DEADMAN_THRESHOLD 0.5 = gehalten, keine Panikstellung);
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
-Die Mechanismen orientieren sich an Vorgaben für Industrieroboter und Maschinen.
+Vorbild der Mechanismen sind Vorgaben für Industrieroboter und Maschinen.
 Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
 Sie verlangsamt damit auch die Bewegungen einer Aufgabe und löst so den Konflikt zwischen \anf{schutz} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} zugunsten des Schutzes.
-Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmungseinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
+Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
 Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
 Mit dem Not-Halt an Bedienoberfläche, Controller und Smartphone folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
 Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
@@ -625,7 +625,7 @@ Da das Gewicht beim G1 auch die Taille aus der Regelung des Onboard-Reglers nimm
 \label{sec:bedienkonzept}
 % OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A6 (Laienbedienung) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
 Das Bedienkonzept verbindet die Bedienung ohne Vorerfahrung nach \anf{laienbedienung} mit dem sicheren Realbetrieb nach \anf{schutz}.
-Den Konflikt zwischen \anf{laienbedienung} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} löst es, indem nicht jeder Bedienweg alle Funktionen anbietet (Tabelle~\ref{tab:bedienwege}).
+Den Konflikt zwischen \anf{laienbedienung} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} löst es, indem jeder Bedienweg nur die Funktionen anbietet, die dort gerade gebraucht werden (Tabelle~\ref{tab:bedienwege}). So bleibt jeder Bedienweg übersichtlich, und zusammen bieten sie trotzdem den vollen Funktionsumfang.
 Einzelne Bedienschritte stehen in \anh{dokumentation}.
 
 \subsection{Leitgedanken}
@@ -647,7 +647,7 @@ Jede Bedienung lässt sich zudem vorher gefahrlos in der Simulation üben.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
 % docs/10-A-Demo-GUI.md „Seite ARME“ (Abbruch eines Ablaufs); docs/40-T-Simulation.md „Auto-Start (GREIFEN)“
-Für die Sicherheit gilt, dass der Not-Halt an Bedienoberfläche, Controller und Smartphone wirkt, den Bedienwegen für Personen ohne Vorerfahrung.
+Für die Sicherheit gilt, dass der Not-Halt an Bedienoberfläche, Controller und Smartphone wirkt.
 Im Realbetrieb bewegt sich außerdem nichts ohne Bedienhandlung.
 Nach einem Not-Halt fahren die Arme erst mit dem Quittieren geplant in die Grundhaltung, und ein abgebrochener Ablauf läuft nicht von selbst weiter.
 

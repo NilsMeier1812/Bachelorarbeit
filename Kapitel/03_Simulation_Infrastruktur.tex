@@ -26,7 +26,7 @@ Die Simulation erzeugt unter anderem schnell und günstig Trainingsdaten für ma
 Eine Simulation kann zudem schneller als in Echtzeit laufen. Das Verhältnis von simulierter zu realer Zeit heißt Echtzeitfaktor~$R$, bei $R > 1$ läuft die Simulation schneller als die Realität \cite{Pitonakova2018}\ev{Pitonakova2018.01}.
 Ein Humanoidenmodell mit 27 Freiheitsgraden und zehn Kontakten kann MuJoCo beispielsweise auf einem einzelnen Prozessorkern 100-mal schneller als in Echtzeit simulieren \cite{Todorov2014}\ev{Todorov2014.02}.
 Regelungsstrategien (Policies), die mit Deep Reinforcement Learning (Deep RL) gelernt werden, entstehen meist zuerst in der Simulation und wechseln erst danach auf die Hardware \icite{Collins2021}\ev{Collins2021.11}.
-Gründe sind der hohe Bedarf der Lernverfahren an Versuchen und das Risiko von Schäden beim Training \cite{Collins2021}\ev{Collins2021.11}.
+Die Lernverfahren brauchen sehr viele Versuche, und das Ausprobieren beim Training kann den Roboter beschädigen \cite{Collins2021}\ev{Collins2021.11}.
 
 Simulationsumgebungen bilden die komplexe Dynamik realer Interaktionen nur schwer genau ab \cite{Sekkat2024}\ev{Sekkat2024.09}.
 Zudem muss der Detaillierungsgrad zum Problem passen: Ein zu einfaches Modell kann irreführende Ergebnisse liefern, ein zu komplexes verursacht unverhältnismäßigen Aufwand und sehr lange Rechenzeiten \cite{Choi2021}\ev{Choi2021.16}.
@@ -278,7 +278,7 @@ Nur in Kategorie~2 bleibt die Energie nach dem Stillstand erhalten, in Abbildung
 Für Arbeiten nahe am Roboter schreibt ISO 10218-1 Industrierobotern zudem eigene Betriebsarten vor \icite{DGUV2015}\ev{DGUV2015.03}.
 In der Betriebsart manuell reduzierte Geschwindigkeit (T1), etwa zum Einrichten und Programmieren, dürfen Schutzeinrichtungen unwirksam sein \icite{DGUV2015}\ev{DGUV2015.04}.
 Voraussetzung sind eine gesonderte Stellung des Betriebsartenwahlschalters und höchstens 250\,mm/s in Verbindung mit Zustimmungsschalter und Tippschaltung \icite{DGUV2015}\ev{DGUV2015.04}.
-Eine Zustimmungseinrichtung (Zustimmungsschalter) ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.
+Eine Zustimmeinrichtung, auch als Totmannschalter bekannt, ist ein zusätzliches handbetätigtes Befehlsgerät, das bei ständiger Betätigung eine Maschinenfunktion erlaubt, aber allein keine Bewegung starten darf \cite{DGUV2015}\ev{DGUV2015.06}.
 Für den kollaborativen Betrieb nimmt ISO/TS~15066 eine sicher reduzierte Geschwindigkeit von höchstens 250\,mm/s an \icite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 Darauf aufbauend legt sie zulässige Größen wie Mindestabstände und Belastungsgrenzen für den menschlichen Körper fest \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}.
 

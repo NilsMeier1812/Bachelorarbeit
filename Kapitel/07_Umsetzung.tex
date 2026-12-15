@@ -180,7 +180,7 @@ Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) u
 
 Für die Kollision ersetzt MuJoCo jedes Netz durch seine konvexe Hülle \icite{MujocoDoku2026}\ev{MujocoDoku2026.17}. Nicht konvexe Objekte sind als Vereinigung konvexer Teile an einem Körper zu modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.18}.
 Ein Arbeitsplatz aus einem einzigen Netz wäre für MuJoCo also ein voller Block, in dem abgelegte Objekte stecken.
-Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01} und nutzt das Netz selbst nur zur Darstellung. Die Zerlegung ist dabei auf 64 Teile begrenzt.
+Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01}. Das Netz selbst dient nur der Darstellung, und die Zerlegung ist auf 64 Teile begrenzt.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @7fe95c5
 
 Dasselbe gilt für Greifobjekte mit Hohlräumen wie einen \ac{KLT}, dessen Innenraum und Grifftaschen in der konvexen Hülle verschlossen wären.

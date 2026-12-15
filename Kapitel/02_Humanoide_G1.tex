@@ -23,7 +23,7 @@ Er besteht aus Rumpf, Hüfte, Kopf, zwei Armen mit Händen sowie zwei Beinen mit
 Technisch besteht ein solches Gelenk beim G1 aus mehreren Drehgelenken mit je einer Achse, die Schulter etwa aus dreien (Abschnitt~\ref{sec:g1_hardware}).
 
 % Nils 07.12.: „mindestens 20“ ist Saeedvand2019 (Tab. 2). Beispiele statt einer Spanne 30–50, die keine Quelle trägt. 11.12. (Nils): Atlas ersetzt durch AgiBot A2 Ultra und Fourier GR1 (neuere Roboter).
-Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
+Ein humanoider Roboter benötigt mindestens 20 Freiheitsgrade, um sinnvoll alle Bewegungen ausführen zu können \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 Ausgeführte Humanoide können deutlich mehr haben. So hat der Optimus von Tesla 40 Freiheitsgrade \cite{Tong2024}\ev{Tong2024.18} und der A2 Ultra von AgiBot ebenfalls 40 \cite{AgiBot2026}\ev{AgiBot2026.01}. Der GR1 von Fourier hat 32 motorisch angetriebene Freiheitsgrade, die Hände nicht mitgezählt \cite{Shi2025}\ev{Shi2025.01,Shi2025.02,Shi2025.03}.
 Mit der Zahl der Freiheitsgrade wachsen aber tendenziell Baugröße, Rechen- und Energiebedarf, Komplexität und damit die Kosten \cite{Saeedvand2019}\ev{Saeedvand2019.05}.
 
@@ -36,7 +36,7 @@ Wie sich die Arme über inverse Kinematik führen lassen, behandelt Abschnitt~\r
 Beim Gehen bewegt sich ein Zweibeiner, anders als ein fest montierter Manipulator, gegenüber seinem Umfeld \icite{Westervelt2018}\ev{Westervelt2018.11}.
 Er steht dabei nur auf Füßen mit begrenzter Fläche, sodass ein großes Moment im Knöchel den Fuß abkippen lassen kann \icite{Westervelt2018}\ev{Westervelt2018.11}.
 Der Roboter ist dann unteraktuiert, hat also weniger unabhängige Aktoren als Freiheitsgrade \cite{Westervelt2018}\ev{Westervelt2018.09,Westervelt2018.11}.
-Als Herausforderung zweibeiniger Roboter gilt die Stabilität beim Gehen in unterschiedlichem Umfeld \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
+Entsprechend gilt die Stabilität beim Gehen in unterschiedlichem Umfeld als Herausforderung zweibeiniger Roboter \cite{Saeedvand2019}\ev{Saeedvand2019.03}.
 Wie Laufregler diese Aufgabe lösen, zeigt Abschnitt~\ref{sec:fortbewegung_sdt}, die Folgen für das sichere Anhalten Abschnitt~\ref{sec:sicherheit_zweibeiner}.
 
 \subsection{Einsatzszenarien und Hemmnisse bei der Einführung}
@@ -74,7 +74,7 @@ Das erste Hemmnis ist der unklare Nutzen.
 Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Zeit, bis sich die Anschaffung bezahlt macht \cite{Prather2025}\ev{Prather2025.11}.
 Für Humanoide bleibt der Return on Investment dagegen unklar. Sie sollen viele verschiedene Aufgaben übernehmen, deren Wert für den Betreiber jeweils unterschiedlich ist \icite{Prather2025}\ev{Prather2025.10}.
 Bei einem Industrieroboter, der eine feste Aufgabe wie das Lackieren einer Karosserie über eine ganze Schicht ausführt, ist die Arbeit dagegen messbar und quantifizierbar \icite{Prather2025}\ev{Prather2025.19}.
-Den Wert eines Humanoiden zu bestimmen ist zudem schwierig, weil ein dynamisch balancierender Humanoider um eine Größenordnung komplexer ist als heutige Industriesysteme \cite{Prather2025}\ev{Prather2025.20}.
+Den Wert eines Humanoiden zu bestimmen ist zudem schwierig, weil ein dynamisch balancierender humanoider Roboter um eine Größenordnung komplexer ist als heutige Industriesysteme \cite{Prather2025}\ev{Prather2025.20}.
 
 Eng damit verbunden sind die Kosten.
 Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung \cite{Tong2024}\ev{Tong2024.09}, und für einen breiten Umstieg muss das Leistungs-Kosten-Verhältnis von Humanoiden das zweckgebundener Maschinen übertreffen \cite{Prather2025}\ev{Prather2025.12}.
@@ -94,7 +94,7 @@ Die Hemmnisse Nutzen und Erprobungsrisiko greift der Handlungsbedarf in Abschnit
 
 \section{Hardware des Unitree G1}
 \label{sec:g1_hardware}
-Der Unitree G1 ist ein Humanoider von etwa 1,3\,m Größe und wiegt mit Akku etwa 35\,kg \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.11}. 
+Der Unitree G1 ist ein humanoider Roboter von etwa 1,3\,m Größe und wiegt mit Akku etwa 35\,kg \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.11}. 
 % Nils 12.12.: Zugänglichkeit des G1 (Preis), passend zum Einstieg der Einleitung.
 Unitree stellte den G1 zu einem Preis auf dem Niveau von Roboterarmen vor \icite{Ha2025}\ev{Ha2025.15}.
 Damit beginnt eine Zeit, in der viele Forschungslabore Zugang zu humanoiden Robotern haben \cite{Ha2025}\ev{Ha2025.15}.

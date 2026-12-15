@@ -148,3 +148,14 @@ belege:
     zitat: "print(self.low_state.imu_state.rpy) def LowCmdWrite(self): self.time_ += self.control_dt_ if self.time_ < self.duration_ : # [Stage 1]: set robot to zero posture for i in range(G1_NUM_MOTOR): ratio = np.clip(self.time_ / self.duration_, 0.0, 1.0) self.low_cmd.mode_pr = Mode.PR self.low_cmd.mode_machine = self.mode_machine_ self.low_cmd.motor_cmd[i].mode = 1 # 1:Enable, 0:Disable self.low_cmd.motor_cmd[i].tau = 0. self.low_cmd.motor_cmd[i].q = (1.0 - ratio) * self.low_state.motor_state[i].q"
     kernaussage: "Das G1-Low-Level-Beispiel liest aus dem Low-Level-Zustand die Lagewinkel der IMU (imu_state.rpy) und die Motorzustände (motor_state[i].q)."
     quelle: exzerpt
+  - id: UnitreeSDK2PyG1.26
+    seite: "6"
+    zitat: "self.weight = 0. self.weight_rate = 0.2 self.kp = 60."
+    kernaussage: "Das Armbeispiel g1_arm7_sdk_dds_example.py setzt die Verstärkung kp = 60."
+    quelle: exzerpt
+    kommentar: "Datei laut Seitenkopf S. 6: example/g1/high_level/g1_arm7_sdk_dds_example.py"
+  - id: UnitreeSDK2PyG1.27
+    seite: "7"
+    zitat: "self.kd = 1.5 self.dq = 0. self.tau_ff = 0."
+    kernaussage: "Das Armbeispiel setzt die Dämpfung kd = 1,5."
+    quelle: exzerpt
