@@ -344,7 +344,7 @@ Er setzt damit die Übergaberegeln (Abschnitt~\ref{sec:armuebergabe}) und die Sc
 \label{sec:regelkette}
 % Basis: Code arm_controller.py, ik_servo_process.py, utils/ik_solver.py; Auslegungswerte aus Kommentar unter tab:schutzmechanismen (Zeilen 1-4, 11), am Code geprüft.
 Armbewegungen werden vom Armregler auf zwei Arten ausgeführt: Handzielen folgt er reaktiv, und feste Gelenkziele fährt er als geplante Bahn ab.
-Handziele kommen aus Zielmarker, Controller und Bedienoberfläche, Gelenkziele aus gespeicherten Posen, Abläufen, der Armschnittstelle und der Rückgabe an den Onboard-Regler.
+Handziele kommen aus Zielmarker, Controller und Bedienoberfläche, Gelenkziele aus gespeicherten Posen, Abläufen, der Arm-API und der Rückgabe an den Onboard-Regler.
 Beide Arten durchlaufen in einem Takt mit dem Sollwert 250\,Hz dieselbe Kette, die Abbildung~\ref{fig:regelkette} zeigt.
 In beiden Betriebsarten schreibt der Armregler über den Befehlsweg der Arme (Abschnitt~\ref{sec:g1_armsdk}).
 Empfänger ist in der Simulation die Kopplungsschicht und am realen Roboter die Oberkörper-Schnittstelle der Firmware.
@@ -433,7 +433,7 @@ Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 Für jede Bewegung zu einem festen Ziel berechnet der Bahnplaner eine Bahn, die in der Mitte Abstand zu Objekten hält.
 Im Regelfall darf sie nur an Start und Ziel nah an Objekte heranführen, weil die Hand dort oft auf einer Fläche liegt oder ein Objekt greift.
 % 13.12. (Nils): drei Abschnittsverweise standen untereinander, Verweis auf die Armschnittstelle gestrichen (steht in 6.6.4 selbst), Posen-Verweis in den Satz gezogen.
-Feste Ziele sind die gespeicherten Posen und Abläufe aus Abschnitt~\ref{sec:posen_ablaeufe} und Ziele über die Armschnittstelle, außerdem Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
+Feste Ziele sind die gespeicherten Posen und Abläufe aus Abschnitt~\ref{sec:posen_ablaeufe} und Ziele über die Arm-API, außerdem Grundstellung, Gehpose und die Rückgabe an den Onboard-Regler (Abschnitt~\ref{sec:armuebergabe}).
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:6-26 @7fe95c5, g1pilot/g1pilot/manipulation/arm_controller.py:1433-1436,2502,2624-2627,2990,3015,3119 @7fe95c5
 % DB: G1@7fe95c5 g1pilot/docs/20-T-Arm-Manipulation.md:356-360 („Eigenes System (kein MoveIt/OMPL)“, Leitidee). Nils 09.12. (Gutachten B12): Grund für den eigenen Planer nennen.
 Der Planer ist ein eigenes System und nutzt kein Framework wie das in Abschnitt~\ref{sec:bahnplanung_sdt} vorgestellte MoveIt.
@@ -716,9 +716,9 @@ Die Bedienschritte beschreibt \anh{nothaltbedienung}.
 
 \subsection{Controller}
 \label{sec:controller}
-Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, ist per USB oder Bluetooth mit dem Bedienrechner verbunden und bedient Arme, Hände, Taille und Gehen.
+Der Controller, ein PS4-Controller (DualShock 4) oder ein Xbox-Controller, ist per USB oder Bluetooth mit dem PC verbunden und bedient Arme, Hände, Taille und Gehen.
 % DB: g1pilot/docs/11-A-Controller.md:61-62@7fe95c5 (R2 halten + rechter Stick dreht die Hüfte/Taille, R2 + R3 zur Mitte)
-Auf dem Bedienrechner verarbeiten drei Programme seine Eingaben, in Abbildung~\ref{fig:bedienwege_signal} zusammengefasst als Controller-Programme.
+Auf dem PC verarbeiten drei Programme seine Eingaben, in Abbildung~\ref{fig:bedienwege_signal} zusammengefasst als Controller-Programme.
 Das erste liest Tasten und Sticks aus und übersetzt sie in eine Belegung, die für beide Controller-Typen gleich ist.
 Die beiden anderen, eines für Arme und Hände und eines für das Gehen, erhalten nur diese Belegung und wissen deshalb nicht, welcher Controller angeschlossen ist.
 Bricht die Verbindung zum Controller ab, sendet das erste Programm nichts mehr, auch nicht den zuletzt gelesenen Zustand.
@@ -746,7 +746,7 @@ Der Controller lässt sich außerdem per Knopfdruck sperren, um versehentliche B
 \subsection{Smartphone}
 \label{sec:smartphone}
 Das Smartphone bedient die Umgebung über eine Webseite im Browser.
-Die Seite spricht per \ac{BLE} direkt mit dem Bedienrechner, sodass keine App nötig ist.
+Die Seite spricht per \ac{BLE} direkt mit dem PC, sodass keine App nötig ist.
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen kommunizieren können \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
 Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
@@ -756,14 +756,14 @@ Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und ein
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319
 
 Die Vermittlungsschicht prüft je nach Aktion Rolle, Steuerhoheit und Aktualität des Zustands und führt dann dieselben Funktionen der Bedienoberfläche aus.
-Not-Halt und Stopp sind ohne Steuerhoheit erlaubt, der Not-Halt wirkt aber nur, solange der Bedienrechner läuft.
+Not-Halt und Stopp sind ohne Steuerhoheit erlaubt, der Not-Halt wirkt aber nur, solange der PC läuft.
 Fällt die Steuerhoheit weg, bricht die Bedienoberfläche eine vom Smartphone gestartete Bewegung ab, in Simulation und Realbetrieb gleich.
 % DB: g1pilot/g1pilot/teleoperation/phone/gateway.py:58-78,299-330,340-410; g1pilot/g1pilot/teleoperation/phone/link.py:96-102,168-172 @b58d319
 
 \subsection{Entwickler-Oberfläche und Arm-API}
 \label{sec:entwickler_api}
 Entwickler erreichen die Arme auf den drei Ebenen aus Abbildung~\ref{fig:andockpunkte}, die umso weniger Schutz bieten, je tiefer sie ansetzen.
-Oben steht die Armschnittstelle (Arm-API, API: Application Programming Interface), in der Mitte stehen die ROS-2-Topics und unten der direkte Zugang über DDS.
+Oben steht die Arm-API, in der Mitte stehen die ROS-2-Topics und unten der direkte Zugang über DDS.
 % DB: Ebenen nach Kap. 5 fig:andockpunkte; g1pilot/g1pilot/manipulation/interactive_marker.py:21-70; g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @7fe95c5
 
 % Abb. fig:api_ebenen (Bilder/tikz/api-ebenen.tex) am 09.12. gestrichen (Nils), Ebenen stehen in fig:andockpunkte.
@@ -774,7 +774,7 @@ Beim Ziehen sendet er ein Handziel auf dasselbe Topic wie Bedienoberfläche und 
 % DB: g1pilot/g1pilot/manipulation/interactive_marker.py:21-70,249-277,377-410; g1pilot/launch/manipulation_launcher.launch.py:168-180; g1pilot/NOTICE.md @7fe95c5
 
 % DB: g1pilot/docs/21-T-Arm-API.md:23-28@7fe95c5 (eigener Node, Armregler 250 Hz, keine Kontrolllogik)
-Die Armschnittstelle der obersten Ebene ist eine HTTP-Schnittstelle und läuft als eigener Prozess ohne Regellogik. Der Armregler rechnet mit dem Sollwert 250\,Hz, und das Bearbeiten von Webanfragen im selben Prozess könnte diesen Takt verzögern.
+Die Arm-API der obersten Ebene ist eine HTTP-Schnittstelle und läuft als eigener Prozess ohne Regellogik. Der Armregler rechnet mit dem Sollwert 250\,Hz, und das Bearbeiten von Webanfragen im selben Prozess könnte diesen Takt verzögern.
 Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
 Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @7fe95c5

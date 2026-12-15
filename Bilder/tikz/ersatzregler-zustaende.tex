@@ -26,7 +26,7 @@
   \draw[hand] ([yshift=-2mm]G.west) -- node[lab, below, yshift=-1mm] {Stehen starten,\\nach Beruhigung} ([yshift=-2mm]S.east);
   \draw[hand] ([xshift=-6mm]D.north) -- node[lab, left] {Stehen\\starten} ([xshift=-6mm]S.south);
   \draw[hand] (D.west) to[out=180, in=-90] node[lab, pos=0.55, below left] {Start} (B.south);
-  \draw[hand] ([yshift=-12mm]D.south) -- node[lab, right] {Voll-Notaus aus\\jedem Zustand} (D.south);
+  \draw[hand] ([yshift=-12mm]D.south) -- node[lab, left] {Voll-Notaus oder Fehler\\aus jedem Zustand} (D.south);
   % Selbsttätige Übergänge
   % Abfangen: Stehen -> Gehen (cmd = 0) und nach Beruhigung zurück (loco_sim.py:129-139, :417-429)
   % Beide Bögen setzen bei Gehen an derselben Stelle an (Nils, 02.12.): hin als Abfangen, zurück nach Beruhigung (ohne eigene Beschriftung).
