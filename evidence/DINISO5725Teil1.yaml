@@ -1,0 +1,14 @@
+citekey: DINISO5725Teil1
+zotero_key: VAMNZTZ5
+# DIN ISO 5725-1:1997-11 (ISO 5725-1:1994), PDF über FAU (Nils 15.12.2026). Gescannter Text mit OCR, Silbentrennung mit ¬.
+belege:
+  - id: DINISO5725Teil1.01
+    seite: "8"
+    zitat: "ISO 5725 benutzt die beiden Ausdrücke \"Richtigkeit\" und \"Präzision\", um die Genauigkeit eines Meßverfahrens zu beschreiben. \"Richtigkeit\" bezieht sich auf das Ausmaß der Annäherung zwischen dem Mittelwert einer großen Anzahl von Ermittlungsergebnissen und dem wahren oder dem richtigen Wert. \"Präzision\" bezieht sich auf das Ausmaß der gegenseitigen Annäherung von Ermittlungsergebnissen."
+    kernaussage: "Genauigkeit wird über Richtigkeit (Nähe des Mittelwerts vieler Ergebnisse zum wahren oder richtigen Wert) und Präzision (gegenseitige Nähe der Ergebnisse) beschrieben."
+    quelle: exzerpt
+  - id: DINISO5725Teil1.02
+    seite: "10"
+    zitat: "In ISO 5725 wird der allgemeine Ausdruck \"Genauigkeit\" benutzt. Er bezieht sich auf beides, auf Richtigkeit und Präzision."
+    kernaussage: "Genauigkeit umfasst Richtigkeit und Präzision."
+    quelle: exzerpt

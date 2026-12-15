@@ -68,7 +68,7 @@
     "zotero_key": "XZPKNWVC"
   },
   "Carpentier2019": {
-    "titel": "The Pinocchio C++ library : A fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives",
+    "titel": "The Pinocchio C++ library: A fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives",
     "zotero_key": "PX2SE4EX"
   },
   "Cervera2019": {
@@ -114,6 +114,10 @@
   "DINENISO13850": {
     "titel": "Sicherheit von Maschinen – Not-Halt-Funktion – Gestaltungsleitsätze (ISO 13850:2015); Deutsche Fassung EN ISO 13850:2015",
     "zotero_key": "3RN96K4E"
+  },
+  "DINISO5725Teil1": {
+    "titel": "Genauigkeit (Richtigkeit und Präzision) von Meßverfahren und Meßergebnissen – Teil 1: Allgemeine Grundlagen und Begriffe (ISO 5725-1:1994)",
+    "zotero_key": "VAMNZTZ5"
   },
   "DSouza2001": {
     "titel": "Learning inverse kinematics",
@@ -480,7 +484,7 @@
     "zotero_key": "B7SN3DTP"
   },
   "Westervelt2018": {
-    "titel": "Feedback control of dynamic bipedal robot locomotion",
+    "titel": "Feedback Control of Dynamic Bipedal Robot Locomotion",
     "zotero_key": "7FFU9BDR"
   },
   "WorldAthletics2026": {

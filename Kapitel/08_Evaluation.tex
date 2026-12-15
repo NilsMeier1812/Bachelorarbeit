@@ -51,7 +51,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
         \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
         \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
-        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Wiederholbarkeit & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe & \ref{sec:eval_manipulation}\\\hline
+        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Genauigkeit und Präzision & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe & \ref{sec:eval_manipulation}\\\hline
         \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit, Messreihen zum Bahnplaner & Roboter, Attrappe, Simulation & \anf+{schutz} & 16 Auslösungen, Tests einmal, Planer 83 und 64 Fahrten & \ref{sec:eval_sicherheit}\\\hline
         \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf+{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
         \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
@@ -193,7 +193,11 @@ Die Posenfolge bewegt nur den rechten Arm.
 Sie führt von einer Startpose neben dem Körper über vier Posen zurück zur Startpose: vorne in Brusthöhe, seitlich ausgestreckt, vorne tief und nah vor dem Körper.
 An jeder Pose wartet der Ablauf 0,5\,s.
 Die Folge läuft in der Simulation und am Roboter je zehnmal, und jeder Lauf in der Simulation wird mit jedem Lauf am Roboter verglichen.
-Für die Wiederholbarkeit werden außerdem die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
+% Nils 15.12.: Fachwörter Genauigkeit und Präzision, Quelle DIN ISO 5725-1 (von Nils über FAU, freigegeben).
+Ausgewertet werden dabei Genauigkeit und Präzision der Handlage.
+Die Genauigkeit umfasst die Richtigkeit, also wie nahe der Mittelwert vieler Ergebnisse am richtigen Wert liegt, und die Präzision, also wie nahe die Ergebnisse untereinander liegen \cite{DINISO5725Teil1}\ev{DINISO5725Teil1.01,DINISO5725Teil1.02}.
+Für den Arm ist der Abstand der Hand zum Ziel ein Maß für die Genauigkeit, der Abstand zwischen wiederholten Läufen im selben Betrieb ein Maß für die Präzision.
+Für die Präzision werden deshalb die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
 Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
 % Messreihen zum Bahnplaner am 09.12. nach sec:eval_sicherheit verschoben (Nils, Gutachten C2).
 
@@ -250,7 +254,7 @@ Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untere
 \begin{table}[htbp]
     \tabstil
     \centering
-    \caption[Wiederholbarkeit der Handlage je Pose in Simulation und am Roboter]{Wiederholbarkeit der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
     \label{tab:v7_wiederholung}
     \begin{tabularx}{\textwidth}{Lrrrr}
         \toprule
@@ -271,7 +275,7 @@ Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untere
 
 Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 1,4 bis 4,4\,mm auseinander und höchstens 11,1\,mm.
 In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
-Die Abweichung des Roboters vom Ziel ist damit an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
+Der Roboter arbeitet damit sehr präzise, aber wenig genau: Seine Abweichung vom Ziel ist an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
 
 \paragraph*{Diskussion}
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}.
@@ -286,7 +290,7 @@ Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1°
 Dass die Abweichung bei den Posen mit ausgestrecktem Arm am größten ist, passt zu einer Ursache in der Schwerkraft. Nachgewiesen ist der Zusammenhang nicht.
 Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fehler des Modells.
 Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein. Die Endlagen sind davon nicht betroffen.
-Weil der Roboter dieselbe Pose von Lauf zu Lauf auf wenige Millimeter wieder erreicht, ist sein Abstand zum Ziel überwiegend ein gleichbleibender Versatz und keine zufällige Streuung.
+Weil der Roboter so präzise ist, geht seine geringe Genauigkeit überwiegend auf einen gleichbleibenden Versatz zurück und nicht auf zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
