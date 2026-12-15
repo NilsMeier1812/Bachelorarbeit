@@ -304,7 +304,8 @@ Bei der Unitree-Policy parkt der Armregler die Arme vor dem Gehen in einer Gehpo
 % Basis: Doku 30-T "loco_client", 51-T, 50-A E.
 Am realen Roboter leitet eine dünne Anbindung dieselben Bedienbefehle wie beim Ersatzregler an den Onboard-Regler weiter (Abschnitt~\ref{sec:fortbewegungspfade}, \anf[k]{schutz}).
 Die Herstellerbibliothek ruft den Regler über Anfrage und Antwort auf \cite{UnitreeSDK2Py}\ev{UnitreeSDK2Py.01}.
-Dass der Onboard-Regler den Unterkörper übernimmt, stammt aus G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}, dessen Grundgerüst der Anbindung zu etwa 20\,\% erhalten ist (Tabelle~\ref{tab:eigenleistung}).
+Dass der Onboard-Regler den Unterkörper übernimmt, stammt aus G1Pilot \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}. Von dort ist auch das Grundgerüst der Anbindung übernommen (Tabelle~\ref{tab:eigenleistung}).
+% Nils 15.12.: keine Mengenangabe (vorher „zu etwa 20 % erhalten“, NOTICE.md:21).
 Eigen sind die Prüfung des Bodenkontakts, die Wege des Halts und der Abgleich der Betriebsart.
 % DB: g1pilot/NOTICE.md:21; g1pilot/g1pilot/navigation/loco_client.py:16-21,153-154,179-186,205-216 @7fe95c5
 
