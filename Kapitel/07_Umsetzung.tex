@@ -180,7 +180,7 @@ Startpunkt und Stationen dienen nur als Ziele (Abschnitt~\ref{sec:navigation}) u
 
 Für die Kollision ersetzt MuJoCo jedes Netz durch seine konvexe Hülle \icite{MujocoDoku2026}\ev{MujocoDoku2026.17}. Nicht konvexe Objekte sind als Vereinigung konvexer Teile an einem Körper zu modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.18}.
 Ein Arbeitsplatz aus einem einzigen Netz wäre für MuJoCo also ein voller Block, in dem abgelegte Objekte stecken.
-Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD in nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01}. Das Netz selbst dient nur der Darstellung, und die Zerlegung ist auf 64 Teile begrenzt.
+Deshalb zerlegt der Generator die Netze fester Hindernisse mit der Bibliothek V-HACD (Volumetric Hierarchical Approximate Convex Decomposition) in nahezu konvexe Teile \cite{VHACD}\ev{VHACD.01}. Das Netz selbst dient nur der Darstellung, und die Zerlegung ist auf 64 Teile begrenzt.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:252-303 (VHACD_RESOLUTION, maxConvexHulls=64, Begründung Ablageflächen), :437-485 (add_collision_hulls, Optik contype/conaffinity 0) @7fe95c5
 
 Dasselbe gilt für Greifobjekte mit Hohlräumen wie einen \ac{KLT}, dessen Innenraum und Grifftaschen in der konvexen Hülle verschlossen wären.
@@ -423,7 +423,7 @@ Objekte kennt das Modell als Quader aus dem Weltmodell der Szene (Abschnitt~\ref
 Für jedes Paar aus Kugel und Quader liefert es den Abstand der Oberflächen, negativ bei Durchdringung, und dazu, wie sich dieser Abstand mit den Gelenkwinkeln ändert, und zwar für viele Armstellungen zugleich.
 Handkugeln dürfen Objekte berühren und Greifobjekte auch umgreifen. Die übrigen Kugeln halten Abstand (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Weil das Weltmodell nur in der Simulation aus der Szene entsteht, prüft das Modell im Realbetrieb nur den eigenen Körper und die Arme gegeneinander.
-Am realen Roboter erfasst G1-CORVIS das Umfeld nicht, weil eine Erfassung etwa per LiDAR den Rahmen der Arbeit übersteigt.
+Am realen Roboter erfasst G1-CORVIS das Umfeld nicht, weil eine Erfassung etwa per LiDAR (Light Detection and Ranging) den Rahmen der Arbeit übersteigt.
 Der Armregler kennt dort deshalb keine Objekte und kann ihnen nicht ausweichen.
 % DB: Begründung Nils 27.11.2026 (keine Umfelderfassung real, LiDAR zu aufwendig)
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:279-322,486-618 @7fe95c5, g1pilot/g1pilot/manipulation/arm_planner.py:155-158 @7fe95c5, unitree_mujoco/simulate_python/scene_objects.py:283-315 @7fe95c5, g1pilot/launch/bringup_sim.launch.py:125-132 @7fe95c5, g1pilot/g1pilot/navigation/scene_bridge.py:1-19,56 @7fe95c5
@@ -751,7 +751,7 @@ Die Seite spricht per \ac{BLE} direkt mit dem PC, sodass keine App nötig ist.
 Dafür nutzt sie die Browser-Schnittstelle Web Bluetooth, über die Webseiten Bluetooth-Geräte finden und mit ihnen kommunizieren können \cite{WebBluetooth}\ev{WebBluetooth.01,WebBluetooth.02}.
 Nur beim ersten Aufruf lädt das Smartphone die Seite aus dem Netz, danach läuft sie ohne Netzwerk.
 Die Adresse der Webseite zeigt die Bedienoberfläche in ihrem Fenster für das Smartphone als QR-Code und als Text an.
-Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02} einen nie gesendeten Geräteschlüssel ab.
+Aus einem nur optisch übertragenen Kopplungscode leiten beide Seiten mit einem schlüsselabhängigen Prüfcode, einem Hash-based Message Authentication Code (HMAC) \cite{Krawczyk1997}\ev{Krawczyk1997.01,Krawczyk1997.02}, einen nie gesendeten Geräteschlüssel ab.
 Das Koppeln beschreibt \anh{smartphone}.
 Nach der Anmeldung trägt jede Nachricht einen streng steigenden Zähler und einen Prüfcode, der die Inhalte gegen Fälschung und Wiederholung schützen soll.
 % DB: g1pilot/g1pilot/teleoperation/phone/link.py:20-21,54-77,549-558 (QR-Code); g1pilot/g1pilot/teleoperation/phone/protocol.py:3-23,41-45,78-113; g1pilot/g1pilot/teleoperation/phone/gateway.py:42-43,163-171,299-312 @b58d319

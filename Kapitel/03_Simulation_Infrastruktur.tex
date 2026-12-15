@@ -102,7 +102,7 @@ Starre Kontakte nähert MuJoCo konvex an und macht sie durch eine Regularisierun
 Die konvexe Formulierung garantiert eine eindeutige Lösung je Zeitschritt \icite{Acosta2022}\ev{Acosta2022.05}. Die Regularisierung wurde jedoch als Ursache nichtphysikalischer Artefakte beim Gleiten beobachtet \cite{Acosta2022}\ev{Acosta2022.05}.
 Der Zeitschritt ist vielleicht der wichtigste einstellbare Parameter: Ist er zu groß, wird die Simulation instabil, ist er zu klein, verschwendet sie Rechenzeit, ohne nennenswert genauer zu werden \cite{MujocoDoku2026}\ev{MujocoDoku2026.10}.
 
-Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem XML-Format, und lädt auch Dateien im Unified Robot Description Format (URDF) \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
+Modelle beschreibt MuJoCo in der Szenenbeschreibungssprache MJCF, einem Format der Extensible Markup Language (XML), und lädt auch Dateien im Unified Robot Description Format (URDF) \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.04}.
 Aktuatoren lassen sich als direkte Kraftvorgabe oder als Positions- bzw.\ Geschwindigkeitsservo modellieren \cite{MujocoDoku2026}\ev{MujocoDoku2026.06}.
 MJCF bietet dafür Kurzformen wie \texttt{motor} und \texttt{position} \cite{MujocoDoku2026b}\ev{MujocoDoku2026b.01}.
 Eigene Software bindet MuJoCo über Python-Bindings an \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.07}.

@@ -798,7 +798,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 % 12.12. (Nils: „5.6.1 viel zu kurz, Abbildung im Text beschreiben“). Basis @7fe95c5: g1pilot/docs/21-A-Arm-API.md „Überblick“, Endpunkte /arm/joints;
 % docs/31-T-Navigation.md „Warum der Umweg über einen Fake-Joystick?“; docs/21-T-Arm-API.md „Ohne eigenen HTTP-Client: direkt über DDS“;
 % unitree_mujoco/scene_editor/README.md „Hindernis vs. Greif-Objekt“; docs/25-T-Eigene-Haende.md „Idee“; docs/30-T-Stehen-und-Gehen.md „Policy wechseln“.
-Die oberste Ebene ist die Arm-API.
+Die oberste Ebene ist die Arm-API (API: Application Programming Interface).
 Sie nimmt Zielposen und Gelenkwinkel als HTTP-Anfragen entgegen und gibt sie als Armbefehle weiter, sodass ein Projekt weder ROS~2 noch den inneren Aufbau von G1-CORVIS kennen muss.
 Für ihre Befehle gelten dieselben Schutzmechanismen wie für die Bedienoberfläche, also Not-Halt, Übernahme der Arme, Kollisionsprüfung und Gelenkgrenzen (Abschnitt~\ref{sec:entwickler_api}).
 
