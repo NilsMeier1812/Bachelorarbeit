@@ -181,7 +181,7 @@ Der Herstellercode für diese Ebene sendet seine Befehle alle 2\,ms, also mit 50
 
 Bevor der Herstellercode auf die unterste Ebene schreibt, gibt er den aktiven Bewegungsmodus des Roboters frei, bis keiner mehr aktiv ist \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.06}.
 Die unterste Ebene setzt also voraus, dass der Onboard-Regler abgeschaltet ist.
-Danach sind auch die Positions- und Geschwindigkeitsdaten des Lauf-Dienstes am realen Roboter nicht mehr lesbar \cite{UnitreeMujoco}\ev{UnitreeMujoco.03}.
+Danach sind auch die Positions- und Geschwindigkeitsdaten des Lauf-Dienstes am realen Roboter nicht mehr lesbar \cite{UnitreeMujoco}\ev{UnitreeMujoco.03,UnitreeMujoco.05}.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (Eigenleistung: schreibt rt/arm_sdk), rt/lowcmd schreibt nur loco_sim (Simulation)
 Am realen G1 schreibt G1-CORVIS deshalb nicht auf diese Ebene, sondern nutzt nur Lauf-Dienst und arm\_sdk (Abschnitt~\ref{sec:fortbewegungspfade}).
 
