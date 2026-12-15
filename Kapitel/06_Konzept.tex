@@ -161,7 +161,7 @@ Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang 
 % Armregler mit IK: G1@6c0f331 g1pilot/g1pilot/manipulation/arm_controller.py (Klasse ArmController), g1pilot/g1pilot/utils/ik_solver.py.
 % Lizenz: G1@6a40e47 g1pilot/LICENSE und g1pilot/NOTICE.md (BSD-3-Clause).
 Gegenüber einer Neuentwicklung und den Softwareständen aus Tabelle~\ref{tab:stacks} fällt die Wahl auf G1Pilot, weil dessen Bausteine zum Vorhaben passen.
-G1Pilot ist ein quelloffenes ROS-2-Paket für den G1, das den Unterkörper dem Onboard-Regler von Unitree überlässt und Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereitstellt \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
+Wie Abschnitt~\ref{sec:verwandte_arbeiten} zeigt, überlässt G1Pilot den Unterkörper dem Onboard-Regler von Unitree und stellt Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereit \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz (BSD: Berkeley Software Distribution).
 Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, sofern Urheberrechtsvermerk, Lizenzbedingungen und Haftungsausschluss erhalten bleiben \cite{HucebotG1PilotLizenz}\ev{HucebotG1PilotLizenz.01,HucebotG1PilotLizenz.02}. % Lizenzsatz auf Nils' Wunsch (03.12./09.12.)
 
@@ -757,7 +757,7 @@ Dahinter steht die Frage, wie sich Teile austauschen oder ergänzen lassen, ohne
 \label{sec:andockpunkte}
 % Basis: G1@6a40e47 docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Sicherheit“,
 % „Ohne eigenen HTTP-Client: direkt über DDS“
-Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler, sodass es Andockpunkte auf mehreren Ebenen gibt.
+Externe Projekte reichen von einer neuen Aufgabe bis zum eigenen Regler und setzen deshalb unterschiedlich tief an.
 Abbildung~\ref{fig:andockpunkte} ordnet sie von oben nach unten nach ihrer Tiefe.
 Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt, wie der Pfeil am linken Rand andeutet.
 

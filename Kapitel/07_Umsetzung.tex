@@ -9,8 +9,8 @@
 % ======================================================================
 
 % ---------------------- Kapiteleinleitung -----------------------------
-Umgesetzt sind die Entscheidungen aus Kapitel~\ref{chap:konzept} in G1-CORVIS, verteilt auf mehrere Container.
-Darin bildet ein MuJoCo-Modell den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
+G1-CORVIS setzt die Entscheidungen aus Kapitel~\ref{chap:konzept} in Software um.
+Ein MuJoCo-Modell bildet darin den Roboter nach, Funktionsknoten steuern Beine, Arme und Hände, und die Bedienwege greifen über gemeinsame Schnittstellen auf diese Knoten zu.
 Das Kapitel beginnt mit der Bereitstellung der Container und beschreibt danach die Simulation und die Funktionsknoten.
 Am Ende stehen die Bedienwege, über die Befehle in die Umgebung gelangen.
 Die meisten Teile arbeiten in Simulation und Realbetrieb gleich.
@@ -86,7 +86,7 @@ Erst danach entfernt der Wächter den Container.
 \section{Simulationsumgebung}
 \label{sec:simulationsumgebung}
 % ======================================================================
-Die Simulation ersetzt den realen Roboter durch ein MuJoCo-Modell und kommuniziert mit den Funktionsknoten über dieselben Nachrichten wie der Roboter.
+Die Simulation ersetzt den realen Roboter durch ein MuJoCo-Modell, sodass alle Funktionsknoten ohne Hardware laufen und erprobt werden können.
 Sie setzt die Umschaltung aus Abschnitt~\ref{sec:sim_real_schalter} um und trägt damit \anf*{programmstand} bis \anf*{uebertragbarkeit}.
 Grundlage ist der Python-Simulator aus dem MuJoCo-Projekt des Herstellers \cite{UnitreeMujoco}\ev{UnitreeMujoco.04}, konfiguriert für den G1.
 Alles in diesem Abschnitt gilt nur in der Simulation.
