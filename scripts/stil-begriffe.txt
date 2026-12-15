@@ -20,5 +20,5 @@
 \bLaufdienst\w* | „Lauf-Dienst“ | Nils 10.12.2026 (Gutachten 2, E8)
 \bStandardhand\w*|\bRubber-Hand\w*|\bRubber Hands\b | „Rubber Hand“ | Nils 10.12.2026 (Gutachten 2, E8)
 \bCORVIS-System\w*|\bSystem\w* G1-CORVIS\b | „G1-CORVIS“ bzw. „die Umgebung G1-CORVIS“ (S steht schon für Systems) | Nils 10.12.2026
-\bBedienrechner\w* | „PC“ (bzw. „Host-PC“ im Gegensatz zum Container) | Nils 15.12.2026 (E10)
+\bBedienrechner\w* | „PC“, auch statt „Rechner“ für den PC von G1-CORVIS (allgemein bleibt „Rechner“) (bzw. „Host-PC“ im Gegensatz zum Container) | Nils 15.12.2026 (E10)
 \bArmschnittstelle\w* der obersten|\bHTTP-Brücke\w* | „Arm-API“ (eigene Schnittstelle; „Armschnittstelle des Herstellers“ bleibt) | Nils 15.12.2026 (E10)

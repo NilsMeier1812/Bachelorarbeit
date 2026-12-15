@@ -332,9 +332,9 @@ Die Lage der Hand folgt aus den Gelenkwinkeln über die Vorwärtskinematik.
 % DB: G1 PR #80 (Handy-Seite v13, noch nicht in BA-Stable): web/app.js sendSigned (Messmodus), timing_log.py, tools/eval/v8_handy_auswerten.py:7-30 (Kennwerte, Uhrversatz)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy/ (empfang.csv) und v8_handy_auswertung/druecke.csv, 5 Drücke, 3 davon mit V7-Aufzeichnung.
 Beim Smartphone reicht die Messung weiter zurück, bis zum Druck auf den Knopf.
-In einem Messmodus schreiben Smartphone und Rechner zu jeder Nachricht Zeitstempel mit, jeder mit seiner eigenen Uhr.
-Den Versatz der beiden Uhren grenzen die vielen Nachrichten der Verbindung ein, denn jede trifft am Rechner nach dem Senden und vor der Bestätigung am Smartphone ein.
-So lässt sich die Zeit vom Druck bis zur Not-Halt-Nachricht in drei Teile zerlegen: das Warten am Smartphone, den Weg über Bluetooth und die Verarbeitung im Rechner.
+In einem Messmodus schreiben Smartphone und PC zu jeder Nachricht Zeitstempel mit, jeder mit seiner eigenen Uhr.
+Den Versatz der beiden Uhren grenzen die vielen Nachrichten der Verbindung ein, denn jede trifft am PC nach dem Senden und vor der Bestätigung am Smartphone ein.
+So lässt sich die Zeit vom Druck bis zur Not-Halt-Nachricht in drei Teile zerlegen: das Warten am Smartphone, den Weg über Bluetooth und die Verarbeitung im PC.
 Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 % Handy: 5 Drücke im Zeitprotokoll, 3 davon mit V7-Aufzeichnung (README Daten/kap8/uni-2026-12-07). Nils 07.12.: n nicht im Text nennen.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
@@ -399,7 +399,7 @@ Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeite
 
 Bei allen fünf Drücken am Smartphone kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
 Davon wartet der Befehl 78 bis 124\,ms auf dem Smartphone, bis das Senden beginnt.
-Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im Rechner bis zur Nachricht 24 bis 94\,ms.
+Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im PC bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
 
 % Nils 09.12. (M14): alle Not-Halt-Versuche im Stehen ausgelöst, nicht beim Gehen.
@@ -440,7 +440,7 @@ Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
 % DB: g1pilot/g1pilot/teleoperation/phone/web/app.js:45-46@7fe95c5 (Kommentar: Web Bluetooth kann nur einen GATT-Zugriff gleichzeitig)
 Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil Web Bluetooth laut Projektdokumentation immer nur einen Vorgang gleichzeitig zulässt.
 Der Not-Halt reiht sich nicht hinten in die Warteschlange ein, sondern wird vorgezogen. Einen laufenden Vorgang, etwa das Lesen des Roboterzustands, muss er aber trotzdem abwarten.
-Auf dem Rechner holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im Rechner erklärt.
+Auf dem PC holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im PC erklärt.
 Der Weg über Bluetooth selbst ist mit rund 30\,ms der kleinste Anteil.
 Insgesamt ist das Smartphone mit rund 0,3\,s vom Druck bis zum kraftlosen Antrieb als zusätzlicher Not-Halt geeignet.
 Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die unabhängig vom PC wirkt (Abschnitt~\ref{sec:versuchsplan}).

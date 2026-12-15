@@ -776,7 +776,7 @@ Beim Ziehen sendet er ein Handziel auf dasselbe Topic wie Bedienoberfläche und 
 % DB: g1pilot/docs/21-T-Arm-API.md:23-28@7fe95c5 (eigener Node, Armregler 250 Hz, keine Kontrolllogik)
 Die Arm-API der obersten Ebene ist eine HTTP-Schnittstelle und läuft als eigener Prozess ohne Regellogik. Der Armregler rechnet mit dem Sollwert 250\,Hz, und das Bearbeiten von Webanfragen im selben Prozess könnte diesen Takt verzögern.
 Sie nimmt Gelenkwinkel oder kartesische Handposen als JSON an (\anh{armapi}) und prüft nur das Format. Gelenkgrenzen, Kollision und Reichweite prüft der Armregler.
-Der Dienst ist standardmäßig nur vom eigenen Rechner aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
+Der Dienst ist standardmäßig nur vom eigenen PC aus erreichbar. Für einen Zugriff von außen muss eine Adresse freigegeben werden. Zusätzlich lässt sich ein Kennwort setzen.
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30,51-53,82-106,222,285-310; g1pilot/g1pilot/manipulation/arm_command.py:3-31 @7fe95c5
 
 Auf der untersten Ebene laufen mit dem SDK entwickelte Programme auch in der Simulation \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, wenn sie ihre Verbindung auf Domain 1 und die Schnittstelle \texttt{lo} richten \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}.

@@ -234,7 +234,7 @@ Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
 Am realen Roboter beginnt der Controller mit der langsamsten Stufe und erlaubt höchstens die mittlere.
 Zwischen Gehen und Greifen schaltet er dort wie in der Simulation um. Gehen ist aber nur möglich, wenn der Onboard-Regler schon über die Bedienoberfläche in den Walk-Modus geschaltet wurde, denn diesen Zustand der Beine ändert der Controller nie selbst.
 Einen Not-Halt kann der Controller absichtlich nicht quittieren.
-Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung über RViz, Vibration, die Bedienoberfläche oder das Smartphone kommt. Das Smartphone ergänzt den Controller gerade dann, wenn Bedienende mit dem Roboter nicht in der Nähe des Rechners sind.
+Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung über RViz, Vibration, die Bedienoberfläche oder das Smartphone kommt. Das Smartphone ergänzt den Controller gerade dann, wenn Bedienende mit dem Roboter nicht in der Nähe des PCs sind.
 Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch in einem eigenen Fenster (Abbildung~\ref{fig:anh_belegung_fenster}).
 
 % DB: g1pilot/docs/10-A-Demo-GUI.md:106-107@7fe95c5 (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
@@ -328,7 +328,7 @@ Unabhängig von PC und Software lässt sich der Roboter weiter über die Fernbed
 \section{Nachrichtenformat der Arm-API}
 \label{anh:armapi}
 % DB: g1pilot/docs/21-A-Arm-API.md:10-27@7fe95c5 (Zweck, Adresse, Voraussetzung), :46-55 (Endpunkte), :59-102 (Beispiele), :104-114 (Antwortcodes), :118-127 (Antwort)
-Die Arm-API (Abschnitt~\ref{sec:entwickler_api}) nimmt Befehle als HTTP-Anfrage mit JSON an, standardmäßig nur vom selben Rechner unter \texttt{http://localhost:8770}.
+Die Arm-API (Abschnitt~\ref{sec:entwickler_api}) nimmt Befehle als HTTP-Anfrage mit JSON an, standardmäßig nur vom selben PC unter \texttt{http://localhost:8770}.
 Bewegungsbefehle nimmt sie nur an, wenn die Arme übernommen sind. Für sie gelten dieselben Prüfungen wie für die Bedienoberfläche.
 Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.
 
