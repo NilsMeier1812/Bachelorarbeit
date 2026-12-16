@@ -163,7 +163,6 @@ Beim G1 liefert der Low-Level-Zustand neben den Motorzuständen auch die Lagewin
 \label{sec:g1_software}
 Der G1 EDU, im Folgenden kurz G1, bietet eigener Software drei Zugriffsebenen. Sie unterscheiden sich darin, wie viel der Onboard-Regler weiterhin selbst übernimmt.
 Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander.
-Abschnitt~\ref{sec:g1_sdk} beschreibt die Low-Level-Ebene, Abschnitt~\ref{sec:g1_onboard} den Lauf-Dienst und Abschnitt~\ref{sec:g1_armsdk} die Oberkörper-Schnittstelle arm\_sdk.
 
 \begin{figure}[H]
   \centering
@@ -225,8 +224,8 @@ Die Sollgeschwindigkeit besteht aus Vorwärts-, Seitwärts- und Drehgeschwindigk
 Die Befehle für die 14 Armgelenke und die drei Taillengelenke gehen dazu im Nachrichtentyp LowCmd auf das eigene Topic \texttt{rt/arm\_sdk} \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08,UnitreeSDK2PyG1.24}.
 Der sonst ungenutzte Eintrag mit Index~29 dient als Gewicht \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.07}: Der Wert 1 aktiviert arm\_sdk, der Wert 0 deaktiviert es \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.09}.
 Zum Freigeben fährt der Herstellercode das Gewicht über eine feste Dauer linear von 1 auf 0 zurück \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.10}.
-Wie die Firmware Zwischenwerte des Gewichts mit den Sollwerten des Onboard-Reglers verrechnet, beschreiben die Herstellerquellen nicht.
+Wie die Firmware Zwischenwerte des Gewichts verrechnet, beschreiben die Herstellerquellen nicht.
 
 G1-CORVIS nutzt die Schnittstelle für die Übergabe der Arme zwischen Onboard-Regler und eigener Armregelung (Abschnitt~\ref{sec:armuebergabe}).
 % DB: corvis/corvis/manipulation/arm_controller.py:269 @35bc59c (Eigenleistung: waist_mode, Standard hold); corvis/corvis/manipulation/waist_hold.py:113-114 @35bc59c (hold = Taillenstellung beim Übernehmen)
-Weil arm\_sdk auch die Taille umfasst, hält die Umgebung beim Übernehmen der Arme zugleich die Taille, standardmäßig in der Stellung, die sie beim Übernehmen hatte.
+Weil arm\_sdk auch die Taille umfasst, hält die Umgebung beim Übernehmen der Arme zugleich die Taille, standardmäßig in ihrer bisherigen Stellung.
