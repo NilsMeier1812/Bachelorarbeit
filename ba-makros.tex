@@ -145,10 +145,10 @@
 % \setcounter{bottomnumber}{1}
 
 % --- Verweise auf Abbildungen und Tabellen sichtbar machen (Nils 16.12.2026, nur zum Prüfen der Anordnung) ---
-% \baverweisetrue: jeder \ref auf fig:/tab: erscheint orange hinterlegt mit der Seite des Objekts dahinter,
-% z. B. „Abbildung [4.2 → S. 27]“. Vor der Abgabe wieder auf \baverweisefalse stellen.
+% \baverweisetrue: jeder \ref auf fig:/tab: erscheint orange, sonst unverändert (gleiche Länge, Umbruch wie in der Endfassung).
+
 \newif\ifbaverweise
-\baverweisefalse
+\baverweisetrue
 \makeatletter
 \def\ba@refpre#1:#2\@nil{#1}
 \AddToHook{begindocument/end}{%
@@ -157,7 +157,7 @@
     \renewcommand*{\ref}[1]{%
       \edef\ba@tmp{\ba@refpre#1:\@nil}%
       \ifboolexpr{test {\ifdefstring{\ba@tmp}{fig}} or test {\ifdefstring{\ba@tmp}{tab}}}%
-        {\begingroup\setlength{\fboxsep}{1pt}\colorbox{baAkzent!30}{\ba@origref{#1}\,{\scriptsize$\rightarrow$\,S.\,\pageref*{#1}}}\endgroup}%
+        {\textcolor{baAkzent}{\ba@origref{#1}}}% 16.12. (Nils): nur farbig, gleiche Länge, gleicher Text
         {\ba@origref{#1}}}%
   \fi}
 \makeatother
