@@ -21,7 +21,7 @@ Abschnitt~\ref{sec:versuchsplan} legt das Vorgehen fest, die Abschnitte~\ref{sec
 % Abb. eval_ueberblick entfällt (Bilder/tikz/eval-ueberblick.tex bleibt liegen), Bestehensgrenzen nur wo belegt.
 Jede Anforderung aus Abschnitt~\ref{sec:anforderungen} wird mit derselben Frage geprüft: Was bietet die Umgebung, das der Ausgangsstand nicht bot, und reicht es für den Zweck?
 % Basis: G1@6d519dc corvis/NOTICE.md (Abzweig von hucebot/g1pilot 455e287/efc5e7c); Mängel eigene Analyse in Kap. 5 sec:defizite.
-Als Ausgangsstand gilt G1Pilot in dem Stand, von dem G1-CORVIS abgezweigt ist, mit den Mängeln aus Abschnitt~\ref{sec:defizite}.
+Als Ausgangsstand gilt G1Pilot, von dem G1-CORVIS abgezweigt ist, mit den Mängeln aus Abschnitt~\ref{sec:defizite}.
 Einen Zielwert hat eine Kennzahl nur dort, wo eine Quelle oder die Anforderung selbst ihn vorgibt. Die übrigen Kennzahlen zeigen, wie gut eine neue Funktion wirkt.
 
 Die Kennzahlen werden mit vier Nachweisarten bestimmt.
@@ -40,8 +40,7 @@ Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{no
 % Nils 09.12.: Videodreh ohne Kran.
 % Nils 10.12. (Gutachten 2, E2): Kran immer locker, gespannt verhindert die Bedienoberfläche den Walk-Modus (zu wenig Last auf den Beinen).
 Bei \vers*{simreal} und \vers*{nothalt} hängt der Roboter zur Sicherung an einem lockeren Kran, sodass sein Gewicht auf den Beinen liegt. Beim Videodreh läuft er frei.
-In allen Versuchen am Roboter hält eine zweite Person die Fernbedienung des Herstellers.
-Mit ihr lässt sich der Roboter unabhängig vom PC dämpfen (Abschnitt~\ref{sec:schutzmechanismen}).
+
 
 \label{sec:testumgebung}
 % Testumgebung: Tabelle tab:testumgebung, Softwarestände, Testsuite, Attrappe und Messmittel in Kapitel/Anhang_Testumgebung.tex
@@ -187,8 +186,8 @@ Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und 
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-In der Literatur wird dieselbe Trajektorie in Simulation und Realität abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}.
-Ein weiteres Maß ist der euklidische Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
+In der Literatur wird dieselbe Trajektorie in Simulation und Realität abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}. %In der Literatur klingt hier klobig
+Ein weiteres Maß ist der euklidische Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}. %eukledische Abstand hier zum ersten mal und unnötig
 \vers{simreal} übernimmt beide Ideen, als Referenz dienen die Gelenkwinkelgeber des Roboters.
 Aus den Gelenkwinkeln berechnet die Vorwärtskinematik die Lage der Hand am Ende jeder Pose.
 % Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/ (README.md), Ablauf „V7“ aus data/arm_poses.json (Posen in summary.json jeder Aufzeichnung), Messung 07.12.2026.
@@ -237,7 +236,7 @@ Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei de
 
 % Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
 %   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
-Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s (Abbildung~\ref{fig:v7_verlauf}).
+Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s (Abbildung~\ref{fig:v7_verlauf}).%Unklar was 4,7 und was 3,4 ist? welches ist sim und welches real?
 
 \begin{figure}[H]
   \centering
@@ -245,6 +244,8 @@ Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur P
   \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}). Gezeigt sind je zehn Läufe, gemessen mit den Gelenkwinkelgebern, für a) die Nickachse der Schulter und b) den Ellbogen. Die Zeit zählt ab Beginn der Fahrt.}
   \label{fig:v7_verlauf}
 \end{figure}
+%Die Grafik nochmal sinnhaftig prüfen. Was bringt die hier? ich find die ansich super schhön, aber der 1 Grade unterschied ist hier nicht erkennbar und ansonsten zeigt sie eigentlich nur,  dass sim und real unterschiedlich lange brauche, was eh genormt wird in der auswertung.
+%Ich mag die Grafik hier, aber nochmal prüfen, ob es eine bessere möglichkeit den inhalt darzustellen
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
@@ -299,42 +300,42 @@ Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlic
 Weil der Roboter so präzise ist, geht seine geringe Genauigkeit überwiegend auf einen gleichbleibenden Versatz zurück und nicht auf zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
-Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
+
 
 % ======================================================================
 \section{Sichere Bedienung ohne Vorerfahrung}
 \label{sec:eval_f3}
 % F3, A5 (Sicherheit), A6 (Bedienbarkeit, rein technisch, Betreuerin 23.11.). Nils 09.12. (Gutachten B8): Nutzerstudie nirgends nennen.
-Am Roboter soll kein Bedienfehler zu einer unbegrenzten Bewegung führen (\anf[k]{schutz}).
+Am Roboter soll kein Bedienfehler zu einer unbegrenzten Bewegung führen (\anf[k]{schutz}). %"ubegrenzt" steht öfters in der Arbeit und eigentlich ist es irreführend. gemeint ist ja hier keine unsicheren, ausversehene und ungeregelte Bewegung. Einfach nur unbegrenzt klingt aber eher nach zeiltich unbegrenzt. hier braucht es ein anderes wort, oder insgesamt einen anderen ausdruck. überall in der arbeit wo es um unbegrenzte bewegung geht
 Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb gehen (\anf*{laienbedienung}).
 \vers*{nothalt} prüft den Not-Halt am Roboter, die Schutzmechanismen mit Tests gegen die Attrappe und den Bahnplaner in eigenen Messreihen, \vers*{bedienaufwand} zählt den Bedienaufwand.
 
-\subsection{Schutzmechanismen}
+\subsection{Schutzmechanismen} %Dieses Kapitel ist aktuell sehr schwer zu lesen, weil zwischen den Versuchen wild hin und her gesprungen wird und der übergang nicht immer sauber ist. Bitte das kpaitel nochmal sauber mit den Kommentaren neu schreiben und schauen, dass man als Leser den roten faden dieses Kapitels durch die verschiedenen versuche besser nachvollziehen kann
 \label{sec:eval_sicherheit}
 % 08.12. (Nils, E5): keine Zeitmessung an der Attrappe, Tabelle tab:sicherheit mit Zielwerten entfällt.
 % Ausgangsstand: hucebot/g1pilot efc5e7c corvis/navigation/loco_client.py:128-138 und :201-209 (Damp für den ganzen Roboter,
 %   über /corvis/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
 % DB: corvis/manipulation/arm_controller.py:1957-2010@35bc59c (Not-Halt der Arme), corvis/teleoperation/demo_gui.py:1340-1345@35bc59c (Voll-Notaus, ganzer G1 Damp)
-Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
-Im erreichten Stand schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
+Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}). %Am Anfang des Kapitels noch einmal kurz erwähnen, dass der bezeichnete Ausgangsstand in den Versuchen immmer G1pilot ist 
+Im erreichten Stand schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}). %Im erreichten Stand immer durch G1-CORVIS ersetzen. in allen unterkapiteln in 7... Der unterschied zwischen ausgang und erreichtem stand ist sonst zu unklar
 % DB: corvis/teleoperation/ps4_arm_teleop.py:150@35bc59c (FULL_ESTOP_HOLD_S = 1.5), corvis/teleoperation/demo_gui.py:155 und :1344-1345@35bc59c (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
 Der Voll-Notaus löst aus, wenn am Controller die Tastenkombination R1, L1 und PS oder in der Bedienoberfläche der Knopf 1,5\,s gehalten wird.
 An der Fernbedienung des Herstellers müssen dafür L2 und B länger als 5\,s gedrückt werden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
 Der Not-Halt ist über Bedienoberfläche, Controller und Smartphone erreichbar.
-Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse.
+Hinzu kommen Schutzmechanismen, die im Ausgangsstand fehlten, etwa die Begrenzung der Handgeschwindigkeit und die Prüfung gegen Tisch und Hindernisse. %"Der Not-Halt" nicht nur der Nothalt, sondern alle Halt-STufen. VollNotaus wird hier ignoriert in dem satz
 
 \paragraph*{Versuchsaufbau}
 % DB: test/run_tests.sh, Gruppe „sicherheit“: 28 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
 Die Logik der Schutzmechanismen prüft die Testgruppe „sicherheit“ gegen die Attrappe des Roboters, die die Herstellerschnittstelle nachbildet (Abschnitt~\ref{sec:testumgebung}).
 Das entspricht einem Software-in-the-Loop-Test, bei dem die Steuerungssoftware auf demselben Rechner wie die Nachbildung läuft \cite{Afzal2021}\ev{Afzal2021.03}.
 So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind, etwa der Ausfall eines Bedienwegs während einer Bewegung.
-Ein Testlauf zählt nur, wenn kein Test wegen fehlender Abhängigkeiten übersprungen wurde, denn dann entfallen ganze Testdateien.
+%entfernt, da unwichtig
 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
 % DB: tools/eval/v8_real_auswerten.py:15-30@35bc59c (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@35bc59c (rt/arm_sdk, /corvis/emergency_stop)
 Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
-Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone.
+Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone. %Der sechste Durchlauf war ungewollt. streich bitte entweder den ersten oder den letzen durchlauf und verwende von jedem nur 5. ist für den text besser und verwirrt nicht warum plötzlich sechs. rohdaten dann auch für einen versuch entfernen
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
 Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommt der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt.
@@ -349,8 +350,8 @@ Der Weg über Bluetooth ist dabei auf etwa $\pm 20$\,ms genau.
 % Handy: 5 Drücke im Zeitprotokoll, 3 davon mit V7-Aufzeichnung (README Daten/kap8/uni-2026-12-07). Nils 07.12.: n nicht im Text nennen.
 Wie lange der Druck auf Controller oder Bedienoberfläche bis zur Nachricht braucht, erfasst der Versuch nicht.
 
-Ob geplante Armbahnen Tisch und Hindernisse meiden, prüfen zwei Messreihen zum Bahnplaner. Die erste ruft den Planer in der Simulation ohne die übrigen Knoten auf.
-Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen.
+Ob geplante Armbahnen Tisch und Hindernisse meiden, prüfen zwei Messreihen zum Bahnplaner. Die erste ruft den Planer in der Simulation ohne die übrigen Knoten auf. 
+Sie umfasst 83 Fahrten, also 249 Läufe, zwischen Posen über, auf und vor einer Tischplatte sowie über eine 12\,cm und eine 35\,cm hohe Kiste, jede mit drei Wiederholungen. %Reihenfolge ist hier schwer. zuerst 83 Fahrten also 249 Läufe. hier weiß mann noch nciht wo die 249 herkommmt. erst später wird gesagt, dass jede Fahrt 3x gemacht wird. das muss zu erst genannt werden
 Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und in der Physiksimulation nachgefahren, um Kontakte unterwegs zu erkennen.
 % DB: Planer-Tischstudie 26.11.2026, Bericht Daten/kap8/planer-studie-2026-11-26.md (seit 14.12. im Repo, Rohdaten nicht erhalten), Abschnitte „Aufbau“ und „Nachtrag: nach dem Einbau (PR #62)“;
 %     Code G1 BA-Stable @ c50a8bf (enthält PR #62: Zielprüfung an exakter Geometrie, 1-cm-Bewegungen, Startbahn 30 cm).
@@ -361,10 +362,11 @@ Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026, G1 main eb11b85 = BA-Stable 7fe95c5 + nur Dockerfiles, Image corvis-sim:v1.1.0).
 Nach Behebung eines Fehlers in der Testumgebung lief die Testgruppe „sicherheit“ vollständig gegen die Attrappe. Am Stand \texttt{7fe95c5} ergaben ihre 521 Testfunktionen durch Parametrisierung 621 Testfälle für den Realbetrieb, und alle bestanden.
 % 16.12. (Nils, Korrekturliste W1): zwei nur für die Simulation geltende Testfälle, im Realbetrieb übersprungen, werden nicht mitgezählt (Rohdaten: 623, davon 621 bestanden, 2 übersprungen).
-Ein Test scheiterte im ersten Lauf, weil sein Hilfsprozess das Paket ohne gesetzten Suchpfad nicht fand. Mit gesetztem Suchpfad bestand er.
+
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
 %   Gelenkgeschwindigkeiten (dq) über die FK, 10 Roboterläufe: max je Lauf 249–311 mm/s, 99-%-Wert 211–227 mm/s. Die erste Auswertung über
 %   Zeitdifferenzen (bis 650 mm/s) ist verworfen, weil die Zeitstempel Empfangszeiten mit gebündelten Nachrichten sind (README im Zip).
+%Übergang ist hier schwer zu lesen, aber unterkapitel wird eh sauber neu geschrieben
 Die Geschwindigkeit der Hand am Roboter folgt aus den gemessenen Gelenkgeschwindigkeiten der zehn Läufe aus \vers*{simreal} über die Vorwärtskinematik.
 % Nachtrag 09.12. (Gutachten B2): dq_mittel.py, dq_mittel50_real.txt im selben Zip. Gleitendes Mittel 50 ms: max je Lauf 222-250 mm/s.
 %   Rohwerte über 250 mm/s nur 0,00-0,29 % der Punkte, verschwinden im Mittel. Nils 09.12.: Messfehler, nicht groß erwähnen.
@@ -427,10 +429,10 @@ Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (2
 %   G1 057dcbf (Branch auf b58d319, Planer seitdem unverändert bis 6d519dc), ohne Roboter und Simulation, 64 Fälle x 10.
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
-Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
+Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}). %64 Fahrten je 10x sind 640 Fahrten. im nächsten satz wird aber von 300 geredet. hier braucht es einen satz der sagt worauf sich die 640 Fahrten aufteielen und danach kann über den teil der 300 fahrten genauer geredet werden
 Für alle 300 Läufe mit vorgegebenem Ziel (frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und mit beiden Armen) findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
 Von 300 Läufen zu 30 zufälligen Zielen findet er für 260 eine Bahn.
-Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, wenn der Planer nach Ablauf seines Zeitbudgets abbricht. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
+Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, wenn der Planer nach Ablauf seines Zeitbudgets abbricht. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis. %INhaltlich trennen. erst sagen wie lange der Planer für erfolgreiche planungen braucht. zb 0,07 bis Oberwert (weiß ich nicht auswendig) . Und dann im nächsten Satz: Wenn der Planer länger als sein 2,5 Sec braucht bricht er nach ca. 2,6 sec ab
 Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (Fall T3, \anh*{planer}). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
 
 \paragraph*{Diskussion}
@@ -622,7 +624,7 @@ Der Not-Halt wirkt am Roboter über alle drei Bedienwege für Bedienende, und di
 Die Tests der Schutzmechanismen gegen die Attrappe laufen ohne Fehler.
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
 
-\subsection{Einordnung in den Stand der Technik}
+\subsection{Einordnung in den Stand der Technik} %Braucht es 7.6.2 eigentlich? es baut danach nichtsmehr darauf auf und wirklich inhalt liefert es auch nicht. wenn du keine einwände hast, streichen
 \label{sec:einordnung}
 Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} wird ein Teleoperationssystem für den G1 zuerst in MuJoCo geprüft und danach unverändert am realen Roboter eingesetzt \icite{Durrani2026}\ev{Durrani2026.02}.
 Die Stabilität auf niedriger Ebene übernehmen dort die Servoregler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
@@ -646,5 +648,5 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht laut Projektdokumentation deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
 \end{itemize}
-Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}.
+Ein weiterer Bewertungsweg misst Simulatoren nicht an ihrem visuellen oder physikalischen Realismus, sondern daran, ob ein in der Simulation besseres Verfahren auch in der Realität besser abschneidet \cite{Kadian2020}\ev{Kadian2020.01}. %Weiterer bewertungsweg ist hier unnötig, wenn er nicht ausgewertet wird. inhallich würde ich alles aus diesem absatz streichen, aber es braucht an der stelle noch einen absatz. irgendwas abschließendes aus den punkten oben
 Dieser Weg setzt mehrere Verfahren voraus und ist hier nicht anwendbar, weil nur eine Umgebung bewertet wird. Die Arbeit belegt die Übertragbarkeit deshalb direkt, für die Armbewegung über \vers{simreal}.
