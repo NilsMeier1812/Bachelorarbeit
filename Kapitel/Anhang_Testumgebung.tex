@@ -42,7 +42,7 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
         % Daten: meta.rechner.os in Daten/kap8/uni-2026-12-04/v4_echtzeit.zip, summary.json (faps-pc, im Container: Ubuntu 22.04.5 LTS, Python 3.10.12)
         Python & folgt dem Basis-Image, nicht festgelegt. Am Referenz-PC im Container 3.10.12\\
         % Basis: G1 git log -1 7fe95c5 (09.12.2026), Branch BA-Stable laut CLAUDE.md
-        Code-Stand von G1-CORVIS & Repository G1, Branch \texttt{BA-Stable}, Commit \texttt{7fe95c5} vom 09.12.2026\\
+        Code-Stand von G1-CORVIS & Repository G1, Branch \texttt{BA-Stable}, Commit \texttt{0580461} vom 16.12.2026\\
         % Nils 10.12.2026: G1 EDU mit allen Zusatzgelenken, Softwarestand nicht angeben; Hände wechseln je Versuch, daher keine Zeile
         Roboter & Unitree G1 EDU mit 29 Freiheitsgraden (Abschnitt~\ref{sec:g1_hardware})\\
         \bottomrule
@@ -64,7 +64,8 @@ Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal
 %   Dateien mit importorskip -> 45.
 %   Ohne Roboter und Simulation: g1pilot/docs/60-A-Tests.md:21; übersprungene Tests: 60-A-Tests.md:59.
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
-Am Stand \texttt{7fe95c5} umfasst sie 821 Testfunktionen in 63 Dateien, davon die Gruppe \texttt{sicherheit} 29 Dateien mit 521 Testfunktionen.
+Am Stand \texttt{0580461} umfasst sie 820 Testfunktionen in 63 Dateien, davon die Gruppe \texttt{sicherheit} 29 Dateien mit 520 Testfunktionen.
+% 16.12.: neu gezählt an 0580461 (Test des entfernten 4-s-Sicherheitsnetzes durch einen ersetzt: 821/521 -> 820/520).
 Fehlen Abhängigkeiten, überspringt die Suite Tests ohne Fehlermeldung, und 45 der 63 Dateien setzen solche Abhängigkeiten voraus.
 Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf, in dem kein Test wegen fehlender Abhängigkeiten übersprungen wird.
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026); Python 3.10 aus dem Pfad /usr/lib/python3.10 im Protokoll.
