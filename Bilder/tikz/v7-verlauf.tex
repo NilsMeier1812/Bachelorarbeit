@@ -1,19 +1,32 @@
 % Gelenkwinkelverlauf der Fahrt zur Pose 1 in Simulation und am Roboter, Versuch Sim-Real-Vergleich (Kap. 7, sec:eval_manipulation).
-% Eigene Darstellung (Eigenleistung), ersetzt seit 09.12.2026 (Nils) das Balkendiagramm v7-hand-ende.tex.
-% Daten: Daten/kap8/v7_verlauf_pose1_sim.csv und _real.csv, erzeugt mit Daten/kap8/v7_verlauf_pose1.py aus
-%   Daten/kap8/uni-2026-12-07/v7_sim_real.zip (je 10 Läufe, Zeit ab Fahrtbeginn, 20 Hz, Läufe durch nan getrennt).
+% Eigene Darstellung (Eigenleistung), seit 09.12.2026 (Nils) statt Balkendiagramm v7-hand-ende.tex,
+%   17.12.2026 (Nils, Doc F1 Variante b): Zeit auf den Fortschritt der Fahrt normiert, darunter Abweichung Roboter minus Simulation.
+% Daten: Daten/kap8/v7_verlauf_pose1_sim.csv, _real.csv und _diff.csv, erzeugt mit Daten/kap8/v7_verlauf_pose1.py aus
+%   Daten/kap8/uni-2026-12-07/v7_sim_real.zip (je 10 Läufe). 100 % = Meldung „Ziel erreicht“ (t_Z), Achse bis 112 %,
+%   weil danach in der Simulation die nächste Fahrt beginnt. Endwerte der Abweichung bei 112 %: Schulter 1,26°, Ellbogen 1,19°.
 % Stil: ba-grafik.tex (ba plot). Nicht skalieren.
 \begin{tikzpicture}[ba]
-  \foreach \spalte/\titel/\ylab/\ymin/\ymax/\dx in {schulter/{a) Schulter, Nickachse}/{Schulter in Grad}/-40/25/0,
-                                                ellbogen/{b) Ellbogen}/{Ellbogen in Grad}/20/55/8.3} {
+  \foreach \spalte/\titel/\ylab/\ymin/\ymax/\dx/\dend/\dtext in {schulter/{a) Schulter, Nickachse}/{Schulter in Grad}/-40/25/0/1.26/{1,3\,°},
+                                                ellbogen/{b) Ellbogen}/{Ellbogen in Grad}/20/55/8.3/1.19/{1,2\,°}} {
     \begin{axis}[ba plot, no markers, unbounded coords=jump, name=ax, at={(\dx cm,0)},
-        width=7.5cm, height=5.0cm, xmin=-0.3, xmax=5.4, ymin=\ymin, ymax=\ymax,
-        xlabel={Zeit ab Fahrtbeginn in s}, ylabel={\ylab},
+        width=7.5cm, height=4.6cm, xmin=0, xmax=112, ymin=\ymin, ymax=\ymax,
+        xtick={0,20,40,60,80,100}, xticklabels={}, ylabel={\ylab},
         legend pos=north east, legend cell align=left]
-      \addplot[baBlau, line width=0.5pt] table[x=t, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_sim.csv};
-      \addplot[baGruen, line width=0.6pt, dash pattern=on 3pt off 1.5pt] table[x=t, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_real.csv};
+      \addplot[baBlau, line width=0.5pt] table[x=p, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_sim.csv};
+      \addplot[baGruen, line width=0.6pt, dash pattern=on 3pt off 1.5pt] table[x=p, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_real.csv};
       \legend{Simulation, Roboter}
+      \draw[baGrau, dash pattern=on 2pt off 1.5pt] (axis cs:100,\ymin) -- (axis cs:100,\ymax);
     \end{axis}
-    \node[ba teiltitel, anchor=north] at ([yshift=-1mm]ax.outer south) {\titel};
+    \begin{axis}[ba plot, no markers, name=dx, at={(\dx cm,-2.75cm)},
+        width=7.5cm, height=3.2cm, xmin=0, xmax=112, ymin=-2, ymax=6,
+        xtick={0,20,40,60,80,100}, ytick={0,4},
+        xlabel={Fortschritt der Fahrt in \%}, ylabel={Abw. in Grad}]
+      \draw[baGrau, dash pattern=on 2pt off 1.5pt] (axis cs:100,-2) -- (axis cs:100,6);
+      \node[anchor=north west, font=\footnotesize, inner sep=1pt] at (axis cs:100.8,6) {$t_\mathrm{Z}$};
+      \addplot[baAkzent, line width=0.7pt] table[x=p, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_diff.csv};
+      \draw[baAkzent, line width=0.4pt, dash pattern=on 1pt off 1.5pt] (axis cs:0,\dend) -- (axis cs:112,\dend);
+      \node[anchor=south west, font=\footnotesize, inner sep=1.5pt, text=baAkzent] at (axis cs:1,\dend+0.1) {\dtext};
+    \end{axis}
+    \node[ba teiltitel, anchor=north] at ([yshift=-1mm]dx.outer south) {\titel};
   }
 \end{tikzpicture}

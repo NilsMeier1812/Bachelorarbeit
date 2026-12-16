@@ -235,21 +235,28 @@ Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei de
 
 % Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
 %   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
-Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s in der Simulation und 3,4\,s am Roboter (Abbildung~\ref{fig:v7_verlauf}).
+Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s in der Simulation und 3,4\,s am Roboter.
+% 17.12. (Nils, Doc F1 b): Abbildung auf normierte Zeit umgestellt, Abweichung darunter.
+Abbildung~\ref{fig:v7_verlauf} trägt die Gelenkwinkel dieser Fahrt deshalb über dem Fortschritt der Fahrt auf.
+Bei 0\,\% beginnt die Fahrt, bei 100\,\% meldet der Armregler zum Zeitpunkt $t_\mathrm{Z}$, dass das Ziel erreicht ist.
+Die untere Hälfte zeigt für jedes Gelenk die Abweichung des Roboters von der Simulation, gemittelt über die zehn Läufe.
 
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/v7-verlauf}
-  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}). Gezeigt sind je zehn Läufe, gemessen mit den Gelenkwinkelgebern, für a) die Nickachse der Schulter und b) den Ellbogen. Die Zeit zählt ab Beginn der Fahrt.}
+  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}). Gezeigt sind je zehn Läufe, gemessen mit den Gelenkwinkelgebern, für a) die Nickachse der Schulter und b) den Ellbogen. Die Zeitachse ist auf die Dauer der Fahrt normiert: 0\,\% ist ihr Beginn, 100\,\% der Zeitpunkt $t_\mathrm{Z}$, an dem der Armregler das Erreichen des Ziels meldet. Die untere Hälfte zeigt die Abweichung Roboter minus Simulation, gemittelt über die zehn Läufe je Seite. Die gepunktete Linie markiert ihren Wert am Ende der Achse.}
   \label{fig:v7_verlauf}
 \end{figure}
-%Die Grafik nochmal sinnhaftig prüfen. Was bringt die hier? ich find die ansich super schhön, aber der 1 Grade unterschied ist hier nicht erkennbar und ansonsten zeigt sie eigentlich nur,  dass sim und real unterschiedlich lange brauche, was eh genormt wird in der auswertung.
-%Ich mag die Grafik hier, aber nochmal prüfen, ob es eine bessere möglichkeit den inhalt darzustellen
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
-Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1° neben der Simulation.
+%   _diff.csv: Maximum Schulter 4,94°, Ellbogen 2,86° (beide bei 93 %), bei 112 % 1,26° bzw. 1,19°.
+Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander.
+Während der Fahrt bleibt der Roboter hinter der Simulation zurück. An der Schulter beträgt der Rückstand bis zu 4,9°, am Ellbogen bis zu 2,9°.
+Kurz vor dem Ziel holt er diesen Rückstand weitgehend auf, und kurz nach $t_\mathrm{Z}$ bleibt die Abweichung gleich.
+Am Ende liegen Schulter und Ellbogen damit rund 1,2° neben der Simulation.
+In den Winkelverläufen selbst ist dieser Unterschied kaum zu sehen, erst die gepunktete Linie in der unteren Hälfte macht ihn sichtbar.
 Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8° ab und höchstens um 11°, am meisten am Ellbogen.
 Ohne Normierung wären es bis zu 42°, weil ein Arm dann schon weiter ist als der andere.
 Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
