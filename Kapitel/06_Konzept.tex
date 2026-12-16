@@ -366,7 +366,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/sim-real-umschaltung}
-  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
+  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. In der Simulation läuft die Verbindung über DDS-Domain~1 auf der Loopback-Schnittstelle zum Simulationscontainer, im Realbetrieb über Domain~0 und die Netzwerkkarte zum Roboter. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss mit Modbus TCP angebunden.}
   \label{fig:sim_real_schalter}
 \end{figure}
 
