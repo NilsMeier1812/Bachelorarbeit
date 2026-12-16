@@ -337,7 +337,7 @@ Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
 Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
 Ein Aufzeichnungsprogramm empfängt dabei die Not-Halt-Nachricht, die Befehle an der Armschnittstelle des Herstellers und die gemessenen Gelenkwinkel und versieht alle mit derselben Uhr.
-Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommen der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt, und der größte Weg der Hand nach dem Not-Halt.
+Der erste Kennwert ist die Zeit vom Eintreffen der Nachricht bis zum ersten Befehl mit kraftlosen Armgelenken. Dazu kommt der Nachlauf, also der Weg, den die Hand danach noch auf das Ziel der Fahrt zurücklegt.
 Die Lage der Hand folgt aus den Gelenkwinkeln über die Vorwärtskinematik.
 % DB: G1 PR #80 (Handy-Seite v13, noch nicht in BA-Stable): web/app.js sendSigned (Messmodus), timing_log.py, tools/eval/v8_handy_auswerten.py:7-30 (Kennwerte, Uhrversatz)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy/ (empfang.csv) und v8_handy_auswertung/druecke.csv, 5 Drücke, 3 davon mit V7-Aufzeichnung.
@@ -379,22 +379,22 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Ei
 
 Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
 Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
-Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
-% t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
+Danach sinken die Arme wie vorgesehen gedämpft unter ihrem Gewicht ab.
+% Weg danach und Zeit bis zur Ruhe gestrichen (Nils 16.12.): hängen nur davon ab, wann während der Fahrt ausgelöst wurde (bewusst variiert), Absinken ist gewollt.
 Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
 
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Zeiten und Handwege des Not-Halts am realen G1 je Auslöser]{Zeiten und Handwege des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}). Angegeben sind Median und in Klammern kleinster und größter Wert über fünf (Controller), sechs (Bedienoberfläche) und drei (Smartphone) Auslösungen mit Aufzeichnung der Gelenkwinkel. Die Zeiten zählen ab Eintreffen der Not-Halt-Nachricht, die Wege der Hand stammen aus der Vorwärtskinematik.}
+    \caption[Zeiten und Nachlauf des Not-Halts am realen G1 je Auslöser]{Zeiten und Nachlauf des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}). Angegeben sind Median und in Klammern kleinster und größter Wert über fünf (Controller), sechs (Bedienoberfläche) und drei (Smartphone) Auslösungen mit Aufzeichnung der Gelenkwinkel. Die Zeiten zählen ab Eintreffen der Not-Halt-Nachricht, der Nachlauf der Hand stammt aus der Vorwärtskinematik.}
     \label{tab:nothalt_real}
-    \begin{tabularx}{\textwidth}{Lrrr}
+    \begin{tabularx}{\textwidth}{Lrr}
         \toprule
-        \tabkopf{Auslöser} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm} & \tabkopf{Weg danach in mm}\\
+        \tabkopf{Auslöser} & \tabkopf{Antrieb kraftlos in ms} & \tabkopf{Nachlauf zum Ziel in mm}\\
         \midrule
-        Controller & 103 (80--128) & 7,8 (7,4--8,9) & 167 (108--256)\\
-        Bedienoberfläche & 121 (111--138) & 8,9 (7,0--10,2) & 210 (98--272)\\
-        Smartphone & 135 (84--151) & 11,2 (9,2--12,6) & 213 (165--241)\\
+        Controller & 103 (80--128) & 7,8 (7,4--8,9)\\
+        Bedienoberfläche & 121 (111--138) & 8,9 (7,0--10,2)\\
+        Smartphone & 135 (84--151) & 11,2 (9,2--12,6)\\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -458,11 +458,9 @@ Insgesamt ist das Smartphone mit rund 0,3\,s vom Druck bis zum kraftlosen Antrie
 Maßgeblich bleiben der Controller und die Fernbedienung des Herstellers, die unabhängig vom PC wirkt (Abschnitt~\ref{sec:versuchsplan}).
 
 Der Not-Halt hält die Arme nicht fest, sondern schaltet sie kraftlos und gedämpft, damit der Onboard-Regler sie nicht in seine Grundpose führt (Abschnitt~\ref{sec:armuebergabe}).
-Der Weg der Hand nach dem Not-Halt besteht deshalb fast ganz aus dem Absinken unter dem Eigengewicht. Der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
-Wo die Hand absinkt, muss für diesen Weg Platz sein, etwa über einer Kiste oder nahe am Körper.
+Die Arme sinken deshalb nach dem Not-Halt gewollt unter dem Eigengewicht ab. Der Nachlauf in Richtung des Ziels bleibt bei rund 1\,cm.
 % Nils 09.12. (Gutachten B6): Arme gedämpft, sinken nur durch die Schwerkraft ab, lassen sich dabei ohne Probleme halten, keine aktive Bewegung.
 Die Arme führen dabei keine aktive Bewegung aus, sondern sinken nur gedämpft ab und lassen sich dabei von Hand halten.
-Der Weg ist damit nicht gesteuert, aber langsam und ohne Antrieb.
 Die Ergebnisse gelten für eine Pose, eine Geschwindigkeit und wenige Auslösungen je Weg und bilden die Streuung über viele Fahrten nur grob ab.
 Die Schutzmechanismen sind Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}), sodass die Ergebnisse ihre Wirkung belegen, nicht die Erfüllung einer Norm.
 Die Tests gegen die Attrappe zeigen die Logik der Kette bis zur Herstellerschnittstelle, nicht die Bremszeit der Mechanik danach.
