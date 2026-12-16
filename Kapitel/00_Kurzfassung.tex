@@ -5,18 +5,20 @@
 % sec:eval_sicherheit, sec:eval_bedienaufwand, tab:abgleich). Keine neuen Aussagen gegenüber dem Haupttext.
 \chapter*{Kurzfassung}
 \addcontentsline{toc}{chapter}{Kurzfassung}
-Diese Arbeit entwickelt für den humanoiden Roboter Unitree G1 die aufgabenunabhängige Simulations- und Ausführungsumgebung G1-CORVIS.
-In ihr erproben auch Personen ohne Vorerfahrung Funktionen des Roboters ohne Programmierung, zuerst in der Simulation und danach am realen Roboter.
+Wer Funktionen des humanoiden Roboters Unitree G1 erproben will, braucht bisher Programmierkenntnisse und den realen Roboter.
+Diese Arbeit entwickelt dafür die aufgabenunabhängige Simulations- und Ausführungsumgebung G1-CORVIS.
+In ihr sollen Nutzer Funktionen des Roboters ohne Programmierung erproben können, zuerst in der Simulation und danach am realen Roboter.
 Grundlage ist das quelloffene ROS-2-Paket G1Pilot.
 Neu hinzu kommen vor allem eine MuJoCo-Simulation mit der Herstellerschnittstelle des Roboters und ein Ersatzregler für Stehen und Gehen in der Simulation.
-Dazu kommen ein Bahnplaner für die Arme, ein Sicherheitskonzept mit gestuftem Halt und drei Bedienwege über Bedienoberfläche, Controller und Smartphone.
+Außerdem entstanden ein Bahnplaner für die Arme, ein Sicherheitskonzept mit gestuftem Halt und drei Bedienwege über Bedienoberfläche, Controller und Smartphone.
 Die Umgebung läuft in Docker-Containern, und für den Wechsel zwischen Simulation und Roboter wird nur die Konfiguration geändert.
 
 Auf dem Referenz-PC erreicht die Simulation einen Echtzeitfaktor von 0,98 bis 0,99.
 Nach derselben Folge von Armposen liegt die Hand in der Simulation und am Roboter im Median 7 bis 27\,mm auseinander.
-Der Roboter ist dabei wenig genau, aber sehr präzise: Er verfehlt die Ziele um 3,4 bis 37,9\,mm, erreicht dieselbe Pose aber von Lauf zu Lauf auf wenige Millimeter wieder.
+Der Roboter ist dabei wenig genau, aber sehr präzise: Er verfehlt die Ziele um 3,4 bis 37,9\,mm, trifft dieselbe Pose aber von Lauf zu Lauf im Median auf 1,4 bis 4,4\,mm wieder.
 Abläufe lassen sich deshalb in der Simulation einrichten und am Roboter wiederholt ausführen. Nur wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Der Not-Halt schaltet die Arme über alle drei Bedienwege im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht kraftlos.
 Der Roboter bleibt dabei aufrecht stehen, auch bei einer Auslösung während des Gehens.
 Bis zur ersten Arm- oder Gehbewegung braucht es ein bis fünf Bedienhandlungen.
 Von den sieben Anforderungen sind drei vollständig und vier teilweise erfüllt.
+Bei diesen vier fehlen noch ein gleichmäßiger Takt des Armreglers in der Simulation, ein geringerer Abstand zwischen Simulation und Roboter, eine Einrichtung ohne Terminal und die Anbindung eines externen Projekts.
