@@ -14,7 +14,7 @@ Aufgeräumt am 16.12.2026 (Wunsch Nils). Was noch zu tun ist, steht nur hier. Al
 erledigt, durch spätere Entscheidungen überholt (Gliederung, Kapitelnummern, Messplanung, Versuchsnummern) oder bewusst
 nicht umgesetzt. Die Abschnitte bleiben als Verlauf stehen.
 
-- [ ] **U10 Fehlende Funktionen in 5.2.2:** dein Input (Kommentar in `06_Konzept.tex`), bis dahin bleibt der Punkt unverändert.
+- [x] **U10 Fehlende Funktionen in 5.2.2:** umformuliert als Aufzählung mit drei Punkten, Kommentar gelöscht (16.12.).
 - [ ] **Gegenlesen:** P6 (5.1), P8 (6.6), P9 (Abb. 6.11 und 6.14), Absatz zu den Halt-Stufen in 5.4.1 (zentrales Doc).
 - [ ] **Weißraum (W3–W5):** mehr als 25 % frei auf S. 18, 43, 47, 70, 77, zwei Objekte auf S. 80 und 84
   (`python3 scripts/schluss.py floats` und `abstaende` nach `build.py`). Anhang zählt nicht.
