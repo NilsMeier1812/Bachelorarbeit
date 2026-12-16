@@ -211,7 +211,7 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben sind Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen. Die ersten beiden Spalten geben den Abstand der Hand zum Ziel an, die letzte den Abstand zwischen der Hand in der Simulation und am Roboter.}
+    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben sind Median und in Klammern kleinster und größter Wert über je zehn Läufe, in der letzten Spalte über 100 Paare aus je zehn Läufen. Die ersten beiden Spalten geben den Abstand der Hand zum Ziel an, die letzte den Abstand zwischen der Hand in der Simulation und am Roboter.}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
@@ -359,8 +359,8 @@ Jede geplante Bahn wird an der exakten Geometrie auf ihre Abstände geprüft und
 
 \paragraph*{Ergebnisse}
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026, G1 main eb11b85 = BA-Stable 7fe95c5 + nur Dockerfiles, Image corvis-sim:v1.1.0).
-Nach Behebung eines Fehlers in der Testumgebung lief die Testgruppe „sicherheit“ vollständig gegen die Attrappe. Am Stand \texttt{7fe95c5} ergaben ihre 521 Testfunktionen durch Parametrisierung 623 Testfälle, davon bestanden 621, keiner schlug fehl.
-Die zwei übrigen Testfälle gelten nur für die Simulation und werden in der Variante für den Realbetrieb bewusst übersprungen.
+Nach Behebung eines Fehlers in der Testumgebung lief die Testgruppe „sicherheit“ vollständig gegen die Attrappe. Am Stand \texttt{7fe95c5} ergaben ihre 521 Testfunktionen durch Parametrisierung 621 Testfälle für den Realbetrieb, und alle bestanden.
+% 16.12. (Nils, Korrekturliste W1): zwei nur für die Simulation geltende Testfälle, im Realbetrieb übersprungen, werden nicht mitgezählt (Rohdaten: 623, davon 621 bestanden, 2 übersprungen).
 Ein Test scheiterte im ersten Lauf, weil sein Hilfsprozess das Paket ohne gesetzten Suchpfad nicht fand. Mit gesetztem Suchpfad bestand er.
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
 %   Gelenkgeschwindigkeiten (dq) über die FK, 10 Roboterläufe: max je Lauf 249–311 mm/s, 99-%-Wert 211–227 mm/s. Die erste Auswertung über
@@ -428,9 +428,9 @@ Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (2
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
 Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
-Für alle 300 Läufe mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, mit aufliegender Hand und mit beiden Armen, findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
+Für alle 300 Läufe mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und mit beiden Armen, findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
 Von 300 Läufen zu 30 zufälligen Zielen findet er für 260 eine Bahn.
-Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
+Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, wenn der Planer nach Ablauf seines Zeitbudgets abbricht. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
 Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (Fall T3, \anh*{planer}). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
 
 \paragraph*{Diskussion}

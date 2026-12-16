@@ -65,6 +65,10 @@
 \addbibresource{zotero.bib} 
 \input{ba-makros} % Belegsystem: \ev, \qf, \pruefen (siehe CLAUDE.md)
 \input{ba-literatur} % Literaturverzeichnis abgabefertig: interne Notizen aus, FAPS-Form (Nils, 09.12.)
+% 16.12. (Korrekturliste S4): URLs im Literaturverzeichnis ohne gesperrte Zeichenabstände umbrechen
+\setcounter{biburlnumpenalty}{9000}\setcounter{biburlucpenalty}{9000}\setcounter{biburllcpenalty}{9000}\biburlbigskip=0mu plus 1mu\relax
+% 16.12. (Korrekturliste S1–S3): Trennstellen
+\hyphenation{Video-dreh Sys-tem-iden-ti-fi-ka-tion Bedien-ober-flä-che}
 
 % --- WEITERE PAKETE ---
 \usepackage{graphicx}
