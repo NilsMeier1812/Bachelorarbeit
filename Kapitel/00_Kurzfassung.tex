@@ -19,7 +19,8 @@ Der Roboter ist dabei wenig genau, aber sehr präzise: Er verfehlt die Ziele um 
 Abläufe lassen sich deshalb in der Simulation einrichten und am Roboter wiederholt ausführen. Nur wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Der Not-Halt schaltet die Arme über alle drei Bedienwege im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht kraftlos.
 Der Roboter bleibt dabei aufrecht stehen, auch bei einer Auslösung während des Gehens.
-Bis zur ersten Arm- oder Gehbewegung braucht es höchstens fünf Bedienhandlungen. Dank der Docker-Container müssen ROS~2 und MuJoCo dafür nicht auf dem PC installiert werden.
+Für die Einrichtung auf einem neuen PC genügen Docker und wenige Grundpakete, weil die Docker-Container ROS~2 und MuJoCo mitbringen.
+Die Einrichtung umfasst sieben Schritte in einem Terminal. Danach braucht es bis zur ersten Arm- oder Gehbewegung höchstens fünf Bedienhandlungen.
 Externe Projekte können über die Arm-API, über ROS-2-Topics oder direkt über die Herstellerschnittstelle andocken und Szenen und Posen als Daten mitbringen.
 Von den sieben Anforderungen sind drei vollständig und vier teilweise erfüllt.
 Bei diesen vier fehlen noch ein gleichmäßiger Takt des Armreglers in der Simulation, ein geringerer Abstand zwischen Simulation und Roboter, eine Einrichtung ohne Terminal und die Anbindung eines externen Projekts.
