@@ -49,7 +49,7 @@ Nach der Inbetriebnahme genügt für jeden weiteren Start das Startmenü (\anh{s
 \label{anh:startmenue}
 % DB: corvis/docs/03-A-Startmenue.md:9-23@35bc59c (Aufruf, grafisch und Text), :25-35 (drei Karten), :37-45 (ein Fenster, letzte Auswahl gemerkt)
 Das Startmenü wird mit \texttt{./start.sh} aufgerufen und läuft auf dem PC, nicht im Container.
-Es bietet drei Karten an: Simulation, Echter Roboter und Umgebungen, also das Anlegen und Bearbeiten von Szenen.
+Es bietet drei Karten an: „Simulation“, „Echter Roboter“ und „Umgebungen“, also das Anlegen und Bearbeiten von Szenen.
 Ohne grafische Anzeige fragt ein Textmenü dieselben Punkte nacheinander ab.
 Beide Menüs sammeln nur die Auswahl und starten danach die Container mit den passenden Einstellungen.
 Die letzte Auswahl merkt sich das Menü, nur die Sicherheitsbestätigung des Realbetriebs nicht.
@@ -294,7 +294,7 @@ Abbildung~\ref{fig:anh_smartphone} zeigt die Seite auf dem Smartphone.
 
 Oben zeigt die Seite, wer gerade bedient, und mit „Abgeben“ gibt das Smartphone die Steuerhoheit zurück. Darunter folgen Modus, Posen, Hände und Abläufe.
 Jede Aktion, die den Roboter bewegt oder umschaltet, wird mit einem Schieber bestätigt. Er muss dazu ganz nach rechts gezogen werden.
-Nur Hände öffnen und schließen, Stopp und Not-Halt genügen ein Tippen. Den Not-Halt gibt es auch ohne Steuerhoheit und in der Rolle Ansicht.
+Nur für Öffnen und Schließen der Hände, Stopp und Not-Halt genügt ein Tippen. Den Not-Halt gibt es auch ohne Steuerhoheit und in der Rolle „Ansicht“.
 Gehen und das Verfahren der Hand mit dem Stick bietet das Smartphone bewusst nicht an.
 Ist der angezeigte Zustand älter als 1,5\,s, sperrt die Seite alles außer dem Not-Halt.
 Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone die Steuerhoheit sofort ab.
@@ -370,7 +370,7 @@ Ein Befehl für eine kartesische Pose der rechten Hand sieht so aus:
            "rpy_deg": [0, 0, 0], "frame": "pelvis"},
  "wait": 60}
 \end{verbatim}
-Die Position steht in Metern im Bezug des Beckens, die Orientierung als Roll-, Nick- und Gierwinkel in Grad oder als Quaternion.
+Die Position steht in Metern im Koordinatensystem des Beckens, die Orientierung als Roll-, Nick- und Gierwinkel in Grad oder als Quaternion.
 Mit \texttt{wait} wartet die Anfrage bis zu der angegebenen Zahl an Sekunden, höchstens 300\,s, auf das Ende der Bewegung.
 Die Antwort nennt eine Kennung, den Zustand (erreicht, gescheitert, abgelehnt oder abgebrochen) und bei einer Pose die verbleibende Abweichung:
 \begin{verbatim}
@@ -379,5 +379,5 @@ Die Antwort nennt eine Kennung, den Zustand (erreicht, gescheitert, abgelehnt od
                       "ori_err_deg": 0.4, "converged": true}}}
 \end{verbatim}
 Das Ergebnis zeigt auch der HTTP-Statuscode.
-Er lautet 200 für erreicht, 202 für angenommen und noch laufend und 400 für ein ungültiges Format.
+Er lautet 200 für „erreicht“, 202 für „angenommen und noch laufend“ und 400 für „ungültiges Format“.
 Abgelehnte Befehle, etwa im Not-Halt, erhalten 409, nicht erreichbare Ziele 422, und 504 bedeutet, dass der Armregler nicht antwortet.

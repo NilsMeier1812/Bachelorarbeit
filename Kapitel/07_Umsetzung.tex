@@ -219,7 +219,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen, auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
+Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen. Auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
 In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
 % DB: corvis/corvis/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @35bc59c
 
@@ -270,7 +270,7 @@ Den ganzen Roboter dämpft nur der Voll-Notaus. Der Not-Halt schaltet auch dann 
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/ersatzregler-zustaende}
-  \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Voll-Notaus oder ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
+  \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Gehpose gebracht hat, höchstens 15\,s lang. Ein Voll-Notaus oder ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
 
@@ -741,7 +741,7 @@ Weil ihre Bedienlogik vom Gerät getrennt ist, lässt sie sich außerdem mit sim
 % DB: corvis/corvis/teleoperation/ps4_layout.py:1-20; corvis/corvis/teleoperation/ps4_joystick.py:1-48,381-398; corvis/corvis/teleoperation/ps4_walk.py:68-73 (WalkLogic ohne ROS);
 %     corvis/docs/11-T-Controller.md:9-12,23-30 (Tests mit simuliertem Gerät) @c50a8bf
 
-Mit dem Stick verschiebt der Controller die Hand im Bezug des Oberkörpers, und zwar umso schneller, je weiter der Stick ausgelenkt ist.
+Mit dem Stick verschiebt der Controller die Hand bezogen auf den Oberkörper, und zwar umso schneller, je weiter der Stick ausgelenkt ist.
 Die drei Tempostufen entsprechen 5, 15 und 30\,cm/s bei vollem Ausschlag.
 Am realen Roboter beginnt der Controller mit der niedrigsten Stufe und erlaubt höchstens die mittlere, und unabhängig von der Stufe begrenzt der Armregler die Hand dort auf 0,25\,m/s (Tabelle~\ref{tab:arm_auslegung}).
 % DB: corvis/corvis/teleoperation/hand_jog.py:121-135,181-229,263-267; corvis/corvis/teleoperation/ps4_arm_teleop.py:240-243,814-824,928-988; corvis/launch/bringup_real.launch.py:60-63 @35bc59c

@@ -12,7 +12,7 @@
   \node[stufe, right=of z] (s1) {\textbf{Stufe 1}\\ Gerade im Gelenkraum};
   \node[stufe, right=of s1] (s2) {\textbf{Stufe 2}\\ Optimierung, vier Startbahnen, Abstand $C$};
   \node[stufe, right=of s2] (s3) {\textbf{Stufe 3}\\ RRT-Connect mit $C_\mathrm{min}$, dann Glättung};
-  \node[stufe, right=of s3] (s4) {\textbf{Stufe 4}\\ kleinerer Abstand, auch über Lauf-Pose};
+  \node[stufe, right=of s3] (s4) {\textbf{Stufe 4}\\ kleinerer Abstand, auch über Gehpose};
   \node[ende, right=of s4, draw=baAkzent, text=baAkzent] (nw) {kein Weg\\ gefunden,\\ Zeit\\ abgelaufen\\ oder\\ abgebrochen};
   % „Ziel abgelehnt“ genau so hoch wie der Kasten „Abschlussprüfung“ (Oberkante 8 mm, Unterkante 18 mm unter den Stufen)
   \coordinate (aba) at ($(z.south west)+(0,-8mm)$);

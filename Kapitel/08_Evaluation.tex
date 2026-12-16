@@ -79,8 +79,8 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
         \vers*{codevergleich} & \textit{\verssw{codevergleich}}: Programmcode und Konfiguration in Simulation und Realbetrieb im Vergleich & Analyse & \anf+{programmstand} & einmal am festen Code-Stand & \ref{sec:eval_code}\\\hline
         \vers*{videodreh} & \textit{\verssw{videodreh}}: genutzte Funktionen und nötige Anpassungen im Anwendungsfall & Roboter & \anf+{programmstand} & einmal & \ref{sec:eval_video}\\\hline
         \vers*{echtzeitmessung} & \textit{\verssw{echtzeitmessung}}: Echtzeitfaktor und Takttreue im Stand, bei einer Armfahrt und beim Gehen & Simulation & \anf+{echtzeit} & je Lastfall 10\,min & \ref{sec:eval_echtzeit}\\\hline
-        \vers*{simreal} & \textit{\verssw{simreal}}: Dieselbe Posenfolge in Simulation und am Roboter, Genauigkeit und Präzision & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe & \ref{sec:eval_manipulation}\\\hline
-        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe Sicherheit, Messreihen zum Bahnplaner & Roboter, Attrappe, Simulation & \anf+{schutz} & 16 Auslösungen, Tests einmal, Planer 83 und 64 Fahrten & \ref{sec:eval_sicherheit}\\\hline
+        \vers*{simreal} & \textit{\verssw{simreal}}: dieselbe Posenfolge in Simulation und am Roboter, Genauigkeit und Präzision & Simulation, Roboter & \anf+{uebertragbarkeit} & je 10 Läufe & \ref{sec:eval_manipulation}\\\hline
+        \vers*{nothalt} & \textit{\verssw{nothalt}}: während einer Armfahrt über drei Bedienwege, Testgruppe „sicherheit“, Messreihen zum Bahnplaner & Roboter, Attrappe, Simulation & \anf+{schutz} & 16 Auslösungen, Tests einmal, Planer 83 und 64 Fahrten & \ref{sec:eval_sicherheit}\\\hline
         \vers*{bedienaufwand} & \textit{\verssw{bedienaufwand}}: Schritte der Inbetriebnahme, Bedienhandlungen bis zur ersten Arm- und Gehbewegung & Analyse & \anf+{laienbedienung} & einmal am festen Code-Stand & \ref{sec:eval_bedienaufwand}\\\hline
         \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
@@ -428,7 +428,7 @@ Darunter erreicht der Planer Ziele mit aufliegender Hand in 63 von 63 Läufen (2
 %   Gruppen frei 60/60, tisch 60/60, hindernis_mitte 50/50, ziel_nah_tisch 40/40, hand_auf_tisch 40/40, beidarmig 50/50,
 %   unerreichbar 0/40 (erwartet), zufall 260/300. Planzeit gesamt Median 0,070 s, Max 2,556 s; abstand_min_mitte_m (Kugelmodell) min 0,0234 m (tisch).
 Eine zweite Messreihe ohne Roboter und Simulation plant 64 Fahrten je zehnmal (\anh{planer}).
-Für alle 300 Läufe mit vorgegebenem Ziel, frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und mit beiden Armen, findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
+Für alle 300 Läufe mit vorgegebenem Ziel (frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und mit beiden Armen) findet der Planer eine Bahn, und alle 40 Läufe zu unerreichbaren Zielen weist er ab.
 Von 300 Läufen zu 30 zufälligen Zielen findet er für 260 eine Bahn.
 Die Planung dauert im Median 0,07\,s und höchstens 2,6\,s, wenn der Planer nach Ablauf seines Zeitbudgets abbricht. In der Bahnmitte bleiben im Kugelmodell des Planers mindestens 2,3\,cm Abstand zu Tisch und Hindernis.
 Dieser kleinste Wert stammt von einer nur 5\,cm langen Fahrt am Tisch (Fall T3, \anh*{planer}). Sie bleibt ganz im Bereich um Start und Ziel, in dem der Trichter den verlangten Abstand verringert (Abschnitt~\ref{sec:bahnplaner}).
@@ -444,7 +444,7 @@ Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlo
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
 % DB: corvis/teleoperation/demo_gui.py:2607-2613@35bc59c (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), corvis/teleoperation/ps4_arm_teleop.py:1464-1467@35bc59c (PS-Taste: Not-Halt direkt), corvis/teleoperation/phone/link.py:215-218@35bc59c (Handy ruft denselben Not-Halt der Bedienoberfläche)
-Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
+Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten. Der Controller sendet nur den Not-Halt.
 Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist als die Bedienoberfläche. Belegt ist sie nicht.
 
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
