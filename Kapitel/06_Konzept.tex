@@ -33,27 +33,28 @@ Wie die Umgebung sie erfüllt, legen erst die folgenden Abschnitte fest.
 % Gestrichen: K3.1 >= 0,95, K3.2 >= 95 %, K4.2 <= 2 cm, K5.3 <= 100 ms, K5.4 <= 1 s (jetzt ja/nein), K6.2 <= 5 (alle Setzungen ohne Beleg).
 % 11.12.2026 (Nils): Tabelle tab:anforderungen aufgelöst, Anforderungen je Forschungsfrage, Kennzahlen als Fließtext unter der Anforderung (Nils 11.12. nachmittags),
 % Inhalt der Tabelle unverändert übernommen (Kennzahlen, Zielwerte, Nachweisart, Versuche). Alte Tabelle in der git-Historie (main vor 11.12.).
-Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt, etwa null geänderte Zeilen Programmcode im Sinne der No-Code-Programmierung.
-Die übrigen Kennzahlen beschreiben das Verhalten, und Maßstab ist dann der Ausgangsstand aus Abschnitt~\ref{sec:defizite}. %Der satz ist komisch getrennt mit dem ,und... Das komma wird leicht überlesen und dann ließt man das Verhalten und Maßstab 
+Einen Zielwert trägt eine Kennzahl nur, wo eine Quelle oder die Anforderung selbst ihn vorgibt.
+Ein Beispiel ist der Anspruch der No-Code-Programmierung, ohne eine einzige handgeschriebene Zeile Programmcode auszukommen \cite{Hirzel2023}\ev{Hirzel2023.03}.
+Die übrigen Kennzahlen beschreiben nur das Verhalten. Ihr Maßstab ist der Ausgangsstand aus Abschnitt~\ref{sec:defizite}.
 Unter jeder Anforderung stehen ihre Kennzahlen mit Nachweisart und, wo vorhanden, Zielwert.
+Darauf folgt die Begründung, und am Ende steht, zu welcher Forschungsfrage die Anforderung gehört.
 Die Versuche dazu nennt Abschnitt~\ref{sec:versuchsplan}.
-% Wenn ich das korrekt verstanden hab ist das kapitel so aufgebaut:
-%A1 (xy) wird genannt und dann erklärt. Dann kommt ein absatz wo eingeordnet und begründet wird. gerade das begründen kommt teilweise nicht ganz rüber. also nicht kommplett falsch, aber evtl so 5% mehr begründung. Insgesamt ist das Kapitel 5.1 schon bisschen älter. schau dir bitte alle kommentare an und geh das kapitel nochmal grundlegend durch und schau wo noch was anders/besser gemacht werden sollte. 
 % --- F1 -> A2 (Art S; Übertragungsargument Art T)
-\frage{einheitlich} führt zu einer Anforderung. %Kapitelstruktur umbauen, dass der Bezug zu F immer nach ddem text kommt und nicht davor. Also A1, dann text und am ende vom Text den bezug zu F1 als vollständignen Satz. gilt für alle A bzw alle F
+
 \begin{description}
   \item[\anf+{programmstand}] Derselbe Programmstand steuert Simulation und realen G1. Der Wechsel ändert nur die Konfiguration.
-  Gemessen wird per Analyse die Zahl der beim Wechsel geänderten Codezeilen mit dem Zielwert null. %Das ist eigentlich unsauber formuliert. es ist ja eher null codezeilen die vom nutzer geändert werden müssen. Das system selber stellt ja variablen und config um. das sind keine code zeilen, aber geht in die richtung. wichtig ist ja, dass der nutzer oder bediener keinen code ändern muss. Gilt eigentlich für mehrere stellen im text und nicht nur hier 
+  Gemessen wird per Analyse, wie viele Zeilen Programmcode Nutzer für den Wechsel selbst ändern müssen, mit dem Zielwert null.
   Stellen mit abweichendem Verhalten werden erfasst und begründet. Per Demonstration wird gezeigt, dass alle Funktionen außer den ausgewiesenen gleich bedient werden.
 \end{description}
 Für \anf{programmstand} spricht die Übertragbarkeit von Prüfergebnissen.
+Den Wechsel übernimmt die Umgebung selbst, indem Startskript und Konfiguration die Betriebsart setzen. Nutzer wählen nur die Betriebsart.
 Bei einem Teleoperationssystem für den G1 gilt eine bestandene Prüfung in der Simulation als starkes Indiz für die Übertragung auf die Hardware, weil derselbe Code in beiden läuft \cite{Durrani2026}\ev{Durrani2026.03}.
 Stellen mit unterschiedlichem Verhalten sind zulässig, werden aber gezählt und begründet.
 So bleibt sichtbar, wo ein Simulationsergebnis nicht unmittelbar für den Realbetrieb gilt.
 Geprüft wird \anf*{programmstand} in \vers{codevergleich} und \vers{videodreh} (Abschnitte~\ref{sec:eval_code} und~\ref{sec:eval_video}).
+\anf*{programmstand} leitet sich aus \frage{einheitlich} ab, die nach dem Wechsel zwischen Simulation und G1 ohne Eingriff in den Code fragt.
 
 % --- F2 -> A3 (Art S; Definition Echtzeitfaktor Art T)
-\frage{abbildungsguete} stützt sich auf zwei Anforderungen.
 \begin{description}
   \item[\anf+{echtzeit}] Simulation und Regelkreise laufen auf einem handelsüblichen PC ohne Rechenbeschleuniger in Echtzeit.
   Gemessen werden der Echtzeitfaktor als simulierte je verstrichene Zeit und die Takttreue als erreichte je Sollrate in Prozent.
@@ -66,6 +67,7 @@ Als Maß dient der Echtzeitfaktor~$R$, das Verhältnis von simulierter zu realer
 % Gegen 25d5c1a unverändert (git diff ohne Änderung in unitree_mujoco/simulate_python). Kein Messwert.
 Da die Simulation in der verwendeten Konfiguration nach oben auf Echtzeit begrenzt ist (Abschnitt~\ref{sec:zeitschritt}), bestimmt die Messung, wie weit der Echtzeitfaktor im Mittel unter~1 liegt.
 Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in der Simulation zeitlich so abläuft wie am Roboter. Die Sollraten für die Takttreue nennt Kapitel~\ref{chap:umsetzung}. Geprüft wird \anf*{echtzeit} in \vers{echtzeitmessung} (Abschnitt~\ref{sec:eval_echtzeit}).
+\anf*{echtzeit} gehört zu \frage{abbildungsguete}, weil eine Simulation, die langsamer als der Roboter läuft, sein zeitliches Verhalten nicht abbildet.
 
 % --- F2 -> A4 (Art S)
 \begin{description}
@@ -77,11 +79,11 @@ Für die Arme werden die Gelenkwinkel derselben Bewegungsfolge in Simulation und
 Eine zweite Kennzahl vergleicht die daraus berechnete Handposition am Ende jeder Bewegung.
 Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. Die Abweichung der Handposition zeigt deshalb, wie weit eine in der Simulation eingelernte Pose am Roboter abweicht und ob sich diese Abweichung wiederholt.
 Geprüft wird \anf*{uebertragbarkeit} in \vers{simreal} (Abschnitt~\ref{sec:eval_manipulation}).
+Mit dieser Abweichung beantwortet \anf*{uebertragbarkeit} den zweiten Teil von \frage*{abbildungsguete}, wo die Grenzen der Simulation liegen.
 
 % Abbildung fig:handtoleranz (Bilder/tikz/handtoleranz.tex) am 09.12. gestrichen (Nils, Gutachten C5), Datei bleibt liegen.
 
 % --- F3 -> A5 (Art S; Orientierung an Rechtsrahmen und Normen, Art T)
-\frage{bedienung} führt zu zwei Anforderungen.
 \begin{description}
   \item[\anf+{schutz}] Bedienfehler und Ausfall eines Bedienwegs führen nicht zu unbegrenzter Bewegung. Ein Halt ist jederzeit auslösbar und bringt den stehenden Roboter nicht zum Sturz.
   Gemessen werden die Handgeschwindigkeit am realen Roboter mit dem Zielwert von höchstens 250\,mm/s und die Zeit bis zum geänderten Befehl an der Herstellerschnittstelle in Millisekunden. Per Demonstration wird gezeigt, dass der Not-Halt an Bedienoberfläche, Controller und Smartphone in jedem Zustand auslösbar ist und der Roboter danach stehen bleibt. Tests prüfen, dass der Ausfall eines Bedienwegs zum Halt führt und alle Sicherheitstests bestanden werden, ohne dass einer übersprungen wird.
@@ -101,6 +103,7 @@ Gemessen wird nur ihr vorderer Teil, die Zeit bis zum geänderten Befehl an der 
 Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält. Bis dahin bewegt sich die Hand höchstens mit 250\,mm/s.
 Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegungswerte, die Abschnitt~\ref{sec:schutzmechanismen} festlegt.
 Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherheit}).
+\anf*{schutz} gehört zu \frage{bedienung} und deckt deren zweiten Teil ab, die Schutzmechanismen gegen Fehlbedienung im Realbetrieb.
 
 % --- F3 -> A6 (Art S; Herleitung Art T)
 % Keine Nutzerstudie (P1, Betreuerin 23.11., Richtlinien §12): K6.4 und der Prüfhinweis zu N3 entfallen.
@@ -111,31 +114,35 @@ Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherhei
 \anf{laienbedienung} übernimmt das in Abschnitt~\ref{sec:laienbedienung_sdt} genannte Ziel der End-User-Roboterprogrammierung und prüft es technisch über den Bedienaufwand vom frisch eingerichteten PC bis zur ersten Arm- und Gehbewegung.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12
 % 08.12. (Nils, E2): Grenzwerte 60 min und 5 Bedienhandlungen gestrichen, Bezug ist die Oberfläche des Ausgangsstands.
-Die Bedienung soll dabei im Sinne der No-Code-Programmierung ganz ohne handgeschriebenen Programmcode auskommen (Abschnitt~\ref{sec:laienbedienung_sdt}).
+Die Bedienung soll dabei im Sinne der No-Code-Programmierung ganz ohne handgeschriebenen Programmcode auskommen \cite{Hirzel2023}\ev{Hirzel2023.03}.
 Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen zugleich zeigt (Abschnitt~\ref{sec:defizite}).
 Einen Grenzwert für die Zahl der Bedienhandlungen setzt die Arbeit nicht.
 Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das Lesen einer Entwicklerdokumentation voraussetzt.
 Geprüft wird \anf*{laienbedienung} in \vers{bedienaufwand} (Abschnitt~\ref{sec:eval_bedienaufwand}).
+Damit deckt \anf*{laienbedienung} den ersten Teil von \frage*{bedienung} ab, die Bedienung durch Personen ohne Robotikerfahrung.
 
 % --- F4 -> A1, A7 (Art S; Vorbild Art T)
-\frage{modularitaet} führt zu zwei Anforderungen.
 \begin{description}
   \item[\anf+{aufgaben}] Gehen, Armbewegung und Greifen stehen einzeln und kombiniert bereit. Eine neue Aufgabe erfordert keine Änderung des Programmcodes.
-  Per Analyse wird geprüft, dass alle Grundfähigkeiten abgedeckt sind und eine neue Aufgabe null geänderte Codezeilen erfordert.
+  Per Analyse wird geprüft, dass alle Grundfähigkeiten abgedeckt sind und Nutzer für eine neue Aufgabe keine Zeile Programmcode ändern müssen.
 \end{description}
 Vorbild für \anf{aufgaben} sind vorgefertigte Bausteine, wie sie Choregraphe in einer Bibliothek vorprogrammierter Verhaltensweisen von Funktionen wie Gehen und Aufstehen bis zum Auslesen von Sensoren anbietet \cite{Pot2009}\ev{Pot2009.05}.
 Der Begriff „Aufgabe“ ist dabei eng gefasst: Eine Aufgabe ist eine feste Folge von Bewegungen ohne Wahrnehmung des Umfelds. Die Beispielaufgabe für \anf{aufgaben} besteht aus einer neuen Szene und einem neuen Ablauf.
-Null geänderte Codezeilen je neuer Aufgabe übertragen den No-Code-Anspruch aus \anf{laienbedienung} auf neue Aufgaben.
+Schon Choregraphe sollte es erlauben, mit einem Humanoiden zu arbeiten, ohne eine einzige Zeile C++ zu kompilieren \cite{Pot2009}\ev{Pot2009.06}.
+\anf*{aufgaben} überträgt diesen No-Code-Anspruch aus \anf{laienbedienung} auf neue Aufgaben. Eine neue Aufgabe entsteht aus Daten wie Posen und Abläufen, nicht aus geändertem Code.
 Geprüft wird \anf*{aufgaben} in \vers{aufbau} (Abschnitt~\ref{sec:eval_aufgaben}).
+\anf*{aufgaben} gehört zu \frage{modularitaet}, weil vorab nicht bekannte Aufgaben ohne Eingriff in den Code nutzbar sein sollen.
 
 \begin{description}
   \item[\anf+{kapselung}] Die Funktionen sind in getrennten, einzeln startbaren Einheiten mit dokumentierten Schnittstellen gekapselt.
   Per Analyse wird geprüft, dass alle Funktionen in einzeln startbaren Einheiten liegen und ihre Schnittstellen dokumentiert sind.
 \end{description}
 Vorbild für \anf{kapselung} ist das Designprinzip der Modularität in ROS~2 \cite{Macenski2022}\ev{Macenski2022.05}.
+Anforderungen werden dort in funktional unabhängige Komponenten wie Gerätetreiber, Wahrnehmung und Regelung getrennt \cite{Macenski2022}\ev{Macenski2022.04}.
 % Basis: Betreuergespräch 23.11.2026, Richtlinien §12 (Erweiterbarkeit nicht eigens nachweisen, als Entwurfsfrage führen)
 \anf{kapselung} fordert nur die Kapselung in getrennte Einheiten mit dokumentierten Schnittstellen.
 Geprüft wird sie in \vers{aufbau} am Aufbau der Umgebung aus Abschnitt~\ref{sec:erweiterungskonzept}, nicht an einem angebundenen Projekt (Abschnitt~\ref{sec:eval_modular}).
+\anf*{kapselung} ist die zweite Anforderung zu \frage*{modularitaet} und betrifft, wie Folgeprojekte einzelne Teile der Umgebung nutzen können.
 
 % --- Randbedingungen und Zielkonflikte (Art S, Vorverweis auf Kap. 6)
 Als Randbedingung verwendet die Umgebung neben Firmware und Onboard-Regler des Herstellers ausschließlich quelloffene Werkzeuge, damit Folgeprojekte sie weiterverwenden und ändern können.
@@ -475,6 +482,25 @@ Begrenzen hält jede Bewegung in festen Grenzen, und Vermeiden lässt eine gefä
 Überwachen erkennt Ausfälle und Stürze, Anhalten stoppt den Roboter, wenn eine Person eine Gefährdung erkannt hat.
 Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem eine Person die Gefährdung erkannt hat.
 
+\begin{table}[H]
+    \tabstil
+    \centering
+    \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
+    \label{tab:schutzmechanismen}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
+    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Schützt vor} & \tabkopf{Sim/Real}\\\hline
+    % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
+    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
+     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Fehlfunktion des Onboard-Reglers & real\\\hline
+    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
+     & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
+    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung, versehentliche Bedienung & beide\\\cline{2-4}
+     & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
+     & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
+    Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
+    \end{tabularx}
+\end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % Gekürzt nach Rückmeldung Nils 23.11.2026 (P14): Zahlenwerte und Spalte Abschnitt entfallen, die Werte gehören nach Kap. 7 (mit Kap.-7-Thread abzustimmen).
@@ -572,24 +598,6 @@ Ihre Notaus-Funktion dämpft den G1 und lässt ihn langsam zu Boden sinken \cite
 % Gekürzt von 16 auf 12 Zeilen (zusammengefasst: Armtempo+Rampe+Schleppfehler, Kollisionsprüfung+Bahnen,
 % Startbestätigung+zweite Bestätigung, Totmann+Zeitüberwachung); entfallen: Spalte Gefährdung, Trichter 15 cm, Sim-Tempowerte 1,5 rad/s / 0,5 m/s.
 % ----------------------------------------------------------------------
-\begin{table}[H]
-    \tabstil
-    \centering
-    \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
-    \label{tab:schutzmechanismen}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
-    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Schützt vor} & \tabkopf{Sim/Real}\\\hline
-    % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
-    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
-     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Fehlfunktion des Onboard-Reglers & real\\\hline
-    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
-     & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
-    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung, versehentliche Bedienung & beide\\\cline{2-4}
-     & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
-     & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
-    Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
-    \end{tabularx}
-\end{table}
 
 \subsection{Übergabe der Arme an den Onboard-Regler}
 \label{sec:armuebergabe}
