@@ -332,7 +332,7 @@ Versuchsaufbau, Ergebnisse und Diskussion folgen jeweils dieser Reihenfolge.
 \paragraph*{Versuchsaufbau}
 % DB: test/run_tests.sh, Gruppe „sicherheit“: 28 Testdateien (Liste in run_tests.sh, Fall sicherheit). Lauf zählt nur ohne übersprungene Tests (Kommentar run_tests.sh).
 Die Logik der Schutzmechanismen prüft die Testgruppe „sicherheit“ gegen die Attrappe des Roboters, die die Herstellerschnittstelle nachbildet (Abschnitt~\ref{sec:testumgebung}).
-Das entspricht einem Software-in-the-Loop-Test, bei dem die Steuerungssoftware auf demselben Rechner wie die Nachbildung läuft \cite{Afzal2021}\ev{Afzal2021.03}.
+Das entspricht einem Software-in-the-Loop-Test, bei dem die Steuerungssoftware auf demselben Rechner wie die Nachbildung läuft \cite{Afzal2021}\ev{Afzal2021.03}.%Software-in-the-loop wird hier zum ersten und einzigem mal erwähnt. find ich gut, aber der nebensatz erklärt es nicht genug, obwohl er es schon erklärt. warscheinlich wäre es schlaue den fachbegriff zu entfernen und nur den inhalt vorallem aus dem nebensatz zu nennen
 So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslösbar sind, etwa der Ausfall eines Bedienwegs während einer Bewegung.
 
 % Daten: Daten/kap8/uni-2026-12-07/v7_handgeschwindigkeit_2026-12-09.zip (dq_alle.py, dq_real.txt): Handgeschwindigkeit aus den gemessenen
@@ -376,7 +376,7 @@ Die zweite Messreihe plant ohne Roboter und Simulation 64 Fahrten je zehnmal, al
 Davon haben 30 Fahrten ein vorgegebenes Ziel, vier Fahrten ein unerreichbares und 30 Fahrten ein zufälliges Ziel.
 Die vorgegebenen Ziele liegen frei, am Tisch, um ein Hindernis, nahe am Tisch, mit aufliegender Hand und für beide Arme.
 
-\paragraph*{Ergebnisse}
+\paragraph*{Ergebnisse} %Reihenfolge ist super, aber die übergange zwischen den versuchen muss besser sein. aktuell harter cut. die ergebnisse sollen trotzdem einen sauberen fluss von ergeniss zu ergebniss haben
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt (Lauf Nils 10.12.2026, G1 main eb11b85 = BA-Stable 7fe95c5 + nur Dockerfiles, Image corvis-sim:v1.1.0).
 Nach Behebung eines Fehlers in der Testumgebung lief die Testgruppe „sicherheit“ vollständig gegen die Attrappe. Am Stand \texttt{7fe95c5} ergaben ihre 521 Testfunktionen durch Parametrisierung 621 Testfälle für den Realbetrieb, und alle bestanden.
 % 16.12. (Nils, Korrekturliste W1): zwei nur für die Simulation geltende Testfälle, im Realbetrieb übersprungen, werden nicht mitgezählt (Rohdaten: 623, davon 621 bestanden, 2 übersprungen).
@@ -392,11 +392,7 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Ei
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-10, sechster Lauf entfernt), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
-Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
-Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
-Danach sinken die Arme wie vorgesehen gedämpft unter ihrem Gewicht ab.
-% Weg danach und Zeit bis zur Ruhe gestrichen (Nils 16.12.): hängen nur davon ab, wann während der Fahrt ausgelöst wurde (bewusst variiert), Absinken ist gewollt.
-Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
+
 
 \begin{table}[H]
     \tabstil
@@ -416,6 +412,11 @@ Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeite
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy_auswertung/druecke.csv (5 Drücke, Handy-Seite v13).
+Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median beim Controller 103\,ms , bei der Bedienoberfläche 121\,ms und beim Smartphone 135\,ms. 
+Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
+Danach sinken die Arme wie vorgesehen gedämpft unter ihrem Gewicht ab.
+% Weg danach und Zeit bis zur Ruhe gestrichen (Nils 16.12.): hängen nur davon ab, wann während der Fahrt ausgelöst wurde (bewusst variiert), Absinken ist gewollt.
+Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
 
 Bei allen fünf Drücken am Smartphone kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
 Davon wartet der Befehl 78 bis 124\,ms auf dem Smartphone, bis das Senden beginnt.
@@ -657,4 +658,5 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
 % Kadian-Absatz gestrichen (Nils 16.12.), ersetzt durch Abschluss aus den Punkten oben.
 Die Grenzen betreffen damit vor allem das Gehen, die Bedienung durch Personen und den Nachweis der Modularität.
 Für die Armbewegung, den Not-Halt und die Schutzmechanismen liegen dagegen Messungen am Roboter und Tests gegen die Attrappe vor.
-Abschnitt~ef{sec:ausblick} greift die offenen Punkte als Ansatzpunkte für weitere Arbeiten auf.
+Abschnitt~
+ef{sec:ausblick} greift die offenen Punkte als Ansatzpunkte für weitere Arbeiten auf.
