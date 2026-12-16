@@ -33,14 +33,8 @@ Außer dem Videodreh liefen alle Versuche am Roboter auch in der Simulation.
 Fehlerfälle, die sich am Roboter nicht gefahrlos auslösen lassen, prüfen automatische Tests gegen eine Attrappe des Roboters.
 Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh{messreihen}. Tabelle~\ref{tab:versuchsplan} nennt die Versuche.
 
-% ----------------------------------------------------------------------
-% tab:versuchsplan. 08.12. (Nils, E5/E6): V8 nur noch am Roboter plus Testgruppe, V11 entfällt als Versuch (A1 per Analyse),
-% Seit 08.12. (Nils) lückenlos über \vers{…} aus ba-makros.tex: neu V1..V6 = alt V1, V3, V4, V7, V8, V9
-% (V2, V5, V6, V10, V11 gestrichen bzw. aufgegangen). Messskripte und Rohdaten tragen die alten Nummern.
-% Umfang = tatsächlich ausgewertete Läufe: V4 Daten/kap8/uni-2026-12-04/v4_echtzeit (3 Lastfälle je 10 min),
-% V7 Daten/kap8/uni-2026-12-07/v7_sim_real (10 + 10 Läufe) und headless-2026-12-03/v6_armplaner (64 Fahrten x 10),
-% V8 Daten/kap8/uni-2026-12-07/v8_real, v8_real_handy (5 + 6 + 5 Auslösungen).
-% ----------------------------------------------------------------------
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% Nils 09.12.: in Tabellen A-Nummern mit Stichwort (\anf+), Analyse zu A1/A7 als eigener Versuch \vers{aufbau}.
 Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
 % Nils 09.12.: Videodreh ohne Kran.
@@ -67,6 +61,14 @@ Wie der reale Roboter in einem so geprüften Fehlerfall reagiert, zeigen sie nic
 Viertens sind die Versuche am Roboter Stichproben mit wenigen Wiederholungen ohne statistische Absicherung.
 Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größenordnung ihre Werte liegen, aber keine gesicherten Grenzen.
 
+% ----------------------------------------------------------------------
+% tab:versuchsplan. 08.12. (Nils, E5/E6): V8 nur noch am Roboter plus Testgruppe, V11 entfällt als Versuch (A1 per Analyse),
+% Seit 08.12. (Nils) lückenlos über \vers{…} aus ba-makros.tex: neu V1..V6 = alt V1, V3, V4, V7, V8, V9
+% (V2, V5, V6, V10, V11 gestrichen bzw. aufgegangen). Messskripte und Rohdaten tragen die alten Nummern.
+% Umfang = tatsächlich ausgewertete Läufe: V4 Daten/kap8/uni-2026-12-04/v4_echtzeit (3 Lastfälle je 10 min),
+% V7 Daten/kap8/uni-2026-12-07/v7_sim_real (10 + 10 Läufe) und headless-2026-12-03/v6_armplaner (64 Fahrten x 10),
+% V8 Daten/kap8/uni-2026-12-07/v8_real, v8_real_handy (5 + 6 + 5 Auslösungen).
+% ----------------------------------------------------------------------
 \begin{table}[H]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
@@ -83,8 +85,6 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
         \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Nils 09.12.: in Tabellen A-Nummern mit Stichwort (\anf+), Analyse zu A1/A7 als eigener Versuch \vers{aufbau}.
 
 % ======================================================================
 \section{Einheitliche Ausführung in Simulation und Realbetrieb}
@@ -128,17 +128,10 @@ Als Hände dienten die Haken, die für diese Kisten ausgelegt sind.
 Am Förderband lief der G1 parallel zum Band und drehte den Oberkörper über die Taille um etwa 90° zum Band, statt sich mit den Beinen zu drehen.
 Abbildung~\ref{fig:videodreh} zeigt den G1 am Tisch, wo er die Kiste gerade anhebt.
 
-Der Dreh zeigt G1-CORVIS in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
-Den Weg von der Simulation zum Roboter zeigt er nicht, weil die Posen am Roboter eingelernt wurden.
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.8\textwidth]{Bilder/evaluation/videodreh-3-ablegen-kamera.jpg}
-  \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh: Am Tisch hebt er die Kiste mit den Haken an, um danach mit ihr loszulaufen.}
-  \label{fig:videodreh}
-\end{figure}
-% Foto: Bilder/evaluation/videodreh-3-ablegen-kamera.jpg (Nils, 09.12., Auswahl Bild 3, zeigt laut Nils 10.12. das Anheben der Kiste am Tisch, nicht das Ablegen; Original in /mnt/project-files/kap7/videodreh/).
+Der Dreh zeigt G1-CORVIS in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
+Den Weg von der Simulation zum Roboter zeigt er nicht, weil die Posen am Roboter eingelernt wurden.
 
 % ======================================================================
 \section{Abbildungsgüte der Simulation}
@@ -169,6 +162,14 @@ In der Echtzeitmessung trat das nicht auf. Sie lief an einem anderen Tag mit and
 Da der Armregler die geplante Bahn je Takt um höchstens 50\,ms weiterführt, geht dabei Zeit verloren, und die Fahrten dauern länger als am Roboter.
 Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht untersucht. Wie genau die Bewegung dabei dem Roboter entspricht, prüft \vers{simreal}.
 
+% Foto: Bilder/evaluation/videodreh-3-ablegen-kamera.jpg (Nils, 09.12., Auswahl Bild 3, zeigt laut Nils 10.12. das Anheben der Kiste am Tisch, nicht das Ablegen; Original in /mnt/project-files/kap7/videodreh/).
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Bilder/evaluation/videodreh-3-ablegen-kamera.jpg}
+  \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh: Am Tisch hebt er die Kiste mit den Haken an, um danach mit ihr loszulaufen.}
+  \label{fig:videodreh}
+\end{figure}
+
 \subsection{Armbewegung in Simulation und am Roboter}
 \label{sec:eval_manipulation}
 % V7, Schlüsselversuch für F2. V6 (Planungserfolg, -zeit) ist hier eingegangen. 08.12. (E2): K4.2 ohne Zielwert 2 cm.
@@ -177,12 +178,6 @@ Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht 
 Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf des Versuchs.
 Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und beide Male werden die Gelenkwinkel der Arme mit Zeitstempel aufgezeichnet.
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/v7-ablauf}
-  \caption[Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
-  \label{fig:v7_ablauf}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In der Literatur wird dieselbe Trajektorie in Simulation und Realität abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}.
@@ -202,14 +197,43 @@ Für die Präzision werden deshalb die Läufe am Roboter und die Läufe in der S
 Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
 % Messreihen zum Bahnplaner am 09.12. nach sec:eval_sicherheit verschoben (Nils, Gutachten C2).
 
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/v7-ablauf}
+  \caption[Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
+  \label{fig:v7_ablauf}
+\end{figure}
+
 \paragraph*{Ergebnisse}
 Alle 20 Läufe erreichten jede Pose der Folge.
 Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel und von der Hand im jeweils anderen Lauf entfernt ist.
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
+
 In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
 Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei den Posen vorne in Brusthöhe und seitlich ausgestreckt.
 
+% 09.12. (Nils): Balkendiagramm v7-hand-ende (Werte wie Tabelle tab:v7) durch den Gelenkwinkelverlauf fig:v7_verlauf ersetzt.
+
+% Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
+%   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
 Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s (Abbildung~\ref{fig:v7_verlauf}).
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
+Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1° neben der Simulation.
+Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8° ab und höchstens um 11°, am meisten am Ellbogen.
+Ohne Normierung wären es bis zu 42°, weil ein Arm dann schon weiter ist als der andere.
+Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/v7-verlauf}
+  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
+  \label{fig:v7_verlauf}
+\end{figure}
 
 \begin{table}[H]
     \tabstil
@@ -229,47 +253,9 @@ Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur P
         \bottomrule
     \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
-% 09.12. (Nils): Balkendiagramm v7-hand-ende (Werte wie Tabelle tab:v7) durch den Gelenkwinkelverlauf fig:v7_verlauf ersetzt.
-% Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
-%   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
-
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/v7-verlauf}
-  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
-  \label{fig:v7_verlauf}
-\end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-% Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
-Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1° neben der Simulation.
-Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8° ab und höchstens um 11°, am meisten am Ellbogen.
-Ohne Normierung wären es bis zu 42°, weil ein Arm dann schon weiter ist als der andere.
-Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
 
 Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
 
-\begin{table}[H]
-    \tabstil
-    \centering
-    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
-    \label{tab:v7_wiederholung}
-    \begin{tabularx}{\textwidth}{Lrrrr}
-        \toprule
-        & \multicolumn{2}{r}{\tabkopf{Simulation in mm}} & \multicolumn{2}{r}{\tabkopf{Roboter in mm}}\\
-        \tabkopf{Pose} & \tabkopf{Median} & \tabkopf{Max.} & \tabkopf{Median} & \tabkopf{Max.}\\
-        \midrule
-        Start (neben dem Körper) & 0,1 & 2,6 & 2,6 & 5,2\\
-        1 vorne in Brusthöhe & 0,8 & 2,6 & 2,9 & 9,7\\
-        2 seitlich ausgestreckt & 0,8 & 1,8 & 2,9 & 6,9\\
-        3 vorne tief & 1,1 & 3,4 & 4,4 & 11,1\\
-        4 nah vor dem Körper & 0,8 & 2,4 & 1,4 & 4,3\\
-        Ende (Startpose) & 0,6 & 1,6 & 2,1 & 4,3\\
-        \bottomrule
-    \end{tabularx}
-\end{table}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/wiederholbarkeit/ (real_*: 45 Paare Roboter, sim_*: 45 Paare Simulation), hand_ende.csv Spalte abw_ab_mm, Seite right, v7_auswerten.py am 08.12.2026.
 
@@ -294,6 +280,26 @@ Weil der Roboter so präzise ist, geht seine geringe Genauigkeit überwiegend au
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
 Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikalische Simulation noch gespeicherte Posen (Abschnitt~\ref{sec:defizite}).
+
+\begin{table}[H]
+    \tabstil
+    \centering
+    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \label{tab:v7_wiederholung}
+    \begin{tabularx}{\textwidth}{Lrrrr}
+        \toprule
+        & \multicolumn{2}{r}{\tabkopf{Simulation in mm}} & \multicolumn{2}{r}{\tabkopf{Roboter in mm}}\\
+        \tabkopf{Pose} & \tabkopf{Median} & \tabkopf{Max.} & \tabkopf{Median} & \tabkopf{Max.}\\
+        \midrule
+        Start (neben dem Körper) & 0,1 & 2,6 & 2,6 & 5,2\\
+        1 vorne in Brusthöhe & 0,8 & 2,6 & 2,9 & 9,7\\
+        2 seitlich ausgestreckt & 0,8 & 1,8 & 2,9 & 6,9\\
+        3 vorne tief & 1,1 & 3,4 & 4,4 & 11,1\\
+        4 nah vor dem Körper & 0,8 & 2,4 & 1,4 & 4,3\\
+        Ende (Startpose) & 0,6 & 1,6 & 2,1 & 4,3\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 % ======================================================================
 \section{Sichere Bedienung ohne Vorerfahrung}
@@ -368,12 +374,6 @@ Einzelne Messpunkte darüber verschwinden in diesem Mittel und gehen auf das Rau
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Einzelwerte stehen in \anh{messnothalt}.
 
-Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
-Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
-Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
-% t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
-Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
-
 \begin{table}[H]
     \tabstil
     \centering
@@ -389,15 +389,16 @@ Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeite
         \bottomrule
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/nothalt-zeiten}
-  \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Smartphone beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
-  \label{fig:nothalt_zeiten}
-\end{figure}
+Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
+Nach dem Not-Halt kommt die Hand dem Ziel der Fahrt noch 7 bis 13\,mm näher.
+Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,mm zurück und kommt nach 1,3 bis 4,5\,s zur Ruhe.
+% t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
+Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy_auswertung/druecke.csv (5 Drücke, Handy-Seite v13).
 
@@ -405,6 +406,13 @@ Bei allen fünf Drücken am Smartphone kam der Not-Halt an. Vom Druck bis zur No
 Davon wartet der Befehl 78 bis 124\,ms auf dem Smartphone, bis das Senden beginnt.
 Der Weg über Bluetooth dauert 27 bis 61\,ms, die Verarbeitung im PC bis zur Nachricht 24 bis 94\,ms.
 Mit der Reaktion des Armreglers ist der Antrieb damit rund 0,3\,s nach dem Druck kraftlos.
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/nothalt-zeiten}
+  \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Smartphone beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
+  \label{fig:nothalt_zeiten}
+\end{figure}
 
 % Nils 09.12. (M14): alle Not-Halt-Versuche im Stehen ausgelöst, nicht beim Gehen.
 % Nils 09.12. (M14): blieb immer aufrecht stehen, keine unkontrollierten Schritte, auch bei weit vom Körper entfernten Armen.
@@ -501,6 +509,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
         \bottomrule
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Die Inbetriebnahme umfasst sieben Schritte, vom Installieren der Pakete und von Docker über den Bau der Images bis zum Start der Simulation.
@@ -581,6 +590,10 @@ Die Diskussion stellt die Ergebnisse dem Ausgangsstand und verwandten Arbeiten g
 % Ausgangsstand je Zeile: Kap. 5 sec:defizite (eigene Analyse G1@6c0f331, gegengeprüft an hucebot/g1pilot efc5e7c), A7: HucebotG1Pilot.05.
 Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem erreichten Stand gegenüber und bewertet, ob sie erfüllt ist.
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% Bewertung (Gutachten B1, Nils 09.12.): erfüllt = alle Kennzahlen mit Zielwert erreicht; teilweise = Ziel ohne Zahlenwert oder ein Teil offen.
+%   A3 teilweise: Lücken im Sollwertstrom des Armreglers bei V4 (sec:eval_echtzeit). A4 teilweise: Toleranz ohne Zahlenwert, Greifposen nachlernen.
+%   A5 erfüllt seit 15.12. (Nils: Not-Halt im Gehen geprüft; Sicherheitstests seit 10.12. ohne Fehler, 621/623, 2 nur Sim). A6 teilweise (Nils 10.12., E4): Einrichtung mit Terminal und Adminrechten.
 Als erfüllt gilt eine Anforderung, wenn alle ihre Kennzahlen den Zielwert erreichen.
 Teilweise erfüllt ist die Echtzeit wegen der Lücken im Sollwertstrom des Armreglers. Bei der Übertragbarkeit hat die Toleranz keinen Zahlenwert, und Greifposen werden am Roboter nachgelernt. Die Laienbedienung gilt für die Bedienung nach dem Start, die Einrichtung verlangt ein Terminal mit Administratorrechten.
 Bei der Kapselung ist der Aufbau nur analysiert, weil kein externes Projekt angebunden und getestet wurde.
@@ -592,10 +605,15 @@ Weil sie zudem die Armbewegung bis auf wenige Zentimeter abbildet, lassen sich A
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege für Bedienende, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Die Tests der Schutzmechanismen gegen die Attrappe laufen ohne Fehler.
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Bewertung (Gutachten B1, Nils 09.12.): erfüllt = alle Kennzahlen mit Zielwert erreicht; teilweise = Ziel ohne Zahlenwert oder ein Teil offen.
-%   A3 teilweise: Lücken im Sollwertstrom des Armreglers bei V4 (sec:eval_echtzeit). A4 teilweise: Toleranz ohne Zahlenwert, Greifposen nachlernen.
-%   A5 erfüllt seit 15.12. (Nils: Not-Halt im Gehen geprüft; Sicherheitstests seit 10.12. ohne Fehler, 621/623, 2 nur Sim). A6 teilweise (Nils 10.12., E4): Einrichtung mit Terminal und Adminrechten.
+
+\subsection{Einordnung in den Stand der Technik}
+\label{sec:einordnung}
+Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} wird ein Teleoperationssystem für den G1 zuerst in MuJoCo geprüft und danach unverändert am realen Roboter eingesetzt \icite{Durrani2026}\ev{Durrani2026.02}.
+Die Stabilität auf niedriger Ebene übernehmen dort die Servoregler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
+G1-CORVIS geht denselben Weg für Arme, Hände und Bedienung und weist zusätzlich aus, wo sich Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:eval_code}).
+Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
+Die Umgebung setzt auf ihm auf und ergänzt Fortbewegung, Bedienoberfläche und Schutzmechanismen.
+Für den Roboter Pepper bewertet eine quelloffene Simulationsumgebung die Genauigkeit ihres digitalen Zwillings im Vergleich mit einer weiteren Software und einem realen Roboter \cite{Sekkat2024}\ev{Sekkat2024.07}, \vers{simreal} vergleicht entsprechend Simulation und G1.
 
 \begin{table}[H]
     \tabstil
@@ -614,15 +632,6 @@ Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung 
         \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, Andockpunkte auf drei Ebenen, 19 einzeln startbare Funktionsknoten, kein externes Projekt angebunden & teilweise & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
-
-\subsection{Einordnung in den Stand der Technik}
-\label{sec:einordnung}
-Unter den verwandten Arbeiten aus Abschnitt~\ref{sec:verwandte_arbeiten} wird ein Teleoperationssystem für den G1 zuerst in MuJoCo geprüft und danach unverändert am realen Roboter eingesetzt \icite{Durrani2026}\ev{Durrani2026.02}.
-Die Stabilität auf niedriger Ebene übernehmen dort die Servoregler des G1 \cite{Durrani2026}\ev{Durrani2026.04}.
-G1-CORVIS geht denselben Weg für Arme, Hände und Bedienung und weist zusätzlich aus, wo sich Simulation und Realbetrieb unterscheiden (Abschnitt~\ref{sec:eval_code}).
-Der Simulator des Herstellers unterstützt nur die Entwicklung auf niedriger Ebene und dient vor allem der Prüfung von Reglern \cite{UnitreeMujoco}\ev{UnitreeMujoco.02}.
-Die Umgebung setzt auf ihm auf und ergänzt Fortbewegung, Bedienoberfläche und Schutzmechanismen.
-Für den Roboter Pepper bewertet eine quelloffene Simulationsumgebung die Genauigkeit ihres digitalen Zwillings im Vergleich mit einer weiteren Software und einem realen Roboter \cite{Sekkat2024}\ev{Sekkat2024.07}, \vers{simreal} vergleicht entsprechend Simulation und G1.
 
 \subsection{Limitierungen}
 \label{sec:limitierungen}

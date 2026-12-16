@@ -35,6 +35,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
         6 & Simulation starten. Sie steht, sobald Simulationsfenster und Bedienoberfläche erscheinen & \texttt{make sim}\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % DB: g1pilot/docs/01-A-Installation.md:94-97,126-130@7fe95c5
@@ -61,7 +62,18 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
     \caption[Startmenü, Seite Simulation]{Startmenü mit der Seite für die Simulation. Gewählt werden Szene, Lauf-Policy und Hände, unten steht die Zusammenfassung der Auswahl.}
     \label{fig:anh_startmenue}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% DB: g1pilot/docs/03-A-Startmenue.md:100-105@7fe95c5 (Live-Anzeige alle 3 s)
+Für den Realbetrieb prüft das Menü im Hintergrund alle 3\,s Adresse und Kabel der gewählten Netzwerkkarte, die Antwort des Roboters und bei eingeschalteten Inspire-Händen deren Schnittstelle.
+Grün bedeutet, dass der PC im Netz des Roboters ist und der Roboter antwortet. Orange nennt, was fehlt.
+% DB: g1pilot/docs/03-A-Startmenue.md:73-98@7fe95c5 (Netzwerk-Assistent)
+Der Netzwerk-Assistent gibt dem PC eine feste Adresse im Netz des Roboters.
+Nach Wahl von Netzwerkkarte und Adresse zeigt er den Befund, etwa ein fehlendes Kabel oder eine schon vergebene Adresse, und die Befehle, die er ausführen wird.
+Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
 
 % DB: g1pilot/docs/03-A-Startmenue.md:48-57@7fe95c5 (Optionen beider Betriebsarten), g1pilot/docs/50-A-Echter-Roboter.md:164-181@7fe95c5
 \begin{table}[H]
@@ -79,15 +91,6 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
         Sicherheit & keine Abfrage & Bestätigung „Sicherheitshinweise gelesen, Bereich frei“ bei jedem Start\\\hline
     \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-% DB: g1pilot/docs/03-A-Startmenue.md:100-105@7fe95c5 (Live-Anzeige alle 3 s)
-Für den Realbetrieb prüft das Menü im Hintergrund alle 3\,s Adresse und Kabel der gewählten Netzwerkkarte, die Antwort des Roboters und bei eingeschalteten Inspire-Händen deren Schnittstelle.
-Grün bedeutet, dass der PC im Netz des Roboters ist und der Roboter antwortet. Orange nennt, was fehlt.
-% DB: g1pilot/docs/03-A-Startmenue.md:73-98@7fe95c5 (Netzwerk-Assistent)
-Der Netzwerk-Assistent gibt dem PC eine feste Adresse im Netz des Roboters.
-Nach Wahl von Netzwerkkarte und Adresse zeigt er den Befund, etwa ein fehlendes Kabel oder eine schon vergebene Adresse, und die Befehle, die er ausführen wird.
-Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
 
 % ----------------------------------------------------------------------
 \section{Namensvorsätze der Szenenobjekte}
@@ -112,6 +115,7 @@ Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie T
         alle anderen & Hindernis & bleibt fest in der Szene. Netze werden in konvexe Teilkörper zerlegt, waagrechte Platten als exakter Quader angelegt\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:28-30@7fe95c5 (gleiche Konvention in scene_objects.py und scene_bridge.py)
@@ -151,6 +155,7 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
         \texttt{mount.offset\_mm}, \texttt{mount.rotate\_deg} & Feinkorrektur aus dem Bearbeitungstool\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % ----------------------------------------------------------------------
@@ -161,28 +166,23 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
 Die Bedienoberfläche (Abschnitt~\ref{sec:bedienoberflaeche}) zeigt in der Arbeitsfläche nur die Funktionen des gewählten Modus.
 Abbildung~\ref{fig:anh_gehen} zeigt den Modus Gehen in der Simulation.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Bilder/kap7/gui-gehen.png}
-    \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts).}
-    \label{fig:anh_gehen}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Links wird der Roboter über einen Knopf zum Ziehen oder über Pfeile gesteuert, die gedrückt gehalten werden müssen. Beim Loslassen bleibt er stehen.
 Die Tempostufen Langsam und Normal wirken als Faktor auf die Geschwindigkeit, die schnellste Stufe ist nur am Controller wählbar.
 Rechts schaltet AUTO NAV die autonome Navigation ein, deren Ziel in RViz gesetzt oder als Station der Szene gewählt wird.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-gehen.png}
+    \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts).}
+    \label{fig:anh_gehen}
+\end{figure}
+
 In der Kopfleiste schaltet die bedienende Person außerdem zwischen den Ansichten Touch und Controller um.
 Dabei ändert sich nur die Anzeige, Modus und Schutzmechanismen bleiben gleich.
 Abbildung~\ref{fig:anh_controller_ansicht} zeigt den Modus Greifen in der Ansicht Controller.
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Bilder/kap7/gui-greifen-controller.png}
-    \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen in der Ansicht Controller mit Zustand des Controllers, Posen und Belegung (links) sowie Pose-Schnellwahl und Abläufen (rechts).}
-    \label{fig:anh_controller_ansicht}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In dieser Ansicht fehlen die Bedienelemente, die ohnehin am Controller liegen, etwa die Joysticks auf dem Bildschirm.
@@ -194,12 +194,6 @@ Die Pose-Schnellwahl zeigt die 16 Plätze mit den zugeordneten Posen. Die Zeile 
 Im Modus Greifen schaltet ein Umschalter in der Ansicht Touch zwischen den Seiten für Arme und Hände um.
 Die Seite Hände ist nur mit den Inspire-Händen bedienbar (Abbildung~\ref{fig:anh_haende}).
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{Bilder/kap7/gui-haende.png}
-    \caption[Seite Hände der Bedienoberfläche]{Arbeitsfläche der Bedienoberfläche mit der Seite Hände für beide Inspire-Hände, je Finger ein Schieber für die Sollstellung mit Anzeige von Öffnung und Kraft.}
-    \label{fig:anh_haende}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Oben öffnen oder schließen sich beide Hände gemeinsam, daneben jede Hand einzeln.
@@ -207,6 +201,20 @@ Je Finger stellt ein Schieber die Sollstellung ein, oben ist offen.
 Daneben zeigt ein gelber Balken die gemessene Öffnung in Prozent und darunter die gemessene Kraft in Gramm.
 Die Handskizzen außen zeigen die Kraftzonen der Tastsensoren.
 Eingeklappt unter „Erweitert“ liegen die Griffkraft für alle Finger und das Tempo der Hände.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-haende.png}
+    \caption[Seite Hände der Bedienoberfläche]{Arbeitsfläche der Bedienoberfläche mit der Seite Hände für beide Inspire-Hände, je Finger ein Schieber für die Sollstellung mit Anzeige von Öffnung und Kraft.}
+    \label{fig:anh_haende}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{Bilder/kap7/gui-greifen-controller.png}
+    \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen in der Ansicht Controller mit Zustand des Controllers, Posen und Belegung (links) sowie Pose-Schnellwahl und Abläufen (rechts).}
+    \label{fig:anh_controller_ansicht}
+\end{figure}
 
 % ----------------------------------------------------------------------
 \section{Belegung des Controllers}
@@ -216,12 +224,6 @@ Der Controller kennt zwei Modi, die wie die Modi der Bedienoberfläche heißen (
 Im Modus Greifen steuert er Arme und Hände, im Modus Gehen sperrt er die Arme und bewegt den Roboter, solange die Totmanntaste L2 gehalten wird.
 Abbildung~\ref{fig:anh_controller} zeigt die Belegung am PS4-Controller.
 
-\begin{figure}[H]
-    \centering
-    \input{Bilder/tikz/controller-belegung}
-    \caption[Belegung des PS4-Controllers in den Modi Greifen und Gehen]{Belegung des PS4-Controllers in den Modi Greifen und Gehen, Xbox-Bezeichnung in Klammern. Grün hinterlegt ist die Taste, die den Modus wählt, grau die Tasten ohne Wirkung im Modus Gehen.}
-    \label{fig:anh_controller}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Im Modus Gehen wirken nur die Tasten für Gehen, Stopp, Sperre, Moduswechsel und Not-Halt.
@@ -237,6 +239,10 @@ Einen Not-Halt kann der Controller absichtlich nicht quittieren.
 Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, sodass die Rückmeldung über RViz, Vibration, die Bedienoberfläche oder das Smartphone kommt. Das Smartphone ergänzt den Controller gerade dann, wenn Bedienende mit dem Roboter nicht in der Nähe des PCs sind.
 Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch in einem eigenen Fenster (Abbildung~\ref{fig:anh_belegung_fenster}).
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und bewegen, Modus und Gehen, Taille, Abläufe und Posen sowie Sicherheit.
+
 % DB: g1pilot/docs/10-A-Demo-GUI.md:106-107@7fe95c5 (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
 \begin{figure}[H]
     \centering
@@ -245,9 +251,13 @@ Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch 
     \caption[Fenster mit der Belegung des PS4-Controllers]{Fenster der Bedienoberfläche mit der Belegung des PS4-Controllers, gegliedert nach Aufgaben.}
     \label{fig:anh_belegung_fenster}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und bewegen, Modus und Gehen, Taille, Abläufe und Posen sowie Sicherheit.
+\begin{figure}[H]
+    \centering
+    \input{Bilder/tikz/controller-belegung}
+    \caption[Belegung des PS4-Controllers in den Modi Greifen und Gehen]{Belegung des PS4-Controllers in den Modi Greifen und Gehen, Xbox-Bezeichnung in Klammern. Grün hinterlegt ist die Taste, die den Modus wählt, grau die Tasten ohne Wirkung im Modus Gehen.}
+    \label{fig:anh_controller}
+\end{figure}
 
 % ----------------------------------------------------------------------
 \section{Smartphone koppeln}
@@ -272,6 +282,7 @@ Abbildung~\ref{fig:anh_handy_zugang} zeigt das Fenster der Bedienoberfläche fü
     \caption[Fenster zum Koppeln des Smartphones]{Fenster der Bedienoberfläche zum Koppeln des Smartphones mit Verbindungsstand, QR-Code der Webseite, Kopplung als Bediener oder nur zur Ansicht und den gekoppelten Geräten.}
     \label{fig:anh_handy_zugang}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Oben zeigt das Fenster, ob der PC über Bluetooth erreichbar und ein Smartphone verbunden ist.
@@ -279,13 +290,6 @@ Darunter folgen der QR-Code für Schritt 1 und die beiden Arten der Kopplung fü
 Unten stehen die gekoppelten Smartphones, die sich dort auch wieder entfernen lassen.
 Abbildung~\ref{fig:anh_smartphone} zeigt die Seite auf dem Smartphone.
 
-\begin{figure}[H]
-    \centering
-    % Bildschirmfoto von Nils (14.12.2026) vom Smartphone, Stand BA-Stable, verbunden mit der Simulation
-    \includegraphics[width=0.38\textwidth]{Bilder/kap7/handy-seite.jpg}
-    \caption[Bedienseite auf dem Smartphone]{Bedienseite auf dem Smartphone im Modus Greifen mit Steuerhoheit, unten der stets sichtbare Not-Halt.}
-    \label{fig:anh_smartphone}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Oben zeigt die Seite, wer gerade bedient, und mit „Abgeben“ gibt das Smartphone die Steuerhoheit zurück. Darunter folgen Modus, Posen, Hände und Abläufe.
@@ -294,6 +298,14 @@ Nur Hände öffnen und schließen, Stopp und Not-Halt genügen ein Tippen. Den N
 Gehen und das Verfahren der Hand mit dem Stick bietet das Smartphone bewusst nicht an.
 Ist der angezeigte Zustand älter als 1,5\,s, sperrt die Seite alles außer dem Not-Halt.
 Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone die Steuerhoheit sofort ab.
+
+\begin{figure}[H]
+    \centering
+    % Bildschirmfoto von Nils (14.12.2026) vom Smartphone, Stand BA-Stable, verbunden mit der Simulation
+    \includegraphics[width=0.38\textwidth]{Bilder/kap7/handy-seite.jpg}
+    \caption[Bedienseite auf dem Smartphone]{Bedienseite auf dem Smartphone im Modus Greifen mit Steuerhoheit, unten der stets sichtbare Not-Halt.}
+    \label{fig:anh_smartphone}
+\end{figure}
 
 % ----------------------------------------------------------------------
 \section{Not-Halt und Voll-Notaus bedienen}
@@ -314,6 +326,7 @@ Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
         Smartphone & Knopf Not-Halt, ein Tippen & nicht vorhanden & Startknopf, mit Steuerhoheit\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Der Not-Halt schaltet die Arme kraftlos, sodass sie gedämpft absinken, und schaltet die Hände ab, die ihre Stellung halten.
@@ -348,6 +361,7 @@ Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.
         \texttt{POST /arm/cancel} & laufende Bewegung abbrechen\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Ein Befehl für eine kartesische Pose der rechten Hand sieht so aus:

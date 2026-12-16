@@ -18,6 +18,9 @@ Bei einem statisch stabilen Gang verlässt die Bodenprojektion des Schwerpunkts 
 Solange der ZMP im Inneren des Stützpolygons liegt, kippt der Roboter nach diesem Kriterium nicht \cite{Westervelt2018}\ev{Westervelt2018.16}.
 Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel idealisierten Roboters.
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 Der Standregler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
 ZMP-basierte Verfahren erzeugen stabile Gangmuster, sind aber bei Gehgeschwindigkeit und Robustheit begrenzt \cite{Tong2024}\ev{Tong2024.03}.
 % Gutachten 2, E9: präzisiert nach Westervelt2018.12 (CoP auf dem Rand, nicht im Inneren)
@@ -38,8 +41,6 @@ Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simula
   \caption[Druckpunkt am Fuß im Inneren der Fußfläche und an der Fußspitze]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß im Inneren der Fußfläche und an der Fußspitze, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
   \label{fig:zmp}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 
 \begin{table}[H]
     \tabstil
@@ -55,6 +56,7 @@ Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simula
         \texttt{agile\_velocity\_\allowbreak height\_g1} aus WBC-AGILE (NVIDIA) & RL mit Isaac Lab und RSL-RL \cite{Zhao2026}\ev{Zhao2026.03} & Geschwindigkeits- und Beckenhöhenvorgabe \cite{Zhao2026}\ev{Zhao2026.05} & Export mit Beschreibung der Ein- und Ausgänge \cite{Zhao2026}\ev{Zhao2026.06}\\\hline
     \end{tabularx}
 \end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Die erste Zeile der Tabelle~\ref{tab:policies}, unitree\_rl\_mjlab, ist ein RL-Projekt mit MuJoCo als Physik-Backend, das unter anderem den G1 unterstützt \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01}.
@@ -90,6 +92,7 @@ Abbildung~\ref{fig:ik} stellt beide Richtungen gegenüber.
   \caption[Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken]{Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Kucuk2006}\ev{*}. Die Vorwärtskinematik berechnet aus den Gelenkwinkeln $\theta_1$ bis $\theta_3$ die Lage $\vec{r}_\mathrm{E}$ des Endeffektors, die inverse Kinematik umgekehrt die Gelenkwinkel zu einer vorgegebenen Lage. Gesuchte Größen sind orange markiert.}
   \label{fig:ik}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Ist ein Ziel erreichbar, kann es in der IK für Ketten ab zwei Gliedern mehrere bis unendlich viele Lösungen geben \icite{Aristidou2018}\ev{Aristidou2018.03}.
@@ -106,6 +109,7 @@ Abbildung~\ref{fig:ik-mehrdeutig} zeigt dies für einen ebenen Arm mit drei Glie
   \caption[Drei Lösungen der inversen Kinematik für dieselbe Zielposition]{Drei Lösungen der inversen Kinematik für dieselbe Zielposition $\vec{r}_\mathrm{E}$ eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Aristidou2009}\ev{*}. Meist hat das IK-Problem mehr als eine Lösung \cite{Aristidou2009}\ev{Aristidou2009.12}.}
   \label{fig:ik-mehrdeutig}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % Nils 11.12.: Satz zu analytischen Lösungen hinter die Abbildung verschoben und erklärt.
@@ -141,19 +145,20 @@ Abbildung~\ref{fig:huellkoerper} zeigt die vier Arten am selben Körper.
 Kugelhierarchien als Näherung erlauben einem zeitkritischen Algorithmus, seine Genauigkeit schrittweise zu verfeinern und bei Bedarf abzubrechen, um Echtzeit zu halten \icite{Hubbard1996}\ev{Hubbard1996.01}.
 Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für starre und gelenkige Objekte \cite{Hubbard1996}\ev{Hubbard1996.02}.
 
-Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.03,Pan2012.01}.
-In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
-Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
-Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
-Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
-
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/huellkoerper}
   \caption[Vier Arten von Hüllkörpern um denselben Körper]{Vier Arten von Hüllkörpern (blau) um denselben Körper (grün), in Anlehnung an \cite{LaValle2006}\ev{*}. Jede Art liegt meist enger an als die vorige, ist aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.}
   \label{fig:huellkoerper}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.03,Pan2012.01}.
+In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
+Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
+Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
+Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
 
 \subsection{Bahnplanung}
 \label{sec:bahnplanung_sdt}
@@ -170,6 +175,7 @@ Ursprünglich wurde das Verfahren für einen menschlichen Arm entwickelt, der al
   \caption[Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect]{Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect, in Anlehnung an \cite{Kuffner2000}\ev{*}. Je ein Zufallsbaum an Start- und Zielkonfiguration \cite{Kuffner2000}\ev{Kuffner2000.01} wächst auf den anderen zu \cite{Kuffner2000}\ev{Kuffner2000.04}. Grau: Hindernisbereiche, orange: Verbindung der Bäume.}
   \label{fig:rrtconnect}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Optimierungsbasierte Planer formulieren die Bahn als Optimierungsproblem.
@@ -312,6 +318,12 @@ Gezeigt ist dies an einem Bewegungsbefehl für das Fußgelenk, der in der Simula
 Tabelle~\ref{tab:stacks} stellt die Arbeiten für den G1 nach Simulation, Realbetrieb und Bedienung gegenüber.
 % Merkmalstabelle (Nils 10.11. gewünscht, 09.12. freigegeben): nur Zellen, die ein Beleg trägt. „k.\,A.“ = keine Angabe in der Quelle, nicht „fehlt“.
 % Zeile G1Pilot Simulation: eigene Analyse des Ausgangsstands (Kap. 5, sec:defizite). Zeile dieser Arbeit: Eigenleistung, Verweise auf Kap. 5/6.
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Drei Arbeiten in Tabelle~\ref{tab:stacks} führen denselben Code in MuJoCo und am realen G1 aus. Ihre Bedienung setzt Programmierung, Simulink oder ein Teleoperationsgerät voraus.
+Diese Lücke greift der Handlungsbedarf im folgenden Abschnitt auf.
+
 \begin{table}[H]
     \tabstil
     \setlength{\tabcolsep}{3pt}
@@ -329,10 +341,6 @@ Tabelle~\ref{tab:stacks} stellt die Arbeiten für den G1 nach Simulation, Realbe
         diese Arbeit & MuJoCo & ja & ja, Wechsel nur in der Konfiguration & Bedienoberfläche, Controller, Smartphone, Docker\\\hline
     \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-Drei Arbeiten in Tabelle~\ref{tab:stacks} führen denselben Code in MuJoCo und am realen G1 aus. Ihre Bedienung setzt Programmierung, Simulink oder ein Teleoperationsgerät voraus.
-Diese Lücke greift der Handlungsbedarf im folgenden Abschnitt auf.
 
 % ======================================================================
 \section{Handlungsbedarf}

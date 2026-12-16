@@ -78,7 +78,6 @@ Geprüft wird \anf*{uebertragbarkeit} in \vers{simreal} (Abschnitt~\ref{sec:eval
 
 % Abbildung fig:handtoleranz (Bilder/tikz/handtoleranz.tex) am 09.12. gestrichen (Nils, Gutachten C5), Datei bleibt liegen.
 
-
 % --- F3 -> A5 (Art S; Orientierung an Rechtsrahmen und Normen, Art T)
 \frage{bedienung} führt zu zwei Anforderungen.
 \begin{description}
@@ -208,7 +207,6 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
 % Gutachten C11 (Nils 09.12. ja): Zählweise erklären. Regel aus der Zuordnung abgeleitet (Claude), von Nils mit den offenen Kommentaren in 5.2 zu bestätigen.
 Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Welche Teile das sind, nennt die Bemerkung.
 
-Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szeneneditor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Fundstellen je Zeile (Stand G1@6a40e47, Pfade relativ zu g1pilot/; Nummern der Langfassung, dort 14 Zeilen):
 % Zählung Zeile 14 neu am 24.11.2026 an G1@6a40e47: g1pilot/g1pilot/**/*.py = 29.180 Zeilen; test/*.py = 15.719 Zeilen;
@@ -237,34 +235,12 @@ Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von uni
 % 13 Bereitstellung:     docker-compose.yml (Images g1pilot-mujoco, g1pilot-sim, g1pilot-real), docker/Dockerfile.{mujoco,sim,real}; start.sh, g1_gui.py;
 %                        NOTICE.md "Entfernt: ... das große Docker-Image".
 % 14 Tests/Doku:         siehe Zählung oben; NOTICE.md "Stand 2026-10-30 stammt nur noch etwa ein Zehntel der Zeilen aus dem Original"; docs/ (44 Markdown-Dateien).
+
 % Basis: G1@6a40e47 g1pilot/NOTICE.md (robot_state.py ~80 %; dijkstra_planner.py, nav2point.py, create_map.py 35–80 %;
 % arm_controller.py Grundgerüst ~20 %; ik_solver.py ~30 %; loco_client.py Grundgerüst ~20 %); Satz „Alle übrigen Dateien (u. a. Demo-GUI, Arm-Planer,
 % loco_sim mit Lauf-Policies, Inspire-Hände, PS4/Xbox-Teleop, Arm-API, Handy-Zugang, Tests, Doku) sind eigene Arbeit“; N3;
 % Tabelle „Weitere Fremdbestandteile“; g1pilot/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
-
-\begin{table}[H]
-    \tabstil
-    \centering
-    \caption[Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich]{Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich.}
-    \label{tab:eigenleistung}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{2.2cm}|L|}\hline
-        \tabkopfzeile \tabkopf{Funktionsbereich} & \tabkopf{Stufe} & \tabkopf{Bemerkung}\\\hline
-        Roboterzustand, Navigation & übernommen & Navigation nur in der Simulation.\\\hline
-        Armregelung, inverse Kinematik & erweitert & Neu: Überblendung, Begrenzer.\\\hline
-        Anbindung des Onboard-Reglers & erweitert & Neu: Bodenkontakt, Halt-Wege.\\\hline
-        Kollisionsmodell, Bahnplaner, Sicherheit & neu & Kugelmodell, Laufzeitprüfung, Bahnplaner, Halt-Stufen.\\\hline
-        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. Szeneneditor auf Basis eines fremden Editors \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.\\\hline % Szeneneditor: github.com/markusgrotz/mujoco-scene-editor (Nils, 03.12.; Zotero MujocoSceneEditor)
-        Ersatzregler Fortbewegung & neu & Standregler. Policies von Unitree und NVIDIA übernommen.\\\hline
-        Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
-        Bedienoberfläche, Controller, Smartphone & neu & Aus G1Pilot: Basisklasse, Joystick, Umschalter.\\\hline
-        Posen, Abläufe, Arm-API & neu & Posenspeicher, Abläufe, Editor, HTTP-Schnittstelle.\\\hline
-        Bereitstellung, Dokumentation & erweitert & Container-Grundlage aus G1Pilot, neu: Simulationscontainer, Startmenü, Dokumentation.\\\hline % 11.12. (Nils): Container gab es schon, Tests nicht nennen
-    \end{tabularx}
-\end{table}
-% ----------------------------------------------------------------------
-% Tabelle 1: Abgrenzung der Eigenleistung (Abschnitt 6.1.3)
-% Gekürzt von 14 auf 10 Zeilen (Langfassung: review/kap6-entwurf/06_Konzept_Langfassung.tex).
-% ----------------------------------------------------------------------
+Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szeneneditor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 
 \section{Gesamtarchitektur}
 \label{sec:architektur}
@@ -284,16 +260,33 @@ Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und di
 % DB (Caption, Korrektur 09.12.2026): g1pilot/docs/12-T-Handy.md „Aufbau“ (Smartphone per BLE an den Prozess der Bedienoberfläche), g1pilot/docs/21-T-Arm-API.md „Architektur“ (HTTP an arm_api) @7fe95c5
 Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/architektur-gesamt}
-  \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über BLE an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
-  \label{fig:architektur}
-\end{figure}
+% ----------------------------------------------------------------------
+% Tabelle 1: Abgrenzung der Eigenleistung (Abschnitt 6.1.3)
+% Gekürzt von 14 auf 10 Zeilen (Langfassung: review/kap6-entwurf/06_Konzept_Langfassung.tex).
+% ----------------------------------------------------------------------
+\begin{table}[H]
+    \tabstil
+    \centering
+    \caption[Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich]{Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich.}
+    \label{tab:eigenleistung}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{2.2cm}|L|}\hline
+        \tabkopfzeile \tabkopf{Funktionsbereich} & \tabkopf{Stufe} & \tabkopf{Bemerkung}\\\hline
+        Roboterzustand, Navigation & übernommen & Navigation nur in der Simulation.\\\hline
+        Armregelung, inverse Kinematik & erweitert & Neu: Überblendung, Begrenzer.\\\hline
+        Anbindung des Onboard-Reglers & erweitert & Neu: Bodenkontakt, Halt-Wege.\\\hline
+        Kollisionsmodell, Bahnplaner, Sicherheit & neu & Kugelmodell, Laufzeitprüfung, Bahnplaner, Halt-Stufen.\\\hline
+        Simulationskopplung & neu & Kopplung, Zeitführung, Szenen. Szeneneditor auf Basis eines fremden Editors \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01}.\\\hline % Szeneneditor: github.com/markusgrotz/mujoco-scene-editor (Nils, 03.12.; Zotero MujocoSceneEditor)
+        Ersatzregler Fortbewegung & neu & Standregler. Policies von Unitree und NVIDIA übernommen.\\\hline
+        Hände & neu & Inspire-Hände, Hand-Profile.\\\hline % Herkunft Modbus-Referenzskripte: mit Urheber und Betreuerin geklärt, gilt als Eigenleistung, keine Nennung (Nils, 03.12.)
+        Bedienoberfläche, Controller, Smartphone & neu & Aus G1Pilot: Basisklasse, Joystick, Umschalter.\\\hline
+        Posen, Abläufe, Arm-API & neu & Posenspeicher, Abläufe, Editor, HTTP-Schnittstelle.\\\hline
+        Bereitstellung, Dokumentation & erweitert & Container-Grundlage aus G1Pilot, neu: Simulationscontainer, Startmenü, Dokumentation.\\\hline % 11.12. (Nils): Container gab es schon, Tests nicht nennen
+    \end{tabularx}
+\end{table}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 %Herstellerschnittstelle bisschen schmäler um platz für "Modbus TCP für Insprie Hand (Realbetrieb)" zu machen. den kasten dann größer
 %Außerdem "Container G1-CORVIS" weg. ja ist richtig, aber nimmt vertikalen platz weg und der ist hier wichtig. also höhe bisschen schrumpen
-
 
 % Basis: G1@6a40e47 docs/10-T-Demo-GUI.md, „Grundsatz“; docs/21-T-Arm-API.md, „Architektur“; docs/31-T-Navigation.md, „Warum der Umweg über einen ‚Fake-Joystick‘?“;
 % docs/02-T-Architektur.md, „Joint-Layout (29 DOF)“; docs/30-T-Stehen-und-Gehen.md, „Zuständigkeit der Gelenke“; docs/50-A-Echter-Roboter.md, Abschnitt E „Taille wird mitgehalten“
@@ -313,6 +306,13 @@ Dazu bildet die Simulation die Herstellerschnittstelle des Roboters nach.
 Die Funktionsknoten senden dieselben Befehle und können nicht unterscheiden, ob die Simulation oder der Roboter antwortet.
 Zwei getrennte Programme müssten dagegen doppelt gepflegt werden.
 
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/architektur-gesamt}
+  \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über BLE an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
+  \label{fig:architektur}
+\end{figure}
+
 % Basis: G1@6a40e47 docs/02-T-Architektur.md, Verzeichnisbaum (unitree_mujoco „Unitree-Original, angepasst“)
 Das bestimmt die Wahl von MuJoCo, denn unitree\_mujoco ist darauf ausgelegt, mit dem SDK entwickelte Steuerprogramme einzubinden und so den Übergang zum realen Roboter zu erleichtern \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}.
 Zudem nutzt Humanoid-Gym MuJoCo wegen seiner als genau bekannten Dynamik zur Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}.
@@ -325,21 +325,15 @@ Die Umgebung trainiert nicht, sondern simuliert einen einzelnen Roboter in Echtz
 Den Wechsel trägt ein einziger Schalter, ausgewertet an genau einer Stelle (Abschnitt~\ref{sec:bridge}, Abbildung~\ref{fig:dds_domains}).
 Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnittstelle umgeschaltet wird: In der Simulation spricht die Umgebung über eine eigene DDS-Domain auf der Loopback-Schnittstelle mit der Simulation, im Realbetrieb über die Netzwerkkarte mit dem Roboter.
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/sim-real-umschaltung}
-  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
-  \label{fig:sim_real_schalter}
-\end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 %Abstand Umschalter nach oben und unten gleich viel. 
 
-
 Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fortbewegung und Schutzfunktionen.
 
-In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{echtzeit}, Abschnitt~\ref{sec:zeitschritt}).
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
 % 11.12. (Nils): Zeilen Start, Not-Halt quittieren, Abläufe, Controller-Tempo gestrichen, Verstärkung ohne Werte (stehen im Anhang).
+
 % Ergänzt 10.12. (Gutachten 2, E5, Nils ja), G1@7fe95c5: Verstärkung manipulation_launcher.launch.py:50-56 (Sim 150/12) und bringup_real.launch.py (60/1,5, Tab. B.1);
 %   Kollision docs/20-T-Arm-Manipulation.md:338-349 (Objekte aus /scene_markers, scene_bridge nur mit Szene), tab:schutzmechanismen „Objekte nur Sim“;
 %   Abläufe docs/04-T-Umgebungsvariablen.md:118 (G1_SEQUENCE_MODE Sim auto, Real step), docs/10-A-Demo-GUI.md:195-202;
@@ -363,8 +357,13 @@ In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{e
 %               Code navigation/sim_localization.py (Pose aus MuJoCo), scene_bridge.py.
 % Not-Halt:     Doku docs/51-A-Notaus.md "In der Simulation" ("Der NOT-HALT setzt auch die Beine auf DAMP ... Voll-Notaus wirkt dort wie der NOT-HALT"), Tabelle "Stufen";
 %               Code navigation/loco_sim.py:57 und :251 (_on_emergency -> DAMP), navigation/loco_client.py:438-454 (_halt_legs: StopMove, Damp nur mit estop_damp_legs), :157 (Default False).
-% Basis: wie oben; docs/40-T-Simulation.md, „Lockstep“ („Nach oben ist das auf Echtzeit gedeckelt“)
 
+% Basis: wie oben; docs/40-T-Simulation.md, „Lockstep“ („Nach oben ist das auf Echtzeit gedeckelt“)
+In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{echtzeit}, Abschnitt~\ref{sec:zeitschritt}).
+
+% ----------------------------------------------------------------------
+% Tabelle 2: Unterschiede Simulation / Realbetrieb (Abschnitt 6.2.2)
+% ----------------------------------------------------------------------
 \begin{table}[H]
     \tabstil
     \setlength{\tabcolsep}{3pt}
@@ -383,9 +382,13 @@ In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{e
         Kollisions\-prüfung Arme & eigener Körper und Objekte der Szene & nur eigener Körper\\\hline
     \end{tabularx}
 \end{table}
-% ----------------------------------------------------------------------
-% Tabelle 2: Unterschiede Simulation / Realbetrieb (Abschnitt 6.2.2)
-% ----------------------------------------------------------------------
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/sim-real-umschaltung}
+  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
+  \label{fig:sim_real_schalter}
+\end{figure}
 
 \subsection{Fortbewegungspfade in Simulation und Realbetrieb}
 \label{sec:fortbewegungspfade}
@@ -403,7 +406,6 @@ Der Standregler ergänzt die gewählte Policy, weil diese im Stand Ausgleichssch
 Die beiden Policies von NVIDIA stammen aus AGILE, einem quelloffenen Ablauf auf Basis von Isaac Lab und RSL-RL \icite{Zhao2026}\ev{Zhao2026.03}.
 Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit steigendem Schwierigkeitsgrad trainiert \cite{Zhao2026}\ev{Zhao2026.07}.
 % 10.12.2026 (Nils, N5): keine Policy verworfen, ohne weitere Begründung oder Liste.
-
 
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Bekannte Einschränkungen“ (Sim-Stellvertreter; Abweichung der AGILE-Policy vom Isaac-Lab-Training)
 Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler, nicht für den Onboard-Regler, dessen innere Mechanismen nicht bekannt sind \cite{Hu2026}\ev{Hu2026.02}.
@@ -443,13 +445,14 @@ Auch er schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, s
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
 Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% Nils 09.12. (Gutachten B9/C1/D3): Begriffe Not-Halt und Voll-Notaus behalten, aber einordnen; Rückbezug auf Normen und Humanoide (Kap. 3).
 Not-Halt und Voll-Notaus sind in dieser Arbeit die Namen zweier Softwarefunktionen ohne sicherheitstechnische Bewertung (Tabelle~\ref{tab:schutzmechanismen}). Den Not-Halt im Sinne der Norm ersetzen sie nicht.
 In die Stoppkategorien aus Abschnitt~\ref{sec:sicherheit_grundlagen} lassen sie sich nur annähernd einordnen.
 Beide behalten die Energie der Antriebe bei und liegen damit am nächsten an Kategorie~2 \icite{DGUV2015}\ev{DGUV2015.10}.
 Kategorie~0 schaltet die Energie sofort ab, Kategorie~1 nach dem Stillstand \cite{DGUV2015}\ev{DGUV2015.10}.
 Beim balancierenden Humanoiden führen beide zum Sturz (Abschnitt~\ref{sec:sicherheit_zweibeiner}). Die Einteilung passt deshalb nicht genau.
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Nils 09.12. (Gutachten B9/C1/D3): Begriffe Not-Halt und Voll-Notaus behalten, aber einordnen; Rückbezug auf Normen und Humanoide (Kap. 3).
 
 \begin{figure}[H]
   \centering
@@ -470,46 +473,8 @@ Begrenzen hält jede Bewegung in festen Grenzen, und Vermeiden lässt eine gefä
 Überwachen erkennt Ausfälle und Stürze, Anhalten stoppt den Roboter, wenn eine Person eine Gefährdung erkannt hat.
 Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem eine Person die Gefährdung erkannt hat.
 
-% ----------------------------------------------------------------------
-% Tabelle 4: Schutzmechanismen mit Auslegungswerten (Abschnitt 6.3.2)
-% Als Gleitobjekt (Langfassung: xltabular). Grenzwerte stehen nur hier (Abgrenzung 6/7).
-% Gekürzt von 16 auf 12 Zeilen (zusammengefasst: Armtempo+Rampe+Schleppfehler, Kollisionsprüfung+Bahnen,
-% Startbestätigung+zweite Bestätigung, Totmann+Zeitüberwachung); entfallen: Spalte Gefährdung, Trichter 15 cm, Sim-Tempowerte 1,5 rad/s / 0,5 m/s.
-% ----------------------------------------------------------------------
-Vorbild der Mechanismen sind Vorgaben für Industrieroboter und Maschinen.
-Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
-Sie verlangsamt damit auch die Bewegungen einer Aufgabe und löst so den Konflikt zwischen \anf{schutz} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} zugunsten des Schutzes.
-Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
-Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
-Mit dem Not-Halt an Bedienoberfläche, Controller und Smartphone folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
-Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
-
-Alle Mechanismen sind Softwarefunktionen auf einem handelsüblichen PC ohne sicherheitstechnische Bewertung, und die bestehenden Normen lassen sich nicht direkt auf Humanoide anwenden \cite{Prather2025}\ev{Prather2025.06}.
-Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, die den Roboter an der Fernbedienung des Herstellers unabhängig vom PC dämpfen kann, und die Sicherung am Kran.
-Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
-Bei Entwicklung auf der Low-Level-Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
-Ihre Notaus-Funktion dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
-% 10.12.2026 (Nils): Fernbedienung wirkt im Realbetrieb mit laufender Umgebung (rt/arm_sdk und LocoClient sind keine Low-Level-Entwicklung).
-
-\begin{table}[H]
-    \tabstil
-    \centering
-    \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
-    \label{tab:schutzmechanismen}
-    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
-    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Schützt vor} & \tabkopf{Sim/Real}\\\hline
-    % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
-    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
-     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Fehlfunktion des Onboard-Reglers & real\\\hline
-    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
-     & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
-    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung, versehentliche Bedienung & beide\\\cline{2-4}
-     & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
-     & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
-    Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
-    \end{tabularx}
-\end{table}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
 % Gekürzt nach Rückmeldung Nils 23.11.2026 (P14): Zahlenwerte und Spalte Abschnitt entfallen, die Werte gehören nach Kap. 7 (mit Kap.-7-Thread abzustimmen).
 % Bisherige Fassung mit Auslegungswerten: Commit 9bc95b0 bzw. review/kap6-entwurf/06_Konzept_Langfassung.tex; Fundstellen der Werte unten bleiben als Quelle für Kap. 7.
 % Fundstellen je Zeile (Doku UND Code; bei Abweichung gilt der Code, Abweichungen stehen im Bericht). Nummern der Langfassung (16 Zeilen):
@@ -576,13 +541,53 @@ Ihre Notaus-Funktion dämpft den G1 und lässt ihn langsam zu Boden sinken \cite
 %           Quittieren am Gamepad nicht möglich: docs/51-A-Notaus.md Tabelle "Quittieren", ps4_arm_teleop.py (Sperre bis /g1pilot/start).
 %     Abweichung (nur Doku): docs/20-T "Bekannte Einschränkungen" behauptet, die Taille werde vom arm_controller "bewusst nie beschrieben"; der Code hält die Taille real (waist_hold.py, arm_controller.py:1174-1180,
 %           estop_waist_hold :227) und docs/50-A E, 51-T, 24-T beschreiben das so. Tabelle folgt dem Code.
+
 % Art E + Art G: Orientierung an Industrienormen (DGUV2015.04/.06/.07/.09, Villani2018.09, DINENISO13850.01)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Harte Grenzen nur auf real“, „Sanftes Anfahren und begrenzter Schleppfehler“);
 %        Code g1pilot/manipulation/arm_controller.py (REAL_MAX_EE_VEL; Kommentare Z. 167/1586/3888 „reduced speed nach ISO 10218-1 / ISO TS 15066“);
 %        Code g1pilot/teleoperation/ps4_walk.py (Docstring: L2 gibt frei, Sticks geben vor; DEADMAN_THRESHOLD 0.5 = gehalten, keine Panikstellung);
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
+Vorbild der Mechanismen sind Vorgaben für Industrieroboter und Maschinen.
+Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
+Sie verlangsamt damit auch die Bewegungen einer Aufgabe und löst so den Konflikt zwischen \anf{schutz} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} zugunsten des Schutzes.
+Die Totmanntaste für das Gehen per Controller ähnelt einer Zustimmeinrichtung, die eine Maschinenfunktion nur bei ständiger Betätigung erlaubt \cite{DGUV2015}\ev{DGUV2015.06}.
+Anders als dreistufige Zustimmungsschalter, die auch beim Verkrampfen sicher abschalten \cite{DGUV2015}\ev{DGUV2015.07,DGUV2015.21}, gibt sie aber auch voll durchgedrückt frei.
+Mit dem Not-Halt an Bedienoberfläche, Controller und Smartphone folgt die Umgebung der Forderung, dass die Not-Halt-Funktion jederzeit verfügbar ist und Vorrang hat \cite{DINENISO13850}\ev{DINENISO13850.01}.
+Anders als die vorgeschriebene Not-Halt-Einrichtung von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.09} ist er aber nur eine Nachricht in der Software.
+
 % Art G (Ding2026.05, Prather2025.06) + Art E: Einordnung, unabhängige Ebene (N9: keine Aussage zu einer Gefährdungsbeurteilung)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitte „A · Vor dem Einschalten“ (zweite Person mit Fernbedienung, Kran/Traggurt) und „Notaus-Reflex“
+Alle Mechanismen sind Softwarefunktionen auf einem handelsüblichen PC ohne sicherheitstechnische Bewertung, und die bestehenden Normen lassen sich nicht direkt auf Humanoide anwenden \cite{Prather2025}\ev{Prather2025.06}.
+Die unabhängige Schutzebene bilden deshalb im Realbetrieb eine zweite Person, die den Roboter an der Fernbedienung des Herstellers unabhängig vom PC dämpfen kann, und die Sicherung am Kran.
+Laut Hersteller bleiben die Befehle der Fernbedienung gültig, wenn eigene Software auf der Anwendungsebene läuft, und der Roboter führt beide Befehle aus \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.01}.
+Bei Entwicklung auf der Low-Level-Ebene wirken sie dagegen nicht \icite{UnitreeG1Manual}\ev{UnitreeG1Manual.04}.
+Ihre Notaus-Funktion dämpft den G1 und lässt ihn langsam zu Boden sinken \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
+% 10.12.2026 (Nils): Fernbedienung wirkt im Realbetrieb mit laufender Umgebung (rt/arm_sdk und LocoClient sind keine Low-Level-Entwicklung).
+
+% ----------------------------------------------------------------------
+% Tabelle 4: Schutzmechanismen mit Auslegungswerten (Abschnitt 6.3.2)
+% Als Gleitobjekt (Langfassung: xltabular). Grenzwerte stehen nur hier (Abgrenzung 6/7).
+% Gekürzt von 16 auf 12 Zeilen (zusammengefasst: Armtempo+Rampe+Schleppfehler, Kollisionsprüfung+Bahnen,
+% Startbestätigung+zweite Bestätigung, Totmann+Zeitüberwachung); entfallen: Spalte Gefährdung, Trichter 15 cm, Sim-Tempowerte 1,5 rad/s / 0,5 m/s.
+% ----------------------------------------------------------------------
+\begin{table}[H]
+    \tabstil
+    \centering
+    \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
+    \label{tab:schutzmechanismen}
+    \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|L|L|>{\raggedright\arraybackslash}p{1.6cm}|}\hline
+    \tabkopfzeile \tabkopf{Wirkprinzip} & \tabkopf{Mechanismus} & \tabkopf{Schützt vor} & \tabkopf{Sim/Real}\\\hline
+    % 10.12.2026 (Nils): Zellen eines Wirkprinzips verbunden (Name nur in der ersten Zeile, \cline statt \hline).
+    Begrenzen & Grenzen für Tempo, Beschleunigung, Schleppfehler und Reglerverstärkung der Arme, Gewichtsrampe & Stoß, Ruck beim Übernehmen der Arme & real\\\cline{2-4}
+     & Begrenzte Gehgeschwindigkeit, Gehen nur bei Bodenkontakt & Sturz, Fehlfunktion des Onboard-Reglers & real\\\hline
+    Vermeiden & Kollisionsprüfung und geplante Bahnen & Kollision mit dem eigenen Körper und mit Objekten der Szene & beide, Objekte nur Sim\\\cline{2-4}
+     & Bestätigungen, kein Selbststart, geplante Rückgabe der Arme & unerwartete Bewegung & real\\\hline
+    Überwachen & Totmann und Zeitüberwachung der Steuersignale & Weiterlaufen bei Ausfall der Eingabe oder Verbindung, versehentliche Bedienung & beide\\\cline{2-4}
+     & Statusalter und Herzschlag am Smartphone & Bedienung nach veraltetem Zustand & beide\\\cline{2-4}
+     & Sturzerkennung & Weiterregeln nach einem Sturz & Sim\\\hline
+    Anhalten & Halt-Stufen, Not-Halt an Bedienoberfläche, Controller und Smartphone & erkannte Gefährdung & beide\\\hline
+    \end{tabularx}
+\end{table}
 
 \subsection{Übergabe der Arme an den Onboard-Regler}
 \label{sec:armuebergabe}
@@ -594,6 +599,12 @@ Im Realbetrieb regelt der Onboard-Regler die Arme, bis die Umgebung sie über ei
 Die Befehle über arm\_sdk umfassen neben den Armen auch die drei Taillengelenke \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
 Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des anderen Reglers zieht. Abbildung~\ref{fig:armuebergabe} zeigt die ersten beiden schematisch.
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% Art E: vier Fälle
+% Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Übernehmen ohne Bewegung“, „Zurückgeben ohne Schwung“, „Programmende“);
+%        docs/20-T-Arm-Manipulation.md, Abschnitte „Übergabe an den Onboard-Regler“, „E-Stop-Semantik“;
+%        Code g1pilot/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
 Beim Übernehmen in Teil~a) wird zuerst die gemessene Armstellung kommandiert, dann das Gewicht erhöht. Beim Zurückgeben in Teil~b) fährt der Arm erst in diese gemerkte Pose.
 Im Not-Halt bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führen würde. Am Programmende fahren sie kurz zur gemerkten Pose.
 
@@ -603,11 +614,6 @@ Im Not-Halt bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da
   \caption[Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1]{Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1, schematisch. Das Gewicht blendet zwischen dem Onboard-Regler und der eigenen Armregelung über. Die Verläufe sind qualitativ und enthalten keine Messwerte.}
   \label{fig:armuebergabe}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Art E: vier Fälle
-% Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Übernehmen ohne Bewegung“, „Zurückgeben ohne Schwung“, „Programmende“);
-%        docs/20-T-Arm-Manipulation.md, Abschnitte „Übergabe an den Onboard-Regler“, „E-Stop-Semantik“;
-%        Code g1pilot/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
 
 % Art E + N6 (Realtest als Begründung, ohne Datum)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Taille wird mitgehalten“); docs/51-T-Notaus.md, Abschnitt „Wer was tut“;
@@ -623,6 +629,24 @@ Da das Gewicht beim G1 auch die Taille aus der Regelung des Onboard-Reglers nimm
 Das Bedienkonzept verbindet die Bedienung ohne Vorerfahrung nach \anf{laienbedienung} mit dem sicheren Realbetrieb nach \anf{schutz}.
 Den Konflikt zwischen \anf{laienbedienung} und \anf{aufgaben} aus Abschnitt~\ref{sec:anforderungen} löst es, indem jeder Bedienweg nur die Funktionen anbietet, die dort gerade gebraucht werden (Tabelle~\ref{tab:bedienwege}). So bleibt jeder Bedienweg übersichtlich, und zusammen bieten sie trotzdem den vollen Funktionsumfang.
 Einzelne Bedienschritte stehen in \anh{dokumentation}.
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+\subsection{Leitgedanken}
+\label{sec:leitgedanken}
+Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte.
+Ihre Gestaltung folgt einigen Leitgedanken.
+
+% 12.12. (Nils, E1 Variante B): Fließtext, ohne Zählung „erstens … fünftens“ und ohne Anzahl der Leitgedanken.
+% Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
+% docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
+% Kopfleiste: G1@7fe95c5 g1pilot/docs/10-A-Demo-GUI.md Tabelle „Aufbau“ (Kopfleiste: SIM/REAL-Kennung, Modus-Umschalter GEHEN | GREIFEN)
+Die bedienende Person soll jeweils nur eine Entscheidung treffen: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv, und nur dessen Funktionen sind sichtbar.
+% 10.12.2026: \qf Modusfehler durch vorhandenen Beleg zur vorgegebenen Auswahl ersetzt (Ajaykumar2021.05, auch Kap. 4).
+Grafische Oberflächen für Endnutzer bieten ebenfalls meist vorgegebene Optionen statt offener Eingaben \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
+Außerdem ist der Zustand der Umgebung sichtbar, bevor eine Eingabe wirkt.
+Die Kopfleiste der Bedienoberfläche zeigt dazu stets, ob Simulation oder Realbetrieb läuft und welcher Modus aktiv ist.
+Jede Bedienung lässt sich zudem vorher gefahrlos in der Simulation üben.
 
 % Tabelle 5: Bedienwege (Abschnitt 6.4.2); ersetzt die Entwurfstabelle in Kapitel/07_Umsetzung.tex
 % Gekürzt: Zeile „Simulation / real“ (überall „beide“) in die Caption verschoben.
@@ -641,23 +665,6 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
         Arm-API & externe Projekte ohne ROS~2 & kein Gehen, Not-Halt nur als Abbrechen\\\hline
     \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-\subsection{Leitgedanken}
-\label{sec:leitgedanken}
-Für Personen ohne Vorerfahrung setzt G1-CORVIS auf eine Bedienoberfläche am PC und Standard-Eingabegeräte.
-Ihre Gestaltung folgt einigen Leitgedanken.
-
-% 12.12. (Nils, E1 Variante B): Fließtext, ohne Zählung „erstens … fünftens“ und ohne Anzahl der Leitgedanken.
-% Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
-% docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
-% Kopfleiste: G1@7fe95c5 g1pilot/docs/10-A-Demo-GUI.md Tabelle „Aufbau“ (Kopfleiste: SIM/REAL-Kennung, Modus-Umschalter GEHEN | GREIFEN)
-Die bedienende Person soll jeweils nur eine Entscheidung treffen: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv, und nur dessen Funktionen sind sichtbar.
-% 10.12.2026: \qf Modusfehler durch vorhandenen Beleg zur vorgegebenen Auswahl ersetzt (Ajaykumar2021.05, auch Kap. 4).
-Grafische Oberflächen für Endnutzer bieten ebenfalls meist vorgegebene Optionen statt offener Eingaben \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
-Außerdem ist der Zustand der Umgebung sichtbar, bevor eine Eingabe wirkt.
-Die Kopfleiste der Bedienoberfläche zeigt dazu stets, ob Simulation oder Realbetrieb läuft und welcher Modus aktiv ist.
-Jede Bedienung lässt sich zudem vorher gefahrlos in der Simulation üben.
 
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Stufen“, „Was zusätzlich von selbst anhält“;
 % docs/12-A-Handy.md (Hinweis Handy-NOT-HALT über den PC, Rollen); docs/50-A-Echter-Roboter.md E („Kein Auto-Start“);
@@ -728,6 +735,7 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
   \caption[Datenmodell für Posen, relative Bewegungen und Abläufe]{Datenmodell für Posen, relative Bewegungen und Abläufe. Posen und relative Bewegungen sind die Bausteine eines Ablaufs. Jeder Schritt der Ausführung durchläuft wie ein einzelnes Ziel die Planung und die Kollisionsprüfung der Armregelung.}
   \label{fig:posen_ablaeufe}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Ablauf abfahren“; docs/23-T-Posen-und-Ablaeufe.md „Dateiformat“,
 % „Speicherort“; g1pilot/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
@@ -765,6 +773,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
   \caption[Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen]{Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen von G1-CORVIS wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}
   \label{fig:andockpunkte}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % Tabelle tab:andockpunkte am 09.12. gestrichen (Nils: Andockpunkte nur einmal zeigen, Abb. fig:andockpunkte bleibt).

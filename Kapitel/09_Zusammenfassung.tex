@@ -22,7 +22,9 @@ Die Umgebung baut auf dem quelloffenen ROS-2-Paket G1Pilot auf, dessen Funktions
 Sie besteht aus funktional getrennten Knoten, einer Simulation, die die Herstellerschnittstelle des Roboters nachbildet, einem Sicherheitskonzept mit gestuftem Halt, mehreren Bedienwegen mit gemeinsamem Bedienzustand und einem Aufbau aus Containern (Kapitel~\ref{chap:konzept} und~\ref{chap:umsetzung}).
 Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} zusammen. Die folgenden Absätze erläutern sie.
 
-% Tabelle: Kernantworten aus Kap. 6 (Konzept) und Kap. 8 (Nachweis, noch offen). Gitterstil (Text-Tabelle).
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+% F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
 Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
 Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand.
 % Basis: Kap. 7, sec:eval_code (58 Stellen in sechs Dateien @7fe95c5, ohne Diagnose- und Messwerkzeuge, Daten/kap8/v1_betriebsart.py).
@@ -31,6 +33,7 @@ Die Stellen betreffen vor allem die Anzeige, den vorsichtigeren Start im Realbet
 Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen.
 In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
 
+% Tabelle: Kernantworten aus Kap. 6 (Konzept) und Kap. 8 (Nachweis, noch offen). Gitterstil (Text-Tabelle).
 \begin{table}[H]
   \tabstil
   \caption[Forschungsfragen mit Kurzantwort und Abschnitt des Nachweises]{Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} mit Kurzantwort der Arbeit und Abschnitt des Nachweises.}
@@ -45,8 +48,6 @@ In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Pol
     \frage*{modularitaet} & \textbf{\fragesw{modularitaet}}: Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}, \ref{sec:eval_f4}\\\hline
   \end{tabularx}
 \end{table}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
 
 % F2. Basis: Kap. 5 (Anforderungen echtzeit, uebertragbarkeit), Kap. 7 sec:eval_echtzeit, sec:eval_manipulation (tab:v7, tab:v7_wiederholung), tab:abgleich.
 Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
@@ -113,6 +114,7 @@ Aus den Grenzen der Arbeit ergeben sich vier Ansatzpunkte für weitere Arbeiten,
   \caption[Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit]{Ansatzpunkte für weitere Arbeiten aus den Grenzen dieser Arbeit. Die linke Spalte nennt den Bezug auf die Forschungsfragen \frage+{einheitlich}, \frage+{abbildungsguete} und \frage+{modularitaet} sowie auf die Anforderungen \anf+{aufgaben}, \anf+{uebertragbarkeit} und \anf+{kapselung}.}
   \label{fig:ausblick}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % 1 Policy-Transfer. Basis: UnitreeRLMjlab.03, He2025.11, Tong2024.06.
@@ -139,4 +141,3 @@ Als Sensoren bringt der G1 dafür eine Tiefenkamera und ein 3D-LiDAR mit \cite{U
 Offen bleiben aus Kapitel~\ref{chap:evaluation} zudem die Ursache der Lücken im Sollwertstrom des Armreglers in der Simulation (Abschnitt~\ref{sec:eval_echtzeit}) und eine Einrichtung ohne Terminal.
 Die Andockpunkte sind bisher nicht mit einem externen Projekt erprobt.
 Ein erstes Folgeprojekt, etwa eine neue Aufgabe über die Arm-API, würde zeigen, ob die Ebenen aus Abschnitt~\ref{sec:andockpunkte} in der Praxis tragen.
-

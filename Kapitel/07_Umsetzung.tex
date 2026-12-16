@@ -33,6 +33,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
   \caption[Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung]{Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung. Zusätzlich ist die Zuordnung der Container zu den Profilen der Simulation und des Realbetriebs dargestellt.}
   \label{fig:container_inhalt}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Der Simulationscontainer in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2. Die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
@@ -53,9 +54,8 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \caption[Verteilung der Prozesse auf Host-PC und Docker-Container in Simulation und Realbetrieb]{Verteilung der Prozesse auf Host-PC und Docker-Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
   \label{fig:verteilung}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-
 
 In beiden Profilen der Abbildung~\ref{fig:verteilung} laufen Funktionsknoten und Bedienoberfläche im Container, Startmenü und Wächter dagegen auf dem Host.
 In der Simulation sind die beiden Container über DDS und einen UDP-Kanal (User Datagram Protocol) verbunden.
@@ -123,6 +123,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
   % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:96-99, Lockstep :125-131, unitree_mujoco.py:242 @7fe95c5
   \label{fig:bridge}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der simulierten IMU.
@@ -155,6 +156,7 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
   \caption[Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb]{Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
   \label{fig:lockstep}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Nach oben ist der Ablauf in Abbildung~\ref{fig:lockstep} auf Echtzeit begrenzt, wobei ein einstellbarer Echtzeitfaktor~$R$ das Tempo vorgibt.
@@ -196,6 +198,7 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
   \caption[Kollisionsformen eines Kleinladungsträgers als Netz, konvexe Hülle und Quaderzerlegung]{Kollisionsformen eines \ac{KLT} als Netz, konvexe Hülle und Quaderzerlegung im Schnitt, schematisch. a) Netz für die Darstellung, b) konvexe Hülle ohne Zerlegung mit darin steckendem Objekt, c) Zerlegung in Quader, die Wände und Boden nachbilden.}
   \label{fig:konvexe_huelle}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % 12.12. (Nils, E2 abgenommen): Absatz beginnt mit dem Warum. Grund laut build_env_scene.py:954-958 („damit sie nicht am eigenen Koerper haengen bleiben“, „sonst greifen die Haende durch Box und Tisch hindurch“).
@@ -214,6 +217,8 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
 % DB: unitree_mujoco/simulate_python/scene_state_publisher.py:1-22, :54; unitree_mujoco/simulate_python/config.py:191-205; unitree_mujoco/simulate_python/scene_objects.py:37-45;
 %     g1pilot/g1pilot/navigation/scene_bridge.py:1-18; g1pilot/launch/bringup_sim.launch.py:125-133, :212-213 (bringup_real.launch.py ohne scene_bridge) @c50a8bf
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
 Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen, auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
 In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
 % DB: g1pilot/g1pilot/navigation/scene_bridge.py:11-13 (Hindernis -> ausweichen, Greif-Objekt -> Hand darf ran) @7fe95c5
@@ -227,7 +232,6 @@ In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterschei
   \caption[Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation]{Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation. Gestelle und Tisch sind feste Hindernisse, Quader und Zylinder auf dem Tisch sind Greifobjekte.}
   \label{fig:szene}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % ======================================================================
 \section{Fortbewegung}
@@ -269,6 +273,7 @@ Kommt der Roboter nach einem Not-Halt im Gehen innerhalb von 4\,s nicht zum Steh
   \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Den selbsttätigen Übergang ins Dämpfen (Abbildung~\ref{fig:ersatzregler_zustaende}) löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}.
@@ -351,13 +356,13 @@ In beiden Betriebsarten schreibt der Armregler über den Befehlsweg der Arme (Ab
 Empfänger ist in der Simulation die Kopplungsschicht und am realen Roboter die Oberkörper-Schnittstelle der Firmware.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:268,992-1065,2747-2777,3664-3876 @b58d319, g1pilot/launch/bringup_sim.launch.py:103-122 @b58d319
 
-
 Für ein Handziel rechnet die inverse Kinematik (Abschnitt~\ref{sec:ik}) die passenden Gelenkwinkel in einem eigenen Prozess, damit eine lange Rechnung den Regeltakt nicht aufhält.
 Ein neues Handziel ersetzt dort ein noch wartendes, und der Armregler übernimmt in jedem Takt das zuletzt gelieferte Ergebnis.
 Handziele außerhalb von 97\,\% der Reichweite rückt die inverse Kinematik auf diese Grenze zurück.
 Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) eine Bahn mit Zeitangaben, der die Kette Schritt für Schritt folgt.
 % DB: g1pilot/g1pilot/manipulation/ik_servo_process.py:1-23,77-182 @7fe95c5, g1pilot/g1pilot/utils/ik_solver.py:30-53,627-693 @7fe95c5, g1pilot/g1pilot/manipulation/arm_controller.py:304,308,314,560-567,3845-3863 @7fe95c5
 
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Die Kette in Abbildung~\ref{fig:regelkette} begrenzt zuerst die Geschwindigkeit der Gelenke, glättet das Ziel, begrenzt dann das Tempo von Hand und Ellbogen und prüft es zuletzt auf Kollision (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und den Schleppfehler, also den Abstand zwischen Soll- und Istwinkel.
 Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer Schwerkraftvorsteuerung, die die Bibliothek Pinocchio aus dem Starrkörpermodell berechnet \cite{Carpentier2019}\ev{Carpentier2019.01}.
@@ -369,7 +374,6 @@ Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer 
   \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
   \label{fig:regelkette}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Der Realbetrieb ist vorsichtiger ausgelegt als die Simulation: Hand und Ellbogen bewegen sich höchstens mit 0,25 statt 0,5\,m/s, und die Arme sind weicher eingestellt.
 Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in \anh{armregler} gegenüber.
@@ -413,6 +417,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
   \caption[Kugelmodell der linken Inspire-Hand für die Kollisionsprüfung]{Kugelmodell der linken Inspire-Hand für die Prüfung gegen Objekte der Szene. Die Kugeln umschließen die Kollisionsgeometrie der Hand und ragen deshalb über ihre Oberfläche hinaus.}
   \label{fig:kugelmodell}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In Abbildung~\ref{fig:kugelmodell} stehen die Kugeln über die Handfläche hinaus.
@@ -456,6 +461,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
   \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $r_\mathrm{T}$ = 15\,cm Trichterradius.}
   \label{fig:trichter}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In Abbildung~\ref{fig:trichter} steigt der verlangte Abstand von Start weg ohne Knick bis zum vollen Wert und sinkt vor dem Ziel ebenso, sodass die Optimierung einen weichen Abhebe- und Anfahrbogen über das Hindernis findet.
@@ -481,6 +487,7 @@ Alle Stufen teilen sich 2,5\,s Rechenzeit.
   % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @7fe95c5
   \label{fig:rueckfallkette}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Abschlussprüfung, Zeitparametrierung, Einbindung.
 Die Abschlussprüfung in Abbildung~\ref{fig:rueckfallkette} tastet jede Bahn dicht ab und prüft den verlangten Abstand, die Gelenkgrenzen und die exakte Selbstkollision.
@@ -529,10 +536,6 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
 % DB: g1pilot/g1pilot/utils/hand_profile.py:1-29,33-39 @7fe95c5 (inspire, rubber, eigene Profile; Sim und real); g1pilot/docs/25-A-Eigene-Haende.md:27-72 @7fe95c5 (gleiche Hand beidseitig);
 %     g1pilot/start.sh:250-292 @b58d319 (Frage „Welche Hände sind am G1 montiert?“); g1pilot/start_gui/core.py:53-62 @b58d319
 
-Der Haken in Abbildung~\ref{fig:haende}~b besteht aus zwei gedruckten, starren Teilen ohne bewegliche Finger, eines je Hand.
-Er wiegt etwa 55\,g je Hand.
-% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:1-16 @7fe95c5
-
 \begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.48\textwidth}
@@ -549,7 +552,12 @@ Er wiegt etwa 55\,g je Hand.
   \caption[Austauschbare Handausführungen des G1: Inspire-Hand und Haken]{Austauschbare Handausführungen des G1, jeweils ohne Roboter fotografiert: a) Inspire-Hand, b) gedruckter Haken als eigenes Hand-Profil.}
   \label{fig:haende}
 \end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Der Haken in Abbildung~\ref{fig:haende}~b besteht aus zwei gedruckten, starren Teilen ohne bewegliche Finger, eines je Hand.
+Er wiegt etwa 55\,g je Hand.
+% DB: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:1-16 @7fe95c5
 
 \subsection{Schnittstelle der Inspire-Hände}
 \label{sec:hand_schnittstelle}
@@ -605,19 +613,20 @@ Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @7fe95c5
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:528-534,778-782, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @7fe95c5
 
-Am realen Roboter ist ein falsches Handmodell gefährlich, weil Kollisionsprüfung, Werkzeugpunkt und Schwerkraftvorsteuerung dann nicht zur montierten Hand passen.
-Fehlt das gewählte Profil oder lässt es sich nicht erzeugen, bricht der Start dort deshalb ab, während die Simulation mit einer Warnung auf die Inspire-Hand ausweicht.
-Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die Ansteuerung der Inspire-Finger ab, und die Bedienoberfläche sperrt die Seite für die Finger.
-% DB: g1pilot/g1pilot/utils/hand_profile.py:35-36,81-108 @7fe95c5 (HandProfileError, kein Rückfall real, Sim fällt auf DEFAULT_URDF = Inspire zurück); g1pilot/launch/bringup_real.launch.py:39-45,210 @7fe95c5 (inspire_hands nur bei hands == inspire);
-%     g1pilot/start.sh:264-272 @eb38574 (Abbruch, G1_INSPIRE_HANDS=0); g1pilot/g1pilot/teleoperation/demo_gui.py:445-451,984-992 @eb38574 (Seite HÄNDE gesperrt)
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/handprofil-ablauf-b}
   \caption[Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern]{Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern. Das Physikmodell nutzt nur die Simulation, das Kinematikmodell nutzen Simulation und realer G1.}
   \label{fig:handprofil}
 \end{figure}
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Am realen Roboter ist ein falsches Handmodell gefährlich, weil Kollisionsprüfung, Werkzeugpunkt und Schwerkraftvorsteuerung dann nicht zur montierten Hand passen.
+Fehlt das gewählte Profil oder lässt es sich nicht erzeugen, bricht der Start dort deshalb ab, während die Simulation mit einer Warnung auf die Inspire-Hand ausweicht.
+Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die Ansteuerung der Inspire-Finger ab, und die Bedienoberfläche sperrt die Seite für die Finger.
+% DB: g1pilot/g1pilot/utils/hand_profile.py:35-36,81-108 @7fe95c5 (HandProfileError, kein Rückfall real, Sim fällt auf DEFAULT_URDF = Inspire zurück); g1pilot/launch/bringup_real.launch.py:39-45,210 @7fe95c5 (inspire_hands nur bei hands == inspire);
+%     g1pilot/start.sh:264-272 @eb38574 (Abbruch, G1_INSPIRE_HANDS=0); g1pilot/g1pilot/teleoperation/demo_gui.py:445-451,984-992 @eb38574 (Seite HÄNDE gesperrt)
 
 % ======================================================================
 \section{Bedienwege}
@@ -630,6 +639,16 @@ Ausgenommen ist allein der direkte Zugang über DDS im Low-Level-Modus, der die 
 Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zur Herstellerschnittstelle, der die Aufteilung aus Abschnitt~\ref{sec:bedienwege_konzept} umsetzt.
 % DB: g1pilot/docs/10-T-Demo-GUI.md (Grundsatz), g1pilot/g1pilot/teleoperation/demo_gui.py:1174 (Anbindung des Smartphones an die Bedienoberfläche), g1pilot/g1pilot/manipulation/arm_api.py:3-30 (Brücke ohne Regellogik) @7fe95c5
 
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/bedienwege-signalfluss}
+  \caption[Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehls-Topics. Die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
+  \label{fig:bedienwege_signal}
+  % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
+\end{figure}
+
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% 14.12. (Nils): Prüfung der Abbildung und offene Lesestelle (bis 6.6.1) stehen im Stand-Doc (E5, P8).
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Topics (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
 Die Bedienwege überwachen, ob ihre Eingaben rechtzeitig eintreffen, damit ein Ausfall von Gerät oder Verbindung zum Halt führt.
@@ -641,16 +660,6 @@ Eingabegerät, Schnittstelle und die wichtigsten Zeitgrenzen je Bedienweg fasst 
 
 Nur der direkte Zugang über DDS hat keine Zeitüberwachung, weil er die Funktionsknoten und damit alle Schutzmechanismen umgeht (Abschnitt~\ref{sec:entwickler_api}).
 % DB: g1pilot/g1pilot/manipulation/arm_api.py:3-30; g1pilot/g1pilot/utils/common.py:15-47 @7fe95c5
-
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/bedienwege-signalfluss}
-  \caption[Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehls-Topics. Die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
-  \label{fig:bedienwege_signal}
-  % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
-\end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% 14.12. (Nils): Prüfung der Abbildung und offene Lesestelle (bis 6.6.1) stehen im Stand-Doc (E5, P8).
 
 \subsection{Bedienoberfläche}
 \label{sec:bedienoberflaeche}
@@ -666,16 +675,6 @@ Die Oberfläche selbst sendet nur Befehle und zeigt Zustände an.
 Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet erst der Armregler.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1195-1201,1370-1431 @7fe95c5
 
-Die Wahl von Modus, Handauswahl und Tempostufen in Abbildung~\ref{fig:bedienoberflaeche} teilen sich Bedienoberfläche und Controller über eine gehaltene Zustandsmeldung, die auch später startenden Teilnehmern zugestellt wird \cite{Macenski2022}\ev{Macenski2022.15}.
-% 14.12. (Nils: Satz verwirrend) neu formuliert, Inhalt gleich.
-Ändern beide dieselbe Wahl kurz nacheinander, gilt immer die zuletzt getroffene.
-Dafür bekommt jede Wahl einen Zeitstempel, der stets höher ist als jeder bisher gesehene, sodass auch abweichende Uhren der Prozesse die Reihenfolge nicht verfälschen.
-% DB: g1pilot/g1pilot/teleoperation/shared_state.py:3-28,43,47-53,60-107 @b58d319
-
-Posen und Abläufe legt die bedienende Person auf der Bedienoberfläche an und startet sie dort.
-Das Smartphone fährt gespeicherte Posen an, und der Controller ruft Posen über eine Schnellwahl ab und schaltet Abläufe weiter.
-Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung~\ref{fig:posen_editor}).
-
 \begin{figure}[H]
   \centering
   % Bildschirmfoto von Nils (10.12.2026), Simulation, Modus Greifen, Seite Arme.
@@ -683,17 +682,20 @@ Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung
   \caption[Bedienoberfläche von G1-CORVIS im Modus Greifen]{Bedienoberfläche von G1-CORVIS im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste.}
   \label{fig:bedienoberflaeche}
 \end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% 14.12. (Nils): Bezug zur Bedienoberfläche ergänzt, Basis tab:bedienwege (Einsatz und Einschränkungen je Bedienweg).
 
-% DB: g1pilot/docs/10-A-Demo-GUI.md:215-229@7fe95c5 (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), g1pilot/docs/23-A-Posen-und-Ablaeufe.md:9-14@7fe95c5 (Pose, relative Bewegung, Ablauf)
-% Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
-  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}
-  \label{fig:posen_editor}
-\end{figure}
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+
+Die Wahl von Modus, Handauswahl und Tempostufen in Abbildung~\ref{fig:bedienoberflaeche} teilen sich Bedienoberfläche und Controller über eine gehaltene Zustandsmeldung, die auch später startenden Teilnehmern zugestellt wird \cite{Macenski2022}\ev{Macenski2022.15}.
+% 14.12. (Nils: Satz verwirrend) neu formuliert, Inhalt gleich.
+Ändern beide dieselbe Wahl kurz nacheinander, gilt immer die zuletzt getroffene.
+Dafür bekommt jede Wahl einen Zeitstempel, der stets höher ist als jeder bisher gesehene, sodass auch abweichende Uhren der Prozesse die Reihenfolge nicht verfälschen.
+% DB: g1pilot/g1pilot/teleoperation/shared_state.py:3-28,43,47-53,60-107 @b58d319
+
+% 14.12. (Nils): Bezug zur Bedienoberfläche ergänzt, Basis tab:bedienwege (Einsatz und Einschränkungen je Bedienweg).
+Posen und Abläufe legt die bedienende Person auf der Bedienoberfläche an und startet sie dort.
+Das Smartphone fährt gespeicherte Posen an, und der Controller ruft Posen über eine Schnellwahl ab und schaltet Abläufe weiter.
+Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung~\ref{fig:posen_editor}).
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Links in Abbildung~\ref{fig:posen_editor} stehen die gespeicherten Abläufe, in der Mitte die Schritte des gewählten Ablaufs in ihrer Reihenfolge.
@@ -707,6 +709,15 @@ Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der näch
 Voreingestellt wartet ein Ablauf vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
 Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: g1pilot/g1pilot/manipulation/pose_store.py:13-17,59-77,105-109,274-287; g1pilot/g1pilot/manipulation/arm_controller.py:2802-2813; g1pilot/g1pilot/teleoperation/sequence_runner.py:4-58,123-243; g1pilot/g1pilot/teleoperation/demo_gui.py:179-201,2175-2229 @7fe95c5
+
+% DB: g1pilot/docs/10-A-Demo-GUI.md:215-229@7fe95c5 (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), g1pilot/docs/23-A-Posen-und-Ablaeufe.md:9-14@7fe95c5 (Pose, relative Bewegung, Ablauf)
+% Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
+  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}
+  \label{fig:posen_editor}
+\end{figure}
 
 % Nils 14.12.: Gehen wird nicht weich geschaltet, Auto-Start gestrichen. DB: g1pilot/teleoperation/demo_gui.py:2673-2695@7fe95c5, docs/51-A-Notaus.md:13,35-37
 Der Not-Halt-Knopf schaltet die Arme weich, hält den Roboter stehend an und bricht laufende Abläufe und die Navigation ab.
