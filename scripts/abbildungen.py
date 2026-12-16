@@ -162,6 +162,8 @@ def reihenfolge(direkt=5):
             if ref is None:
                 txt, pos = "", []
                 for z in sorted(lines, key=lambda z: z[1]):
+                    if txt.endswith("- ") and z[4][:1].islower():   # Silbentrennung am Zeilenende
+                        txt = txt[:-2]
                     pos.append((len(txt), z[1]))
                     txt += z[4] + " "
                 for m in rx_ref.finditer(txt):
