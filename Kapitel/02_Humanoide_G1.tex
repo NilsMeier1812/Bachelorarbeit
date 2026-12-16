@@ -56,6 +56,16 @@ Ein Grund dafür sind fehlende Normen: Solange Klassifikation, Stabilitäts- und
 
 Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo G1-CORVIS ansetzt.
 
+Das erste Hemmnis ist der unklare Nutzen.
+Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Zeit, bis sich die Anschaffung bezahlt macht \cite{Prather2025}\ev{Prather2025.11}.
+Für Humanoide bleibt der Return on Investment dagegen unklar. Sie sollen viele verschiedene Aufgaben übernehmen, deren Wert für den Betreiber jeweils unterschiedlich ist \icite{Prather2025}\ev{Prather2025.10}.
+Bei einem Industrieroboter, der eine feste Aufgabe wie das Lackieren einer Karosserie über eine ganze Schicht ausführt, ist die Arbeit dagegen messbar und quantifizierbar \icite{Prather2025}\ev{Prather2025.19}.
+Den Wert eines Humanoiden zu bestimmen ist zudem schwierig, weil ein dynamisch balancierender humanoider Roboter um eine Größenordnung komplexer ist als heutige Industriesysteme \cite{Prather2025}\ev{Prather2025.20}.
+
+Eng damit verbunden sind die Kosten.
+Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung \cite{Tong2024}\ev{Tong2024.09}, und für einen breiten Umstieg muss das Leistungs-Kosten-Verhältnis von Humanoiden das zweckgebundener Maschinen übertreffen \cite{Prather2025}\ev{Prather2025.12}.
+Leistung, Sicherheit und Kosten müssen dabei zu den Anforderungen des jeweiligen Einsatzbereichs passen \cite{Tong2024}\ev{Tong2024.10}.
+
 \begin{table}[H]
     \tabstil
     \centering
@@ -70,16 +80,6 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulär
     \end{tabularx}
 \end{table}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-Das erste Hemmnis ist der unklare Nutzen.
-Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Zeit, bis sich die Anschaffung bezahlt macht \cite{Prather2025}\ev{Prather2025.11}.
-Für Humanoide bleibt der Return on Investment dagegen unklar. Sie sollen viele verschiedene Aufgaben übernehmen, deren Wert für den Betreiber jeweils unterschiedlich ist \icite{Prather2025}\ev{Prather2025.10}.
-Bei einem Industrieroboter, der eine feste Aufgabe wie das Lackieren einer Karosserie über eine ganze Schicht ausführt, ist die Arbeit dagegen messbar und quantifizierbar \icite{Prather2025}\ev{Prather2025.19}.
-Den Wert eines Humanoiden zu bestimmen ist zudem schwierig, weil ein dynamisch balancierender humanoider Roboter um eine Größenordnung komplexer ist als heutige Industriesysteme \cite{Prather2025}\ev{Prather2025.20}.
-
-Eng damit verbunden sind die Kosten.
-Hohe Entwicklungs- und Wartungskosten begrenzen die kommerzielle Verbreitung \cite{Tong2024}\ev{Tong2024.09}, und für einen breiten Umstieg muss das Leistungs-Kosten-Verhältnis von Humanoiden das zweckgebundener Maschinen übertreffen \cite{Prather2025}\ev{Prather2025.12}.
-Leistung, Sicherheit und Kosten müssen dabei zu den Anforderungen des jeweiligen Einsatzbereichs passen \cite{Tong2024}\ev{Tong2024.10}.
 
 Bei der Sicherheit unterscheiden sich Humanoide von den bisher eingesetzten Robotern.
 Sie ähneln kollaborierenden Robotern, können aber umkippen und dabei auch eine Person in der Nähe verletzen \icite{Prather2025}\ev{Prather2025.13}.
@@ -124,13 +124,6 @@ Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{UnitreeG1Manual}\ev{Unit
 Für diese Hand war G1Pilot ursprünglich ausgelegt, G1-CORVIS nutzt stattdessen andere Hände.
 Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/g1-kinematik}
-  \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{UnitreeG1Manual}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
-  \label{fig:g1_kinematik}
-\end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Schulter und Hüfte haben je drei Drehachsen, Knie und Ellbogen je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
 In Taille und Handgelenk hat die Grundausführung nur eine der drei Achsen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.22}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-41 @7fe95c5 (Eigenleistung: Onboard-Zustände; Damp = Voll-Notaus); g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (rt/arm_sdk)
@@ -139,12 +132,20 @@ Die Beine führt immer der eingebaute Onboard-Regler des Herstellers (Abschnitt~
 Ausgenommen sind nur der gedämpfte und der momentfreie Zustand, etwa nach einem Voll-Notaus oder vor dem Aufstehen.
 Die beiden Arme mit je sieben Freiheitsgraden kann G1-CORVIS dagegen vom Onboard-Regler übernehmen und selbst regeln (Abschnitt~\ref{sec:armuebergabe}).
 
-% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @7fe95c5 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
 G1-CORVIS behandelt die Hand als austauschbares Endglied am Handgelenk.
 Ein Handwechsel ändert den Grundkörper daher nicht (Abschnitt~\ref{sec:hand_profile}).
 Die Teleoperationssoftware von Unitree unterstützt neben der Dex3-1 auch Hände anderer Hersteller, etwa von Inspire Robots oder BrainCo \cite{UnitreeXRTeleop}\ev{UnitreeXRTeleop.03}. 
 Die Hand RH56DFTP von Inspire hat zwölf Gelenke, von denen sechs als Freiheitsgrade über eigene Linearantriebe bewegt werden \icite{Inspire2024}\ev{Inspire2024.01,Inspire2024.03}.
 Angesprochen wird sie über Modbus TCP (Transmission Control Protocol) mit IP-Adresse und Port \cite{Inspire2024}\ev{Inspire2024.06}.
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/g1-kinematik}
+  \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{UnitreeG1Manual}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
+  \label{fig:g1_kinematik}
+\end{figure}
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% DB: g1pilot/docs/25-T-Eigene-Haende.md:16-19,48 @7fe95c5 (Eigenleistung: Hand als eigener Body unter *_wrist_yaw_link, je Hand eigenes Modell)
 
 Ein weiterer Unterschied der G1-Versionen ist, dass nur der G1 EDU eigene Software unterstützt \cite{Unitree2026}\ev{Unitree2026.09}. Er ist somit Voraussetzung für G1-CORVIS und andere Projekte mit eigener Software.
 Er ist außerdem kräftiger. Das Maximalmoment des stärksten Gelenkmotors im Knie steigt von 90 auf 120\,N\,m \icite{Unitree2026}\ev{Unitree2026.06,Unitree2026.10}.

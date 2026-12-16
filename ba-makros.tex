@@ -148,7 +148,7 @@
 % \baverweisetrue: jeder \ref auf fig:/tab: erscheint orange hinterlegt mit der Seite des Objekts dahinter,
 % z. B. „Abbildung [4.2 → S. 27]“. Vor der Abgabe wieder auf \baverweisefalse stellen.
 \newif\ifbaverweise
-\baverweisetrue
+\baverweisefalse
 \makeatletter
 \def\ba@refpre#1:#2\@nil{#1}
 \AddToHook{begindocument/end}{%
@@ -174,4 +174,6 @@
 \newcommand{\baOhneSperre}{\global\let\ba@fbsave\@fb@secFB\gdef\@fb@secFB{\global\let\@fb@secFB\ba@fbsave}}
 % 16.12. (Nils): alle Abbildungen und Tabellen stehen mit [H] genau dort, wo sie im Code stehen. LaTeX verschiebt nichts selbst, Platzierung wird bewusst im Text gewählt.
 \usepackage{float}
+% 16.12. (Nils): Seiten nie strecken, Rest bleibt lieber als Weißraum unten auf der Seite.
+\raggedbottom
 \makeatother

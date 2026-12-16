@@ -18,15 +18,6 @@ Bei einem statisch stabilen Gang verlässt die Bodenprojektion des Schwerpunkts 
 Solange der ZMP im Inneren des Stützpolygons liegt, kippt der Roboter nach diesem Kriterium nicht \cite{Westervelt2018}\ev{Westervelt2018.16}.
 Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel idealisierten Roboters.
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/zmp-stuetzpolygon}
-  \caption[Druckpunkt am Fuß im Inneren der Fußfläche und an der Fußspitze]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß im Inneren der Fußfläche und an der Fußspitze, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
-  \label{fig:zmp}
-\end{figure}
-% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-% Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 Der Standregler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
 ZMP-basierte Verfahren erzeugen stabile Gangmuster, sind aber bei Gehgeschwindigkeit und Robustheit begrenzt \cite{Tong2024}\ev{Tong2024.03}.
 % Gutachten 2, E9: präzisiert nach Westervelt2018.12 (CoP auf dem Rand, nicht im Inneren)
@@ -40,6 +31,15 @@ Unitree liefert für seine Roboter einen eingebauten Regler für das Gehen mit, 
 Allgemein ist kommerziell verfügbare Humanoid-Hardware überwiegend teuer, nicht quelloffen und intransparent \cite{Chi2025}\ev{Chi2025.01}.
 Für die Simulation des G1 werden daher öffentlich verfügbare Policies benötigt.
 Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simulation einbindet, nach Training, Ansteuerung und Bereitstellung gegenüber.
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/zmp-stuetzpolygon}
+  \caption[Druckpunkt am Fuß im Inneren der Fußfläche und an der Fußspitze]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß im Inneren der Fußfläche und an der Fußspitze, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
+  \label{fig:zmp}
+\end{figure}
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
+% Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 
 \begin{table}[H]
     \tabstil
@@ -141,6 +141,12 @@ Abbildung~\ref{fig:huellkoerper} zeigt die vier Arten am selben Körper.
 Kugelhierarchien als Näherung erlauben einem zeitkritischen Algorithmus, seine Genauigkeit schrittweise zu verfeinern und bei Bedarf abzubrechen, um Echtzeit zu halten \icite{Hubbard1996}\ev{Hubbard1996.01}.
 Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für starre und gelenkige Objekte \cite{Hubbard1996}\ev{Hubbard1996.02}.
 
+Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.03,Pan2012.01}.
+In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
+Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
+Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
+Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
+
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/huellkoerper}
@@ -148,12 +154,6 @@ Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für st
   \label{fig:huellkoerper}
 \end{figure}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
-Die Flexible Collision Library (FCL) vereint Verfahren zur schnellen und genauen Kollisions- und Abstandsberechnung \cite{Pan2012}\ev{Pan2012.03,Pan2012.01}.
-In Planungsframeworks erkennt ein eigenes Kollisionsmodul Überschneidungen geometrischer Primitive und Meshes in Planungsszene und Robotermodell \cite{Coleman2014}\ev{Coleman2014.03}.
-Sampling-basierte Planer behandeln die Kollisionserkennung dabei als Blackbox und trennen so die Planung vom Geometrie- und Kinematikmodell \cite{LaValle2006}\ev{LaValle2006.06}.
-Optimierungsbasierte Planer wie CHOMP (Covariant Hamiltonian Optimization for Motion Planning) berechnen das Kostenfeld dagegen im Arbeitsraum und summieren es über Körperpunkte des Roboters \cite{Zucker2013}\ev{Zucker2013.04}.
-Dazu nutzt CHOMP vorberechnete, vorzeichenbehaftete Abstandsfelder \cite{Schulman2014}\ev{Schulman2014.03}.
 
 \subsection{Bahnplanung}
 \label{sec:bahnplanung_sdt}

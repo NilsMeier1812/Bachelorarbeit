@@ -23,6 +23,14 @@ Sie besteht aus funktional getrennten Knoten, einer Simulation, die die Herstell
 Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} zusammen. Die folgenden Absätze erläutern sie.
 
 % Tabelle: Kernantworten aus Kap. 6 (Konzept) und Kap. 8 (Nachweis, noch offen). Gitterstil (Text-Tabelle).
+Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
+Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand.
+% Basis: Kap. 7, sec:eval_code (58 Stellen in sechs Dateien @7fe95c5, ohne Diagnose- und Messwerkzeuge, Daten/kap8/v1_betriebsart.py).
+Die Analyse des Programmcodes bestätigt das. Im Code werten 58 Stellen die Betriebsart aus, und alle lesen denselben Schalter der Konfiguration zur Laufzeit. Der Wechsel ändert deshalb keinen Code (Abschnitt~\ref{sec:eval_code}).
+Die Stellen betreffen vor allem die Anzeige, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille. Derselbe Programmstand bedeutet deshalb nicht dasselbe Verhalten.
+Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen.
+In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
+
 \begin{table}[H]
   \tabstil
   \caption[Forschungsfragen mit Kurzantwort und Abschnitt des Nachweises]{Forschungsfragen \frage*{einheitlich} bis \frage*{modularitaet} mit Kurzantwort der Arbeit und Abschnitt des Nachweises.}
@@ -38,15 +46,7 @@ Die Antworten auf die Forschungsfragen fasst Tabelle~\ref{tab:forschungsfragen} 
   \end{tabularx}
 \end{table}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-
 % F1. Basis: Kap. 6.2.2 (sec:sim_real_schalter, Einstiegssatz), 6.2.3 (Ersatzregler aus Policy + Standregler, gleiche Befehle).
-Zu \frage{einheitlich} ist die Umgebung so angelegt, dass Simulation und Realbetrieb sich nur in der Konfiguration unterscheiden, weil die Simulation die Herstellerschnittstelle des Roboters nachbildet (Abschnitt~\ref{sec:sim_real_schalter}).
-Armregelung, Bedienwege und Schutzmechanismen laufen damit in beiden Betriebsarten im selben Programmstand.
-% Basis: Kap. 7, sec:eval_code (58 Stellen in sechs Dateien @7fe95c5, ohne Diagnose- und Messwerkzeuge, Daten/kap8/v1_betriebsart.py).
-Die Analyse des Programmcodes bestätigt das. Im Code werten 58 Stellen die Betriebsart aus, und alle lesen denselben Schalter der Konfiguration zur Laufzeit. Der Wechsel ändert deshalb keinen Code (Abschnitt~\ref{sec:eval_code}).
-Die Stellen betreffen vor allem die Anzeige, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille. Derselbe Programmstand bedeutet deshalb nicht dasselbe Verhalten.
-Eine Ausnahme bildet die Fortbewegung: Am realen G1 regelt der Onboard-Regler des Herstellers Stehen und Gehen.
-In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Policy und eigenem Standregler, der dieselben Befehle annimmt (Abschnitt~\ref{sec:fortbewegungspfade}).
 
 % F2. Basis: Kap. 5 (Anforderungen echtzeit, uebertragbarkeit), Kap. 7 sec:eval_echtzeit, sec:eval_manipulation (tab:v7, tab:v7_wiederholung), tab:abgleich.
 Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
