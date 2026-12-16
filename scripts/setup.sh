@@ -6,7 +6,7 @@
 # 1. Python-Pakete aus requirements.txt (nur fehlende)
 # 2. Quellen-Repo bachelorarbeit_quellen als Nachbarordner (klonen bzw. aktualisieren)
 # 3. zot.py bib (zotero-map.json) und zot.py text nur für Quellen ohne sources-text/<key>.txt
-# 4. G1-Repo als Nachbarordner, Branch BA-Stable holen und mit dem Stand aus CLAUDE.md vergleichen
+# 4. Code-Repo (FAPS-GitLab g1-corvis) als Nachbarordner, Branch main holen und mit dem Stand aus CLAUDE.md vergleichen
 set -u
 cd "$(dirname "$0")/.."
 ROOT=$(pwd)
@@ -52,14 +52,14 @@ EOF
   fi
 fi
 
-echo "== 4/4 G1-Repo BA-Stable"
-G="$PARENT/G1"
+echo "== 4/4 Code-Repo g1-corvis (FAPS-GitLab, main)"
+G="$PARENT/g1-corvis"
 SOLL=$(grep -oE '\*\*Stand `[0-9a-f]{7,40}`' CLAUDE.md | head -1 | grep -oE '[0-9a-f]{7,40}')
 if [ ! -d "$G/.git" ]; then
-  git clone -q --filter=blob:none https://github.com/NilsMeier1812/G1 "$G" || warn "G1 konnte nicht geklont werden"
+  git clone -q --filter=blob:none https://git.faps.uni-erlangen.de/ma/akr/students/meier_nils/g1-corvis.git "$G" || warn "g1-corvis konnte nicht geklont werden"
 fi
 if [ -d "$G/.git" ]; then
-  git -C "$G" fetch -q origin BA-Stable 2>/dev/null || warn "BA-Stable konnte nicht geholt werden"
+  git -C "$G" fetch -q origin main 2>/dev/null || warn "main konnte nicht geholt werden"
   IST=$(git -C "$G" rev-parse --short=7 FETCH_HEAD 2>/dev/null)
   if [ -z "$SOLL" ]; then
     warn "kein Stand in CLAUDE.md gefunden"

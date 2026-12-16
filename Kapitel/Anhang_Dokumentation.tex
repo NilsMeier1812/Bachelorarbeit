@@ -3,16 +3,16 @@
 % Nur die Teile, auf die der Haupttext verweist (Betreuerin 23.11.: nicht die ganze README). Befehle nur, wo sie zum Verständnis nötig sind.
 \chapter{Auszüge aus der Dokumentation}
 \label{anh:dokumentation}
-% DB: corvis/docs/0-Einstieg.md:1-17@4db1678, corvis/docs/1-Bedienung.md:4-16@4db1678
+% DB: corvis/docs/0-Einstieg.md:1-17@35bc59c, corvis/docs/1-Bedienung.md:4-16@35bc59c
 Die Dokumentation von G1-CORVIS liegt als Markdown-Dateien im Repository und lässt sich im Startmenü über einen eingebauten Betrachter öffnen.
 Zu jedem Thema gibt es eine Anleitung für die Bedienung und eine technische Beschreibung.
 Dieser Anhang gibt die Teile wieder, auf die der Haupttext verweist, in gekürzter Form und mit den Begriffen dieser Arbeit.
-Er gilt für den Code-Stand der Arbeit (Branch \texttt{BA-Stable}, Commit \texttt{0580461}).
+Er gilt für den Code-Stand der Arbeit (Repository \texttt{g1-corvis} im GitLab des Lehrstuhls FAPS, Branch \texttt{main}, Commit \texttt{35bc59c}, siehe Anhang~\ref{anh:testumgebung}).
 
 % ----------------------------------------------------------------------
 \section{Inbetriebnahme}
 \label{anh:inbetriebnahme}
-% DB: corvis/docs/01-A-Installation.md:8-12,24-34@4db1678 (Voraussetzungen), :36-142@4db1678 (Schritte 1 bis 6, 5b)
+% DB: corvis/docs/01-A-Installation.md:8-12,24-34@35bc59c (Voraussetzungen), :36-142@35bc59c (Schritte 1 bis 6, 5b)
 Tabelle~\ref{tab:anh_inbetriebnahme} gibt die Schritte der Installationsanleitung vom frisch eingerichteten Linux-PC bis zur laufenden Simulation wieder.
 Nach diesen Schritten zählt \vers{bedienaufwand} den Aufwand der Inbetriebnahme (Abschnitt~\ref{sec:eval_bedienaufwand}).
 G1-CORVIS selbst läuft in den Containern. Auf dem PC werden Docker, Git und eine grafische Anzeige gebraucht, für den Szeneneditor zusätzlich eine eigene Python-Umgebung (Schritt 5b).
@@ -29,7 +29,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
         1 & Pakete für Git, Anzeige, Startmenü und Python-Umgebungen auf dem PC installieren & \texttt{sudo apt install …}\\\hline
         2 & Docker Engine mit Compose-Erweiterung aus dem Paketverzeichnis von Docker installieren & \texttt{sudo apt install docker-ce …}\\\hline
         3 & Docker ohne Administratorrechte nutzbar machen und mit einem Testcontainer prüfen & \texttt{sudo usermod -aG docker \$USER}\\\hline
-        4 & Repository klonen & \texttt{git clone …/G1.git}\\\hline
+        4 & Repository klonen & \texttt{git clone …/g1-corvis.git}\\\hline
         5 & Images der Simulation bauen, beim ersten Mal etwa 8 Minuten & \texttt{make build-sim}\\\hline
         5b & Python-Umgebung für Szenengenerator und Szeneneditor einmalig einrichten & \texttt{./setup.sh}\\\hline
         6 & Simulation starten. Sie steht, sobald Simulationsfenster und Bedienoberfläche erscheinen & \texttt{make sim}\\\hline
@@ -38,7 +38,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-% DB: corvis/docs/01-A-Installation.md:94-97,126-130@4db1678
+% DB: corvis/docs/01-A-Installation.md:94-97,126-130@35bc59c
 Für den Realbetrieb wird in Schritt~5 zusätzlich das Image des Realbetriebs gebaut.
 Schritt~5b ist nötig, weil der Generator Hindernisse aus Dreiecksnetzen in konvexe Teilkörper zerlegt (Abschnitt~\ref{sec:szenen}).
 Fehlt diese Python-Umgebung, baut er die Szene ohne Fehlermeldung mit nur einer konvexen Hülle je Netz.
@@ -47,7 +47,7 @@ Nach der Inbetriebnahme genügt für jeden weiteren Start das Startmenü (\anh{s
 % ----------------------------------------------------------------------
 \section{Startmenü und Netzwerk-Assistent}
 \label{anh:startmenue}
-% DB: corvis/docs/03-A-Startmenue.md:9-23@4db1678 (Aufruf, grafisch und Text), :25-35 (drei Karten), :37-45 (ein Fenster, letzte Auswahl gemerkt)
+% DB: corvis/docs/03-A-Startmenue.md:9-23@35bc59c (Aufruf, grafisch und Text), :25-35 (drei Karten), :37-45 (ein Fenster, letzte Auswahl gemerkt)
 Das Startmenü wird mit \texttt{./start.sh} aufgerufen und läuft auf dem PC, nicht im Container.
 Es bietet drei Karten an: Simulation, Echter Roboter und Umgebungen, also das Anlegen und Bearbeiten von Szenen.
 Ohne grafische Anzeige fragt ein Textmenü dieselben Punkte nacheinander ab.
@@ -67,15 +67,15 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-% DB: corvis/docs/03-A-Startmenue.md:100-105@4db1678 (Live-Anzeige alle 3 s)
+% DB: corvis/docs/03-A-Startmenue.md:100-105@35bc59c (Live-Anzeige alle 3 s)
 Für den Realbetrieb prüft das Menü im Hintergrund alle 3\,s Adresse und Kabel der gewählten Netzwerkkarte, die Antwort des Roboters und bei eingeschalteten Inspire-Händen deren Schnittstelle.
 Grün bedeutet, dass der PC im Netz des Roboters ist und der Roboter antwortet. Orange nennt, was fehlt.
-% DB: corvis/docs/03-A-Startmenue.md:73-98@4db1678 (Netzwerk-Assistent)
+% DB: corvis/docs/03-A-Startmenue.md:73-98@35bc59c (Netzwerk-Assistent)
 Der Netzwerk-Assistent gibt dem PC eine feste Adresse im Netz des Roboters.
 Nach Wahl von Netzwerkkarte und Adresse zeigt er den Befund, etwa ein fehlendes Kabel oder eine schon vergebene Adresse, und die Befehle, die er ausführen wird.
 Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und andere Verbindungen unberührt bleiben, und öffnet bei Bedarf die Firewall für diese Netzwerkkarte.
 
-% DB: corvis/docs/03-A-Startmenue.md:48-57@4db1678 (Optionen beider Betriebsarten), corvis/docs/50-A-Echter-Roboter.md:164-181@4db1678
+% DB: corvis/docs/03-A-Startmenue.md:48-57@35bc59c (Optionen beider Betriebsarten), corvis/docs/50-A-Echter-Roboter.md:164-181@35bc59c
 \begin{table}[H]
     \tabstil
     \centering
@@ -95,12 +95,12 @@ Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und an
 % ----------------------------------------------------------------------
 \section{Namensvorsätze der Szenenobjekte}
 \label{anh:szenen}
-% DB: unitree_mujoco/scene_editor/README.md:13-31@4db1678 (Basis und Umgebung getrennt), :213-247 (Editor, Export), :305-309 (Generator beim Start)
+% DB: unitree_mujoco/scene_editor/README.md:13-31@35bc59c (Basis und Umgebung getrennt), :213-247 (Editor, Export), :305-309 (Generator beim Start)
 Eine Szene entsteht im Szeneneditor, der im Browser läuft und Grundkörper sowie importierte Dreiecksnetze platziert.
 Gespeichert werden nur die Hindernisse und Objekte der Szene. Roboter, Boden und Licht ergänzt der Generator beim Start (Abschnitt~\ref{sec:szenen}).
 Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie Tabelle~\ref{tab:anh_szenen} zeigt.
 
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:47-64,140-176,1004-1035,1052-1057@4db1678, unitree_mujoco/scene_editor/README.md:42-98,411-419@4db1678
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:47-64,140-176,1004-1035,1052-1057@35bc59c, unitree_mujoco/scene_editor/README.md:42-98,411-419@35bc59c
 \begin{table}[H]
     \tabstil
     \centering
@@ -118,14 +118,14 @@ Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie T
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-% DB: unitree_mujoco/scene_editor/build_env_scene.py:28-30@4db1678 (gleiche Konvention in scene_objects.py und scene_bridge.py)
+% DB: unitree_mujoco/scene_editor/build_env_scene.py:28-30@35bc59c (gleiche Konvention in scene_objects.py und scene_bridge.py)
 Dieselbe Namensregel lesen die Simulation und die Seite der Steuerung, sodass ein Greifobjekt in beiden als solches erkannt wird.
 Ohne \texttt{g1\_spawn} startet der Roboter im Ursprung der Szene.
 
 % ----------------------------------------------------------------------
 \section{Hand-Profil anlegen}
 \label{anh:handprofil}
-% DB: corvis/docs/25-A-Eigene-Haende.md:71-93@4db1678 (Aufruf und Schritte), :95-101 (Montage-Erkennung), :118-147 (Bearbeitungstool)
+% DB: corvis/docs/25-A-Eigene-Haende.md:71-93@35bc59c (Aufruf und Schritte), :95-101 (Montage-Erkennung), :118-147 (Bearbeitungstool)
 Ein Hand-Profil entsteht aus einer einzelnen 3D-Datei der Hand (Abschnitt~\ref{sec:hand_profile}).
 Der Dialog „Neue Hand anlegen“ wird im Startmenü unter Hände über den Eintrag für eigene Hände geöffnet und führt in drei Schritten zum fertigen Profil:
 \begin{enumerate}
@@ -134,7 +134,7 @@ Der Dialog „Neue Hand anlegen“ wird im Startmenü unter Hände über den Ein
     \item Vorschlag anklicken und anlegen. Der Dialog legt den Profilordner an, erzeugt Simulationsmodell, Kinematikmodell und Kollisionsteile und öffnet das Bearbeitungstool.
 \end{enumerate}
 Im Bearbeitungstool wird die Lage der Hand mit sechs Schiebern für Versatz und Drehung am Flansch fein eingestellt. Die Wirkung ist sofort im Simulationsfenster zu sehen.
-% DB: corvis/docs/25-A-Eigene-Haende.md:53-61,165-208@4db1678 (vor dem ersten Realeinsatz, Felder von hand.yaml)
+% DB: corvis/docs/25-A-Eigene-Haende.md:53-61,165-208@35bc59c (vor dem ersten Realeinsatz, Felder von hand.yaml)
 Tabelle~\ref{tab:anh_handprofil} nennt die Felder des Profils.
 Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und Montage und Greifpunkt in der Simulation zu prüfen.
 
@@ -161,7 +161,7 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
 % ----------------------------------------------------------------------
 \section{Ansichten der Bedienoberfläche}
 \label{anh:oberflaeche}
-% DB: corvis/docs/10-A-Demo-GUI.md:52-75@4db1678 (Ansicht Touch | Controller, Inhalte je Modus, Pose-Schnellwahl), :138-167 (GEHEN: Manuell gehen, Tempo, AUTO NAV, Stationen)
+% DB: corvis/docs/10-A-Demo-GUI.md:52-75@35bc59c (Ansicht Touch | Controller, Inhalte je Modus, Pose-Schnellwahl), :138-167 (GEHEN: Manuell gehen, Tempo, AUTO NAV, Stationen)
 % Bildschirmfotos von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
 Die Bedienoberfläche (Abschnitt~\ref{sec:bedienoberflaeche}) zeigt in der Arbeitsfläche nur die Funktionen des gewählten Modus.
 Abbildung~\ref{fig:anh_gehen} zeigt den Modus Gehen in der Simulation.
@@ -189,7 +189,7 @@ In dieser Ansicht fehlen die Bedienelemente, die ohnehin am Controller liegen, e
 Die Karte Controller zeigt, welche Hand, welche Stickfunktion und welches Tempo am Controller gerade gewählt sind.
 Die Pose-Schnellwahl zeigt die 16 Plätze mit den zugeordneten Posen. Die Zeile entspricht der ersten Richtung am Steuerkreuz, die Spalte der zweiten.
 
-% DB: corvis/docs/10-A-Demo-GUI.md:171-176@4db1678 (ARME | HÄNDE, nur mit Inspire-Händen), :263-280 (Seite HÄNDE: ganze Hand, Finger Soll/Ist/Kraft, Kraftzonen, Erweitert)
+% DB: corvis/docs/10-A-Demo-GUI.md:171-176@35bc59c (ARME | HÄNDE, nur mit Inspire-Händen), :263-280 (Seite HÄNDE: ganze Hand, Finger Soll/Ist/Kraft, Kraftzonen, Erweitert)
 % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, nur Arbeitsfläche
 Im Modus Greifen schaltet ein Umschalter in der Ansicht Touch zwischen den Seiten für Arme und Hände um.
 Die Seite Hände ist nur mit den Inspire-Händen bedienbar (Abbildung~\ref{fig:anh_haende}).
@@ -219,7 +219,7 @@ Eingeklappt unter „Erweitert“ liegen die Griffkraft für alle Finger und das
 % ----------------------------------------------------------------------
 \section{Belegung des Controllers}
 \label{anh:controller}
-% DB: corvis/docs/11-A-Controller.md:3-10,39-65@4db1678 (Belegung), :58-59,87-114,253-275 (GEHEN, Geh-Tempo nur R1/L1 seit PR #82), :218-251 (Schnellwahl), :403-434 (Xbox), :573-600 (Realbetrieb)
+% DB: corvis/docs/11-A-Controller.md:3-10,39-65@35bc59c (Belegung), :58-59,87-114,253-275 (GEHEN, Geh-Tempo nur R1/L1 seit PR #82), :218-251 (Schnellwahl), :403-434 (Xbox), :573-600 (Realbetrieb)
 Der Controller kennt zwei Modi, die wie die Modi der Bedienoberfläche heißen (Abschnitt~\ref{sec:controller}).
 Im Modus Greifen steuert er Arme und Hände, im Modus Gehen sperrt er die Arme und bewegt den Roboter, solange die Totmanntaste L2 gehalten wird.
 Abbildung~\ref{fig:anh_controller} zeigt die Belegung am PS4-Controller.
@@ -232,7 +232,7 @@ Ein Xbox-Controller hat dieselben Funktionen auf denselben Positionen.
 
 % Tabelle tab:anh_controller am 09.12. gestrichen (Nils, Gutachten C6): Abbildung fig:anh_controller zeigt die Belegung vollständig.
 
-% DB: corvis/docs/11-A-Controller.md:49,587-588@4db1678 (Real Start Langsam, höchstens Normal), :106-111,583-586 (Beine nie umgeschaltet), :309-315 (kein Quittieren am Controller), :405-411,443-444 (Xbox)
+% DB: corvis/docs/11-A-Controller.md:49,587-588@35bc59c (Real Start Langsam, höchstens Normal), :106-111,583-586 (Beine nie umgeschaltet), :309-315 (kein Quittieren am Controller), :405-411,443-444 (Xbox)
 Am realen Roboter beginnt der Controller mit der langsamsten Stufe und erlaubt höchstens die mittlere.
 Zwischen Gehen und Greifen schaltet er dort wie in der Simulation um. Gehen ist aber nur möglich, wenn der Onboard-Regler schon über die Bedienoberfläche in den Walk-Modus geschaltet wurde, denn diesen Zustand der Beine ändert der Controller nie selbst.
 Einen Not-Halt kann der Controller absichtlich nicht quittieren.
@@ -243,7 +243,7 @@ Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch 
 
 Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und bewegen, Modus und Gehen, Taille, Abläufe und Posen sowie Sicherheit.
 
-% DB: corvis/docs/10-A-Demo-GUI.md:106-107@4db1678 (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
+% DB: corvis/docs/10-A-Demo-GUI.md:106-107@35bc59c (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
 \begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
@@ -262,7 +262,7 @@ Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und be
 % ----------------------------------------------------------------------
 \section{Smartphone koppeln}
 \label{anh:smartphone}
-% DB: corvis/docs/12-A-Handy.md:21-27@4db1678 (Voraussetzungen), :29-55 (Einrichten und Koppeln), :57-79 (Bedienen, Zeitgrenzen), :64 (Bedienen wird zu Abgeben), :107-119 (Rollen, Grenzen)
+% DB: corvis/docs/12-A-Handy.md:21-27@35bc59c (Voraussetzungen), :29-55 (Einrichten und Koppeln), :57-79 (Bedienen, Zeitgrenzen), :64 (Bedienen wird zu Abgeben), :107-119 (Rollen, Grenzen)
 Für das Smartphone (Abschnitt~\ref{sec:smartphone}) braucht es ein Android-Gerät mit dem Browser Chrome und am PC einen Bluetooth-Adapter mit \ac{BLE}.
 Die Anleitung empfiehlt einen eigenen Adapter für das Smartphone, damit es den Funk nicht mit dem Controller teilt.
 Gekoppelt wird einmalig in vier Schritten:
@@ -274,7 +274,7 @@ Gekoppelt wird einmalig in vier Schritten:
 \end{enumerate}
 Abbildung~\ref{fig:anh_handy_zugang} zeigt das Fenster der Bedienoberfläche für diese Schritte.
 
-% DB: corvis/docs/12-A-Handy.md:29-55@4db1678 (Einrichten und Koppeln)
+% DB: corvis/docs/12-A-Handy.md:29-55@35bc59c (Einrichten und Koppeln)
 \begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
@@ -340,7 +340,7 @@ Unabhängig von PC und Software lässt sich der Roboter weiter über die Fernbed
 % ----------------------------------------------------------------------
 \section{Nachrichtenformat der Arm-API}
 \label{anh:armapi}
-% DB: corvis/docs/21-A-Arm-API.md:10-27@4db1678 (Zweck, Adresse, Voraussetzung), :46-55 (Endpunkte), :59-102 (Beispiele), :104-114 (Antwortcodes), :118-127 (Antwort)
+% DB: corvis/docs/21-A-Arm-API.md:10-27@35bc59c (Zweck, Adresse, Voraussetzung), :46-55 (Endpunkte), :59-102 (Beispiele), :104-114 (Antwortcodes), :118-127 (Antwort)
 Die Arm-API (Abschnitt~\ref{sec:entwickler_api}) nimmt Befehle als HTTP-Anfrage mit JSON an, standardmäßig nur vom selben PC unter \texttt{http://localhost:8770}.
 Bewegungsbefehle nimmt sie nur an, wenn die Arme übernommen sind. Für sie gelten dieselben Prüfungen wie für die Bedienoberfläche.
 Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.

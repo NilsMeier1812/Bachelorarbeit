@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Code-Fundstellen (`% DB:`-Kommentare) gegen den G1-Branch BA-Stable prüfen (W1, Nils 27.11.2026).
+"""Code-Fundstellen (`% DB:`-Kommentare) gegen den Code-Stand im FAPS-GitLab (Repo g1-corvis, Branch main) prüfen (W1, Nils 27.11.2026; GitLab seit 16.12.2026).
 
   python3 scripts/codebezug.py                     alle Kapitel gegen den Stand aus CLAUDE.md
   python3 scripts/codebezug.py --file Kapitel/07_Umsetzung.tex
@@ -25,7 +25,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-G1 = ROOT.parent / "G1"
+G1 = ROOT.parent / "g1-corvis"   # Klon von https://git.faps.uni-erlangen.de/ma/akr/students/meier_nils/g1-corvis.git
 CHAPTER_DIR = ROOT / "Kapitel"
 
 EXT = r"py|xml|ya?ml|sh|json|md|txt|cfg|toml|launch|urdf|cpp|hpp|h|c|js|ts|html|css|ini|csv|tex|onnx|mjcf"
@@ -259,10 +259,10 @@ def main():
         sys.exit("Kein Zielstand: --ziel angeben oder Stand in CLAUDE.md eintragen")
     ziel = full(ziel_in)
     if not ziel:
-        git("fetch", "-q", "origin", "BA-Stable", check=False)
+        git("fetch", "-q", "origin", "main", check=False)
         ziel = full(ziel_in)
     if not ziel:
-        sys.exit(f"Stand {ziel_in} im G1-Repo nicht gefunden (git -C ../G1 fetch origin BA-Stable)")
+        sys.exit(f"Stand {ziel_in} im G1-Repo nicht gefunden (git -C ../g1-corvis fetch origin main)")
     zk = ziel_in[:7]
     files = [ROOT / f for f in a.file] if a.file else sorted(CHAPTER_DIR.glob("*.tex"))
     zaehl = {"FEHLER": 0, "PRÜFEN": 0, "VERSCHOBEN": 0, "HINWEIS": 0}
