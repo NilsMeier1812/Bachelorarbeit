@@ -337,7 +337,16 @@ Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnitt
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 %Abstand Umschalter nach oben und unten gleich viel. 
 
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/sim-real-umschaltung}
+  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. In der Simulation läuft die Verbindung über DDS-Domain~1 auf der Loopback-Schnittstelle zum Simulationscontainer, im Realbetrieb über Domain~0 und die Netzwerkkarte zum Roboter. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss mit Modbus TCP angebunden.}
+  \label{fig:sim_real_schalter}
+\end{figure}
+
 Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fortbewegung und Schutzfunktionen.
+% Basis: wie oben; docs/40-T-Simulation.md, „Lockstep“ („Nach oben ist das auf Echtzeit gedeckelt“)
+Zusätzlich hängt in der Simulation das Zeitverhalten vom Takt des Simulators ab (\anf[k]{echtzeit}, Abschnitt~\ref{sec:zeitschritt}).
 
 % ----------------------------------------------------------------------
 % Tabelle 2: Unterschiede Simulation / Realbetrieb (Abschnitt 6.2.2)
@@ -363,12 +372,6 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/sim-real-umschaltung}
-  \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. In der Simulation läuft die Verbindung über DDS-Domain~1 auf der Loopback-Schnittstelle zum Simulationscontainer, im Realbetrieb über Domain~0 und die Netzwerkkarte zum Roboter. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss mit Modbus TCP angebunden.}
-  \label{fig:sim_real_schalter}
-\end{figure}
 
 % 11.12. (Nils): Zeilen Start, Not-Halt quittieren, Abläufe, Controller-Tempo gestrichen, Verstärkung ohne Werte (stehen im Anhang).
 
@@ -396,8 +399,6 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
 % Not-Halt:     Doku docs/51-A-Notaus.md "In der Simulation" ("Der NOT-HALT setzt auch die Beine auf DAMP ... Voll-Notaus wirkt dort wie der NOT-HALT"), Tabelle "Stufen";
 %               Code navigation/loco_sim.py:57 und :251 (_on_emergency -> DAMP), navigation/loco_client.py:438-454 (_halt_legs: StopMove, Damp nur mit estop_damp_legs), :157 (Default False).
 
-% Basis: wie oben; docs/40-T-Simulation.md, „Lockstep“ („Nach oben ist das auf Echtzeit gedeckelt“)
-In der Simulation hängt das Zeitverhalten vom Takt des Simulators ab (\anf[k]{echtzeit}, Abschnitt~\ref{sec:zeitschritt}).
 
 \subsection{Fortbewegungspfade in Simulation und Realbetrieb}
 \label{sec:fortbewegungspfade}
