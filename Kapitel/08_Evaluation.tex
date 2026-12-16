@@ -199,7 +199,7 @@ Ausgewertet werden dabei Genauigkeit und Präzision der Handlage.
 Die Genauigkeit umfasst die Richtigkeit, also wie nahe der Mittelwert vieler Ergebnisse am richtigen Wert liegt, und die Präzision, also wie nahe die Ergebnisse untereinander liegen \cite{DINISO5725Teil1}\ev{DINISO5725Teil1.01,DINISO5725Teil1.02}.
 Für den Arm ist der Abstand der Hand zum Ziel ein Maß für die Genauigkeit, der Abstand zwischen wiederholten Läufen im selben Betrieb ein Maß für die Präzision.
 Für die Präzision werden deshalb die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
-Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Ende der Bewegung zusätzlich auf dieselbe Dauer normiert. Die Bewegung gilt als beendet, sobald alle Gelenke des rechten Arms bis zur nächsten Fahrt innerhalb von 0,2° ihres Endwerts bleiben.
+Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Ende der Bewegung zusätzlich auf dieselbe Dauer normiert. Die Bewegung gilt als beendet, sobald alle Gelenke des rechten Arms bis zur nächsten Fahrt innerhalb von 0,2° ihres Endwerts bleiben. Zu diesem Zeitpunkt wird auch die Lage der Hand am Ende jeder Fahrt bestimmt.
 % Messreihen zum Bahnplaner am 09.12. nach sec:eval_sicherheit verschoben (Nils, Gutachten C2).
 
 \paragraph*{Ergebnisse}
@@ -241,55 +241,57 @@ Für das Ende jeder Fahrt nennt Tabelle~\ref{tab:v7} je Pose, wie weit die Hand 
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben sind Median und in Klammern kleinster und größter Wert über je zehn Läufe, in der letzten Spalte über 100 Paare aus je zehn Läufen. Die ersten beiden Spalten geben den Abstand der Hand zum Ziel an, die letzte den Abstand zwischen der Hand in der Simulation und am Roboter.}
+    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}). Gemessen wird am Ende der Bewegung $t_\mathrm{E}$. Angegeben sind Median und in Klammern kleinster und größter Wert über je zehn Läufe, in der letzten Spalte über 100 Paare aus je zehn Läufen. Die ersten beiden Spalten geben den Abstand der Hand zum Ziel an, die letzte den Abstand zwischen der Hand in der Simulation und am Roboter.}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
         \tabkopf{Pose} & \tabkopf{Simulation zu Ziel in mm} & \tabkopf{Roboter zu Ziel in mm} & \tabkopf{Simulation zu Roboter in mm}\\
         \midrule
         Start (neben dem Körper) & 0,2 (0,1--2,3) & 7,3 (3,4--7,7) & 7,4 (3,5--8,6)\\
-        1 vorne in Brusthöhe & 5,3 (3,9--6,5) & 32,6 (28,7--37,9) & 27,4 (22,4--34,1)\\
-        2 seitlich ausgestreckt & 4,4 (3,5--5,3) & 25,8 (22,7--27,2) & 21,8 (18,5--24,1)\\
-        3 vorne tief & 5,6 (4,3--7,6) & 22,2 (17,3--27,8) & 16,5 (10,1--23,5)\\
-        4 nah vor dem Körper & 4,5 (3,2--5,5) & 14,5 (13,2--17,5) & 10,4 (8,1--14,6)\\
-        Ende (Startpose) & 2,4 (1,5--3,1) & 10,7 (9,4--12,5) & 8,6 (6,3--11,1)\\
+        1 vorne in Brusthöhe & 3,2 (2,8--3,6) & 11,8 (11,0--12,5) & 9,0 (7,8--10,0)\\
+        2 seitlich ausgestreckt & 1,2 (1,1--1,5) & 15,5 (13,4--16,0) & 14,9 (12,8--15,5)\\
+        3 vorne tief & 2,2 (1,9--2,6) & 6,7 (5,8--6,9) & 5,3 (4,5--5,6)\\
+        4 nah vor dem Körper & 1,0 (0,8--1,1) & 5,3 (4,5--5,9) & 5,0 (4,2--5,7)\\
+        Ende (Startpose) & 0,4 (0,4--0,5) & 6,2 (2,8--6,5) & 6,7 (3,1--6,9)\\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
+% Daten (17.12., Nils: am Ende der Bewegung t_E statt bei der Meldung „reached“): Daten/kap8/v7_normiert_tE/hand_ende_tE.csv (Zeilen tE), v7_ende_tE.py, Statistik über alle 100 Paare.
+%   Die Zeilen „reached“ reproduzieren die bisherigen Werte (v7_sim_real/vergleiche/*/hand_ende.csv, v7_auswerten.py @6d519dc).
 
-In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
-Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei den Posen vorne in Brusthöhe und seitlich ausgestreckt.
+In der Simulation liegt die Hand am Ende jeder Pose höchstens 3,6\,mm vom Ziel entfernt, am Roboter 2,8 bis 16,0\,mm.
+Zwischen Simulation und Roboter liegen im Median 5 bis 15\,mm, am meisten bei den Posen seitlich ausgestreckt und vorne in Brusthöhe.
 
 Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
 
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben ist der Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, als Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben ist der Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende der Bewegung zu jeder Pose, als Median und größter Wert über 45 Paare aus je zehn Läufen.}
     \label{tab:v7_wiederholung}
     \begin{tabularx}{\textwidth}{Lrrrr}
         \toprule
         & \multicolumn{2}{r}{\tabkopf{Simulation in mm}} & \multicolumn{2}{r}{\tabkopf{Roboter in mm}}\\
         \tabkopf{Pose} & \tabkopf{Median} & \tabkopf{Max.} & \tabkopf{Median} & \tabkopf{Max.}\\
         \midrule
-        Start (neben dem Körper) & 0,1 & 2,6 & 2,6 & 5,2\\
-        1 vorne in Brusthöhe & 0,8 & 2,6 & 2,9 & 9,7\\
-        2 seitlich ausgestreckt & 0,8 & 1,8 & 2,9 & 6,9\\
-        3 vorne tief & 1,1 & 3,4 & 4,4 & 11,1\\
-        4 nah vor dem Körper & 0,8 & 2,4 & 1,4 & 4,3\\
-        Ende (Startpose) & 0,6 & 1,6 & 2,1 & 4,3\\
+        Start (neben dem Körper) & 0,1 & 2,6 & 1,7 & 5,2\\
+        1 vorne in Brusthöhe & 0,3 & 0,8 & 1,3 & 2,5\\
+        2 seitlich ausgestreckt & 0,1 & 0,4 & 0,7 & 5,5\\
+        3 vorne tief & 0,3 & 0,7 & 1,4 & 3,2\\
+        4 nah vor dem Körper & 0,1 & 0,4 & 0,7 & 1,5\\
+        Ende (Startpose) & 0,1 & 0,2 & 1,1 & 4,4\\
         \bottomrule
     \end{tabularx}
 \end{table}
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/wiederholbarkeit/ (real_*: 45 Paare Roboter, sim_*: 45 Paare Simulation), hand_ende.csv Spalte abw_ab_mm, Seite right, v7_auswerten.py am 08.12.2026.
+% Daten (17.12., am Ende der Bewegung t_E): Daten/kap8/v7_normiert_tE/hand_ende_tE.csv Spalten rob_rob_*, sim_sim_* (je 45 Paare). Zeilen „reached“ = bisherige Werte aus
+%   uni-2026-12-07/v7_sim_real/wiederholbarkeit/ (hand_ende.csv Spalte abw_ab_mm, v7_auswerten.py am 08.12.2026).
 
-Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 1,4 bis 4,4\,mm auseinander und höchstens 11,1\,mm.
-In der Simulation sind es im Median höchstens 1,1\,mm und höchstens 3,4\,mm.
+Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 0,7 bis 1,7\,mm auseinander und höchstens 5,5\,mm.
+In der Simulation sind es im Median höchstens 0,3\,mm und höchstens 2,6\,mm.
 Der Roboter arbeitet damit sehr präzise, aber wenig genau: Seine Abweichung vom Ziel ist an allen Posen deutlich größer als seine Streuung von Lauf zu Lauf.
 
 \paragraph*{Diskussion}
@@ -307,7 +309,7 @@ Ein Teil der Abweichung ist damit eine bewusst gewählte Einstellung und kein Fe
 Die Normierung gleicht nur die Dauer der Fahrten aus, nicht einen unterschiedlichen Geschwindigkeitsverlauf innerhalb einer Fahrt. Ein Teil der Abweichung unterwegs kann deshalb noch zeitlich bedingt sein. Die Endlagen sind davon nicht betroffen.
 Weil der Roboter so präzise ist, geht seine geringe Genauigkeit überwiegend auf einen gleichbleibenden Versatz zurück und nicht auf zufällige Streuung.
 Ein gespeicherter Ablauf lässt sich damit am Roboter wiederholt ausführen, und eine Pose, die am Roboter nachgelernt wird, sollte ebenso wiederholbar angefahren werden.
-Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
+Für die Praxis folgt daraus ein einfacher Weg: Abläufe werden in der Simulation eingerichtet, und wo es auf den Zentimeter genau ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 
 
 % ======================================================================
@@ -628,7 +630,7 @@ Bei der Kapselung ist der Aufbau nur analysiert, weil kein externes Projekt ange
 
 Zu jeder Anforderung bietet G1-CORVIS damit Funktionen, die der Ausgangsstand nicht oder nur eingeschränkt bot.
 Die Simulation läuft im Mittel in Echtzeit (Faktor 0,98 bis 0,99), auch wenn der Sollwertstrom des Armreglers Lücken zeigt.
-Weil sie zudem die Armbewegung bis auf wenige Zentimeter abbildet, lassen sich Abläufe dort einrichten und am Roboter wiederholt ausführen (\frage*{einheitlich}, \frage*{abbildungsguete}).
+Weil sie zudem die Armbewegung bis auf etwa 1,5\,cm abbildet, lassen sich Abläufe dort einrichten und am Roboter wiederholt ausführen (\frage*{einheitlich}, \frage*{abbildungsguete}).
 Der Not-Halt wirkt am Roboter über alle drei Bedienwege für Bedienende, und die erste Bewegung braucht nur wenige Bedienhandlungen (\frage[k]{bedienung}).
 Die Tests der Schutzmechanismen gegen die Attrappe laufen ohne Fehler.
 Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung eines externen Projekts ist nicht gezeigt.
@@ -643,7 +645,7 @@ Für \frage{modularitaet} liegt nur eine Analyse des Aufbaus vor. Die Anbindung 
         \tabkopfzeile \tabkopf{Anforderung} & \tabkopf{Ausgangsstand} & \tabkopf{G1-CORVIS} & \tabkopf{Bewer\-tung} & \tabkopf{Abschn.}\\\hline
         \anf+{programmstand} & nur Realbetrieb, keine physikalische Simulation & ein Programmstand für Simulation und Roboter, keine Codeänderung durch Nutzer beim Wechsel & erfüllt & \ref{sec:eval_code}\\\hline
         \anf+{echtzeit} & keine Simulation & Echtzeitfaktor 0,98 bis 0,99 & teilweise & \ref{sec:eval_echtzeit}\\\hline
-        \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 7 bis 27\,mm, am Roboter von Lauf zu Lauf höchstens 4,4\,mm im Median & teilweise & \ref{sec:eval_manipulation}\\\hline
+        \anf+{uebertragbarkeit} & kein Vergleich möglich & Hand zwischen Simulation und Roboter 5 bis 15\,mm, am Roboter von Lauf zu Lauf höchstens 1,7\,mm im Median & teilweise & \ref{sec:eval_manipulation}\\\hline
         \anf+{schutz} & ein Not-Halt, der auch die Beine dämpft, keine Prüfung gegen das Umfeld & Not-Halt nur der Arme über drei Bedienwege, Antrieb nach rund 0,1\,s kraftlos, getrennter Voll-Notaus nach 1,5\,s statt 5\,s an der Fernbedienung, Bahnen ohne Kontakt, Sicherheitstests ohne Fehler, Not-Halt auch im Gehen geprüft & erfüllt & \ref{sec:eval_sicherheit}\\\hline
         \anf+{laienbedienung} & alle Funktionen zugleich, kein Roboterzustand, Start über Befehle & Modi, 1 bis 5 Bedienhandlungen bis zur ersten Bewegung, Einrichtung im Terminal & teilweise & \ref{sec:eval_bedienaufwand}\\\hline
         \anf+{aufgaben} & nur Grundstellung, keine Posen oder Abläufe & Aufgaben als Daten, neue Aufgabe ohne Änderung am Code & erfüllt & \ref{sec:eval_aufgaben}\\\hline

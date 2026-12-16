@@ -14,9 +14,9 @@ Außerdem entstanden ein Bahnplaner für die Arme, ein Sicherheitskonzept mit ge
 Die Umgebung läuft in Docker-Containern, und für den Wechsel zwischen Simulation und Roboter wird nur die Konfiguration geändert.
 
 Auf dem Referenz-PC erreicht die Simulation einen Echtzeitfaktor von 0,98 bis 0,99.
-Nach derselben Folge von Armposen liegt die Hand in der Simulation und am Roboter im Median 7 bis 27\,mm auseinander.
-Der Roboter ist dabei wenig genau, aber sehr präzise: Er verfehlt die Ziele um 3,4 bis 37,9\,mm, trifft dieselbe Pose aber von Lauf zu Lauf im Median auf 1,4 bis 4,4\,mm wieder.
-Abläufe lassen sich deshalb in der Simulation einrichten und am Roboter wiederholt ausführen. Nur wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
+Nach derselben Folge von Armposen liegt die Hand in der Simulation und am Roboter im Median 5 bis 15\,mm auseinander.
+Der Roboter ist dabei wenig genau, aber sehr präzise: Er verfehlt die Ziele um 2,8 bis 16,0\,mm, trifft dieselbe Pose aber von Lauf zu Lauf im Median auf 0,7 bis 1,7\,mm wieder.
+Abläufe lassen sich deshalb in der Simulation einrichten und am Roboter wiederholt ausführen. Nur wo es auf den Zentimeter genau ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Der Not-Halt schaltet die Arme über alle drei Bedienwege im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht kraftlos.
 Der Roboter bleibt dabei aufrecht stehen, auch bei einer Auslösung während des Gehens.
 Für die Einrichtung auf einem neuen PC genügen Docker und wenige Grundpakete, weil die Docker-Container ROS~2 und MuJoCo mitbringen.

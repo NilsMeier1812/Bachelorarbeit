@@ -43,7 +43,7 @@ In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Pol
     \hline
     \tabkopfzeile \tabkopf{F} & \tabkopf{Antwort in Kurzform} & \tabkopf{Nachweis}\\\hline
     \frage*{einheitlich} & \textbf{\fragesw{einheitlich}}: Die Simulation bildet die Herstellerschnittstelle nach, der Wechsel ändert nur die Konfiguration. Ausnahme ist die Fortbewegung, die in der Simulation ein Ersatzregler übernimmt. & \ref{sec:sim_real_schalter}, \ref{sec:fortbewegungspfade}, \ref{sec:eval_f1}\\\hline
-    \frage*{abbildungsguete} & \textbf{\fragesw{abbildungsguete}}: Die Simulation läuft mit einem Echtzeitfaktor von 0,98 bis 0,99. Die Hand liegt am Ende einer Pose 7 bis 27\,mm neben der Hand am Roboter. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
+    \frage*{abbildungsguete} & \textbf{\fragesw{abbildungsguete}}: Die Simulation läuft mit einem Echtzeitfaktor von 0,98 bis 0,99. Die Hand liegt am Ende einer Pose 5 bis 15\,mm neben der Hand am Roboter. Aussagen zum Gehen gelten nur für den Ersatzregler. & \ref{sec:eval_f2}\\\hline
     \frage*{bedienung} & \textbf{\fragesw{bedienung}}: Gestufter Halt, gestaffelte Schutzmechanismen, die jedes Ziel vor der Ausführung prüfen, und Bedienwege, die nur Ziele senden. Der Not-Halt schaltet die Arme über alle drei Bedienwege nach rund 0,1\,s kraftlos, die erste Bewegung braucht 1 bis 5 Bedienhandlungen. & \ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept}, \ref{sec:eval_f3}\\\hline
     \frage*{modularitaet} & \textbf{\fragesw{modularitaet}}: Andockpunkte auf drei Ebenen und Container-Profile. Aufgaben sind Daten aus Posen und Abläufen. Ein externes Projekt ist nicht angebunden. & \ref{sec:erweiterungskonzept}, \ref{sec:bereitstellung}, \ref{sec:eval_f4}\\\hline
   \end{tabularx}
@@ -53,9 +53,9 @@ In der Simulation übernimmt das ein Ersatzregler aus veröffentlichter Lauf-Pol
 Zu \frage*{abbildungsguete} bewertet die Arbeit die Abbildungsgüte an zwei Größen, der Echtzeitfähigkeit nach \anf{echtzeit} und der Abweichung zwischen Simulation und Roboter nach \anf{uebertragbarkeit}.
 Auf dem Referenz-PC lief die Simulation im Stand, bei Armfahrten und beim Gehen mit einem Echtzeitfaktor von 0,98 bis 0,99 (Abschnitt~\ref{sec:eval_echtzeit}).
 Bei den Armfahrten für den Vergleich mit dem Roboter kamen die Sollwerte des Armreglers jedoch zeitweise nur rund zehnmal je Sekunde, sodass \anf*{echtzeit} nur teilweise erfüllt ist.
-Dieselbe Posenfolge endet in der Simulation und am Roboter mit Händen, die im Median 7 bis 27\,mm auseinanderliegen (Abschnitt~\ref{sec:eval_manipulation}).
-Der Abstand geht fast ganz auf den Roboter zurück. Er verfehlt die Ziele um 3,4 bis 37,9\,mm, erreicht dieselbe Pose aber von Lauf zu Lauf auf wenige Millimeter wieder. Seine Genauigkeit ist also gering, seine Präzision hoch.
-Abläufe lassen sich damit in der Simulation einrichten. Wo es auf wenige Zentimeter ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
+Dieselbe Posenfolge endet in der Simulation und am Roboter mit Händen, die im Median 5 bis 15\,mm auseinanderliegen (Abschnitt~\ref{sec:eval_manipulation}).
+Der Abstand geht fast ganz auf den Roboter zurück. Er verfehlt die Ziele um 2,8 bis 16,0\,mm, erreicht dieselbe Pose aber von Lauf zu Lauf auf etwa einen Millimeter wieder. Seine Genauigkeit ist also gering, seine Präzision hoch.
+Abläufe lassen sich damit in der Simulation einrichten. Wo es auf den Zentimeter genau ankommt, etwa beim Greifen, wird die Pose einmal am Roboter nachgelernt.
 Aussagen über das Gehen in der Simulation gelten dabei nur für den Ersatzregler, nicht für den Onboard-Regler.
 
 % F3. Basis: Kap. 6.3.1 (Einstiegssatz, Ding2026.02/.03), 6.3.2 (vier Wirkprinzipien, Prüfung jedes Ziels), 6.4.1/6.4.2/6.4.3.
