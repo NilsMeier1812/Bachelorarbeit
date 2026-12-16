@@ -108,7 +108,7 @@ Startskript und Container-Konfiguration setzen ihn, und alle Stellen im Programm
 Am Code-Stand \texttt{0580461} werten 58 Stellen in sechs Dateien die Betriebsart aus.
 Die Stellen betreffen vor allem die Anzeige der Bedienoberfläche, den vorsichtigeren Start im Realbetrieb sowie Beine und Taille, die am Roboter der Onboard-Regler führt.
 Sie entsprechen damit den Unterschieden aus Tabelle~\ref{tab:sim_real}.
-% DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @f147485.
+% DB: docker/Dockerfile.sim und docker/Dockerfile.real (Real = Sim ohne onnxruntime, mit Real-Umgebungsvariablen), launch/bringup_sim.launch.py und bringup_real.launch.py @4db1678.
 In der Konfiguration unterscheiden sich die Betriebsarten durch je ein eigenes Container-Image und eine eigene Startdatei.
 Derselbe Programmstand bedeutet damit nicht dasselbe Verhalten.
 Ob eine Bewegung am Roboter der in der Simulation entspricht, prüft \vers{simreal}.
@@ -287,9 +287,9 @@ Der Roboter arbeitet damit sehr präzise, aber wenig genau: Seine Abweichung vom
 Abweichungen zwischen Simulation und Realität entstehen vor allem an Aktoren, Sensoren, zeitlicher Dynamik und Kontaktphysik \cite{Collins2019}\ev{Collins2019.02}.
 Hinzu kommen numerische Integrationsfehler und Modellfehler der Simulation \cite{Erez2015}\ev{Erez2015.13}.
 Nach Tabelle~\ref{tab:v7} trifft die Simulation die Ziele deutlich genauer als der Roboter, und der Abstand zwischen beiden geht fast ganz auf die Abweichung des Roboters vom Ziel zurück.
-% DB: corvis/launch/bringup_real.launch.py:126-129@f147485 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), corvis/corvis/manipulation/arm_controller.py:1066-1079@f147485 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
+% DB: corvis/launch/bringup_real.launch.py:126-129@4db1678 (kp_low 60, kd_low 1,5, kp_wrist 40, kd_wrist 1,5), corvis/corvis/manipulation/arm_controller.py:1066-1079@4db1678 (Voreinstellung Simulation kp_low 150, kd_low 12; Kommentar: Realwerte aus dem Unitree-Beispiel g1_arm7_sdk)
 % Daten: Stichprobe 15-12-45 (Roboter) und 15-43-11 (Simulation), 0,4 s nach „reached“: Ist minus Soll am Roboter bis etwa 1,3°, in der Simulation bis 0,4°.
-% DB: corvis/launch/manipulation_launcher.launch.py:50-54@f147485 (Kommentar: Defaults = Sim-Tuning, MuJoCo braucht hohe Dämpfung, bringup_real überschreibt mit den Unitree-Beispielwerten kp=60, kd=1.5)
+% DB: corvis/launch/manipulation_launcher.launch.py:50-54@4db1678 (Kommentar: Defaults = Sim-Tuning, MuJoCo braucht hohe Dämpfung, bringup_real überschreibt mit den Unitree-Beispielwerten kp=60, kd=1.5)
 Im Realbetrieb arbeitet der Armregler an Schulter und Ellbogen mit einer Verstärkung von 60\,N\,m/rad statt 150\,N\,m/rad wie in der Simulation.
 Die Werte am Roboter stammen aus dem Armbeispiel des Herstellers \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.26,UnitreeSDK2PyG1.27} und liegen unter der Obergrenze, die der Armregler im Realbetrieb erzwingt (\anh{armregler}). In der Simulation braucht MuJoCo eine höhere Dämpfung, damit der Arm ruhig folgt.
 Am Ende einer Fahrt weicht der echte Arm an mehreren Gelenken um bis zu etwa 1° vom Sollwinkel ab, in der Simulation nur um wenige Zehntel Grad.
@@ -314,10 +314,10 @@ Außerdem soll die Umgebung ohne Robotik- und Programmiererfahrung in Betrieb ge
 % 08.12. (Nils, E5): keine Zeitmessung an der Attrappe, Tabelle tab:sicherheit mit Zielwerten entfällt.
 % Ausgangsstand: hucebot/g1pilot efc5e7c corvis/navigation/loco_client.py:128-138 und :201-209 (Damp für den ganzen Roboter,
 %   über /corvis/emergency_stop aus teleoperation/ui_interface.py „EMERGENCY STOP“ und Joystick-Taste 5); gleich in G1 6c0f331.
-% DB: corvis/manipulation/arm_controller.py:1957-2010@f147485 (Not-Halt der Arme), corvis/teleoperation/demo_gui.py:1340-1345@f147485 (Voll-Notaus, ganzer G1 Damp)
+% DB: corvis/manipulation/arm_controller.py:1957-2010@4db1678 (Not-Halt der Arme), corvis/teleoperation/demo_gui.py:1340-1345@4db1678 (Voll-Notaus, ganzer G1 Damp)
 Im Ausgangsstand gab es einen einzigen Not-Halt, der auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Im erreichten Stand schaltet der Not-Halt nur die Arme ab, und ein getrennter Voll-Notaus dämpft bei Bedarf den ganzen Roboter (Abschnitt~\ref{sec:zustaende}).
-% DB: corvis/teleoperation/ps4_arm_teleop.py:150@f147485 (FULL_ESTOP_HOLD_S = 1.5), corvis/teleoperation/demo_gui.py:155 und :1344-1345@f147485 (Knopf „VOLL-NOTAUS 1,5 s halten“).
+% DB: corvis/teleoperation/ps4_arm_teleop.py:150@4db1678 (FULL_ESTOP_HOLD_S = 1.5), corvis/teleoperation/demo_gui.py:155 und :1344-1345@4db1678 (Knopf „VOLL-NOTAUS 1,5 s halten“).
 % Nils 09.12. (über Koordinator): 1,5 s gegenüber 5 s an der Fernbedienung als klare Verbesserung herausstellen.
 Der Voll-Notaus löst aus, wenn am Controller die Tastenkombination R1, L1 und PS oder in der Bedienoberfläche der Knopf 1,5\,s gehalten wird.
 An der Fernbedienung des Herstellers müssen dafür L2 und B länger als 5\,s gedrückt werden \cite{UnitreeG1Manual}\ev{UnitreeG1Manual.02}.
@@ -332,7 +332,7 @@ So lassen sich auch Fehlerfälle prüfen, die am Roboter nicht gefahrlos auslös
 Ein Testlauf zählt nur, wenn kein Test wegen fehlender Abhängigkeiten übersprungen wurde, denn dann entfallen ganze Testdateien.
 
 % Daten: Daten/kap8/uni-2026-12-07/ (README.md), Messung 07.12.2026, Code-Stand am Roboter nicht mitgeschrieben, Auswertung G1 BA-Stable @6d519dc.
-% DB: tools/eval/v8_real_auswerten.py:15-30@f147485 (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@f147485 (rt/arm_sdk, /corvis/emergency_stop)
+% DB: tools/eval/v8_real_auswerten.py:15-30@4db1678 (Kennwerte), tools/eval/v7_gelenkwinkel_aufzeichnen.py:169,199@4db1678 (rt/arm_sdk, /corvis/emergency_stop)
 Am Roboter wird gemessen, wie schnell der Not-Halt wirkt.
 Dazu fahren die Arme geplant in eine gespeicherte Pose. Während der Fahrt löst eine Person den Not-Halt aus, fünfmal mit dem Controller, sechsmal an der Bedienoberfläche und fünfmal am Smartphone.
 % Zuordnung der Auslöser: Protokoll Nils; Bedienoberfläche und Handy schalten vor dem Not-Halt die Arme ab, die Fahrt endet dann mit Grund „DISABLE“, beim Controller mit „abgebrochen“ (ereignisse.csv).
@@ -439,17 +439,17 @@ Er betrifft nur die Arme, sodass der Onboard-Regler den Roboter weiter im Stand 
 Außerdem ist er über drei Bedienwege erreichbar, darunter das Smartphone.
 Auch der Voll-Notaus ist ausgelegt, deutlich früher auszulösen als die gleiche Funktion an der Fernbedienung, denn er braucht 1,5\,s statt mehr als 5\,s Halten.
 Nach den eingestellten Haltezeiten löst er damit mehr als drei Sekunden früher aus. Gemessen wurde der Voll-Notaus nicht.
-% DB: corvis/manipulation/arm_controller.py:1957-2010@f147485 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
+% DB: corvis/manipulation/arm_controller.py:1957-2010@4db1678 (_on_emergency_stop ruft am Ende _publish_arm_slack), :1917-1955 (kp = 0, kd = estop_arm_kd, Gewicht bleibt 1)
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht. Die rund 100\,ms liegen also vor allem zwischen dem Eintreffen der Nachricht und ihrer Verarbeitung im Armregler.
 Die Ursache dieser Wartezeit ist nicht weiter untersucht.
-% DB: corvis/teleoperation/demo_gui.py:2607-2613@f147485 (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), corvis/teleoperation/ps4_arm_teleop.py:1464-1467@f147485 (PS-Taste: Not-Halt direkt), corvis/teleoperation/phone/link.py:215-218@f147485 (Handy ruft denselben Not-Halt der Bedienoberfläche)
+% DB: corvis/teleoperation/demo_gui.py:2607-2613@4db1678 (emergency_stop: fünf Nachrichten mit „aus“, dann Not-Halt), corvis/teleoperation/ps4_arm_teleop.py:1464-1467@4db1678 (PS-Taste: Not-Halt direkt), corvis/teleoperation/phone/link.py:215-218@4db1678 (Handy ruft denselben Not-Halt der Bedienoberfläche)
 Bedienoberfläche und Smartphone schicken vor dem Not-Halt fünf weitere Nachrichten, die unter anderem die Arme abschalten, der Controller sendet nur den Not-Halt.
 Das ist eine mögliche Erklärung dafür, dass der Controller im Median knapp 20\,ms schneller ist als die Bedienoberfläche. Belegt ist sie nicht.
 
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
-% DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), corvis/teleoperation/phone/link.py:44@f147485 (TICK_MS = 50)
-% DB: corvis/corvis/teleoperation/phone/web/app.js:45-46@f147485 (Kommentar: Web Bluetooth kann nur einen GATT-Zugriff gleichzeitig)
+% DB: G1 PR #80 web/app.js enqueue (eine Warteschlange mit Vorrang für den Not-Halt), corvis/teleoperation/phone/link.py:44@4db1678 (TICK_MS = 50)
+% DB: corvis/corvis/teleoperation/phone/web/app.js:45-46@4db1678 (Kommentar: Web Bluetooth kann nur einen GATT-Zugriff gleichzeitig)
 Die Seite führt alle Bluetooth-Vorgänge nacheinander in einer Warteschlange aus, weil Web Bluetooth laut Projektdokumentation immer nur einen Vorgang gleichzeitig zulässt.
 Der Not-Halt reiht sich nicht hinten in die Warteschlange ein, sondern wird vorgezogen. Einen laufenden Vorgang, etwa das Lesen des Roboterzustands, muss er aber trotzdem abwarten.
 Auf dem PC holt die Bedienoberfläche die Befehle vom Smartphone in einem festen Takt von 50\,ms ab, was einen Teil der Streuung im PC erklärt.
@@ -471,7 +471,7 @@ Der Ausgangsstand prüfte Armbewegungen nicht gegen Tisch oder Hindernisse (Absc
 Die Messreihe zum Bahnplaner ruft den Planer ohne Armregler auf.
 Beim Bewegen der Hand mit Controller oder Marker prüft der Armregler die Abstände weiter am Kugelmodell.
 Die Hand bleibt dort etwa 1 bis 2\,cm über einer Fläche stehen, eine geplante Bahn darf dagegen auf der Fläche enden.
-% DB: G1@f147485 corvis/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
+% DB: G1@4db1678 corvis/docs/20-T-Arm-Manipulation.md Abschnitt „Laufzeit-Gate“ (gate_hand_floor 0, „beim Joggen bleibt die Hand deshalb ~1-2 cm über einer Fläche stehen“).
 
 \subsection{Bedienaufwand}
 \label{sec:eval_bedienaufwand}
@@ -487,8 +487,8 @@ Die Schrittfolge selbst steht in \anh{inbetriebnahme} und nicht im Text.
 \paragraph*{Ergebnisse}
 Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlungen.
 
-% DB: corvis/docs/01-A-Installation.md:38-133@f147485 (Schritte 1, 2, 3, 4, 5, 5b, 6 bis „make sim“)
-% DB: corvis/teleoperation/demo_gui.py:1177-1187@f147485 (Sim: Auto-Start in GREIFEN), :988 und :2259-2267@f147485 (Knopf „Sichere Pose“),
+% DB: corvis/docs/01-A-Installation.md:38-133@4db1678 (Schritte 1, 2, 3, 4, 5, 5b, 6 bis „make sim“)
+% DB: corvis/teleoperation/demo_gui.py:1177-1187@4db1678 (Sim: Auto-Start in GREIFEN), :988 und :2259-2267@4db1678 (Knopf „Sichere Pose“),
 %     :1930-1944@6d519dc (REAL: GEHEN erst im Walk-Modus, sonst Start_walking), :1643-1655@6d519dc (Walk mit Rückfrage „Kran gelockert?“),
 %     :1783 und :1829@6d519dc (Start), corvis/teleoperation/status_line.py:191-210@6d519dc (Walk nur aus Preparation, immer mit Rückfrage)
 % Zählung: Sim Arm = Sichere Pose (1); Sim Gehen = GEHEN, Pfeiltaste halten (2);
@@ -523,7 +523,7 @@ Nach dem Start sind Arme, Posen, Abläufe, Hände und Gehen über die Bedienober
 Im Ausgangsstand startet G1Pilot über Befehle im Container \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.06}, und die Oberfläche zeigt alle Funktionen zugleich und keinen Zustand des Roboters (Abschnitt~\ref{sec:defizite}).
 Im erreichten Stand führen Modi zu den Funktionen, die gerade sinnvoll sind, und die erste Bewegung braucht ein bis fünf Bedienhandlungen.
 Der Aufwand liegt fast ganz in der einmaligen Einrichtung des PCs.
-% DB: G1@f147485 corvis/docs/01-A-Installation.md:38-77 (Schritte 1-3 mit sudo im Terminal). Nils 09.12. (B7): vordefinierte Befehle, gehen ohne Vorwissen, aber eingrenzen.
+% DB: G1@4db1678 corvis/docs/01-A-Installation.md:38-77 (Schritte 1-3 mit sudo im Terminal). Nils 09.12. (B7): vordefinierte Befehle, gehen ohne Vorwissen, aber eingrenzen.
 Ihre Schritte sind feste Befehle aus der Anleitung, die nacheinander in ein Terminal eingegeben werden, die ersten drei mit Administratorrechten.
 Robotikwissen verlangen sie nicht, wohl aber Zugang zu einem Terminal mit diesen Rechten. Für die Bedienung nach dem Start gilt \anf*{laienbedienung} damit ohne Einschränkung, für die Einrichtung mit dieser Voraussetzung.
 Die zusätzlichen Handlungen am Roboter sind gewollt, denn sie verlangen bewusste Entscheidungen vor einer Bewegung der echten Hardware.
@@ -569,7 +569,7 @@ Damit ist jede Funktion einer einzeln startbaren Einheit zugeordnet.
 Die Dokumentation der Umgebung beschreibt alle 19 Funktionsknoten, 18 davon in einer gemeinsamen Übersicht der Knoten und Kanäle, den Knoten der Hände in einem eigenen Dokument.
 Die Schnittstellen nach außen, also die Programmierschnittstelle der Arme und die Kanäle der Bedienwege, sind ebenfalls dort beschrieben.
 % 10.12.2026 (Nils): Vollständigkeit der Dokumentation wird separat geprüft, hier keine eigene Prüfung.
-% DB: G1@f147485 corvis/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
+% DB: G1@4db1678 corvis/setup.py console_scripts: 25 Einträge = 19 Funktionsknoten + 5 Diagnosewerkzeuge mit 6 Einträgen (sim_dds_check, Alias dds_check,
 %     sim_arm_wiggle, sim_goal_probe, sim_arm_monitor, sim_leg_hold; Alias nicht doppelt gezählt).
 %     Startdateien corvis/launch: robot_state_, manipulation_, hand_, teleoperation_, navigation_launcher.launch.py (+ bringup_sim/real).
 %     Doku: corvis/docs/05-T-Nodes-und-Topics.md nennt 18 von 19 Knoten (inspire_hand fehlt), inspire_hand in 22-A/22-T-Inspire-Haende.md;
@@ -644,7 +644,7 @@ Die Versuche belegen die Umgebung nur innerhalb der folgenden Grenzen.
   %\item \textbf{Not-Halt im Gehen:} Am Roboter wurde der Not-Halt nur im Stand ausgelöst. Ob der G1 bei einem Not-Halt während des Gehens stabil bleibt, ist offen.
   %Entfernt weil das so nicht stimmt. Bei den tests ja, aber ich hab beim Videodreh den Not-Halt einmal getriggert und er ist dann stehen geblieben
   \item \textbf{Bedienung:} Der Bedienaufwand ist technisch gezählt. Wie Personen ohne Vorerfahrung mit der Umgebung zurechtkommen, ist nicht untersucht.
-% DB: G1@f147485 corvis/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
+% DB: G1@4db1678 corvis/docs/12-A-Handy.md:23 („Android-Handy mit Chrome. iOS kann kein Web Bluetooth.“). Nils 09.12. (B3): nicht „nur Chrome“ behaupten.
   \item \textbf{Smartphone:} Der Bedienweg braucht einen Browser mit Web Bluetooth und steht laut Projektdokumentation deshalb unter iOS nicht zur Verfügung. Erprobt ist er mit Chrome unter Android.
   \item \textbf{Aufgaben und Modularität:} Eine neue Aufgabe und die Anbindung eines externen Projekts sind nur am Aufbau analysiert, nicht als eigener Versuch gezeigt.
 \end{itemize}
