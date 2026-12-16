@@ -99,47 +99,108 @@ def overfull_fuer(dateien):
     return out
 
 
-def reihenfolge():
-    """Prüft im PDF, dass jede Abbildung und Tabelle nach ihrem ersten Textverweis steht, höchstens eine Seite später."""
+def _objektlage(lines, art, nr):
+    """-> (y_oben, y_unten) des Gleitobjekts auf der Seite oder None."""
+    rx = re.compile(rf"^{art}\s+{re.escape(nr)}\.?:")
+    cap = [l for l in lines if rx.match(l[4])]
+    if not cap:
+        return None
+    c = cap[0]
+    breite = max((l[2] - l[0]) for l in lines) if lines else 400
+    body = lambda l: (l[3] - l[1]) >= 10.3 and (l[2] - l[0]) > 0.6 * breite and l[1] > 60
+    srt = sorted(lines, key=lambda l: l[1])
+    unten = c[3]
+    for l in srt:                                         # Folgezeilen der Bildunterschrift
+        if l[1] > unten and l[1] - unten < 6 and abs((l[3] - l[1]) - (c[3] - c[1])) < 0.5:
+            unten = l[3]
+    if art == "Abbildung":
+        oben = max((l[3] for l in srt if l[3] < c[1] and body(l)), default=60.0)
+        kurz = [l[3] for l in srt if oben < l[3] < c[1] - 30 and (l[3] - l[1]) >= 9.5 and abs(l[0] - c[0]) < 3 and l[1] - oben < 25]
+        return max(kurz, default=oben), unten          # auch kurze letzte Absatzzeilen über der Abbildung
+    for l in srt:                                         # Tabelle: Zeilen unter der Überschrift bis zum Fließtext
+        if l[1] > unten:
+            if body(l) and l[1] - unten > 8:
+                break
+            unten = max(unten, l[3])
+    return c[1], unten
+
+
+def _textzeilen(lines, y0, y1):
+    breite = max((l[2] - l[0]) for l in lines) if lines else 400
+    return sum(1 for l in lines if y0 < l[1] < y1 and (l[3] - l[1]) >= 10.3 and (l[2] - l[0]) > 0.3 * breite)
+
+
+def reihenfolge(direkt=5):
+    """Regeln Nils 16.12.2026: Verweis zuerst, Objekt höchstens eine Seite später. Steht das Objekt vor dem
+    ersten Verweis, muss der Verweis direkt danach kommen (höchstens `direkt` Textzeilen nach dem Objekt,
+    auch über den Seitenwechsel). Objekte im Anhang, auf die der Haupttext verweist, sind ausgenommen.
+    Listet außerdem Seiten mit mehreren Gleitobjekten und die Textzeilen zwischen ihnen."""
     from pypdf import PdfReader
     labels = PdfReader(str(PDF)).page_labels
     idx = seiten_index()
     aux = (BUILD / "main.aux").read_text(encoding="utf-8", errors="replace")
     objs = re.findall(r"\\newlabel\{((?:fig|tab):[^}]+)\}\{\{([^}]*)\}\{([^}]*)\}", aux)
     seiten = {i: zeilen(i)[2] for i in sorted(idx.values())}
-    probleme = 0
+    probleme, je_seite = 0, {}
+    bereiche = {}                                         # Objekte je Seite: Verweise darin (z. B. in Captions) zählen nicht
     for lab, nr, _ in objs:
         art = "Abbildung" if lab.startswith("fig") else "Tabelle"
-        rx_cap = re.compile(rf"^{art}\s+{re.escape(nr)}[:.]")
-        rx_ref = re.compile(rf"(?:{art}(?:en)?|Abb\.|Tab\.)\s+(?:\S+\s+(?:und|bis)\s+)?{re.escape(nr)}(?!\d)")
-        cap = ref = None
         for i, lines in seiten.items():
-            txt, pos = "", []
-            for l in sorted(lines, key=lambda l: l[1]):
-                if cap is None and rx_cap.match(l[4]):
-                    cap = (i, l[1])
-                pos.append((len(txt), l[1]))
-                txt += l[4] + " "
+            l = _objektlage(lines, art, nr)
+            if l:
+                bereiche.setdefault(i, []).append(l)
+                break
+    for lab, nr, _ in objs:
+        art = "Abbildung" if lab.startswith("fig") else "Tabelle"
+        rx_ref = re.compile(rf"(?:{art}(?:en)?|Abb\.|Tab\.)\s+(?:\S+\s+(?:und|bis)\s+)?{re.escape(nr)}(?!\d)")
+        lage = ref = None
+        for i, lines in seiten.items():
+            if lage is None:
+                l = _objektlage(lines, art, nr)
+                if l:
+                    lage = (i, l)
             if ref is None:
+                txt, pos = "", []
+                for z in sorted(lines, key=lambda z: z[1]):
+                    pos.append((len(txt), z[1]))
+                    txt += z[4] + " "
                 for m in rx_ref.finditer(txt):
                     if txt[m.end():m.end() + 1] == ":":
                         continue
-                    ref = (i, max(y for o, y in pos if o <= m.start()))
+                    y = max(yy for o, yy in pos if o <= m.start())
+                    if any(o - 1 <= y <= u + 1 for o, u in bereiche.get(i, [])):
+                        continue
+                    ref = (i, y)
                     break
-        if cap is None or ref is None:
-            print(f"{art} {nr} ({lab}): " + ("Bildunterschrift" if cap is None else "Textverweis") + " im PDF nicht gefunden")
+        if lage is None or ref is None:
+            print(f"{art} {nr} ({lab}): " + ("Objekt" if lage is None else "Textverweis") + " im PDF nicht gefunden")
             probleme += 1
             continue
-        d = cap[0] - ref[0]
-        if d < 0 or (d == 0 and cap[1] < ref[1]):
-            msg = "steht VOR dem ersten Verweis"
-        elif d > 1:
-            msg = f"steht {d} Seiten nach dem ersten Verweis"
-        else:
+        je_seite.setdefault(lage[0], []).append((lage[1][0], lage[1][1], f"{art} {nr}"))
+        ps, (oben, unten) = lage[0], lage[1]
+        anhang = re.match(r"^[A-Z]\.", nr) is not None
+        vor = ref[0] > ps or (ref[0] == ps and ref[1] < oben)
+        if not vor:
+            d = ps - ref[0]
+            if d > 1 and not anhang:
+                probleme += 1
+                print(f"{art} {nr} ({lab}): steht {d} Seiten nach dem ersten Verweis (Verweis S. {labels[ref[0]]}, Objekt S. {labels[ps]})")
             continue
-        probleme += 1
-        print(f"{art} {nr} ({lab}): {msg} (Verweis S. {labels[ref[0]]}, Objekt S. {labels[cap[0]]})")
-    print(f"Reihenfolge: {len(objs)} Abbildungen/Tabellen geprüft, {probleme} auffällig")
+        # Objekt vor dem Verweis: Textzeilen zwischen Objektende und Verweis zählen
+        if ref[0] == ps:
+            n = _textzeilen(seiten[ps], unten, ref[1])
+        else:
+            n = _textzeilen(seiten[ps], unten, 1e9) + sum(_textzeilen(seiten[i], 0, 1e9) for i in range(ps + 1, ref[0])) \
+                + _textzeilen(seiten[ref[0]], 0, ref[1])
+        if n > direkt:
+            probleme += 1
+            print(f"{art} {nr} ({lab}): steht VOR dem ersten Verweis, {n} Textzeilen bis zum Verweis (Objekt S. {labels[ps]}, Verweis S. {labels[ref[0]]})")
+    for i in sorted(je_seite):
+        ob = sorted(je_seite[i])
+        if len(ob) > 1 and re.match(r"^\d+$", str(labels[i])):
+            zw = ", ".join(f"{_textzeilen(seiten[i], a[1], b[0])} Textzeilen zwischen {a[2]} und {b[2]}" for a, b in zip(ob, ob[1:]))
+            print(f"S. {labels[i]}: {len(ob)} Objekte ({zw})")
+    print(f"Reihenfolge: {len(objs)} Abbildungen/Tabellen geprüft, {probleme} Verstöße gegen die Verweisregel")
 
 
 def main():

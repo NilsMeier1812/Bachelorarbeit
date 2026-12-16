@@ -141,5 +141,24 @@
 % Ändert nur die Platzierungszähler, nicht Captions, Abstände oder Verzeichnisse der FAPS-Vorlage.
 % 15.12. (Nils): Regel „ein Gleitobjekt je Seite“ abgeschaltet, Nils ordnet Abbildungen von Hand an und darf Ausnahmen machen.
 % \setcounter{totalnumber}{1}
+\usepackage{flafter} % 16.12. (Nils): Gleitobjekte nie vor der Stelle im Text, an der sie stehen (also nie vor dem Verweis davor)
 % \setcounter{topnumber}{1}
 % \setcounter{bottomnumber}{1}
+
+% --- Verweise auf Abbildungen und Tabellen sichtbar machen (Nils 16.12.2026, nur zum Prüfen der Anordnung) ---
+% \baverweisetrue: jeder \ref auf fig:/tab: erscheint orange hinterlegt mit der Seite des Objekts dahinter,
+% z. B. „Abbildung [4.2 → S. 27]“. Vor der Abgabe wieder auf \baverweisefalse stellen.
+\newif\ifbaverweise
+\baverweisefalse
+\makeatletter
+\def\ba@refpre#1:#2\@nil{#1}
+\AddToHook{begindocument/end}{%
+  \ifbaverweise
+    \let\ba@origref\ref
+    \renewcommand*{\ref}[1]{%
+      \edef\ba@tmp{\ba@refpre#1:\@nil}%
+      \ifboolexpr{test {\ifdefstring{\ba@tmp}{fig}} or test {\ifdefstring{\ba@tmp}{tab}}}%
+        {\begingroup\setlength{\fboxsep}{1pt}\colorbox{baAkzent!30}{\ba@origref{#1}\,{\scriptsize$\rightarrow$\,S.\,\pageref*{#1}}}\endgroup}%
+        {\ba@origref{#1}}}%
+  \fi}
+\makeatother
