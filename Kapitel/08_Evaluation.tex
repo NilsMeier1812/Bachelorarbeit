@@ -199,25 +199,26 @@ Ausgewertet werden dabei Genauigkeit und Präzision der Handlage.
 Die Genauigkeit umfasst die Richtigkeit, also wie nahe der Mittelwert vieler Ergebnisse am richtigen Wert liegt, und die Präzision, also wie nahe die Ergebnisse untereinander liegen \cite{DINISO5725Teil1}\ev{DINISO5725Teil1.01,DINISO5725Teil1.02}.
 Für den Arm ist der Abstand der Hand zum Ziel ein Maß für die Genauigkeit, der Abstand zwischen wiederholten Läufen im selben Betrieb ein Maß für die Präzision.
 Für die Präzision werden deshalb die Läufe am Roboter und die Läufe in der Simulation untereinander verglichen.
-Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Erreichen der Pose zusätzlich auf dieselbe Dauer normiert.
+Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs wird jede Fahrt vom Beginn bis zum Ende der Bewegung zusätzlich auf dieselbe Dauer normiert. Die Bewegung gilt als beendet, sobald alle Gelenke des rechten Arms bis zur nächsten Fahrt innerhalb von 0,2° ihres Endwerts bleiben.
 % Messreihen zum Bahnplaner am 09.12. nach sec:eval_sicherheit verschoben (Nils, Gutachten C2).
 
 \paragraph*{Ergebnisse}
 Alle 20 Läufe erreichten jede Pose der Folge.
 % 09.12. (Nils): Balkendiagramm v7-hand-ende (Werte wie Tabelle tab:v7) durch den Gelenkwinkelverlauf fig:v7_verlauf ersetzt.
 
-% Daten: Fahrtdauer v7_sim_real/vergleiche/*/summary.json (schrittdauer); Verlauf normiert: v7_sim_real/normiert/ (v7_normiert.py, paare_schritte.csv, summary.json),
-%   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
-Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s in der Simulation und 3,4\,s am Roboter.
+% Daten (17.12., normiert auf t_E): Daten/kap8/v7_normiert_tE/ (v7_normiert_tE.py, paare_schritte.csv, summary.json, t_ende_bewegung.json), 101 Phasenpunkte je Fahrt, 100 Paare.
+%   Mittel je Gelenk (Median) 0,39-1,93°, Maximum 14,81° (Ellbogen), Hand unterwegs max. im Median 24,7-50,0 mm (Fahrten 2-6). Dauer Pose 1 bis t_E (Median) 4,84 s Sim / 3,59 s Roboter.
+%   Vorher (bis Meldung „reached“, v7_sim_real/normiert/): 0,4-1,8°, max. 11,3°, 19-46 mm, Dauer 4,7 / 3,4 s. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
+Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,8\,s in der Simulation und 3,6\,s am Roboter.
 % 17.12. (Nils, Doc F1 b): Abbildung auf normierte Zeit umgestellt, Abweichung darunter.
 Abbildung~\ref{fig:v7_verlauf} trägt die Gelenkwinkel dieser Fahrt deshalb über dem Fortschritt der Fahrt auf.
-Bei 0\,\% beginnt die Fahrt, bei 100\,\% endet die Bewegung zum Zeitpunkt $t_\mathrm{E}$. Ab dann bleiben beide Gelenke innerhalb von 0,2° ihres Endwerts.
+Bei 0\,\% beginnt die Fahrt, bei 100\,\% endet die Bewegung zum Zeitpunkt $t_\mathrm{E}$.
 Die untere Hälfte zeigt für jedes Gelenk die Abweichung des Roboters von der Simulation, gemittelt über die zehn Läufe.
 
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/v7-verlauf}
-  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}). Gezeigt sind je zehn Läufe, gemessen mit den Gelenkwinkelgebern, für a) die Nickachse der Schulter und b) den Ellbogen. Die Zeitachse ist auf die Dauer der Fahrt normiert: 0\,\% ist ihr Beginn, 100\,\% das Ende der Bewegung $t_\mathrm{E}$, ab dem beide Gelenke innerhalb von 0,2° ihres Endwerts bleiben. Die untere Hälfte zeigt die Abweichung Roboter minus Simulation, gemittelt über die zehn Läufe je Seite.}
+  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}). Gezeigt sind je zehn Läufe, gemessen mit den Gelenkwinkelgebern, für a) die Nickachse der Schulter und b) den Ellbogen. Die Zeitachse ist auf die Dauer der Fahrt normiert: 0\,\% ist ihr Beginn, 100\,\% das Ende der Bewegung $t_\mathrm{E}$, ab dem alle Gelenke des Arms innerhalb von 0,2° ihres Endwerts bleiben. Die untere Hälfte zeigt die Abweichung Roboter minus Simulation, gemittelt über die zehn Läufe je Seite.}
   \label{fig:v7_verlauf}
 \end{figure}
 
@@ -231,9 +232,9 @@ Während der Fahrt bleibt der Roboter hinter der Simulation zurück. An der Schu
 Kurz vor dem Ende der Bewegung holt er diesen Rückstand weitgehend auf, und ab $t_\mathrm{E}$ bleibt die Abweichung gleich.
 Am Ende liegen Schulter und Ellbogen damit rund 1,2° neben der Simulation.
 In den Winkelverläufen selbst ist dieser Unterschied kaum zu sehen. Erst die untere Hälfte zeigt ihn als Abweichung, die nach $t_\mathrm{E}$ nicht auf null zurückgeht.
-Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,8° ab und höchstens um 11°, am meisten am Ellbogen.
+Mit normierter Dauer weichen die Gelenkwinkel des rechten Arms im Mittel um 0,4 bis 1,9° ab und höchstens um 15°, am meisten am Ellbogen.
 Ohne Normierung wären es bis zu 42°, weil ein Arm dann schon weiter ist als der andere.
-Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 19 bis 46\,mm und ist damit größer als an den Endlagen.
+Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurück im Median 25 bis 50\,mm und ist damit größer als an den Endlagen.
 
 Für das Ende jeder Fahrt nennt Tabelle~\ref{tab:v7} je Pose, wie weit die Hand vom Ziel und von der Hand im jeweils anderen Lauf entfernt ist.
 

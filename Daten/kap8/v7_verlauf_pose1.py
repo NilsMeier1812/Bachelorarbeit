@@ -3,7 +3,7 @@ Eigenleistung, Claude für Nils, 09.12.2026, am 17.12.2026 auf Wunsch von Nils a
 Aufruf (aus Daten/kap8): python3 v7_verlauf_pose1.py
 Liest uni-2026-12-07/v7_sim_real.zip (Läufe vor 15:40 = Roboter, danach = Simulation), je Lauf ist.csv.gz und
 ereignisse.csv. Schritt 1 = Fahrt von der Startpose zur Pose 1 (vorne in Brusthöhe). Fortschritt p = (t - t_executing)
-/ (t_E - t_executing), t_E = Ende der Bewegung (beide Gelenke bleiben danach innerhalb 0,2° ihres Endwerts;
+/ (t_E - t_executing), t_E = Ende der Bewegung (alle sieben Gelenke des rechten Arms bleiben danach innerhalb 0,2° ihres Endwerts;
 Nils 17.12.: die Meldung „reached“ kommt am Roboter bei 95 bis 96 %, in der Simulation bei 97 bis 99 % der Bewegung), 0 bis 108 % in Schritten von 1 %, linear interpoliert, Winkel in Grad.
 Schreibt v7_verlauf_pose1_sim.csv und _real.csv (je Lauf, durch nan getrennt) sowie _diff.csv
 (Mittel Roboter minus Mittel Simulation je Prozentpunkt)."""
@@ -20,10 +20,11 @@ def lese(r):
     ex = [float(e["t_s"]) for e in ev if e["quelle"] == "status" and '"executing"' in e["inhalt"]]
     rc = [float(e["t_s"]) for e in ev if e["quelle"] == "status" and '"reached"' in e["inhalt"]]
     t0, t2 = ex[1], ex[2]
-    # Ende der Bewegung t_E: ab hier bleiben Schulter und Ellbogen bis zum nächsten Schritt innerhalb 0,2° ihres Endwerts
-    pts = [(float(d["t_s"]), math.degrees(float(d["q_r_shoulder_pitch"])), math.degrees(float(d["q_r_elbow"]))) for d in rd if t0 <= float(d["t_s"]) <= t2]
-    fs, fe = pts[-1][1], pts[-1][2]
-    tE = next(p[0] for i, p in enumerate(pts) if all(abs(q[1]-fs) < 0.2 and abs(q[2]-fe) < 0.2 for q in pts[i:]))
+    # Ende der Bewegung t_E: ab hier bleiben alle sieben Gelenke des rechten Arms bis zum nächsten Schritt innerhalb 0,2° ihres Endwerts
+    J = ["shoulder_pitch", "shoulder_roll", "shoulder_yaw", "elbow", "wrist_roll", "wrist_pitch", "wrist_yaw"]
+    pts = [(float(d["t_s"]), [math.degrees(float(d["q_r_" + j])) for j in J]) for d in rd if t0 <= float(d["t_s"]) <= t2]
+    fin = pts[-1][1]
+    tE = next(p[0] for i, p in enumerate(pts) if all(abs(v - f) < 0.2 for q in pts[i:] for v, f in zip(q[1], fin)))
     return rd, t0, tE, t2
 N=int(PMAX*100)
 P=[i/100 for i in range(N+1)]
