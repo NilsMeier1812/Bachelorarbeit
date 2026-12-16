@@ -368,13 +368,6 @@ Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und 
 Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer Schwerkraftvorsteuerung, die die Bibliothek Pinocchio aus dem Starrkörpermodell berechnet \cite{Carpentier2019}\ev{Carpentier2019.01}.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:759-776,1148-1183,1433-1461,1463-1491,1601-1633,4111-4149 @65aaaa0, g1pilot/launch/bringup_real.launch.py:114-143 @65aaaa0, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @65aaaa0
 
-\begin{figure}[H]
-  \centering
-  \input{Bilder/tikz/armregler-regelkette}
-  \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
-  \label{fig:regelkette}
-\end{figure}
-
 Der Realbetrieb ist vorsichtiger ausgelegt als die Simulation: Hand und Ellbogen bewegen sich höchstens mit 0,25 statt 0,5\,m/s, und die Arme sind weicher eingestellt.
 Alle Auslegungswerte stellt Tabelle~\ref{tab:arm_auslegung} in \anh{armregler} gegenüber.
 Die Gewichtsrampe setzt das Übernehmen nach Abbildung~\ref{fig:armuebergabe} um und blendet im Realbetrieb über 2,0\,s vom Onboard-Regler zur eigenen Regelung über. In der Simulation fehlt der Onboard-Regler, sodass das Gewicht springt.
@@ -382,6 +375,13 @@ Die Schnittstelle arm\_sdk umfasst auch die Taillengelenke \cite{UnitreeSDK2PyG1
 Deshalb hält der Armregler die Taille im Realbetrieb selbst in ihrer Stellung, auch im Not-Halt, und erst der Voll-Notaus gibt sie frei.
 Im Not-Halt fällt die Steifigkeit der Arme auf null, nur eine Dämpfung bremst sie, und ein Einschaltbefehl wird bis zur Quittierung ignoriert.
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:227,242,1155-1183,1251-1273,1309-1349,1351-1401,1463-1534,1774-1800,1821-1859,1861-1944,2223-2316 @b58d319, g1pilot/g1pilot/manipulation/waist_hold.py:1-50 @b58d319
+
+\begin{figure}[H]
+  \centering
+  \input{Bilder/tikz/armregler-regelkette}
+  \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
+  \label{fig:regelkette}
+\end{figure}
 
 \subsection{Kollisionsmodell}
 \label{sec:kollisionsmodell}
