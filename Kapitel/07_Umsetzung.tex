@@ -261,8 +261,8 @@ Dann geht der Ersatzregler kurz vom Stehen ins Gehen, und die Policy fängt den 
 Sobald der Roboter wieder ruhig ist, kehrt er selbsttätig ins Stehen zurück, spätestens nach 3\,s.
 Das Dämpfen ist zugleich der Zustand des Voll-Notaus (Abbildung~\ref{fig:betriebszustaende}) und schaltet den Armregler ab.
 Der normale Not-Halt schaltet wie im Realbetrieb nur die Arme weich, Taille und Beine bleiben geregelt.
-Kommt der Roboter nach einem Not-Halt im Gehen innerhalb von 4\,s nicht zum Stehen, dämpft der Ersatzregler als Rückfallebene den ganzen Roboter.
-% DB: g1pilot/g1pilot/navigation/loco_sim.py:184-186,731-745@7fe95c5 (estop_walk_max_s 4,0 s, danach _damp_all)
+Den ganzen Roboter dämpft nur der Voll-Notaus. Der Not-Halt schaltet auch dann nicht von selbst darauf um, wenn der Roboter nach einem Not-Halt im Gehen länger zum Stehen braucht.
+% 16.12. (Nils): automatischer Voll-Notaus nach 4 s entfernt (G1 656c61d, gefährlich), Basis G1 main a83a52b.
 % DB: Not-Halt nur Oberkörper, Voll-Notaus dämpft alles: g1pilot/g1pilot/navigation/loco_sim.py:531-568 @7fe95c5
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:89-98,355-429,431-466,502-517,559-566 (kein Auto-Umschalten),672-692; g1pilot/g1pilot/navigation/walk_policy.py:295,309-316 (stand_eps, Phase aus);
 %     g1pilot/g1pilot/teleoperation/demo_gui.py:1881-1907 (GREIFEN -> start_balancing, GEHEN -> start_walking); g1pilot/g1pilot/teleoperation/demo_ui.py:40-44 (Modi GEHEN/GREIFEN) @c50a8bf
