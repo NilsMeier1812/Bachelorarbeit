@@ -3,11 +3,12 @@ Eigenleistung, Claude für Nils, 09.12.2026, am 17.12.2026 auf Wunsch von Nils a
 Aufruf (aus Daten/kap8): python3 v7_verlauf_pose1.py
 Liest uni-2026-12-07/v7_sim_real.zip (Läufe vor 15:40 = Roboter, danach = Simulation), je Lauf ist.csv.gz und
 ereignisse.csv. Schritt 1 = Fahrt von der Startpose zur Pose 1 (vorne in Brusthöhe). Fortschritt p = (t - t_executing)
-/ (t_reached - t_executing), 0 bis 112 % in Schritten von 1 %, linear interpoliert, Winkel in Grad.
+/ (t_E - t_executing), t_E = Ende der Bewegung (beide Gelenke bleiben danach innerhalb 0,2° ihres Endwerts;
+Nils 17.12.: die Meldung „reached“ kommt am Roboter bei 95 bis 96 %, in der Simulation bei 97 bis 99 % der Bewegung), 0 bis 108 % in Schritten von 1 %, linear interpoliert, Winkel in Grad.
 Schreibt v7_verlauf_pose1_sim.csv und _real.csv (je Lauf, durch nan getrennt) sowie _diff.csv
 (Mittel Roboter minus Mittel Simulation je Prozentpunkt)."""
 import csv, gzip, io, math, zipfile, sys
-PMAX=1.12  # danach beginnt in der Simulation die nächste Fahrt (ab 112 %)
+PMAX=1.08  # danach beginnt in der Simulation die nächste Fahrt (ab rund 109 % von t_E)
 Z = zipfile.ZipFile("uni-2026-12-07/v7_sim_real.zip")
 PRE = "v7_sim_real/aufzeichnungen/"
 runs = sorted({n[len(PRE):].split("/")[0] for n in Z.namelist() if n.startswith(PRE) and n[len(PRE):].count("/") >= 1})
@@ -18,7 +19,12 @@ def lese(r):
     ev = list(csv.DictReader(l for l in io.StringIO(Z.read(f"{PRE}{r}/ereignisse.csv").decode()) if not l.startswith("#")))
     ex = [float(e["t_s"]) for e in ev if e["quelle"] == "status" and '"executing"' in e["inhalt"]]
     rc = [float(e["t_s"]) for e in ev if e["quelle"] == "status" and '"reached"' in e["inhalt"]]
-    return rd, ex[1], rc[1], (ex[2] if len(ex)>2 else None)
+    t0, t2 = ex[1], ex[2]
+    # Ende der Bewegung t_E: ab hier bleiben Schulter und Ellbogen bis zum nächsten Schritt innerhalb 0,2° ihres Endwerts
+    pts = [(float(d["t_s"]), math.degrees(float(d["q_r_shoulder_pitch"])), math.degrees(float(d["q_r_elbow"]))) for d in rd if t0 <= float(d["t_s"]) <= t2]
+    fs, fe = pts[-1][1], pts[-1][2]
+    tE = next(p[0] for i, p in enumerate(pts) if all(abs(q[1]-fs) < 0.2 and abs(q[2]-fe) < 0.2 for q in pts[i:]))
+    return rd, t0, tE, t2
 N=int(PMAX*100)
 P=[i/100 for i in range(N+1)]
 def interp(ts,vs,p):
@@ -52,4 +58,4 @@ with open("v7_verlauf_pose1_diff.csv","w") as f:
         a=[mean['real'][k][i] for k in (0,1)]; b=[mean['sim'][k][i] for k in (0,1)]
         if None in a or None in b: continue
         f.write(f"{p*100:.0f},{a[0]-b[0]:.2f},{a[1]-b[1]:.2f}\n")
-print('Endwerte (112 %):', open('v7_verlauf_pose1_diff.csv').read().split()[-1])
+print('Endwerte (108 %):', open('v7_verlauf_pose1_diff.csv').read().split()[-1])

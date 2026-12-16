@@ -2,14 +2,15 @@
 % Eigene Darstellung (Eigenleistung), seit 09.12.2026 (Nils) statt Balkendiagramm v7-hand-ende.tex,
 %   17.12.2026 (Nils, Doc F1 Variante b): Zeit auf den Fortschritt der Fahrt normiert, darunter Abweichung Roboter minus Simulation.
 % Daten: Daten/kap8/v7_verlauf_pose1_sim.csv, _real.csv und _diff.csv, erzeugt mit Daten/kap8/v7_verlauf_pose1.py aus
-%   Daten/kap8/uni-2026-12-07/v7_sim_real.zip (je 10 Läufe). 100 % = Meldung „Ziel erreicht“ (t_Z), Achse bis 112 %,
-%   weil danach in der Simulation die nächste Fahrt beginnt. Endwerte der Abweichung bei 112 %: Schulter 1,26°, Ellbogen 1,19°.
+%   Daten/kap8/uni-2026-12-07/v7_sim_real.zip (je 10 Läufe). 100 % = Ende der Bewegung t_E (Nils 17.12.: statt Meldung „Ziel erreicht“,
+%   die vor dem Stillstand kommt), Achse bis 108 %, weil danach in der Simulation die nächste Fahrt beginnt.
+%   Abweichung bei 108 %: Schulter 1,25°, Ellbogen 1,18°.
 % Stil: ba-grafik.tex (ba plot). Nicht skalieren.
 \begin{tikzpicture}[ba]
   \foreach \spalte/\titel/\ylab/\ymin/\ymax/\dx in {schulter/{a) Schulter, Nickachse}/{Schulter in Grad}/-40/25/0,
                                                 ellbogen/{b) Ellbogen}/{Ellbogen in Grad}/20/55/8.3} {
     \begin{axis}[ba plot, no markers, unbounded coords=jump, name=ax, at={(\dx cm,0)},
-        width=7.5cm, height=4.6cm, xmin=0, xmax=112, ymin=\ymin, ymax=\ymax,
+        width=7.5cm, height=4.6cm, xmin=0, xmax=108, ymin=\ymin, ymax=\ymax,
         xtick={0,20,40,60,80,100}, xticklabels={}, ylabel={\ylab},
         legend pos=north east, legend cell align=left]
       \addplot[baBlau, line width=0.5pt] table[x=p, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_sim.csv};
@@ -18,11 +19,11 @@
       \draw[baGrau, dash pattern=on 2pt off 1.5pt] (axis cs:100,\ymin) -- (axis cs:100,\ymax);
     \end{axis}
     \begin{axis}[ba plot, no markers, name=dx, at={(\dx cm,-2.75cm)},
-        width=7.5cm, height=3.2cm, xmin=0, xmax=112, ymin=-2, ymax=6,
+        width=7.5cm, height=3.2cm, xmin=0, xmax=108, ymin=-2, ymax=6,
         xtick={0,20,40,60,80,100}, ytick={0,4},
         xlabel={Fortschritt der Fahrt in \%}, ylabel={Abw. in Grad}]
       \draw[baGrau, dash pattern=on 2pt off 1.5pt] (axis cs:100,-2) -- (axis cs:100,6);
-      \node[anchor=north west, font=\footnotesize, inner sep=1pt] at (axis cs:100.8,6) {$t_\mathrm{Z}$};
+      \node[anchor=north west, font=\footnotesize, inner sep=1pt] at (axis cs:100.8,6) {$t_\mathrm{E}$};
       \addplot[baAkzent, line width=0.7pt] table[x=p, y=\spalte, col sep=comma] {Daten/kap8/v7_verlauf_pose1_diff.csv};
     \end{axis}
     \node[ba teiltitel, anchor=north] at ([yshift=-1mm]dx.outer south) {\titel};
