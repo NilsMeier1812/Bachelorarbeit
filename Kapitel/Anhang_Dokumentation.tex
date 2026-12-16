@@ -22,7 +22,7 @@ Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Schritte der Inbetriebnahme bis zur laufenden Simulation]{Schritte der Inbetriebnahme vom frisch eingerichteten Linux-PC bis zur laufenden Simulation, nummeriert wie in der Installationsanleitung.}
+    \caption[Schritte der Inbetriebnahme bis zur laufenden Simulation]{Schritte der Inbetriebnahme vom frisch eingerichteten Linux-PC bis zur laufenden Simulation, nummeriert wie in der Installationsanleitung. Die rechte Spalte gibt je Schritt nur einen Auszug des Befehls wieder.}
     \label{tab:anh_inbetriebnahme}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{1.4cm}|L|>{\raggedright\arraybackslash}p{4.6cm}|}\hline
         \tabkopfzeile \tabkopf{Schritt} & \tabkopf{Tätigkeit} & \tabkopf{Befehl (Auszug)}\\\hline
@@ -79,7 +79,7 @@ Er legt dafür ein eigenes Verbindungsprofil ohne Gateway an, sodass WLAN und an
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Optionen des Startmenüs je Betriebsart]{Optionen des Startmenüs je Betriebsart.}
+    \caption[Optionen des Startmenüs je Betriebsart]{Optionen des Startmenüs je Betriebsart. Für den echten Roboter entfällt die Wahl der Lauf-Policy, dafür verlangt das Menü bei jedem Start eine Sicherheitsbestätigung.}
     \label{tab:anh_startmenue}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.8cm}|L|L|}\hline
         \tabkopfzeile \tabkopf{Option} & \tabkopf{Simulation} & \tabkopf{Echter Roboter}\\\hline
@@ -104,7 +104,7 @@ Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie T
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Namensvorsätze der Szenenobjekte und ihre Wirkung]{Namensvorsätze der Szenenobjekte und was der Generator daraus macht.}
+    \caption[Namensvorsätze der Szenenobjekte und ihre Wirkung]{Namensvorsätze der Szenenobjekte und ihre Wirkung. Allein der Anfang des Namens legt fest, was der Generator beim Start aus einem Objekt macht.}
     \label{tab:anh_szenen}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|>{\raggedright\arraybackslash}p{2.6cm}|L|}\hline
         \tabkopfzeile \tabkopf{Vorsatz} & \tabkopf{Bedeutung} & \tabkopf{Wirkung im Generator}\\\hline
@@ -141,7 +141,7 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Felder eines Hand-Profils]{Felder eines Hand-Profils in der Datei \texttt{hand.yaml}.}
+    \caption[Felder eines Hand-Profils]{Felder eines Hand-Profils in der Datei \texttt{hand.yaml}. Die Felder unter \texttt{mount} legen fest, wie die Hand am Flansch des Arms sitzt.}
     \label{tab:anh_handprofil}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.2cm}|L|}\hline
         \tabkopfzeile \tabkopf{Feld} & \tabkopf{Bedeutung}\\\hline
@@ -175,7 +175,7 @@ Rechts schaltet AUTO NAV die autonome Navigation ein, deren Ziel in RViz gesetzt
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-gehen.png}
-    \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts).}
+    \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts). Links steuern ein Knopf zum Ziehen oder gehaltene Pfeile den Roboter, rechts wird das Ziel in RViz gesetzt oder als Station gewählt.}
     \label{fig:anh_gehen}
 \end{figure}
 
@@ -205,14 +205,14 @@ Eingeklappt unter „Erweitert“ liegen die Griffkraft für alle Finger und das
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-haende.png}
-    \caption[Seite Hände der Bedienoberfläche]{Arbeitsfläche der Bedienoberfläche mit der Seite Hände für beide Inspire-Hände, je Finger ein Schieber für die Sollstellung mit Anzeige von Öffnung und Kraft.}
+    \caption[Seite Hände der Bedienoberfläche]{Seite Hände der Bedienoberfläche für beide Inspire-Hände. Je Finger stellt ein Schieber die Sollstellung ein, daneben stehen die gemessene Öffnung als Balken und die gemessene Kraft.}
     \label{fig:anh_haende}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-greifen-controller.png}
-    \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen in der Ansicht Controller mit Zustand des Controllers, Posen und Belegung (links) sowie Pose-Schnellwahl und Abläufen (rechts).}
+    \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen, Ansicht Controller. Links stehen Zustand des Controllers, Posen und Belegung, rechts die Pose-Schnellwahl mit 16 Plätzen und die Abläufe.}
     \label{fig:anh_controller_ansicht}
 \end{figure}
 
@@ -248,7 +248,7 @@ Das Fenster ordnet die Tasten nach Aufgaben statt nach Modi: Hand wählen und be
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-belegung.png}
-    \caption[Fenster mit der Belegung des PS4-Controllers]{Fenster der Bedienoberfläche mit der Belegung des PS4-Controllers, gegliedert nach Aufgaben.}
+    \caption[Fenster mit der Belegung des PS4-Controllers]{Fenster mit der Belegung des PS4-Controllers, gegliedert nach Aufgaben. Die Bedienoberfläche zeigt es nur bei angeschlossenem Controller.}
     \label{fig:anh_belegung_fenster}
 \end{figure}
 
@@ -279,7 +279,7 @@ Abbildung~\ref{fig:anh_handy_zugang} zeigt das Fenster der Bedienoberfläche fü
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
     \includegraphics[width=0.5\textwidth]{Bilder/kap7/gui-handy-zugang.png}
-    \caption[Fenster zum Koppeln des Smartphones]{Fenster der Bedienoberfläche zum Koppeln des Smartphones mit Verbindungsstand, QR-Code der Webseite, Kopplung als Bediener oder nur zur Ansicht und den gekoppelten Geräten.}
+    \caption[Fenster zum Koppeln des Smartphones]{Fenster zum Koppeln des Smartphones. Von oben nach unten zeigt es den Verbindungsstand, den QR-Code der Webseite, die Kopplung als Bediener oder nur zur Ansicht und die gekoppelten Geräte.}
     \label{fig:anh_handy_zugang}
 \end{figure}
 
@@ -303,7 +303,7 @@ Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone 
     \centering
     % Bildschirmfoto von Nils (14.12.2026) vom Smartphone, Stand BA-Stable, verbunden mit der Simulation
     \includegraphics[width=0.38\textwidth]{Bilder/kap7/handy-seite.jpg}
-    \caption[Bedienseite auf dem Smartphone]{Bedienseite auf dem Smartphone im Modus Greifen mit Steuerhoheit, unten der stets sichtbare Not-Halt.}
+    \caption[Bedienseite auf dem Smartphone]{Bedienseite auf dem Smartphone im Modus Greifen mit Steuerhoheit. Unten steht der stets sichtbare Not-Halt, den es auch ohne Steuerhoheit gibt.}
     \label{fig:anh_smartphone}
 \end{figure}
 
@@ -317,7 +317,7 @@ Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Auslösen und Quittieren von Not-Halt und Voll-Notaus]{Auslösen und Quittieren von Not-Halt und Voll-Notaus je Bedienweg.}
+    \caption[Auslösen und Quittieren von Not-Halt und Voll-Notaus]{Auslösen und Quittieren von Not-Halt und Voll-Notaus je Bedienweg. Der Controller kann einen Not-Halt absichtlich nicht quittieren, das Smartphone hat keinen Voll-Notaus.}
     \label{tab:anh_nothalt}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|L|L|L|}\hline
         \tabkopfzeile \tabkopf{Bedienweg} & \tabkopf{Not-Halt} & \tabkopf{Voll-Notaus} & \tabkopf{Quittieren}\\\hline
@@ -348,7 +348,7 @@ Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Endpunkte der Arm-API]{Endpunkte der Arm-API.}
+    \caption[Endpunkte der Arm-API]{Endpunkte der Arm-API. Die Abfragen mit GET ändern nichts am Roboter, die Befehle mit POST bewegen die Arme, speichern eine Pose oder brechen eine Bewegung ab.}
     \label{tab:anh_armapi}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.4cm}|L|}\hline
         \tabkopfzeile \tabkopf{Endpunkt} & \tabkopf{Wirkung}\\\hline

@@ -270,7 +270,7 @@ Kommt der Roboter nach einem Not-Halt im Gehen innerhalb von 4\,s nicht zum Steh
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/ersatzregler-zustaende}
-  \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
+  \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Voll-Notaus oder ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
 
@@ -549,7 +549,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
     \includegraphics[angle=90,height=3.4cm]{Bilder/kap7/hand-haken.jpg}\\[1mm]
     {\small b) Haken als eigenes Hand-Profil}
   \end{minipage}
-  \caption[Austauschbare Handausführungen des G1: Inspire-Hand und Haken]{Austauschbare Handausführungen des G1, jeweils ohne Roboter fotografiert: a) Inspire-Hand, b) gedruckter Haken als eigenes Hand-Profil.}
+  \caption[Austauschbare Handausführungen des G1: Inspire-Hand und Haken]{Austauschbare Handausführungen des G1: Inspire-Hand und Haken. Beide sind ohne Roboter fotografiert, a) die Inspire-Hand mit beweglichen Fingern, b) der gedruckte, starre Haken als eigenes Hand-Profil.}
   \label{fig:haende}
 \end{figure}
 
@@ -679,7 +679,7 @@ Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet
   \centering
   % Bildschirmfoto von Nils (10.12.2026), Simulation, Modus Greifen, Seite Arme.
   \input{Bilder/tikz/bedienoberflaeche-bereiche}
-  \caption[Bedienoberfläche von G1-CORVIS im Modus Greifen]{Bedienoberfläche von G1-CORVIS im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste.}
+  \caption[Bedienoberfläche von G1-CORVIS im Modus Greifen]{Bedienoberfläche von G1-CORVIS im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste. Die Arbeitsfläche zeigt nur die Funktionen des gewählten Modus, die Seitenleiste hält Not-Halt und Voll-Notaus jederzeit bereit.}
   \label{fig:bedienoberflaeche}
 \end{figure}
 
@@ -715,7 +715,7 @@ Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter,
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
-  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}
+  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts). Jeder Schritt eines Ablaufs verweist nur auf eine Pose oder eine relative Bewegung.}
   \label{fig:posen_editor}
 \end{figure}
 

@@ -72,7 +72,7 @@ Die Ergebnisse zeigen deshalb, dass eine Funktion wirkt und in welcher Größeno
 \begin{table}[H]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
-    \caption[Versuchsplan der Evaluation mit Nachweisart, Anforderung und Umfang]{Versuchsplan der Evaluation mit Nachweisart, Anforderung, Umfang und Abschnitt der Auswertung.}
+    \caption[Versuchsplan der Evaluation mit Nachweisart, Anforderung und Umfang]{Versuchsplan der Evaluation mit Nachweisart, Anforderung, Umfang und Abschnitt der Auswertung. Die Nachweisart nennt, ob ein Versuch durch Analyse am festen Code-Stand, in der Simulation, am Roboter oder an einer Attrappe erfolgt.}
     \label{tab:versuchsplan}
     \begin{tabularx}{\textwidth}{|P{0.7cm}|L|P{1.75cm}|P{2.2cm}|P{2.3cm}|P{1.45cm}|}\hline
         \tabkopfzeile \tabkopf{Nr.} & \tabkopf{Gegenstand} & \tabkopf{Nachweisart} & \tabkopf{Anfor\-de\-rung} & \tabkopf{Umfang} & \tabkopf{Aus\-wer\-tung in}\\\hline
@@ -166,7 +166,7 @@ Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Bilder/evaluation/videodreh-3-ablegen-kamera.jpg}
-  \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh: Am Tisch hebt er die Kiste mit den Haken an, um danach mit ihr loszulaufen.}
+  \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh am Tisch. Mit den Haken als Händen hebt er die Kiste an, um sie danach zu einem Förderband in einer Versuchszelle zu tragen.}
   \label{fig:videodreh}
 \end{figure}
 
@@ -231,7 +231,7 @@ Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurü
 \begin{figure}[H]
   \centering
   \input{Bilder/tikz/v7-verlauf}
-  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
+  \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern. Gezeigt sind a) die Nickachse der Schulter und b) der Ellbogen, die Zeit zählt ab Beginn der Fahrt.}
   \label{fig:v7_verlauf}
 \end{figure}
 
@@ -240,7 +240,7 @@ Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untere
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen.}
+    \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen. Die ersten beiden Spalten geben den Abstand der Hand zum Ziel an, die letzte den Abstand zwischen der Hand in der Simulation und am Roboter.}
     \label{tab:v7}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.4cm}CCC}
         \toprule
@@ -284,7 +284,7 @@ Im Ausgangsstand war dieser Weg nicht möglich, denn es gab weder eine physikali
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
+    \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}). Angegeben ist der Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, als Median und größter Wert über 45 Paare aus je zehn Läufen.}
     \label{tab:v7_wiederholung}
     \begin{tabularx}{\textwidth}{Lrrrr}
         \toprule
@@ -496,7 +496,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
 \begin{table}[H]
     \tabstil
     \centering
-    \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}. Schritte der Inbetriebnahme nur für die Simulation gezählt (--: nicht gezählt).}
+    \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{7fe95c5}. Schritte der Inbetriebnahme nur für die Simulation gezählt (--: nicht gezählt).}
     \label{tab:bedienaufwand}
     \begin{tabularx}{\textwidth}{Lrr}
         \toprule
