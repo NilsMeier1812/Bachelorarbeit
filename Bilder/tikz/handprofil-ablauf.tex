@@ -1,10 +1,10 @@
 % Ablauf eines Hand-Profils (fig:handprofil, Abschnitt sec:hand_profile), Simulation und realer G1.
 % Eigene Darstellung (Eigenleistung), keine Quelle in der Caption. Aktualisiert 09.12.2026 auf Stand 65aaaa0/6d519dc
-% (Hand-Profile seit b58d319 auch am realen Roboter, G1-Doku g1pilot/docs/25-A-Eigene-Haende.md:7,29-35 @6d519dc).
+% (Hand-Profile seit b58d319 auch am realen Roboter, G1-Doku corvis/docs/25-A-Eigene-Haende.md:7,29-35 @6d519dc).
 % Datenbasis wie im Text von sec:hand_profile (DB-Kommentare dort, @65aaaa0):
 %   Profil: unitree_mujoco/unitree_robots/g1/hands/haken/hand.yaml:11-52 (Beschreibung + Netz).
 %   Generator: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:1-28,53,154-190 (Abbildung, Spiegelung),
-%     :193-236 (konvexe Zerlegung, Trägheit), :54-83,437-441 (Prüfsumme, Neuerzeugen), g1pilot/start.sh:153-209.
+%     :193-236 (konvexe Zerlegung, Trägheit), :54-83,437-441 (Prüfsumme, Neuerzeugen), corvis/start.sh:153-209.
 %   Ausgaben: gen_hand_profile.py:242-298,319-436 (Physikmodell mit Szene, Kinematikmodell mit Kollisionsteilen und Werkzeugpunkt).
 %   Nutzer: loco_sim.py:362-364 (Schwerpunktmodell Ersatzregler, nur Sim), ik_solver.py:96 (IK, Werkzeugpunkt),
 %     arm_controller.py:513-519,759-763 (Kollisionsmodell, Selbstkollision, Schwerkraftvorsteuerung),

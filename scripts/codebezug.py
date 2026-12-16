@@ -72,6 +72,11 @@ def resolve(h, p):
     cand = [f for f in files if f.endswith("/" + p)]
     if len(cand) == 1:
         return "g1", cand[0], []
+    # Umbenennung g1pilot -> corvis (16.12.2026): an älteren Ständen alten Pfad suchen
+    if "corvis" in p:
+        art, q, c = resolve(h, p.replace("corvis", "g1pilot"))
+        if art == "g1":
+            return art, q, c
     if (ROOT / p).is_file():
         return "eigen", p, []
     if len(cand) > 1:
@@ -99,8 +104,20 @@ def nlines(art, h, p):
 
 
 @lru_cache(None)
-def hunks(old, new, p):
-    out = git("diff", "-U0", "--no-color", old, new, "--", p) or ""
+def hunks(old, new, p, p_neu=None):
+    import tempfile
+    p_neu = p_neu or p
+    # Umbenennung g1pilot -> corvis (16.12.2026): reine Namensersetzung zählt nicht als Änderung
+    alt = git("show", f"{old}:{p}") or ""
+    for a, b in (("hucebot/g1pilot", "\0H"), ("urspruenglichen g1pilot", "\0U"),
+                 ("G1Pilot", "G1-CORVIS"), ("G1PILOT", "CORVIS"), ("g1pilot", "corvis"),
+                 ("\0H", "hucebot/g1pilot"), ("\0U", "urspruenglichen g1pilot")):
+        alt = alt.replace(a, b)
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "a").write_text(alt, encoding="utf-8")
+        (Path(d) / "b").write_text(git("show", f"{new}:{p_neu}") or "", encoding="utf-8")
+        out = subprocess.run(["git", "diff", "--no-index", "-U0", "--no-color", "a", "b"],
+                             cwd=d, capture_output=True, text=True).stdout
     hs = []
     for m in re.finditer(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", out, re.M):
         a, b = int(m.group(1)), int(m.group(2) or 1)
@@ -173,7 +190,7 @@ def check_line(text, ziel, ziel_kurz):
                                 f"nicht geprüft, Pfad genauer angeben"))
                 last = None
                 return m.group(0)
-            last = (art, p)
+            last = (art, p, m.group("path"))
             rs = m.group("r1")
             prefix = m.group("path") + ":"
         else:
@@ -183,12 +200,12 @@ def check_line(text, ziel, ziel_kurz):
                 return m.group(0)
         if not rs:
             # nur Datei, keine Zeilen: am Ziel vorhanden?
-            art, p = last
-            if art == "g1" and h != ziel and resolve(ziel, p)[0] != "g1":
+            art, p, wp = last
+            if art == "g1" and h != ziel and resolve(ziel, wp)[0] != "g1":
                 befunde.append(("FEHLER", f"{p}: am Zielstand {ziel_kurz} nicht mehr vorhanden"))
                 alles_fixbar = False
             return m.group(0)
-        art, p = last
+        art, p, wp = last
         n = nlines(art, h, p)
         ranges = parse_ranges(rs)
         for lo, hi in ranges:
@@ -197,11 +214,12 @@ def check_line(text, ziel, ziel_kurz):
                 alles_fixbar = False
         if art in ("eigen", "absolut") or h == ziel:
             return m.group(0)
-        if resolve(ziel, p)[0] != "g1":
+        art_z, p_z, _ = resolve(ziel, wp)
+        if art_z != "g1":
             befunde.append(("FEHLER", f"{p}: am Zielstand {ziel_kurz} nicht mehr vorhanden"))
             alles_fixbar = False
             return m.group(0)
-        hs = hunks(h, ziel, p)
+        hs = hunks(h, ziel, p, p_z)
         if not hs:
             return m.group(0)
         neu = []

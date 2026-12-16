@@ -28,17 +28,17 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
         Betriebssystem & Ubuntu 22.04.5 LTS mit Linux-Kernel 6.8, Container mit Ubuntu 22.04\\
         Container-Laufzeit & Docker 29.9.3\\
         % Daten: Ausgabe von Nils am faps-pc, 10.12.2026 (lsb_release -a, docker --version, Befehl B16 aus review/todo-nils.md;
-        %   Images g1pilot-mujoco:v1.0, g1pilot-sim:v1.1.0, g1pilot-real:v1.2.0)
-        % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:1, Dockerfile.real:7 (Basis-Image ros:humble ohne Prüfsumme)
+        %   Images corvis-mujoco:v1.0, corvis-sim:v1.1.0, corvis-real:v1.2.0)
+        % Basis: G1@6a40e47 corvis/docker/Dockerfile.sim:1, Dockerfile.real:7 (Basis-Image ros:humble ohne Prüfsumme)
         ROS-2-Version & ROS~2 Humble (Basis-Image über Tag, nicht auf eine Prüfsumme festgelegt). Paketstände nicht festgelegt\\
         % Basis: G1 PR #84 (10.12.2026) Dockerfile.mujoco: mujoco==3.16.0, Dockerfile.sim/.real: pin==4.1.0 (vorher ohne bzw. Mindestversion, Real ergab 4.0.0)
         MuJoCo-Version & 3.16.0\\
         Pinocchio-Version & 4.1.0 in den Images für Simulation und Realbetrieb\\
-        % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:36-39, Dockerfile.real:42-45, Dockerfile.mujoco:16-19 (Commit 7c661d27f4ae)
+        % Basis: G1@6a40e47 corvis/docker/Dockerfile.sim:36-39, Dockerfile.real:42-45, Dockerfile.mujoco:16-19 (Commit 7c661d27f4ae)
         Version des Hersteller-SDK & Python-SDK in einer Abspaltung (Fork), Commit 7c661d2 (in allen drei Images gleich)\\
-        % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:15,81, Dockerfile.real:21,80 (rmw_cyclonedds_cpp, apt ohne Version)
+        % Basis: G1@6a40e47 corvis/docker/Dockerfile.sim:15,81, Dockerfile.real:21,80 (rmw_cyclonedds_cpp, apt ohne Version)
         DDS-Implementierung & Cyclone~DDS über rmw\_cyclonedds\_cpp, rmw\_cyclonedds\_cpp 1.3.4 mit Cyclone~DDS 0.10.5 aus dem Basis-Image, im MuJoCo-Image die Python-Anbindung 0.10.2\\
-        % Basis: G1@6a40e47 g1pilot/docker/Dockerfile.sim:48 (Kommentar cp310 für Ubuntu 22.04 = ros:humble)
+        % Basis: G1@6a40e47 corvis/docker/Dockerfile.sim:48 (Kommentar cp310 für Ubuntu 22.04 = ros:humble)
         % Daten: meta.rechner.os in Daten/kap8/uni-2026-12-04/v4_echtzeit.zip, summary.json (faps-pc, im Container: Ubuntu 22.04.5 LTS, Python 3.10.12)
         Python & folgt dem Basis-Image, nicht festgelegt. Am Referenz-PC im Container 3.10.12\\
         % Basis: G1 git log -1 7fe95c5 (09.12.2026), Branch BA-Stable laut CLAUDE.md
@@ -50,19 +50,19 @@ Die Angaben zu den Softwareständen gelten für den Code-Stand der Arbeit.
 \end{table}
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-% Basis: fakten-testumgebung.md (d); G1@6a40e47 g1pilot/docker/Dockerfile.sim, Dockerfile.real, Dockerfile.mujoco, docker-compose.yml
+% Basis: fakten-testumgebung.md (d); G1@6a40e47 corvis/docker/Dockerfile.sim, Dockerfile.real, Dockerfile.mujoco, docker-compose.yml
 Die Softwarestände legen die Container-Images der Umgebung fest (Abschnitt~\ref{sec:container}), die die Software bereits installiert, konfiguriert und getestet enthalten \cite{Boettiger2015}\ev{Boettiger2015.06}.
 Tabelle~\ref{tab:testumgebung} nennt die Versionen, die in den am Referenz-PC gebauten Images installiert sind.
-% Basis: G1@6d519dc g1pilot/tools/eval/ (v1_code_vergleich.py, v4_echtzeit.py, v5_fortbewegung.py, v7_gelenkwinkel_aufzeichnen.py,
+% Basis: G1@6d519dc corvis/tools/eval/ (v1_code_vergleich.py, v4_echtzeit.py, v5_fortbewegung.py, v7_gelenkwinkel_aufzeichnen.py,
 % v7_auswerten.py, v8_nothalt.py, v8_real_auswerten.py, v8_handy_auswerten.py, protokoll.py)
 Die Messskripte für \vers{codevergleich}, \vers{echtzeitmessung}, \vers{simreal} und \vers{nothalt} sind Teil dieses Code-Stands.
 
 % Basis: G1@7fe95c5, gezählt am 09.12.2026 (Gutachten-Thread; 6d519dc: 63 / 811 / 512 / 45; 65aaaa0: 62 / 800 / 505 / 44):
-%   Dateien: git ls-tree -r --name-only 6d519dc g1pilot/test/ | grep "/test_[^/]*\.py$" -> 63
+%   Dateien: git ls-tree -r --name-only 6d519dc corvis/test/ | grep "/test_[^/]*\.py$" -> 63
 %   Testfunktionen: grep -cE "^\s*(async )?def test_" je Datei, Summe -> 811
-%   Gruppe sicherheit: Liste in g1pilot/test/run_tests.sh:21-28 (29 Dateien, alle vorhanden) -> 512 Testfunktionen
+%   Gruppe sicherheit: Liste in corvis/test/run_tests.sh:21-28 (29 Dateien, alle vorhanden) -> 512 Testfunktionen
 %   Dateien mit importorskip -> 45.
-%   Ohne Roboter und Simulation: g1pilot/docs/60-A-Tests.md:21; übersprungene Tests: 60-A-Tests.md:59.
+%   Ohne Roboter und Simulation: corvis/docs/60-A-Tests.md:21; übersprungene Tests: 60-A-Tests.md:59.
 Die Testsuite läuft ohne Roboter und ohne laufende Simulation.
 Am Stand \texttt{0580461} umfasst sie 820 Testfunktionen in 63 Dateien, davon die Gruppe \texttt{sicherheit} 29 Dateien mit 520 Testfunktionen.
 % 16.12.: neu gezählt an 0580461 (Test des entfernten 4-s-Sicherheitsnetzes durch einen ersetzt: 821/521 -> 820/520).
@@ -72,7 +72,7 @@ Für die sicherheitsrelevanten Tests zählt deshalb nur ein Lauf, in dem kein Te
 Die Gruppe \texttt{sicherheit} lief im Image der Simulation \texttt{g1pilot-sim:v1.1.0} mit ROS~2 Humble, Python~3.10 und pytest~6.2.5.
 Dabei muss der Suchpfad \texttt{PYTHONPATH} auf das Paketverzeichnis zeigen, weil einzelne Tests das Paket in einem eigenen Prozess laden.
 
-% Basis: fakten-testumgebung.md (b); g1pilot/test/test_arm_controller_real.py (FakeG1, Stubs), test_loco_client_real.py (FakeLoco)
+% Basis: fakten-testumgebung.md (b); corvis/test/test_arm_controller_real.py (FakeG1, Stubs), test_loco_client_real.py (FakeLoco)
 Die Attrappe aus Abschnitt~\ref{sec:testumgebung} bildet für die Arme den Zustand und die Armschnittstelle des Roboters nach.
 Die gemessenen Gelenkwinkel folgen dort dem Sollwert mit einem einfachen Nachlauf.
 Für die Fortbewegung zeichnet sie die Aufrufe an den Onboard-Regler auf und führt dessen Betriebszustand als Zahl, ohne eine Bewegung zu simulieren.

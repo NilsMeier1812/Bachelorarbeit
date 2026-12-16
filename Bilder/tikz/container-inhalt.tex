@@ -1,12 +1,12 @@
 % Inhalt der drei Docker-Container (Physiksimulation, Steuerung Simulation, Steuerung Realbetrieb), Kap. Umsetzung (fig:container-inhalt).
 % Eigene Darstellung, keine Quelle in der Caption.
 % Datenbasis G1@c50a8bf (BA-Stable), Pfade relativ zum Repo-Root von g1pilot:
-%   Physiksimulation: g1pilot/docker/Dockerfile.mujoco:1 (Ubuntu 22.04), :14 (pip: mujoco, pygame, numpy), :16-19 (Unitree-SDK Python),
+%   Physiksimulation: corvis/docker/Dockerfile.mujoco:1 (Ubuntu 22.04), :14 (pip: mujoco, pygame, numpy), :16-19 (Unitree-SDK Python),
 %     :22-24 (cyclonedds.xml, simulate_python/, unitree_robots/ = Szenen und Robotermodelle), :31 (unitree_mujoco.py).
-%   Steuerung (Simulation): g1pilot/docker/Dockerfile.sim:1 (ros:humble), :9-31 (ROS-2-Pakete, rviz2, joy), :43 (pyqt6, pin, meshcat, evdev),
+%   Steuerung (Simulation): corvis/docker/Dockerfile.sim:1 (ros:humble), :9-31 (ROS-2-Pakete, rviz2, joy), :43 (pyqt6, pin, meshcat, evdev),
 %     :50 (onnxruntime, onnx für loco_sim).
-%   Steuerung (Realbetrieb): g1pilot/docker/Dockerfile.real:1-7 (Kopfkommentar: Basis = Dockerfile.sim ohne onnxruntime), :15-50 (wie Sim, pin>=2.6, evdev).
-%   Profile: g1pilot/docker-compose.yml:27 (sim), :69 (sim), :163 (real).
+%   Steuerung (Realbetrieb): corvis/docker/Dockerfile.real:1-7 (Kopfkommentar: Basis = Dockerfile.sim ohne onnxruntime), :15-50 (wie Sim, pin>=2.6, evdev).
+%   Profile: corvis/docker-compose.yml:27 (sim), :69 (sim), :163 (real).
 %   Nicht aus den Dockerfiles belegt: "Kopplungsschicht" (Annahme: unitree_mujoco/simulate_python/unitree_mujoco.py) und
 %     "Funktionsknoten" (Code aus dem eingebundenen Repo, nicht im Image); Controller: /dev/input real immer (docker-compose.yml:169-170,245), Sim nur mit G1_PS4_ARMS=1 (docker-compose.ps4.yml:1-30, start.sh:451-458); Korrektur 02.12. nach Code-Prüfung.
 % Stil: ba-grafik.tex. Einbinden: \input{Bilder/tikz/container-inhalt} in einer figure-Umgebung. Nicht skalieren.

@@ -1,12 +1,12 @@
 % Verteilung der Prozesse auf Host und Container, links Simulation, rechts Realbetrieb (Titel über den Teilbildern, Nils 03.12.) (Kap. Umsetzung, fig:verteilung).
 % Eigene Darstellung, keine Quelle in der Caption.
-% Basis: G1@6a40e47 g1pilot/docker-compose.yml:10-17 (network_mode host, Code eingebunden), :25-66 (Container Physiksimulation),
+% Basis: G1@6a40e47 corvis/docker-compose.yml:10-17 (network_mode host, Code eingebunden), :25-66 (Container Physiksimulation),
 %   :67-153 (Steuerung Simulation, ROS_DOMAIN_ID=0, Bluetooth über System-D-Bus), :159-261 (Steuerung Realbetrieb,
 %   ROS_DOMAIN_ID=1, ROBOT_INTERFACE, Hände per Modbus TCP 192.168.123.210/.211);
-%   g1pilot/utils/common.py:6-23 (Unitree-DDS Domain 1/lo bzw. 0/Netzwerkkarte);
+%   corvis/utils/common.py:6-23 (Unitree-DDS Domain 1/lo bzw. 0/Netzwerkkarte);
 %   unitree_mujoco/simulate_python/scene_state_publisher.py:1-22 (UDP von der Simulation zum ROS-Container);
-%   g1pilot/g1_gui.py:1-23 und start.sh:51-58 (Startmenü auf dem Host); docker/sim_shutdown_watcher.sh, real_shutdown_watcher.sh (Wächter auf dem Host);
-%   g1pilot/start_gui/netsetup.py:1-13 (Einrichtung der Netzwerkkarte für das Roboter-LAN);
+%   corvis/g1_gui.py:1-23 und start.sh:51-58 (Startmenü auf dem Host); docker/sim_shutdown_watcher.sh, real_shutdown_watcher.sh (Wächter auf dem Host);
+%   corvis/start_gui/netsetup.py:1-13 (Einrichtung der Netzwerkkarte für das Roboter-LAN);
 %   Arm-API per HTTP: Kap. 6 tab:andockpunkte („beide, lokal“).
 % 01.12.2026 (Nils, W2): Smartphone entfernt, G1 und Hände in eine Aussparung des Host-PCs hochgezogen.
 % 07.12.2026 (Nils): Trenner mittig, Domain-Beschriftung an den DDS-Linien zwischen den Containern, Host-Aussparung

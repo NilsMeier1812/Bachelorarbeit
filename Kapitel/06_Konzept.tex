@@ -5,7 +5,7 @@
 \chapter{Konzept der Umgebung}
 \label{chap:konzept}
 % Basis: Plan review/plan-kap6.md Abschnitt 5 „Kapiteleinleitung“; Grundsätze abgeleitet aus G1@6a40e47
-% g1pilot/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
+% corvis/docs/02-T-Architektur.md („Sim ↔ Real: Ein Schalter“), docs/10-T-Demo-GUI.md („Grundsatz“), docs/20-T-Arm-Manipulation.md („Laufzeit-Gate“).
 % 10.12.2026 (Nils, N2): Grundsätze bestätigt. Reihenfolge umgestellt, damit die Anforderungen die Gliederung bestimmen
 % und die Grundsätze nicht wie eine zweite Gliederung wirken.
 Das Konzept von G1-CORVIS leitet sich aus den Anforderungen ab, die Abschnitt~\ref{sec:anforderungen} festlegt.
@@ -159,15 +159,15 @@ Die Abschnitte~\ref{sec:sicherheitskonzept}, \ref{sec:bedienkonzept} und~\ref{se
 
 \section{Ausgangsbasis und Abgrenzung}
 \label{sec:ausgangsbasis}
-% Basis: G1@6a40e47 g1pilot/NOTICE.md, Abschnitt „g1pilot (Basis dieses Pakets)“
+% Basis: G1@6a40e47 corvis/NOTICE.md, Abschnitt „g1pilot (Basis dieses Pakets)“
 G1-CORVIS baut auf dem quelloffenen ROS-2-Paket G1Pilot auf.
 Dieser Abschnitt begründet die Wahl, gleicht den übernommenen Funktionsumfang mit \anf*{programmstand} bis \anf*{kapselung} ab und grenzt die Eigenleistung ab.
 
 \subsection{Auswahl der Ausgangsbasis}
 \label{sec:auswahl_basis}
 % Basis: Nils, 16.11.2026 (N4 in review/plan-kap6.md): einzige echte Alternative war die Neuentwicklung, g1pilot passte zum Vorhaben.
-% Armregler mit IK: G1@6c0f331 g1pilot/g1pilot/manipulation/arm_controller.py (Klasse ArmController), g1pilot/g1pilot/utils/ik_solver.py.
-% Lizenz: G1@6a40e47 g1pilot/LICENSE und g1pilot/NOTICE.md (BSD-3-Clause).
+% Armregler mit IK: G1@6c0f331 corvis/corvis/manipulation/arm_controller.py (Klasse ArmController), corvis/corvis/utils/ik_solver.py.
+% Lizenz: G1@6a40e47 corvis/LICENSE und corvis/NOTICE.md (BSD-3-Clause).
 Gegenüber einer Neuentwicklung und den Softwareständen aus Tabelle~\ref{tab:stacks} fällt die Wahl auf G1Pilot, weil dessen Bausteine zum Vorhaben passen.
 Wie Abschnitt~\ref{sec:verwandte_arbeiten} zeigt, überlässt G1Pilot den Unterkörper dem Onboard-Regler von Unitree und stellt Werkzeuge für die Steuerung des Oberkörpers und die Teleoperation bereit \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.01}.
 Der Stand enthält zudem einen Armregler mit inverser Kinematik und steht unter der BSD-3-Clause-Lizenz (BSD: Berkeley Software Distribution).
@@ -175,8 +175,8 @@ Sie erlaubt, den Code mit oder ohne Veränderung zu nutzen und weiterzugeben, so
 
 \subsection{Übernommener Funktionsumfang und Defizite}
 \label{sec:defizite}
-% Basis: eigene Analyse G1@6c0f331 (g1pilot/README.md „Nodes Overview“; g1pilot/g1pilot/manipulation/, navigation/,
-% state/, teleoperation/, utils/) und G1@6a40e47 g1pilot/NOTICE.md (Tabelle Original-Anteil, Satz „Entfernt wurden …“).
+% Basis: eigene Analyse G1@6c0f331 (corvis/README.md „Nodes Overview“; corvis/corvis/manipulation/, navigation/,
+% state/, teleoperation/, utils/) und G1@6a40e47 corvis/NOTICE.md (Tabelle Original-Anteil, Satz „Entfernt wurden …“).
 % Defizite, eigene Analyse G1@6c0f331:
 %  A2: navigation/loco_client.py (Stehen/Gehen nur über LocoClient; use_robot:=false -> self.robot = None, entering_balancing meldet nur „Sim balancing done“);
 %      manipulation/arm_controller.py Docstring Klasse + main_loop-Ende (ohne Roboter nur JointState-Ausgabe); N3 (Nils): Original nur für Realbetrieb.
@@ -202,13 +202,13 @@ Daraus folgen die Handlungsfelder der Abschnitte~\ref{sec:architektur} bis~\ref{
 
 \subsection{Abgrenzung der Eigenleistung}
 \label{sec:eigenleistung}
-% Basis: G1@6a40e47 g1pilot/NOTICE.md (Original-Anteil je Datei; „etwa ein Zehntel der Zeilen“, dort Stand 30.10.2026);
+% Basis: G1@6a40e47 corvis/NOTICE.md (Original-Anteil je Datei; „etwa ein Zehntel der Zeilen“, dort Stand 30.10.2026);
 % Stufen-Zuordnung nach Plan Abschnitt 5, 6.1.3 und tab:eigenleistung (AP2).
-% Eigene Zählung 24.11.2026 an G1@6a40e47 (BA-Stable): 29.180 Zeilen in g1pilot/g1pilot/**/*.py,
-% 15.719 Zeilen in g1pilot/test/**/*.py, 714 Funktionen „def test_“ in g1pilot/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
+% Eigene Zählung 24.11.2026 an G1@6a40e47 (BA-Stable): 29.180 Zeilen in corvis/corvis/**/*.py,
+% 15.719 Zeilen in corvis/test/**/*.py, 714 Funktionen „def test_“ in corvis/test (vorher an 25d5c1a: 26.398 / 13.367 / 597).
 % NOTICE.md unverändert („Stand 2026-10-30 … etwa ein Zehntel“); seither nur eigener Code hinzugekommen, der Anteil ist also eher kleiner.
 % Einstiegssatz (24.11.2026): „etwa ein Zehntel“ aus NOTICE.md (s. o.); Stufen-Zählung aus tab:eigenleistung (1x übernommen, 2x erweitert, 7x neu).
-% 11.12. (Nils): Zeilenzahl gestrichen. Nachzählung an 7fe95c5, g1pilot/g1pilot/**/*.py: 31.109 Zeilen (wc -l), 27.850 ohne Leerzeilen,
+% 11.12. (Nils): Zeilenzahl gestrichen. Nachzählung an 7fe95c5, corvis/corvis/**/*.py: 31.109 Zeilen (wc -l), 27.850 ohne Leerzeilen,
 %   25.397 ohne Leer- und Kommentarzeilen; dazu unitree_mujoco/**/*.py 6.577 ohne Leerzeilen. Je nach Zählweise 25.000 bis 38.000, daher keine Zahl.
 % Nils 15.12.: keine Mengenangabe mehr (vorher „etwa ein Zehntel“).
 Von G1Pilot ist vor allem das Grundgerüst geblieben, die meisten Funktionsbereiche sind erweitert oder neu.
@@ -217,10 +217,10 @@ Tabelle~\ref{tab:eigenleistung} grenzt die Eigenleistung nach Funktionsbereichen
 Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heißt, dass G1Pilot diese Funktionen nicht bot, auch wenn einzelne Dateien noch Teile aus G1Pilot enthalten. Welche Teile das sind, nennt die Bemerkung.
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
-% Fundstellen je Zeile (Stand G1@6a40e47, Pfade relativ zu g1pilot/; Nummern der Langfassung, dort 14 Zeilen):
-% Zählung Zeile 14 neu am 24.11.2026 an G1@6a40e47: g1pilot/g1pilot/**/*.py = 29.180 Zeilen; test/*.py = 15.719 Zeilen;
+% Fundstellen je Zeile (Stand G1@6a40e47, Pfade relativ zu corvis/; Nummern der Langfassung, dort 14 Zeilen):
+% Zählung Zeile 14 neu am 24.11.2026 an G1@6a40e47: corvis/corvis/**/*.py = 29.180 Zeilen; test/*.py = 15.719 Zeilen;
 %   grep "def test_" in test/ = 714 Funktionen.
-% 1 Roboterzustand:      NOTICE.md Tabelle: g1pilot/state/robot_state.py "~80 %"; docs/02-T-Architektur.md "robot_state" (Gelenke, IMU, TF).
+% 1 Roboterzustand:      NOTICE.md Tabelle: corvis/state/robot_state.py "~80 %"; docs/02-T-Architektur.md "robot_state" (Gelenke, IMU, TF).
 % 2 Navigation:          NOTICE.md: navigation/dijkstra_planner.py, nav2point.py, create_map.py "35–80 %"; docs/31-A-Navigation.md "läuft nur in der Simulation",
 %                        Pose aus MuJoCo-Ground-Truth (sim_localization.py, nicht in NOTICE-Tabelle = eigen), scene_bridge.py (Hindernisse, eigen).
 % 3 Armregelung/IK:      NOTICE.md: arm_controller.py "Grundgerüst (~20 %)", utils/ik_solver.py "~30 %", manipulation/interactive_marker.py "~50 %";
@@ -241,14 +241,14 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
 %                        eigen: demo_gui.py, ps4_*.py, phone/ (NOTICE "Alle übrigen Dateien ... Demo-GUI, PS4/Xbox-Teleop, Handy-Zugang").
 % 11 Posen/Abläufe:      manipulation/pose_store.py, teleoperation/sequence_runner.py, sequence_editor.py (nicht in NOTICE = eigen); docs/23-T-Posen-und-Ablaeufe.md.
 % 12 Arm-API:            manipulation/arm_api.py, arm_command.py (NOTICE: "Arm-API ... eigene Arbeit"); docs/21-T-Arm-API.md.
-% 13 Bereitstellung:     docker-compose.yml (Images g1pilot-mujoco, g1pilot-sim, g1pilot-real), docker/Dockerfile.{mujoco,sim,real}; start.sh, g1_gui.py;
+% 13 Bereitstellung:     docker-compose.yml (Images corvis-mujoco, corvis-sim, corvis-real), docker/Dockerfile.{mujoco,sim,real}; start.sh, g1_gui.py;
 %                        NOTICE.md "Entfernt: ... das große Docker-Image".
 % 14 Tests/Doku:         siehe Zählung oben; NOTICE.md "Stand 2026-10-30 stammt nur noch etwa ein Zehntel der Zeilen aus dem Original"; docs/ (44 Markdown-Dateien).
 
-% Basis: G1@6a40e47 g1pilot/NOTICE.md (robot_state.py ~80 %; dijkstra_planner.py, nav2point.py, create_map.py 35–80 %;
+% Basis: G1@6a40e47 corvis/NOTICE.md (robot_state.py ~80 %; dijkstra_planner.py, nav2point.py, create_map.py 35–80 %;
 % arm_controller.py Grundgerüst ~20 %; ik_solver.py ~30 %; loco_client.py Grundgerüst ~20 %); Satz „Alle übrigen Dateien (u. a. Demo-GUI, Arm-Planer,
 % loco_sim mit Lauf-Policies, Inspire-Hände, PS4/Xbox-Teleop, Arm-API, Handy-Zugang, Tests, Doku) sind eigene Arbeit“; N3;
-% Tabelle „Weitere Fremdbestandteile“; g1pilot/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
+% Tabelle „Weitere Fremdbestandteile“; corvis/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
 Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szeneneditor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 
 % ----------------------------------------------------------------------
@@ -290,7 +290,7 @@ Grund sind \anf{programmstand} und \anf{kapselung}, nach denen mehrere Bedienweg
 Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und die Herstellerschnittstelle.
 % Basis: G1@6a40e47 docs/11-A-Controller.md, Titel „Controller (PS4/Xbox)“ und „Statt des PS4-Controllers geht auch ein Xbox-Controller“.
 % Begriff „Controller“ statt „Gamepad“ (Nils, 26.11.2026, Kap.-7-Plan P1/P2).
-% DB (Caption, Korrektur 09.12.2026): g1pilot/docs/12-T-Handy.md „Aufbau“ (Smartphone per BLE an den Prozess der Bedienoberfläche), g1pilot/docs/21-T-Arm-API.md „Architektur“ (HTTP an arm_api) @7fe95c5
+% DB (Caption, Korrektur 09.12.2026): corvis/docs/12-T-Handy.md „Aufbau“ (Smartphone per BLE an den Prozess der Bedienoberfläche), corvis/docs/21-T-Arm-API.md „Architektur“ (HTTP an arm_api) @7fe95c5
 Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 
 \begin{figure}[H]
@@ -308,7 +308,7 @@ Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 % docs/02-T-Architektur.md, „Joint-Layout (29 DOF)“; docs/30-T-Stehen-und-Gehen.md, „Zuständigkeit der Gelenke“; docs/50-A-Echter-Roboter.md, Abschnitt E „Taille wird mitgehalten“
 Drei Regeln tragen den Aufbau: Erstens senden Bedienwege nur Ziele und lesen Zustände, sodass jede Vorgabe dieselben Schutzmechanismen durchläuft.
 Zweitens gehören Beine und Taille der Fortbewegung, die Arme der Armregelung und die Finger dem Hand-Knoten (Ausnahme in Abschnitt~\ref{sec:armuebergabe}).
-% Basis: G1@6a40e47 docs/02-T-Architektur.md, „Zwei Kommunikationsebenen“; g1pilot/utils/common.py:6-23 (Kommentar zur Domain-Paarung);
+% Basis: G1@6a40e47 docs/02-T-Architektur.md, „Zwei Kommunikationsebenen“; corvis/utils/common.py:6-23 (Kommentar zur Domain-Paarung);
 % „Laufzeit-Topologie (Simulation)“ und Absatz darunter (Inspire-Hände real per Modbus TCP)
 Drittens sind ROS~2 innerhalb der Umgebung und die Herstellerschnittstelle mit den Nachrichten LowCmd für Motorbefehle und LowState für Motorzustände, beim G1 nach der Definition unitree\_hg \cite{UnitreeMujoco}\ev{UnitreeMujoco.05,UnitreeMujoco.06}, getrennt (Abschnitt~\ref{sec:g1_software}).
 Beide laufen auf verschiedenen DDS-Domains, da nur Teilnehmer derselben Domain kommunizieren \cite{OMG2015}\ev{OMG2015.08}.
@@ -329,7 +329,7 @@ Zudem nutzt Humanoid-Gym MuJoCo wegen seiner als genau bekannten Dynamik zur Sim
 GPU-parallele Simulatoren sind darauf ausgelegt, durch Parallelisierung schnell Policies zu trainieren \cite{Rudin2021}\ev{Rudin2021.01} \cite{Mittal2023}\ev{Mittal2023.02}.
 Die Umgebung trainiert nicht, sondern simuliert einen einzelnen Roboter in Echtzeit und stellt ihn dar.
 
-% Basis: G1@6a40e47 docs/02-T-Architektur.md, „Sim ↔ Real: Ein Schalter“ (Tabelle, „einzige Stelle“); g1pilot/utils/common.py:21-55 (resolve_dds, init_dds);
+% Basis: G1@6a40e47 docs/02-T-Architektur.md, „Sim ↔ Real: Ein Schalter“ (Tabelle, „einzige Stelle“); corvis/utils/common.py:21-55 (resolve_dds, init_dds);
 % „Sim ↔ Real“ (Locomotion); docs/20-T-Arm-Manipulation.md, „rt/arm_sdk-Gewichtsrampe“; docs/50-A-Echter-Roboter.md, Abschnitt E „Kein Auto-Start“
 Den Wechsel trägt ein einziger Schalter, ausgewertet an genau einer Stelle (Abschnitt~\ref{sec:bridge}, Abbildung~\ref{fig:dds_domains}).
 Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnittstelle umgeschaltet wird: In der Simulation spricht die Umgebung über eine eigene DDS-Domain auf der Loopback-Schnittstelle mit der Simulation, im Realbetrieb über die Netzwerkkarte mit dem Roboter.
@@ -353,7 +353,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
         Verbindung & DDS-Domain 1 über Loopback & Domain 0 über Netzwerkkarte\\\hline
         Fortbewegung & Ersatzregler (Standregler, Lauf-Policy) & Onboard-Regler, Gehen erst nach Prüfung der Last auf den Beinen\\\hline
         Armübergabe & ohne Rampe, keine Rückfahrt & Rampe, geplante Rückfahrt\\\hline
-        Hände & simuliert nach Hand-Profil (Rubber Hand, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc g1pilot/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
+        Hände & simuliert nach Hand-Profil (Rubber Hand, Inspire oder eigenes) & montierte Hand nach demselben Profil, Inspire-Hände über Modbus TCP\\\hline % G1@6d519dc corvis/docs/25-A-Eigene-Haende.md:7,35 (Auswahl in Sim und real identisch, Nils 09.12.)
         Grenzwerte & Voreinstellung, nicht durchgesetzt & durchgesetzt (Abschnitt~\ref{sec:regelkette})\\\hline
         Navigation & Karte und Position aus dem Simulator & nicht verfügbar\\\hline
         Verstärkung Armregler & höhere Steifigkeit und Dämpfung & niedrigere Steifigkeit und Dämpfung, Werte in \anh*{armregler}\\\hline % Sim 150/12, real 60/1,5 (Nils 11.12.: ohne Zahlen)
@@ -378,7 +378,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
 %   Controller docs/11-A-Controller.md:49,587-588 (real Start Langsam, höchstens Normal); Last auf den Beinen: Kap. 6 navigation/ground_contact.py (Knie-Moment).
 % Fundstellen je Zeile (Doku / Code):
 % Verbindung:   Doku docs/02-T-Architektur.md "Sim ↔ Real: Ein Schalter" (Domain 1/lo gegen 0/NIC); docs/04-T-Umgebungsvariablen.md G1_SIM_MODE.
-%               Code g1pilot/utils/common.py:21-23 (SIM_DDS_DOMAIN=1, REAL_DDS_DOMAIN=0, SIM_DDS_INTERFACE="lo"), :36-40 resolve_dds, init_dds als einzige Stelle.
+%               Code corvis/utils/common.py:21-23 (SIM_DDS_DOMAIN=1, REAL_DDS_DOMAIN=0, SIM_DDS_INTERFACE="lo"), :36-40 resolve_dds, init_dds als einzige Stelle.
 % Fortbewegung: Doku docs/30-T-Stehen-und-Gehen.md "Warum zwei völlig verschiedene Implementierungen?", "Zwei kombinierte Regler", Tabelle loco_client;
 %               Code navigation/loco_sim.py (Zustände :91-98, Topics :251-254 gleich wie loco_client), navigation/loco_client.py.
 % Arme:         Doku docs/20-T-Arm-Manipulation.md "rt/arm_sdk-Gewichtsrampe" ("Die Sim setzt beide Rampenzeiten auf 0.0 ... real 2.0 s"), "Übergabe ... (nur Echtbetrieb relevant)".
@@ -419,7 +419,7 @@ Dort werden alle Lauf-Policies auf prozedural erzeugtem, unebenem Gelände mit s
 % Basis: G1@6a40e47 docs/30-T-Stehen-und-Gehen.md, „Bekannte Einschränkungen“ (Sim-Stellvertreter; Abweichung der AGILE-Policy vom Isaac-Lab-Training)
 Aussagen über das Gehen in der Simulation gelten nur für den Ersatzregler, nicht für den Onboard-Regler, dessen innere Mechanismen nicht bekannt sind \cite{Hu2026}\ev{Hu2026.02}.
 
-% Code-/Doku-Stand 6.3: G1@6a40e47; Pfade in "% Basis:" relativ zu g1pilot/. Grenzwerte stehen nur in tab:schutzmechanismen.
+% Code-/Doku-Stand 6.3: G1@6a40e47; Pfade in "% Basis:" relativ zu corvis/. Grenzwerte stehen nur in tab:schutzmechanismen.
 \section{Sicherheitskonzept}
 \label{sec:sicherheitskonzept}
 % OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A5 (Schutz) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
@@ -442,13 +442,13 @@ Nach demselben Gedanken entlastet der Not-Halt der Umgebung die Arme und lässt 
 
 % Art E: Halt-Stufen als Diagramm (vereinfacht nach Rückmeldung Nils 23.11.2026, P12/P13; ersetzt Zustandsdiagramm und tab:haltstufen).
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Abschnitte „Stufen“, „In der Simulation“, „Quittieren“; docs/51-T-Notaus.md, Abschnitt „Wer was tut“;
-%        Code g1pilot/manipulation/arm_controller.py (_on_emergency_stop, _on_full_emergency_stop, _publish_arm_slack),
-%        g1pilot/navigation/loco_client.py (_halt_legs: Geschwindigkeit 0 statt Damp; Damp nur mit estop_damp_legs, Default false)
+%        Code corvis/manipulation/arm_controller.py (_on_emergency_stop, _on_full_emergency_stop, _publish_arm_slack),
+%        corvis/navigation/loco_client.py (_halt_legs: Geschwindigkeit 0 statt Damp; Damp nur mit estop_damp_legs, Default false)
 %        Fundstellen je Stufe: review/kap6-entwurf/06_Konzept_Langfassung.tex (Tabelle tab:haltstufen und Kommentare).
 Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Die Funktionen „Stopp“ und „Gehen stoppen“ beenden nur die laufende Bewegung und brauchen keine Quittierung.
 Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung. Der Voll-Notaus stoppt dagegen jede Bewegung.
-% Basis: G1@6a40e47 g1pilot/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
+% Basis: G1@6a40e47 corvis/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
 Am nächsten am klassischen Schutzhalt, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}, liegt somit der Voll-Notaus.
 Auch er schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
@@ -567,14 +567,14 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 %     Code: navigation/loco_sim.py:144-147 (fall_gz -0.5 = "Neigung ~>60 Grad", fall_debounce_s 0.3), :566-575 (_fallen). Im Realbetrieb keine solche Funktion in loco_client.py.
 % 16 Halt-Stufen:
 %     Doku: docs/51-A-Notaus.md, docs/51-T-Notaus.md; Code: teleoperation/ps4_arm_teleop.py:839 (full_estop_hold_s 2.0), Demo-GUI-Knopf VOLL-NOTAUS demo_gui.py FULL_ESTOP_HOLD_S 1,5 s; Not-Halt auf jedem Bedienweg: Demo-GUI, ps4_arm_teleop (PS), Smartphone (gateway.py:60), siehe docs/51-T-Notaus.md "Topics";
-%           Quittieren am Gamepad nicht möglich: docs/51-A-Notaus.md Tabelle "Quittieren", ps4_arm_teleop.py (Sperre bis /g1pilot/start).
+%           Quittieren am Gamepad nicht möglich: docs/51-A-Notaus.md Tabelle "Quittieren", ps4_arm_teleop.py (Sperre bis /corvis/start).
 %     Abweichung (nur Doku): docs/20-T "Bekannte Einschränkungen" behauptet, die Taille werde vom arm_controller "bewusst nie beschrieben"; der Code hält die Taille real (waist_hold.py, arm_controller.py:1174-1180,
 %           estop_waist_hold :227) und docs/50-A E, 51-T, 24-T beschreiben das so. Tabelle folgt dem Code.
 
 % Art E + Art G: Orientierung an Industrienormen (DGUV2015.04/.06/.07/.09, Villani2018.09, DINENISO13850.01)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Harte Grenzen nur auf real“, „Sanftes Anfahren und begrenzter Schleppfehler“);
-%        Code g1pilot/manipulation/arm_controller.py (REAL_MAX_EE_VEL; Kommentare Z. 167/1586/3888 „reduced speed nach ISO 10218-1 / ISO TS 15066“);
-%        Code g1pilot/teleoperation/ps4_walk.py (Docstring: L2 gibt frei, Sticks geben vor; DEADMAN_THRESHOLD 0.5 = gehalten, keine Panikstellung);
+%        Code corvis/manipulation/arm_controller.py (REAL_MAX_EE_VEL; Kommentare Z. 167/1586/3888 „reduced speed nach ISO 10218-1 / ISO TS 15066“);
+%        Code corvis/teleoperation/ps4_walk.py (Docstring: L2 gibt frei, Sticks geben vor; DEADMAN_THRESHOLD 0.5 = gehalten, keine Panikstellung);
 %        docs/51-A-Notaus.md, Abschnitte „Stufen“, „Quittieren“, „Was zusätzlich von selbst anhält“; docs/51-T-Notaus.md, Abschnitt „Parameter“ (G1_PHONE_VIEW_ESTOP Default 1)
 Vorbild der Mechanismen sind Vorgaben für Industrieroboter und Maschinen.
 Die Grenze der Handgeschwindigkeit orientiert sich an der reduzierten Geschwindigkeit der Betriebsart T1 von Industrierobotern \cite{DGUV2015}\ev{DGUV2015.04} und an ISO/TS~15066 \cite{Villani2018}\ev{Villani2018.11,Villani2018.09}, ist aber eine Sollwertbegrenzung in Software.
@@ -615,7 +615,7 @@ Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des 
 % Art E: vier Fälle
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Übernehmen ohne Bewegung“, „Zurückgeben ohne Schwung“, „Programmende“);
 %        docs/20-T-Arm-Manipulation.md, Abschnitte „Übergabe an den Onboard-Regler“, „E-Stop-Semantik“;
-%        Code g1pilot/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
+%        Code corvis/manipulation/arm_controller.py (_record_onboard_pose, _start_release, _finish_release, shutdown_release, _on_emergency_stop)
 Beim Übernehmen in Teil~a) wird zuerst die gemessene Armstellung kommandiert, dann das Gewicht erhöht. Beim Zurückgeben in Teil~b) fährt der Arm erst in diese gemerkte Pose.
 Im Not-Halt bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da sonst der Onboard-Regler die Arme in seine Grundpose führen würde. Am Programmende fahren sie kurz zur gemerkten Pose.
 
@@ -628,12 +628,12 @@ Im Not-Halt bleibt das Gewicht bei eins und die Gelenke werden nur gedämpft, da
 
 % Art E + N6 (Realtest als Begründung, ohne Datum)
 % Basis: G1@6a40e47 docs/50-A-Echter-Roboter.md, Abschnitt E („Taille wird mitgehalten“); docs/51-T-Notaus.md, Abschnitt „Wer was tut“;
-%        Code g1pilot/manipulation/arm_controller.py (_publish_arm_slack schreibt Taille, estop_waist_hold Default true), launch/bringup_real.launch.py Z. 128.
+%        Code corvis/manipulation/arm_controller.py (_publish_arm_slack schreibt Taille, estop_waist_hold Default true), launch/bringup_real.launch.py Z. 128.
 %        Hinweis: docs/20-T-Arm-Manipulation.md „Bekannte Einschränkungen“ sagt noch, die Taille werde nie beschrieben – veraltet, Code gilt
 %        (waist_hold.py; offizielle Unitree-Beispiele führen die Taillengelenke in der arm_sdk-Liste). Realtest kommt nur in Kap. 8 vor (Nils, P17).
 Da das Gewicht beim G1 auch die Taille aus der Regelung des Onboard-Reglers nimmt, hält die Umgebung die Taille selbst.
 
-% Code-Stand 6.4: G1@6a40e47. Pfade in % Basis: relativ zu g1pilot/ bzw. Repo-Root.
+% Code-Stand 6.4: G1@6a40e47. Pfade in % Basis: relativ zu corvis/ bzw. Repo-Root.
 \section{Bedienkonzept}
 \label{sec:bedienkonzept}
 % OFFEN (Gutachten C12, Nils 09.12. „vermerken“): hier einen Halbsatz Rückbezug auf den Konflikt A6 (Laienbedienung) gegen A1 (Aufgaben) aus sec:anforderungen ergänzen, wenn der Abschnitt ohnehin überarbeitet wird.
@@ -669,7 +669,7 @@ Ihre Gestaltung folgt einigen Leitgedanken.
 % 12.12. (Nils, E1 Variante B): Fließtext, ohne Zählung „erstens … fünftens“ und ohne Anzahl der Leitgedanken.
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md „Ziel“, „Aufbau“ (Arbeitsfläche zeigt nur den aktiven Modus), „Kopfleiste: Modus“ (Zustände des Umschalters, Startleiste, Bodenkontakt), „Arbeitsfläche“;
 % docs/03-A-Startmenue.md „Optionen“ (Zeile Sicherheit); docs/04-T-Umgebungsvariablen.md (G1_REAL_CONFIRM)
-% Kopfleiste: G1@7fe95c5 g1pilot/docs/10-A-Demo-GUI.md Tabelle „Aufbau“ (Kopfleiste: SIM/REAL-Kennung, Modus-Umschalter GEHEN | GREIFEN)
+% Kopfleiste: G1@7fe95c5 corvis/docs/10-A-Demo-GUI.md Tabelle „Aufbau“ (Kopfleiste: SIM/REAL-Kennung, Modus-Umschalter GEHEN | GREIFEN)
 Die bedienende Person soll jeweils nur eine Entscheidung treffen: Von den Bedienmodi Gehen und Greifen ist genau einer aktiv, und nur dessen Funktionen sind sichtbar.
 % 10.12.2026: \qf Modusfehler durch vorhandenen Beleg zur vorgegebenen Auswahl ersetzt (Ajaykumar2021.05, auch Kap. 4).
 Grafische Oberflächen für Endnutzer bieten ebenfalls meist vorgegebene Optionen statt offener Eingaben \cite{Ajaykumar2021}\ev{Ajaykumar2021.05}.
@@ -716,12 +716,12 @@ Vorgesehener Hauptbedienweg ist der Controller, der auch entfernt vom PC nutzbar
 % Quittieren:   Doku docs/51-A-Notaus.md Tabelle "Quittieren" (Demo-GUI, Handy mit Recht »Bedienen«, Controller "geht nicht, absichtlich"); Code gateway.py:64 ("ack": Bediener, Steuerhoheit).
 % Sim/real:     Doku docs/1-Bedienung.md ("Alle Wege senden dieselben Befehle"), docs/20-A ("RViz: Sim optional, Real standardmäßig an"), docs/12-A ("G1 REAL" / "G1 SIM"), docs/31-A (Navigation nur Sim).
 
-% Basis: G1@6a40e47 g1pilot/teleoperation/shared_state.py (Modulkommentar); docs/50-A-Echter-Roboter.md E
+% Basis: G1@6a40e47 corvis/teleoperation/shared_state.py (Modulkommentar); docs/50-A-Echter-Roboter.md E
 % („Ein Ziel ersetzt das andere“); docs/23-A-Posen-und-Ablaeufe.md „Pose anfahren“ (manueller Vorrang)
 Um konkurrierende Befehle aufzulösen, teilen sich Bedienoberfläche und Controller einen Bedienzustand, in dem je Feld die jüngste Änderung gilt. Ein neues Bewegungsziel ersetzt das vorige.
 % Basis: G1@6a40e47 docs/10-A-Demo-GUI.md; docs/11-A-Controller.md (Kopf, „Echter Roboter“); docs/12-A-Handy.md
 % (Kopf, „Was das Handy nicht kann“, Hinweis „Zusammenstellen geht nur am PC“); docs/21-A-Arm-API.md „Überblick“;
-% docs/12-T-Handy.md „Aktionen und Rechte“; g1pilot/teleoperation/phone/gateway.py (Modulkommentar, ACTIONS); docs/12-A-Handy.md „Rollen“
+% docs/12-T-Handy.md „Aktionen und Rechte“; corvis/teleoperation/phone/gateway.py (Modulkommentar, ACTIONS); docs/12-A-Handy.md „Rollen“
 Am Smartphone sendet nur die Rolle „Bediener“ Befehle, und nur mit der Steuerhoheit, die die Bedienoberfläche jederzeit zurückholt.
 
 % Basis: G1@6a40e47 docs/51-A-Notaus.md „Quittieren“; docs/11-A-Controller.md „NOT-HALT und Quittieren“
@@ -736,7 +736,7 @@ G1-CORVIS beschreibt eine Aufgabe als Daten aus festen Bausteinen, damit sie sic
 % 10.12.2026 (Nils): Alternativen (Skript, grafische Programmierung mit Choregraphe, Lernen aus Demonstrationen) gestrichen, hier wird keine Alternative genannt.
 
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Überblick“, „Pose speichern“; docs/23-T-Posen-und-Ablaeufe.md
-% „Dateiformat“ (moves: je Achse begrenzt, Pause je Schritt); g1pilot/manipulation/pose_store.py (MAX_MOVE_M, MAX_WAIT_S)
+% „Dateiformat“ (moves: je Achse begrenzt, Pause je Schritt); corvis/manipulation/pose_store.py (MAX_MOVE_M, MAX_WAIT_S)
 Abbildung~\ref{fig:posen_ablaeufe} zeigt die Bausteine Pose, relative Bewegung und Ablauf.
 Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellung gefahren und gespeichert werden.
 
@@ -749,9 +749,9 @@ Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellu
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Basis: G1@6a40e47 docs/23-A-Posen-und-Ablaeufe.md „Ablauf abfahren“; docs/23-T-Posen-und-Ablaeufe.md „Dateiformat“,
-% „Speicherort“; g1pilot/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
+% „Speicherort“; corvis/teleoperation/demo_gui.py default_sequence_mode() (Sim fortlaufend, real schrittweise)
 Posen lassen sich einzeln anfahren oder als Ablauf nacheinander abspielen.
-% 11.12. (Nils): Begründung für das Neuplanen ergänzt. Basis: G1@7fe95c5 g1pilot/g1pilot/manipulation/pose_store.py:8-11
+% 11.12. (Nils): Begründung für das Neuplanen ergänzt. Basis: G1@7fe95c5 corvis/corvis/manipulation/pose_store.py:8-11
 % („Gespeichert wird NUR der Endpunkt ... JEDES MAL neu geplant ..., weil die Startpose variiert und sich Hindernisse/Greif-Objekte ... bewegt haben koennen“).
 Eine Pose speichert nur ihre Endstellung, die Bahn dorthin plant die Armregelung bei jedem Anfahren neu.
 So bleibt eine Pose aus unterschiedlichen Ausgangsstellungen erreichbar, und jede Bahn wird erneut auf Kollisionen geprüft, auch wenn sich Objekte seit dem Speichern bewegt haben (Abschnitt~\ref{sec:bahnplaner}).
@@ -759,7 +759,7 @@ Ein Ablauf umgeht deshalb keinen Schutzmechanismus. Eingerichtet wird er in der 
 % Basis: G1@6a40e47 docs/23-T-Posen-und-Ablaeufe.md (keine Bedingungen im Dateiformat); docs/23-A-Posen-und-Ablaeufe.md
 % „Fehlerbehebung“ (Roboter steht anders als beim Speichern), Beispiel-Abläufe „gelten genau an der jeweiligen Station“
 
-% Code-Stand 6.5: G1@6a40e47. Pfade in % Basis: relativ zu g1pilot/ bzw. Repo-Root.
+% Code-Stand 6.5: G1@6a40e47. Pfade in % Basis: relativ zu corvis/ bzw. Repo-Root.
 % N10 (Nils, 16.11.): Bisher ist kein externes Projekt angebunden; 6.5.1 ist rein konzeptionell.
 \section{Modularer Aufbau}
 \label{sec:erweiterungskonzept}
@@ -796,12 +796,12 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 %               Code utils/hand_profile.py, utils/ik_solver.py (_GATE_ARM_KEYS enthält hand_tool, laut docs/25-T).
 % Lauf-Policies: Doku docs/30-T "Beteiligte Dateien" (policies/<name>/ mit deploy.yaml, ONNX), "Abfangen", "Zustandsmaschine" (Sturz -> DAMP); Code navigation/walk_policy.py (load_walk_policy am Feld format der deploy.yaml),
 %               loco_sim.py:144-147, :566-575.  "Arm-Schutz ja": die Policy betrifft nur die Beine, die Arme laufen weiter über den Armregler.
-% Posen/Abläufe: Doku docs/23-T ("Jeder Schritt ... als /g1pilot/arm_command type=pose -- geplant, mit Kollisionsschutz"), docs/23-A; Code teleoperation/sequence_runner.py, manipulation/pose_store.py (Format Version 3).
+% Posen/Abläufe: Doku docs/23-T ("Jeder Schritt ... als /corvis/arm_command type=pose -- geplant, mit Kollisionsschutz"), docs/23-A; Code teleoperation/sequence_runner.py, manipulation/pose_store.py (Format Version 3).
 % HTTP:         Doku docs/21-T-Arm-API.md "Sicherheit" (Default-Bind 127.0.0.1, "Die Brücke kann sie prinzipbedingt nicht umgehen"), docs/21-A "Endpunkte"; Code manipulation/arm_api.py:82 (bind_host "127.0.0.1"), :85 (auth_token leer),
 %               launch/manipulation_launcher.launch.py:96-100 (arm_api_host 127.0.0.1, arm_api_port 8770, arm_api_token ""), arm_command.py (Format-Prüfung, Gates im arm_controller).
 % ROS-2-Kanäle: Doku docs/31-A-Navigation.md ("virtueller Joystick — denselben Signalweg, den auch eine manuelle Bedienung nutzt"), docs/31-T "Warum der Umweg über einen Fake-Joystick?", docs/05-T-Nodes-und-Topics.md.
 %               Code navigation/joy_to_cmdvel.py:4-12.
-% Hersteller:   Doku docs/21-T-Arm-API.md "Ohne eigenen HTTP-Client: direkt über DDS" ("Es genügt, die eigene DDS-Verbindung auf Domain 1, Interface lo zu zeigen ... umgeht den kompletten g1pilot-ROS-Graph inklusive Arm-Controller und Sicherheitsgates");
+% Hersteller:   Doku docs/21-T-Arm-API.md "Ohne eigenen HTTP-Client: direkt über DDS" ("Es genügt, die eigene DDS-Verbindung auf Domain 1, Interface lo zu zeigen ... umgeht den kompletten corvis-ROS-Graph inklusive Arm-Controller und Sicherheitsgates");
 %               Code utils/common.py:21-23, :36-40. Entwurf im Plan sagte "ohne Änderung"; die Doku verlangt das Umstellen von Domain und Schnittstelle, Tabelle folgt der Doku.
 % Hinweis: Es ist bisher kein externes Projekt angebunden (plan-kap6.md N10); die Tabelle behauptet keine erfolgte Anbindung.
 % Langfassung nannte in „Detail in“ zusätzlich \anh{dokumentation} bei Daten, ROS-2-Kanälen und Herstellerschnittstelle.
@@ -811,7 +811,7 @@ Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirk
 % docs/21-A-Arm-API.md „Überblick“; docs/21-T-Arm-API.md „Architektur“, „Sicherheit“, „Parameter“; launch/manipulation_launcher.launch.py (arm_api_host 127.0.0.1)
 % Basis: G1@6a40e47 docs/02-T-Architektur.md „Zwei Kommunikationsebenen“; docs/31-T-Navigation.md „joy_mux / joy_to_cmdvel“;
 % docs/12-T-Handy.md „Aktionen und Rechte“; docs/21-T-Arm-API.md „Ohne eigenen HTTP-Client: direkt über DDS“; docs/02-T-Architektur.md „Sim ↔ Real: Ein Schalter“
-% 12.12. (Nils: „5.6.1 viel zu kurz, Abbildung im Text beschreiben“). Basis @7fe95c5: g1pilot/docs/21-A-Arm-API.md „Überblick“, Endpunkte /arm/joints;
+% 12.12. (Nils: „5.6.1 viel zu kurz, Abbildung im Text beschreiben“). Basis @7fe95c5: corvis/docs/21-A-Arm-API.md „Überblick“, Endpunkte /arm/joints;
 % docs/31-T-Navigation.md „Warum der Umweg über einen Fake-Joystick?“; docs/21-T-Arm-API.md „Ohne eigenen HTTP-Client: direkt über DDS“;
 % unitree_mujoco/scene_editor/README.md „Hindernis vs. Greif-Objekt“; docs/25-T-Eigene-Haende.md „Idee“; docs/30-T-Stehen-und-Gehen.md „Policy wechseln“.
 Die oberste Ebene ist die Arm-API (API: Application Programming Interface).
@@ -847,10 +847,10 @@ Diese Daten verarbeiten nur die vorhandenen Funktionsknoten, sodass die Schutzme
 G1-CORVIS läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen.
 Damit soll die Umgebung nach \anf{laienbedienung} und \anf{kapselung} auch auf neuen PCs laufen.
 Eine native Installation setzt dagegen voraus, dass die Rechenumgebung der ursprünglichen Entwickler nachgebildet werden kann \cite{Boettiger2015}\ev{Boettiger2015.02}, und eine virtuelle Maschine gilt Kritikern als zu sehr eine Blackbox \cite{Boettiger2015}\ev{Boettiger2015.05} (Abschnitt~\ref{sec:container}).
-% Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + g1pilot-sim, Profil real = g1pilot-real.
+% Begründung: Nils, 23.11.2026 (P21); Container laut docker-compose.yml: Profil sim = mujoco-sim + corvis-sim, Profil real = corvis-real.
 Im Simulationsprofil laufen ein Container mit der Simulation und einer mit G1-CORVIS.
 Im Realprofil entfällt der Simulationscontainer, sodass die im Realbetrieb nicht benötigte Simulation auch keine Rechenleistung belegt.
-% Basis: G1@6a40e47 docker-compose.yml (profiles sim/real, x-g1pilot-base: network_mode host, Quellstand als Volume);
+% Basis: G1@6a40e47 docker-compose.yml (profiles sim/real, x-corvis-base: network_mode host, Quellstand als Volume);
 % docs/40-T-Simulation.md „Container“ (Simulationscontainer ohne ROS); docs/04-T-Umgebungsvariablen.md (Kopf);
 % docs/23-T-Posen-und-Ablaeufe.md „Speicherort“; unitree_mujoco/scene_editor/README.md (scenes/)
 Der reale Roboter nimmt dort die Stelle der Simulation ein (Umsetzung in Abschnitt~\ref{sec:bereitstellung}).

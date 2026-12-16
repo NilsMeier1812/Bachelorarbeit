@@ -27,7 +27,7 @@ Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel ide
 
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
-% Eigenleistung, Datenbasis: G1-Repo g1pilot/g1pilot/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
+% Eigenleistung, Datenbasis: G1-Repo corvis/corvis/navigation/stand_balancer.py und com_model.py (Stand BA-Stable @ 6a40e47)
 Der Standregler dieser Arbeit (Abschnitt~\ref{sec:ersatzregler}) nutzt diese Größen: Er führt den aus den Gelenkwinkeln berechneten Schwerpunkt über die Fußmitte und schätzt die Lage des Druckpunkts vor dem Knöchel aus dem Knöchelmoment.
 ZMP-basierte Verfahren erzeugen stabile Gangmuster, sind aber bei Gehgeschwindigkeit und Robustheit begrenzt \cite{Tong2024}\ev{Tong2024.03}.
 % Gutachten 2, E9: präzisiert nach Westervelt2018.12 (CoP auf dem Rand, nicht im Inneren)
@@ -46,7 +46,7 @@ Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simula
     \tabstil
     \centering
     % 11.12.2026 (Nils): nur die in der Simulation eingebundenen Policies. GR00T-WBC und OpenWBT als Zeilen gestrichen, im Text danach erwähnt.
-    % DB: g1pilot/start_gui/core.py:42-49 @0580461 (Eigenleistung: Auswahl g1_wholebody, agile_velocity_g1, agile_velocity_height_g1)
+    % DB: corvis/start_gui/core.py:42-49 @f147485 (Eigenleistung: Auswahl g1_wholebody, agile_velocity_g1, agile_velocity_height_g1)
     \caption[In der Simulation eingebundene Lauf-Policies für den Unitree G1]{In der Simulation eingebundene Lauf-Policies für den Unitree G1 mit Ordnername in G1-CORVIS. Die Spalten vergleichen Training, Ansteuerung und Bereitstellung nach den Angaben der jeweiligen Quelle.}
     \label{tab:policies}
     \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.6cm}|L|L|L|}\hline
