@@ -74,7 +74,6 @@ Ein fester Grenzwert folgt daraus nicht. Entscheidend ist, dass die Bedienung in
   \item[\anf+{uebertragbarkeit}] Eine in der Simulation eingerichtete Armbewegung bleibt am realen Roboter innerhalb einer Toleranz.
   Gemessen werden die Abweichung der Gelenkwinkel über der Zeit in Grad und die Abweichung der Hand am Ende jeder Bewegung in Millimetern.
 \end{description}
-\anf{uebertragbarkeit} grenzt „realitätsnah“ auf benannte Größen ein.
 Für die Arme werden die Gelenkwinkel derselben Bewegungsfolge in Simulation und Realbetrieb über der Zeit verglichen.
 Eine zweite Kennzahl vergleicht die daraus berechnete Handposition am Ende jeder Bewegung.
 Einen Zielwert dafür nennen die ausgewerteten Quellen nicht. Die Abweichung der Handposition zeigt deshalb, wie weit eine in der Simulation eingelernte Pose am Roboter abweicht und ob sich diese Abweichung wiederholt.
@@ -99,11 +98,11 @@ Der Zielwert übernimmt deshalb nur den Zahlenwert und fordert weder die übrige
 % Basis: Nachrecherche Not-Halt-Zeit 16.11.2026 (review/plan-kap5.md Abschnitt 9; belegpruefung.md L17); Negativbefund mit Geltungsbereich, nicht zitierbar
 Die Anhaltezeit setzt sich aus Reaktionszeit und Bremszeit zusammen \cite{DGUV2015}\ev{DGUV2015.18,DGUV2015.19}.
 Einen festen Höchstwert für sie nennen die ausgewerteten Quellen nicht.
-Gemessen wird nur ihr vorderer Teil, die Zeit bis zum geänderten Befehl an der Herstellerschnittstelle, und zwar ohne Zielwert. Bei Controller und Bedienoberfläche beginnt sie mit dem Eintreffen der Not-Halt-Nachricht. Maßstab ist die Dämpf-Funktion der Hersteller-Fernbedienung, die auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
+Gemessen wird nur ihr vorderer Teil, die Zeit bis zum geänderten Befehl an der Herstellerschnittstelle. Bei Controller und Bedienoberfläche beginnt sie mit dem Eintreffen der Not-Halt-Nachricht. Maßstab ist die Dämpf-Funktion der Hersteller-Fernbedienung, die auch die Beine dämpft (Abschnitt~\ref{sec:defizite}).
 Für den Ausfall eines Bedienwegs wird nur gefordert, dass die Bewegung anhält. Bis dahin bewegt sich die Hand höchstens mit 250\,mm/s.
 Bewertet wird damit die Wirkung der gesamten Kette, nicht die einzelnen Auslegungswerte, die Abschnitt~\ref{sec:schutzmechanismen} festlegt.
 Geprüft wird \anf*{schutz} in \vers{nothalt} (Abschnitt~\ref{sec:eval_sicherheit}).
-\anf*{schutz} gehört zu \frage{bedienung} und deckt deren zweiten Teil ab, die Schutzmechanismen gegen Fehlbedienung im Realbetrieb.
+\anf*{schutz} gehört zu \frage{bedienung} und deckt deren ersten Teil ab, die Schutzmechanismen gegen Fehlbedienung im Realbetrieb.
 
 % --- F3 -> A6 (Art S; Herleitung Art T)
 % Keine Nutzerstudie (P1, Betreuerin 23.11., Richtlinien §12): K6.4 und der Prüfhinweis zu N3 entfallen.
@@ -119,7 +118,7 @@ Bezug ist die Bedienung des Ausgangsstands, dessen Oberfläche alle Funktionen z
 Einen Grenzwert für die Zahl der Bedienhandlungen setzt die Arbeit nicht.
 Wenige, eindeutige Schritte bilden das Gegenstück zu einer Bedienung, die das Lesen einer Entwicklerdokumentation voraussetzt.
 Geprüft wird \anf*{laienbedienung} in \vers{bedienaufwand} (Abschnitt~\ref{sec:eval_bedienaufwand}).
-Damit deckt \anf*{laienbedienung} den ersten Teil von \frage*{bedienung} ab, die Bedienung durch Personen ohne Robotikerfahrung.
+Damit deckt \anf*{laienbedienung} den zweiten Teil von \frage*{bedienung} ab, die Bedienung durch Personen ohne Robotikerfahrung.
 
 % --- F4 -> A1, A7 (Art S; Vorbild Art T)
 \begin{description}
