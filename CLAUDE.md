@@ -539,7 +539,7 @@ eine Grafik oder Tabelle sie ausdrücklich nutzt – nie `\captionsetup`, Abstä
   danach im Text erläutert (z. B. Zeilen einer Tabelle beim Besprechen ansprechen). Die `table`/`figure`-Umgebung
   steht direkt nach dem Absatz mit dem ersten Verweis.
 - **Verweisregel (Nils, 16.12.2026):** Höchstens eine Abbildung/Tabelle je Seite, Ausnahme kleine Objekte mit genug Text dazwischen (Regel nicht mehr global erzwungen, kein automatisches Verschieben, Nils will nur Warnungen). Verweis zuerst, Objekt höchstens eine Seite später, oder Objekt zuerst und Verweis direkt danach (höchstens 5 Textzeilen). Prüfen: `python3 scripts/abbildungen.py --reihenfolge` (nach `build.py`). Sichtprüfung: `\baverweisetrue` in `ba-makros.tex` hinterlegt jeden Verweis orange mit Zielseite, vor der Abgabe `\baverweisefalse`.
-- **Nie hinter den erläuternden Text (Nils, 01.12.2026):** Direkt nach jedem `\end{figure}`/`\end{table}` steht
+- **Nie hinter den erläuternden Text (Nils, 01.12.2026, am 16.12. ersetzt durch die Verweisregel oben, kein `\FloatBarrier` mehr nach Objekten, wegen Weißraum; `\baOhneSperre` vor einem `\section` lässt Objekte dort ausnahmsweise über den Abschnittsanfang):** Früher stand direkt nach jedem `\end{figure}`/`\end{table}`
   `\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)`. Nach dem Bauen
   `python3 scripts/abbildungen.py --reihenfolge` (jedes Objekt nach seinem ersten Verweis, höchstens eine Seite später).
 - **Teilbilder** mit „a) …“, „b) …“ unter dem jeweiligen Teil (`ba teiltitel`), getrennt durch `ba trenner`.

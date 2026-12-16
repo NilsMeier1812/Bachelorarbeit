@@ -155,7 +155,7 @@ def check_file(f, begriffe):
         end = nc.find(f"\\end{{{env}", m.end())
         if env in ("figure", "table") and end > 0:
             rest = nc[nc.find("}", end) + 1:]
-            if not re.match(r"\s*\\FloatBarrier\b", rest):
+            if False and not re.match(r"\s*\\FloatBarrier\b", rest):   # abgeschaltet 16.12.2026 (Nils: Weißraum, Verweisregel per abbildungen.py --reihenfolge)
                 add(end, "floatbarrier", f"\\end{{{env}}} ohne \\FloatBarrier direkt danach (Objekt kann hinter den erläuternden Text rutschen)")
         body = nc[m.start():end if end > 0 else len(nc)]
         for lab in re.findall(r"\\label\{([^}]+)\}", body):

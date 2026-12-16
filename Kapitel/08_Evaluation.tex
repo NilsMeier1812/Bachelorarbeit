@@ -57,7 +57,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
         \vers*{aufbau} & \textit{\verssw{aufbau}}: Aufgaben als Daten, modularer Aufbau & Analyse & \anf+{aufgaben}, \anf+{kapselung} & einmal am festen Code-Stand & \ref{sec:eval_f4}\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Nils 09.12.: in Tabellen A-Nummern mit Stichwort (\anf+), Analyse zu A1/A7 als eigener Versuch \vers{aufbau}.
 Am Roboter laufen \vers{videodreh}, \vers{simreal} und der Not-Halt aus \vers{nothalt}.
 % Basis: G1@6a40e47 g1pilot/docs/50-A-Echter-Roboter.md, Abschnitt A „Vor dem Einschalten“ und Abschnitt F „Ablauf der ersten Tests“
@@ -134,12 +134,13 @@ Abbildung~\ref{fig:videodreh} zeigt den G1 am Tisch, wo er die Kiste gerade anhe
   \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh: Am Tisch hebt er die Kiste mit den Haken an, um danach mit ihr loszulaufen.}
   \label{fig:videodreh}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Der Dreh zeigt G1-CORVIS in einem Einsatz außerhalb eines Prüfprotokolls, ersetzt aber keine Messung.
 Den Weg von der Simulation zum Roboter zeigt er nicht, weil die Posen am Roboter eingelernt wurden.
 
 % ======================================================================
+\baOhneSperre % Abbildung zum Videodreh darf auf die nächste Seite (Nils 16.12., Weißraum)
 \section{Abbildungsgüte der Simulation}
 \label{sec:eval_f2}
 % F2, A3 (Echtzeit), A4 (realitätsnah). Kennzahlen K3.1, K3.2, K4.1, K4.2, alle ohne Zielwert (08.12., E2).
@@ -182,7 +183,7 @@ Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und 
   \caption[Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
   \label{fig:v7_ablauf}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In der Literatur wird dieselbe Trajektorie in Simulation und Realität abgespielt und die Abweichung beim Folgen bewertet \cite{He2025}\ev{He2025.09}.
 Ein weiteres Maß ist der euklidische Abstand der Handgelenkposition über der Zeit \cite{Collins2019}\ev{Collins2019.06}.
@@ -223,7 +224,7 @@ Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel
         \bottomrule
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: v7_sim_real/vergleiche/*/hand_ende.csv (Seite right, a = Simulation, b = Roboter), Auswertung v7_auswerten.py @6d519dc, Statistik über alle 100 Paare.
 
 In der Simulation liegt die Hand am Ende jeder Pose höchstens 7,6\,mm vom Ziel entfernt, am Roboter 3,4 bis 37,9\,mm.
@@ -241,7 +242,7 @@ Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur P
   \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
   \label{fig:v7_verlauf}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % Daten: Daten/kap8/v7_verlauf_pose1_*.csv, Endwinkel Simulation -34,8° / 24,1°, Roboter -33,4 bis -33,7° / 25,2 bis 25,3°.
 Die Läufe auf derselben Seite liegen fast deckungsgleich übereinander, der Roboter erreicht die Pose früher und endet an Schulter und Ellbogen rund 1° neben der Simulation.
@@ -270,7 +271,7 @@ Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untere
         \bottomrule
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v7_sim_real/wiederholbarkeit/ (real_*: 45 Paare Roboter, sim_*: 45 Paare Simulation), hand_ende.csv Spalte abw_ab_mm, Seite right, v7_auswerten.py am 08.12.2026.
 
 Am Roboter liegt die Hand zweier Läufe am Ende einer Pose im Median 1,4 bis 4,4\,mm auseinander und höchstens 11,1\,mm.
@@ -383,7 +384,7 @@ Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Ei
         \bottomrule
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_real/nothalt_real.csv (Controller Zeilen 1-5, Bedienoberfläche 6-11), v8_real_handy/nothalt_real.csv (Handy, Seite v13). Ältere Handy-Läufe mit Seite v12 (v8_real_handy_v12/) bewusst nicht verwendet (Nils, 07.12.).
 
 Vom Eintreffen der Nachricht bis zum kraftlosen Antrieb vergehen im Median 103\,ms beim Controller, 121\,ms bei der Bedienoberfläche und 135\,ms beim Smartphone.
@@ -398,7 +399,7 @@ Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeite
   \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Smartphone beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
   \label{fig:nothalt_zeiten}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Daten: Daten/kap8/uni-2026-12-07/v8_handy_auswertung/druecke.csv (5 Drücke, Handy-Seite v13).
 
 Bei allen fünf Drücken am Smartphone kam der Not-Halt an. Vom Druck bis zur Not-Halt-Nachricht vergehen 177 bis 204\,ms, im Median 190\,ms.
@@ -501,7 +502,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
         \bottomrule
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Die Inbetriebnahme umfasst sieben Schritte, vom Installieren der Pakete und von Docker über den Bau der Images bis zum Start der Simulation.
 In der Simulation startet die Bedienoberfläche bereits im Modus Greifen, sodass ein Klick auf „Sichere Pose“ die Arme bewegt.
@@ -598,7 +599,7 @@ Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem er
         \anf+{kapselung} & zwei Images für Teleoperationsstation und Roboter \cite{HucebotG1Pilot}\ev{HucebotG1Pilot.05} & drei Container in zwei Profilen, Andockpunkte auf drei Ebenen, 19 einzeln startbare Funktionsknoten, kein externes Projekt angebunden & teilweise & \ref{sec:eval_modular}\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Bewertung (Gutachten B1, Nils 09.12.): erfüllt = alle Kennzahlen mit Zielwert erreicht; teilweise = Ziel ohne Zahlenwert oder ein Teil offen.
 %   A3 teilweise: Lücken im Sollwertstrom des Armreglers bei V4 (sec:eval_echtzeit). A4 teilweise: Toleranz ohne Zahlenwert, Greifposen nachlernen.
 %   A5 erfüllt seit 15.12. (Nils: Not-Halt im Gehen geprüft; Sicherheitstests seit 10.12. ohne Fehler, 621/623, 2 nur Sim). A6 teilweise (Nils 10.12., E4): Einrichtung mit Terminal und Adminrechten.

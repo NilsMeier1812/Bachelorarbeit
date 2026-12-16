@@ -33,7 +33,7 @@ Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
   \caption[Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung]{Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung. Zusätzlich ist die Zuordnung der Container zu den Profilen der Simulation und des Realbetriebs dargestellt.}
   \label{fig:container_inhalt}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Der Simulationscontainer in Abbildung~\ref{fig:container_inhalt} enthält kein ROS~2. Die beiden Steuerungs-Container enthalten dieselben Funktionsknoten.
 Nur der Steuerungs-Container der Simulation bringt die Laufzeitumgebung für die Lauf-Policies im Format ONNX mit, weil am realen Roboter der Onboard-Regler läuft (Abschnitt~\ref{sec:fortbewegungspfade}).
 Auf den angeschlossenen Controller (Abschnitt~\ref{sec:controller}) greifen beide Steuerungs-Container zu.
@@ -53,7 +53,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
   \caption[Verteilung der Prozesse auf Host-PC und Docker-Container in Simulation und Realbetrieb]{Verteilung der Prozesse auf Host-PC und Docker-Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
   \label{fig:verteilung}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 
 
@@ -123,7 +123,7 @@ Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
   % DB: state_dt unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:96-99, Lockstep :125-131, unitree_mujoco.py:242 @7fe95c5
   \label{fig:bridge}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Im Rückweg der Abbildung~\ref{fig:bridge} füllt die Kopplungsschicht die Zustandsnachricht mit Winkel, Geschwindigkeit und geschätztem Moment jedes Gelenks sowie den Werten der simulierten IMU.
 % DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:501-571 (PublishLowState) @7fe95c5; reserve[0..3] (Fußkräfte, Basisgeschwindigkeit, :191-214, :568-571) liest kein Knoten (grep 02.12.), daher nicht im Text
@@ -155,7 +155,7 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
   \caption[Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb]{Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
   \label{fig:lockstep}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Nach oben ist der Ablauf in Abbildung~\ref{fig:lockstep} auf Echtzeit begrenzt, wobei ein einstellbarer Echtzeitfaktor~$R$ das Tempo vorgibt.
 Trifft 0,2\,s lang kein Befehl ein, rechnet die Simulation trotzdem weiter, und der Armregler ist an diesen Takt nicht gebunden.
@@ -196,7 +196,7 @@ Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen
   \caption[Kollisionsformen eines Kleinladungsträgers als Netz, konvexe Hülle und Quaderzerlegung]{Kollisionsformen eines \ac{KLT} als Netz, konvexe Hülle und Quaderzerlegung im Schnitt, schematisch. a) Netz für die Darstellung, b) konvexe Hülle ohne Zerlegung mit darin steckendem Objekt, c) Zerlegung in Quader, die Wände und Boden nachbilden.}
   \label{fig:konvexe_huelle}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % 12.12. (Nils, E2 abgenommen): Absatz beginnt mit dem Warum. Grund laut build_env_scene.py:954-958 („damit sie nicht am eigenen Koerper haengen bleiben“, „sonst greifen die Haende durch Box und Tisch hindurch“).
 % „Gemeinsame Gruppe“ = Filter aus MujocoDoku2026.15, weil hier überall contype = conaffinity gesetzt ist (Körper 1, Hände 2, Umgebung 3).
@@ -223,7 +223,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
   \caption[Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation]{Beispielszene mit Arbeitsplatz und Greifobjekten in der Simulation. Gestelle und Tisch sind feste Hindernisse, Quader und Zylinder auf dem Tisch sind Greifobjekte.}
   \label{fig:szene}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Abbildung~\ref{fig:szene} zeigt den G1 vor einem Arbeitsplatz aus Tisch, Regal und Gestellen, auf dem Tisch stehen ein Quader und zwei Zylinder als Greifobjekte.
 In der 3D-Anzeige erscheinen dieselben Objekte als Marker. Die Marker unterscheiden Hindernisse und Greifobjekte, weil der Armregler Hindernissen ausweicht, Greifobjekte aber berühren darf.
@@ -269,7 +269,7 @@ Kommt der Roboter nach einem Not-Halt im Gehen innerhalb von 4\,s nicht zum Steh
   \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
   \label{fig:ersatzregler_zustaende}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Den selbsttätigen Übergang ins Dämpfen (Abbildung~\ref{fig:ersatzregler_zustaende}) löst eine Sturzerkennung mit statischem Schwellwert aus \cite{Subburaman2023}\ev{Subburaman2023.06}.
 Sie springt an, wenn die Neigung des Beckens laut IMU länger als 0,3\,s über 60° liegt.
@@ -364,7 +364,7 @@ Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) ein
   \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
   \label{fig:regelkette}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Die Kette in Abbildung~\ref{fig:regelkette} begrenzt zuerst die Geschwindigkeit der Gelenke, glättet das Ziel, begrenzt dann das Tempo von Hand und Ellbogen und prüft es zuletzt auf Kollision (Abschnitt~\ref{sec:laufzeitueberwachung}).
 Am realen Roboter begrenzt sie zusätzlich die Beschleunigung beim Anfahren und den Schleppfehler, also den Abstand zwischen Soll- und Istwinkel.
 Zuletzt schreibt der Regler den Sollwinkel mit Steifigkeit, Dämpfung und einer Schwerkraftvorsteuerung, die die Bibliothek Pinocchio aus dem Starrkörpermodell berechnet \cite{Carpentier2019}\ev{Carpentier2019.01}.
@@ -412,7 +412,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
   \caption[Kugelmodell der linken Inspire-Hand für die Kollisionsprüfung]{Kugelmodell der linken Inspire-Hand für die Prüfung gegen Objekte der Szene. Die Kugeln umschließen die Kollisionsgeometrie der Hand und ragen deshalb über ihre Oberfläche hinaus.}
   \label{fig:kugelmodell}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In Abbildung~\ref{fig:kugelmodell} stehen die Kugeln über die Handfläche hinaus.
 Dieser Überstand bestimmt beim reaktiven Nachführen den kleinsten Abstand der Hand zu einer Fläche (Abschnitt~\ref{sec:laufzeitueberwachung}).
@@ -455,7 +455,7 @@ Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
   \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $r_\mathrm{T}$ = 15\,cm Trichterradius.}
   \label{fig:trichter}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In Abbildung~\ref{fig:trichter} steigt der verlangte Abstand von Start weg ohne Knick bis zum vollen Wert und sinkt vor dem Ziel ebenso, sodass die Optimierung einen weichen Abhebe- und Anfahrbogen über das Hindernis findet.
 Die Bahn selbst besteht aus 24 Stützpunkten im Gelenkraum zwischen fester Start- und Zielstellung.
@@ -480,7 +480,7 @@ Alle Stufen teilen sich 2,5\,s Rechenzeit.
   % DB: g1pilot/g1pilot/manipulation/arm_planner.py:715 (expired inkl. Abbruch), :727-744 (Eigenkollision, Eindringtiefe), :785,797,805,828 (Zeitbudget), :833 (cancelled/no_path_found) @7fe95c5
   \label{fig:rueckfallkette}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Abschlussprüfung, Zeitparametrierung, Einbindung.
 Die Abschlussprüfung in Abbildung~\ref{fig:rueckfallkette} tastet jede Bahn dicht ab und prüft den verlangten Abstand, die Gelenkgrenzen und die exakte Selbstkollision.
 Danach legt der Planer die Zeit entlang der Bahn so fest, dass Gelenke, Kugeln und Hand unter den Grenzen des Armreglers bleiben (Tabelle~\ref{tab:arm_auslegung}).
@@ -544,7 +544,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
   \caption[Austauschbare Handausführungen des G1: Inspire-Hand und Haken]{Austauschbare Handausführungen des G1, jeweils ohne Roboter fotografiert: a) Inspire-Hand, b) gedruckter Haken als eigenes Hand-Profil.}
   \label{fig:haende}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Der Haken in Abbildung~\ref{fig:haende}~b besteht aus zwei gedruckten, starren Teilen ohne bewegliche Finger, eines je Hand.
 Er wiegt etwa 55\,g je Hand.
@@ -610,7 +610,7 @@ Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
   \caption[Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern]{Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern. Das Physikmodell nutzt nur die Simulation, das Kinematikmodell nutzen Simulation und realer G1.}
   \label{fig:handprofil}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Am realen Roboter ist ein falsches Handmodell gefährlich, weil Kollisionsprüfung, Werkzeugpunkt und Schwerkraftvorsteuerung dann nicht zur montierten Hand passen.
 Fehlt das gewählte Profil oder lässt es sich nicht erzeugen, bricht der Start dort deshalb ab, während die Simulation mit einer Warnung auf die Inspire-Hand ausweicht.
@@ -636,7 +636,7 @@ Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zu
   \label{fig:bedienwege_signal}
   % DB: Smartphone ohne Fahrbefehle: g1pilot/g1pilot/teleoperation/phone/link.py:210-316; Controller: ps4_walk.py (loco_cmd_vel), ps4_arm_teleop.py:921; Zielmarker und HTTP-Brücke nur Armziele: g1pilot/g1pilot/manipulation/interactive_marker.py:102-103; g1pilot/g1pilot/manipulation/arm_api.py:89-95, :251-304 @b58d319
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % 14.12. (Nils): Prüfung der Abbildung und offene Lesestelle (bis 6.6.1) stehen im Stand-Doc (E5, P8).
 Die Bedienprogramme in Abbildung~\ref{fig:bedienwege_signal} übersetzen Eingaben in Ziele und Befehle auf ROS-2-Topics (Abschnitt~\ref{sec:ros2}) und lesen Zustände zurück.
 Das Smartphone ruft über die Vermittlungsschicht dieselben Funktionen auf wie die Knöpfe der Bedienoberfläche, und der Gehbefehl des Controllers nimmt einen eigenen Weg mit Vorrang vor den Fahrbefehlen der Bedienoberfläche.
@@ -671,7 +671,7 @@ Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet
   \caption[Bedienoberfläche von G1-CORVIS im Modus Greifen]{Bedienoberfläche von G1-CORVIS im Modus Greifen in der Simulation mit (1)~Kopfleiste, (2)~Arbeitsfläche, (3)~Seitenleiste und (4)~Statusleiste.}
   \label{fig:bedienoberflaeche}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Die Wahl von Modus, Handauswahl und Tempostufen in Abbildung~\ref{fig:bedienoberflaeche} teilen sich Bedienoberfläche und Controller über eine gehaltene Zustandsmeldung, die auch später startenden Teilnehmern zugestellt wird \cite{Macenski2022}\ev{Macenski2022.15}.
 % 14.12. (Nils: Satz verwirrend) neu formuliert, Inhalt gleich.
@@ -692,7 +692,7 @@ Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung
   \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}
   \label{fig:posen_editor}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Links in Abbildung~\ref{fig:posen_editor} stehen die gespeicherten Abläufe, in der Mitte die Schritte des gewählten Ablaufs in ihrer Reihenfolge.
 Rechts stehen alle Posen nach Kategorien geordnet und darüber die relativen Bewegungen.

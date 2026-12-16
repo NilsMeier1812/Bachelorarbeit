@@ -63,7 +63,7 @@ Abbildung~\ref{fig:sim2real} fasst Ursachen und Wege zusammen.
   \caption[Ursachen der Sim-to-Real-Lücke und Wege zu ihrer Verringerung]{Ursachen der Sim-to-Real-Lücke nach \cite{Collins2019}\ev{Collins2019.02} und Wege zu ihrer Verringerung nach \cite{Hwangbo2019}\ev{Hwangbo2019.02}.}
   \label{fig:sim2real}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % DB: g1pilot/g1pilot/utils/common.py:21-23,43 @7fe95c5 (Eigenleistung: Umschaltung Sim/Real nur über DDS-Domain und Schnittstelle); review/plan-kap3.md (Code-Befunde: keine Domain Randomization, keine Systemidentifikation)
 Die vorliegende Arbeit trainiert und überträgt keine eigene Policy.
@@ -127,7 +127,7 @@ Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Ang
         MuJoCo & generalisierte Koordinaten \cite{Todorov2012}\ev{Todorov2012.01}, konvexes, weiches Kontaktmodell \cite{Acosta2022}\ev{Acosta2022.04} & Open Source seit 2022 \cite{MujocoDoku2026a}\ev{MujocoDoku2026a.02} & RL-Forschung \cite{LeLidec2024}\ev{LeLidec2024.03}, Sim-to-Sim-Validierung \cite{Gu2024}\ev{Gu2024.03}\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Die Zeilen der Tabelle~\ref{tab:simulatoren} unterscheiden sich vor allem im Einsatzzweck.
 Gazebo in der ersten Zeile verdankt seine Verbreitung auch der Schnittstelle zum Robot Operating System (ROS) \cite{Collins2021}\ev{Collins2021.05}.
@@ -181,7 +181,7 @@ Der Steuerungsprozess dieser Arbeit nutzt diese Trennung, wie Abbildung~\ref{fig
   \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}. Die Simulation nutzt Domain~1 mit Loopback-Schnittstelle, der reale Roboter Domain~0 \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Ein Umschalter ordnet den Steuerungsprozess dieser Arbeit genau einer Domain zu. Er schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
   \label{fig:dds_domains}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 In Abbildung~\ref{fig:dds_domains} hat der Steuerungsprozess in beiden Domains dieselben Endpunkte, einen DataWriter für die Befehle und einen DataReader für die Zustände.
 Ein Umschalter ordnet ihn der Domain~1 (Simulation) oder der Domain~0 (Realbetrieb) zu (Abschnitt~\ref{sec:sim_real_schalter}).
@@ -244,7 +244,7 @@ Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
         ISO/AWI 25785-1 (Entwurf) & mobile Industrieroboter mit aktiv geregelter Stabilität \cite{Prather2025}\ev{Prather2025.07} & schließt Humanoide ausdrücklich ein \cite{Prather2025}\ev{Prather2025.07}\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % 11.12.2026 (Nils: Normen gründlich prüfen): Zeilen ISO 13849/IEC 62061, EN 60204-1, EN ISO 13850 ergänzt, ISO 13482 mit Prather2025.21/.03 statt „keine Angabe“.
 Die ersten beiden Zeilen der Tabelle~\ref{tab:normen} bilden den Rechtsrahmen.
 ISO 12100 legt die Grundlage der Risikobeurteilung. Die drei folgenden Normen betreffen Steuerungen, Stoppkategorien und den Not-Halt von Maschinen allgemein, die übrigen Industrieroboter, kollaborative Anwendungen und Personal-Care-Roboter.
@@ -271,7 +271,7 @@ Abbildung~\ref{fig:stoppkategorien} stellt die drei Kategorien schematisch gegen
   \caption[Stoppkategorien 0, 1 und 2 nach EN 60204-1]{Stoppkategorien 0, 1 und 2 nach EN 60204-1, schematisch, nach \cite{DGUV2015}\ev{*}.}
   \label{fig:stoppkategorien}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Nur in Kategorie~2 bleibt die Energie nach dem Stillstand erhalten, in Abbildung~\ref{fig:stoppkategorien}\,c) zu sehen an der durchgehenden Linie \icite{DGUV2015}\ev{DGUV2015.10}.
 % Nils 11.12.: T1 in Kontext gesetzt. Bleibt, weil das Sicherheitskonzept (Kap. 5) Handgeschwindigkeit und Totmanntaste daran orientiert.

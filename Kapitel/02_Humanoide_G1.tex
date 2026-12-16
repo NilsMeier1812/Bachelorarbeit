@@ -69,7 +69,7 @@ Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulär
         Technische Reife & Aktorik, Feinmotorik, Hardwareschäden bei Realversuchen & Riskante Bewegungen zuerst in der Simulation, Aktorik und Feinmotorik nicht adressiert\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Das erste Hemmnis ist der unklare Nutzen.
 Industrieroboter verdanken ihren Erfolg wesentlich einem klaren Return on Investment und einer messbaren Zeit, bis sich die Anschaffung bezahlt macht \cite{Prather2025}\ev{Prather2025.11}.
@@ -115,7 +115,7 @@ Abbildung~\ref{fig:g1_foto} zeigt diesen Roboter am Lehrstuhl.
   \caption[Der in dieser Arbeit verwendete Unitree G1 EDU]{Der in dieser Arbeit verwendete Unitree G1 EDU am Lehrstuhl für Fertigungsautomatisierung und Produktionssystematik (FAPS).}
   \label{fig:g1_foto}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 
 Zusätzlich zum Grundkörper bringen Hände weitere Freiheitsgrade mit.
@@ -130,7 +130,7 @@ Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
   \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{UnitreeG1Manual}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
   \label{fig:g1_kinematik}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 Schulter und Hüfte haben je drei Drehachsen, Knie und Ellbogen je eine \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.20}.
 In Taille und Handgelenk hat die Grundausführung nur eine der drei Achsen \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.19,UnitreeSDK2PyG1.22}.
 % DB: g1pilot/g1pilot/navigation/loco_client.py:28-41 @7fe95c5 (Eigenleistung: Onboard-Zustände; Damp = Voll-Notaus); g1pilot/g1pilot/manipulation/arm_controller.py:1054 @7fe95c5 (rt/arm_sdk)
@@ -169,7 +169,7 @@ Abschnitt~\ref{sec:g1_sdk} beschreibt die Low-Level-Ebene, Abschnitt~\ref{sec:g1
   \caption[Zugriffsebenen der Herstellerschnittstelle des Unitree G1]{Zugriffsebenen der Herstellerschnittstelle des Unitree G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Regler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \cite{UnitreeSDK2PyG1}\ev{*} und \cite{Hu2026}\ev{*}.}
   \label{fig:g1_schnittstellen}
 \end{figure}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 \subsection{Unitree SDK2 und DDS-Kommunikation}
 \label{sec:g1_sdk}
@@ -213,7 +213,7 @@ Die Sollgeschwindigkeit besteht aus Vorwärts-, Seitwärts- und Drehgeschwindigk
         501 & Walk mit Taille & Gehen mit aktiver Taille, Voreinstellung der Umgebung\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 \subsection{Oberkörper-Schnittstelle}
 \label{sec:g1_armsdk}

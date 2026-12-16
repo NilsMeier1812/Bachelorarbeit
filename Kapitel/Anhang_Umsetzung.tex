@@ -30,7 +30,7 @@ Tabelle~\ref{tab:arm_auslegung} ergänzt Abschnitt~\ref{sec:regelkette} um die A
     \bottomrule
   \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % DB: g1pilot/g1pilot/manipulation/arm_controller.py:166,172,228,344-345,353-358,1167-1202,1512-1583 @7fe95c5, g1pilot/launch/bringup_sim.launch.py:103-122 @7fe95c5, g1pilot/launch/bringup_real.launch.py:114-145 @7fe95c5, g1pilot/launch/manipulation_launcher.launch.py:53-56,74-79 @7fe95c5
 
 
@@ -53,7 +53,7 @@ Tabelle~\ref{tab:bedienwege_umsetzung} ergänzt Abschnitt~\ref{sec:bedienwege} u
         Direkter DDS-Zugang & Eigenes Programm mit Herstellerpaket & Hersteller\-schnittstelle, Simulation Domain~1 und \texttt{lo} & Keine.\\\hline
     \end{tabularx}
 \end{table}
-\FloatBarrier % Gleitobjekt vor dem erläuternden Text halten (Nils, 01.12.)
+% FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 % Werte am 08.12.2026 an 6d519dc nachgeprüft: unverändert bis auf den Voll-Notaus am Controller, jetzt 1,5 s wie die Bedienoberfläche
 %   (g1pilot/g1pilot/teleoperation/ps4_arm_teleop.py:146-148@6d519dc, FULL_ESTOP_HOLD_S = 1.5). Zeilennummern unten noch @c50a8bf.
 % Fundstellen je Zeile (Pfade relativ zur Repo-Wurzel des Code-Repos, @c50a8bf):

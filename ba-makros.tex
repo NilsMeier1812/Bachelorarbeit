@@ -161,3 +161,15 @@
         {\ba@origref{#1}}}%
   \fi}
 \makeatother
+
+% Platzierung (Nils 16.12.2026): große Objekte dürfen mit Text auf einer Seite stehen, statt allein auf einer Seite.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+
+% \baOhneSperre direkt vor einem \section: Gleitobjekte des vorigen Abschnitts dürfen an diesem einen Abschnittsanfang
+% vorbei auf die nächste Seite rutschen (placeins [section] erzwingt sonst die Ausgabe vorher, Weißraum). Nils 16.12.2026.
+\makeatletter
+\newcommand{\baOhneSperre}{\global\let\ba@fbsave\@fb@secFB\gdef\@fb@secFB{\global\let\@fb@secFB\ba@fbsave}}
+\makeatother
