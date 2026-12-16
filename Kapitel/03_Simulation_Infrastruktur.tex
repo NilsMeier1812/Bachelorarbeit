@@ -57,7 +57,7 @@ Der erste ist umständlich und oft unmöglich, der zweite kann die Leistung der 
 % Nils 11.12.: Beispiele ANYmal (Hwangbo2019.05) und Domain Randomization (Zhao2020.08, Acosta2022.02) gestrichen, in der Arbeit nicht genutzt.
 Abbildung~\ref{fig:sim2real} fasst Ursachen und Wege zusammen.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/sim2real-luecke}
   \caption[Ursachen der Sim-to-Real-Lücke und Wege zu ihrer Verringerung]{Ursachen der Sim-to-Real-Lücke nach \cite{Collins2019}\ev{Collins2019.02} und Wege zu ihrer Verringerung nach \cite{Hwangbo2019}\ev{Hwangbo2019.02}.}
@@ -114,7 +114,7 @@ Die Körpergelenke steuert sie über \texttt{motor}-Aktuatoren mit einem Proport
 Neben MuJoCo setzt die Forschung zu Lauf- und humanoiden Robotern weitere Simulatoren ein.
 Tabelle~\ref{tab:simulatoren} stellt diejenigen gegenüber, zu denen belegte Angaben vorliegen.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Auswahl von Simulatoren für Lauf- und humanoide Roboter]{Auswahl von Simulatoren für Lauf- und humanoide Roboter. Angaben nach den zitierten Quellen und mit deren Stand.}
@@ -175,7 +175,7 @@ Als Netzwerkschnittstelle der Simulation empfiehlt er das lokale Loopback \textt
 % DB: g1pilot/g1pilot/utils/common.py:21-23,43 @7fe95c5 (Eigenleistung: Domain 1 mit lo in der Simulation, Domain 0 real)
 Der Steuerungsprozess dieser Arbeit nutzt diese Trennung, wie Abbildung~\ref{fig:dds_domains} zeigt.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/dds-domains}
   \caption[Getrennte DDS-Domains für Simulation und Realbetrieb]{Getrennte DDS-Domains für Simulation und Realbetrieb. Nur Teilnehmer derselben Domain tauschen Daten aus \cite{OMG2015}\ev{OMG2015.08}. Die Simulation nutzt Domain~1 mit Loopback-Schnittstelle, der reale Roboter Domain~0 \cite{UnitreeMujoco}\ev{UnitreeMujoco.07,UnitreeMujoco.08}. Ein Umschalter ordnet den Steuerungsprozess dieser Arbeit genau einer Domain zu. Er schreibt Befehle auf \texttt{rt/lowcmd} und liest Zustände von \texttt{rt/lowstate}.}
@@ -225,7 +225,7 @@ Da diese Arbeit vorher abgeschlossen ist, bleibt für sie die Richtlinie maßgeb
 Normen konkretisieren diese Anforderungen.
 Tabelle~\ref{tab:normen} fasst die für Roboter wichtigsten zusammen.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Auswahl von Rechtsvorschriften und Normen zur Sicherheit von Robotern]{Auswahl von Rechtsvorschriften und Normen zur Sicherheit von Robotern und ihr Bezug zu Humanoiden nach den zitierten Quellen.}
@@ -265,7 +265,7 @@ Kategorie~0 setzt durch sofortiges Abschalten der Energie still \icite{DGUV2015}
 Kategorie~1 hält die Energie bis zum Stillstand aufrecht und schaltet sie dann ab, Kategorie~2 setzt gesteuert still und behält die Energie bei \cite{DGUV2015}\ev{DGUV2015.10}.
 Abbildung~\ref{fig:stoppkategorien} stellt die drei Kategorien schematisch gegenüber.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/stoppkategorien}
   \caption[Stoppkategorien 0, 1 und 2 nach EN 60204-1]{Stoppkategorien 0, 1 und 2 nach EN 60204-1, schematisch, nach \cite{DGUV2015}\ev{*}.}

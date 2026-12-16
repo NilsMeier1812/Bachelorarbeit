@@ -56,7 +56,7 @@ Ein Grund dafür sind fehlende Normen: Solange Klassifikation, Stabilitäts- und
 
 Tabelle~\ref{tab:hemmnisse} fasst die Hemmnisse für den Schritt in den regulären Einsatz zusammen. Zu jedem Hemmnis zeigt sie außerdem, wo G1-CORVIS ansetzt.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Hemmnisse beim Einsatz humanoider Roboter in der Produktion]{Hemmnisse beim Einsatz humanoider Roboter in der Produktion und Bezug zu G1-CORVIS. Belege im Text von Abschnitt~\ref{sec:humanoide_einsatz}.}
@@ -108,7 +108,7 @@ Mit beiden Optionen hat der Grundkörper 29 Freiheitsgrade.
 Der in dieser Arbeit verwendete Roboter ist ein solcher G1 EDU mit 29 Freiheitsgraden.
 Abbildung~\ref{fig:g1_foto} zeigt diesen Roboter am Lehrstuhl.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   % Eigene Aufnahme von Nils (Standbild aus Video, geliefert 10.12.2026). Caption mit Lehrstuhl FAPS (Nils 11.12., Entscheidungskarte)
   \includegraphics[height=8cm]{Bilder/kap2/g1-labor.jpg}
@@ -124,7 +124,7 @@ Die Obergrenze von 43 Freiheitsgraden beim G1 EDU \cite{UnitreeG1Manual}\ev{Unit
 Für diese Hand war G1Pilot ursprünglich ausgelegt, G1-CORVIS nutzt stattdessen andere Hände.
 Abbildung~\ref{fig:g1_kinematik} stellt diese Aufteilung dar.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/g1-kinematik}
   \caption[Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht]{Gelenke und Freiheitsgrade des Unitree G1 in der Vorderansicht. Die Zahl hinter dem Gelenknamen gibt die Freiheitsgrade an, „+\,2“ die Option des G1 EDU. Die Hand ist austauschbar und zählt nicht zum Grundkörper. Eigene Darstellung nach \cite{UnitreeG1Manual}\ev{*} und \cite{UnitreeSDK2PyG1}\ev{*}.}
@@ -163,7 +163,7 @@ Der G1 EDU, im Folgenden kurz G1, bietet eigener Software drei Zugriffsebenen. S
 Abbildung~\ref{fig:g1_schnittstellen} stellt die Ebenen nebeneinander.
 Abschnitt~\ref{sec:g1_sdk} beschreibt die Low-Level-Ebene, Abschnitt~\ref{sec:g1_onboard} den Lauf-Dienst und Abschnitt~\ref{sec:g1_armsdk} die Oberkörper-Schnittstelle arm\_sdk.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/g1-schnittstellen}
   \caption[Zugriffsebenen der Herstellerschnittstelle des Unitree G1]{Zugriffsebenen der Herstellerschnittstelle des Unitree G1. Lauf-Dienst und arm\_sdk lassen den Onboard-Regler aktiv, die Low-Level-Ebene setzt voraus, dass kein Bewegungsmodus aktiv ist. Eigene Darstellung nach \cite{UnitreeSDK2PyG1}\ev{*} und \cite{Hu2026}\ev{*}.}
@@ -199,7 +199,7 @@ Die übrigen wählt G1-CORVIS direkt über ihre Nummer an.
 Dass sie wie in Tabelle~\ref{tab:g1_fsm} beschrieben wirken, ist am realen Roboter getestet.
 Die Sollgeschwindigkeit besteht aus Vorwärts-, Seitwärts- und Drehgeschwindigkeit \icite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.13}. Zum Anhalten setzt der Client alle drei auf null \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.12}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Genutzte Zustände des Onboard-Reglers im Unitree G1]{Genutzte Zustände des Onboard-Reglers im Unitree G1 mit Nummer, Bezeichnung und Verwendung.}

@@ -18,7 +18,7 @@ Bei einem statisch stabilen Gang verlässt die Bodenprojektion des Schwerpunkts 
 Solange der ZMP im Inneren des Stützpolygons liegt, kippt der Roboter nach diesem Kriterium nicht \cite{Westervelt2018}\ev{Westervelt2018.16}.
 Abbildung~\ref{fig:zmp} zeigt beide Fälle am Fuß eines als inverses Pendel idealisierten Roboters.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/zmp-stuetzpolygon}
   \caption[Druckpunkt am Fuß im Inneren der Fußfläche und an der Fußspitze]{Druckpunkt $P$ (CoP bzw.\ ZMP) am Fuß im Inneren der Fußfläche und an der Fußspitze, in Anlehnung an \cite{Westervelt2018}\ev{*}. Der Roboter ist als ebenes inverses Pendel idealisiert. a) $P$ liegt strikt im Inneren der Fußfläche, der Fuß dreht nicht \cite{Westervelt2018}\ev{Westervelt2018.18}. b) $P$ ist an die Fußspitze gewandert, der Fuß kann drehen \cite{Westervelt2018}\ev{Westervelt2018.19}. $\vec{F}_\mathrm{B}$: resultierende Bodenreaktionskraft. Gestrichelt: Lot vom Schwerpunkt auf den Boden. Kritischer Fall orange markiert.}
@@ -41,7 +41,7 @@ Allgemein ist kommerziell verfügbare Humanoid-Hardware überwiegend teuer, nich
 Für die Simulation des G1 werden daher öffentlich verfügbare Policies benötigt.
 Tabelle~\ref{tab:policies} stellt die drei Policies, die G1-CORVIS in der Simulation einbindet, nach Training, Ansteuerung und Bereitstellung gegenüber.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     % 11.12.2026 (Nils): nur die in der Simulation eingebundenen Policies. GR00T-WBC und OpenWBT als Zeilen gestrichen, im Text danach erwähnt.
@@ -84,7 +84,7 @@ Sie ist einfach herzuleiten und immer lösbar \cite{Kucuk2006}\ev{Kucuk2006.03},
 Die IK ist dagegen deutlich schwieriger \cite{Kucuk2006}\ev{Kucuk2006.03}.
 Abbildung~\ref{fig:ik} stellt beide Richtungen gegenüber.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/ik-vorwaerts-invers}
   \caption[Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken]{Vorwärts- und inverse Kinematik am Beispiel eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Kucuk2006}\ev{*}. Die Vorwärtskinematik berechnet aus den Gelenkwinkeln $\theta_1$ bis $\theta_3$ die Lage $\vec{r}_\mathrm{E}$ des Endeffektors, die inverse Kinematik umgekehrt die Gelenkwinkel zu einer vorgegebenen Lage. Gesuchte Größen sind orange markiert.}
@@ -100,7 +100,7 @@ Ein Arm heißt redundant, wenn er mehr Gelenkwinkel hat, als die Lage seines End
 Seine IK-Lösungen sind dann meist nicht eindeutig, und eine redundante kinematische Kette hat sogar unendlich viele Lösungen \cite{DSouza2001}\ev{DSouza2001.12,DSouza2001.06}.
 Abbildung~\ref{fig:ik-mehrdeutig} zeigt dies für einen ebenen Arm mit drei Gliedern.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/ik-mehrdeutig}
   \caption[Drei Lösungen der inversen Kinematik für dieselbe Zielposition]{Drei Lösungen der inversen Kinematik für dieselbe Zielposition $\vec{r}_\mathrm{E}$ eines ebenen Arms mit drei Drehgelenken, in Anlehnung an \cite{Aristidou2009}\ev{*}. Meist hat das IK-Problem mehr als eine Lösung \cite{Aristidou2009}\ev{Aristidou2009.12}.}
@@ -141,7 +141,7 @@ Abbildung~\ref{fig:huellkoerper} zeigt die vier Arten am selben Körper.
 Kugelhierarchien als Näherung erlauben einem zeitkritischen Algorithmus, seine Genauigkeit schrittweise zu verfeinern und bei Bedarf abzubrechen, um Echtzeit zu halten \icite{Hubbard1996}\ev{Hubbard1996.01}.
 Eine Vorverarbeitung erzeugt die eng anliegenden Hierarchien automatisch für starre und gelenkige Objekte \cite{Hubbard1996}\ev{Hubbard1996.02}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/huellkoerper}
   \caption[Vier Arten von Hüllkörpern um denselben Körper]{Vier Arten von Hüllkörpern (blau) um denselben Körper (grün), in Anlehnung an \cite{LaValle2006}\ev{*}. Jede Art liegt meist enger an als die vorige, ist aber aufwendiger auf Überlappung zu prüfen \cite{LaValle2006}\ev{LaValle2006.05}.}
@@ -164,7 +164,7 @@ Dazu baut das Verfahren je einen schnell explorierenden Zufallsbaum an Start- un
 Abbildung~\ref{fig:rrtconnect} zeigt das Prinzip.
 Ursprünglich wurde das Verfahren für einen menschlichen Arm entwickelt, der als kinematische Kette mit sieben Freiheitsgraden modelliert ist \cite{Kuffner2000}\ev{Kuffner2000.03}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/rrt-connect}
   \caption[Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect]{Zwei aufeinander zuwachsende Suchbäume beim Planungsverfahren RRT-Connect, in Anlehnung an \cite{Kuffner2000}\ev{*}. Je ein Zufallsbaum an Start- und Zielkonfiguration \cite{Kuffner2000}\ev{Kuffner2000.01} wächst auf den anderen zu \cite{Kuffner2000}\ev{Kuffner2000.04}. Grau: Hindernisbereiche, orange: Verbindung der Bäume.}
@@ -312,7 +312,7 @@ Gezeigt ist dies an einem Bewegungsbefehl für das Fußgelenk, der in der Simula
 Tabelle~\ref{tab:stacks} stellt die Arbeiten für den G1 nach Simulation, Realbetrieb und Bedienung gegenüber.
 % Merkmalstabelle (Nils 10.11. gewünscht, 09.12. freigegeben): nur Zellen, die ein Beleg trägt. „k.\,A.“ = keine Angabe in der Quelle, nicht „fehlt“.
 % Zeile G1Pilot Simulation: eigene Analyse des Ausgangsstands (Kap. 5, sec:defizite). Zeile dieser Arbeit: Eigenleistung, Verweise auf Kap. 5/6.
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering

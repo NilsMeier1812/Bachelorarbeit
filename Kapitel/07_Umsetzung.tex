@@ -27,7 +27,7 @@ Jeder Container entsteht aus einem eigenen Image, und die Container-Profile aus 
 Abbildung~\ref{fig:container_inhalt} zeigt, was die drei Container enthalten.
 % DB: g1pilot/docker/Dockerfile.mujoco:1,14-24; g1pilot/docker/Dockerfile.sim:1,9-31,41-50; g1pilot/docker/Dockerfile.real:1-7,15-50 (kein onnxruntime) @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/container-inhalt}
   \caption[Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung]{Softwarebestandteile der Docker-Container für Physiksimulation und Steuerung. Zusätzlich ist die Zuordnung der Container zu den Profilen der Simulation und des Realbetriebs dargestellt.}
@@ -47,7 +47,7 @@ Abbildung~\ref{fig:verteilung} zeigt die Verteilung der Prozesse in beiden Profi
 % DB: g1pilot/docker-compose.yml:10-17 (network_mode host), :25-31, :32, :67-75, :84 (G1_SIM_MODE=true), :159-169, :172 (false); g1pilot/g1pilot/utils/common.py:24-55;
 %     g1pilot/docker/cyclonedds.xml:1-16 (nur lo, kein Multicast), g1pilot/docker/Dockerfile.real:74-81 @c50a8bf
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/verteilung-container}
   \caption[Verteilung der Prozesse auf Host-PC und Docker-Container in Simulation und Realbetrieb]{Verteilung der Prozesse auf Host-PC und Docker-Container in der Simulation (links) und im Realbetrieb (rechts). Die Herstellerschnittstelle läuft in der Simulation auf DDS-Domain~1 über die Loopback-Schnittstelle, im Realbetrieb auf Domain~0 über die Netzwerkkarte. Die Linienart kennzeichnet den Kanal der Verbindung.}
@@ -116,7 +116,7 @@ Weil nicht dokumentiert ist, wie die Firmware Zwischenwerte des Gewichts verrech
 Abbildung~\ref{fig:bridge} zeigt beide Befehlswege und den Rückweg.
 % DB: unitree_mujoco/simulate_python/unitree_sdk2py_bridge.py:294-299 (ARM_LO 15, ARM_HI 28, WEIGHT_IDX 29), :434-461 (w begrenzt auf [0,1], w*tau_a + (1-w)*tau_l, Beine/Taille direkt) @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/bridge-signalfluss}
   \caption[Signalfluss der Kopplungsschicht zwischen Herstellerschnittstelle und MuJoCo]{Signalfluss der Kopplungsschicht zwischen Herstellerschnittstelle und MuJoCo in der Simulation. Beine und Taille folgen dem Befehlsweg der Fortbewegung, die Arme werden zwischen beiden Befehlswegen überblendet. Die Momente entstehen in jedem Physikschritt, die Zustandsnachricht geht alle 2\,ms und im Gleichschritt einmal je Regelschritt hinaus.}
@@ -149,7 +149,7 @@ Wie Abbildung~\ref{fig:lockstep} zeigt, vergeht Simulationszeit damit nur währe
 %     unitree_mujoco/simulate_python/config.py:84-108 (decimation = 0.02/0.001 = 20); unitree_mujoco/simulate_python/unitree_mujoco.py:180-242;
 %     g1pilot/g1pilot/navigation/loco_sim.py:353 (_state_seq), :643-648 (ein Befehl je Zustand); g1pilot/start.sh:403-404 (Lockstep im Betrieb immer an) @c50a8bf
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/lockstep-zeitablauf}
   \caption[Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb]{Zeitablauf von Simulation und Ersatzregler im Gleichschritt-Betrieb über zwei Regelschritte, schematisch. Während der Ersatzregler rechnet, wartet die Simulation, sodass diese Wartezeit keine Simulationszeit verbraucht.}
@@ -190,7 +190,7 @@ Ebene Wände bleiben dadurch glatt, nur schräge oder runde Flächen werden zu k
 Abbildung~\ref{fig:konvexe_huelle} stellt die drei Fälle am Schnitt durch einen \ac{KLT} gegenüber.
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:486-534 (Begründung Wand-Gitter, GRASP_VOXEL 0.004), :727-828 (_grasp_boxes), :853-877 (add_grasp_collision, konvex -> keine Quader) @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/konvexe-huelle}
   \caption[Kollisionsformen eines Kleinladungsträgers als Netz, konvexe Hülle und Quaderzerlegung]{Kollisionsformen eines \ac{KLT} als Netz, konvexe Hülle und Quaderzerlegung im Schnitt, schematisch. a) Netz für die Darstellung, b) konvexe Hülle ohne Zerlegung mit darin steckendem Objekt, c) Zerlegung in Quader, die Wände und Boden nachbilden.}
@@ -214,7 +214,7 @@ Abbildung~\ref{fig:szene} zeigt eine Beispielszene in MuJoCo.
 % DB: unitree_mujoco/simulate_python/scene_state_publisher.py:1-22, :54; unitree_mujoco/simulate_python/config.py:191-205; unitree_mujoco/simulate_python/scene_objects.py:37-45;
 %     g1pilot/g1pilot/navigation/scene_bridge.py:1-18; g1pilot/launch/bringup_sim.launch.py:125-133, :212-213 (bringup_real.launch.py ohne scene_bridge) @c50a8bf
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   % Bildschirmfoto von Nils (10.12.2026), Szene scene_A5 im MuJoCo-Viewer, Bedienleisten abgeschnitten.
   % DB: unitree_mujoco/scene_editor/scenes/scene_A5.json (grasp_box_0001, grasp_cylinder_0002/0003 = Greifobjekte, Arbeitsplatz, Tisch mit Fächern, Standardwagen = Hindernisse);
@@ -263,7 +263,7 @@ Kommt der Roboter nach einem Not-Halt im Gehen innerhalb von 4\,s nicht zum Steh
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:89-98,355-429,431-466,502-517,559-566 (kein Auto-Umschalten),672-692; g1pilot/g1pilot/navigation/walk_policy.py:295,309-316 (stand_eps, Phase aus);
 %     g1pilot/g1pilot/teleoperation/demo_gui.py:1881-1907 (GREIFEN -> start_balancing, GEHEN -> start_walking); g1pilot/g1pilot/teleoperation/demo_ui.py:40-44 (Modi GEHEN/GREIFEN) @c50a8bf
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/ersatzregler-zustaende}
   \caption[Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation]{Zustände und Übergänge des Ersatzreglers für die Fortbewegung in der Simulation. Der Befehl Start führt aus jedem Zustand in die Bereitschaft. Gehen starten gilt auch aus Bereitschaft und Dämpfen. Mit der Unitree-Policy wartet der Ersatzregler dabei im Stehen, bis der Armregler die Arme in die Lauf-Pose gebracht hat, höchstens 15\,s lang. Ein Fehler in der Regelschleife führt aus jedem Zustand ins Dämpfen. Selbsttätige Übergänge sind orange und gestrichelt dargestellt.}
@@ -358,7 +358,7 @@ Handziele außerhalb von 97\,\% der Reichweite rückt die inverse Kinematik auf 
 Für ein festes Ziel liefert der Bahnplaner (Abschnitt~\ref{sec:bahnplaner}) eine Bahn mit Zeitangaben, der die Kette Schritt für Schritt folgt.
 % DB: g1pilot/g1pilot/manipulation/ik_servo_process.py:1-23,77-182 @7fe95c5, g1pilot/g1pilot/utils/ik_solver.py:30-53,627-693 @7fe95c5, g1pilot/g1pilot/manipulation/arm_controller.py:304,308,314,560-567,3845-3863 @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/armregler-regelkette}
   \caption[Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt]{Regelkette des Armreglers mit inverser Kinematik, Bahnplaner und Gliedern im Regeltakt. Inverse Kinematik und Bahnplaner rechnen in eigenen Prozessen, die Glieder im Regeltakt laufen in jedem Takt nacheinander.}
@@ -400,7 +400,7 @@ Abbildung~\ref{fig:kugelmodell} zeigt den Kugelsatz der Hand, der für eine ausg
 % DB: g1pilot/g1pilot/manipulation/arm_geometry.py:39-62,114-149,195-250,335-436 @7fe95c5, Daten/kugelmodell/README.md (Abbildung aus Stand fdb9cba, arm_geometry.py bis 6a40e47 unverändert)
 
 % Gekürzt: nur Teilbild a) aus Bilder/tikz/kugelmodell-haende-3d.tex (Datei unverändert, dort beide Teilbilder mit Haken).
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{tikzpicture}[ba]
     \node[anchor=north west, inner sep=0] (A) at (0,0) {\includegraphics[width=10cm]{Bilder/kugelmodell-3d-inspire.png}};
@@ -449,7 +449,7 @@ Steckt eine Kugel dort schon in einem Objekt, darf sie von dort starten, aber ni
 Abbildung~\ref{fig:trichter} zeigt diesen Verlauf an einer Handkugel.
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:13-26,72-85,112-114,160-180,251-272,297-316 @7fe95c5, Daten/planer-trichter.py (Rechnung aus den Voreinstellungen)
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/planer-trichter}
   \caption[Trichterförmiger Mindestabstand einer Handkugel entlang der geplanten Bahn]{Trichterförmiger Mindestabstand einer Handkugel (grün) entlang der geplanten Bahn, schematisch. Das Band zeigt Kugelradius plus verlangten Abstand, mit $C$ = 5\,cm in der Bahnmitte und $r_\mathrm{T}$ = 15\,cm Trichterradius.}
@@ -473,7 +473,7 @@ Findet sie keine gültige Bahn, sucht ein stichprobenbasierter Planer nach dem P
 Alle Stufen teilen sich 2,5\,s Rechenzeit.
 % DB: g1pilot/g1pilot/manipulation/arm_planner.py:65-91,516-615,706-833 @7fe95c5, g1pilot/g1pilot/manipulation/arm_geometry.py:621-696 @7fe95c5, g1pilot/g1pilot/manipulation/arm_planner_process.py:53-58,115-125 @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/planer-rueckfallkette}
   \caption[Stufen der Rückfallkette des Bahnplaners]{Stufen der Rückfallkette des Bahnplaners. Die Stufen laufen von links nach rechts, bis ein Versuch die Abschlussprüfung besteht. $C$ ist der Abstand in der Bahnmitte, $C_\mathrm{min}$ der kleinste zulässige Abstand. Ist die gemeinsame Rechenzeit verbraucht, entfallen die übrigen Stufen, und ein Abbruch durch den Armregler beendet die Kette ohne Bahn.}
@@ -528,7 +528,7 @@ Abbildung~\ref{fig:haende} zeigt die Inspire-Hand und den Haken.
 % DB: g1pilot/g1pilot/utils/hand_profile.py:1-29,33-39 @7fe95c5 (inspire, rubber, eigene Profile; Sim und real); g1pilot/docs/25-A-Eigene-Haende.md:27-72 @7fe95c5 (gleiche Hand beidseitig);
 %     g1pilot/start.sh:250-292 @b58d319 (Frage „Welche Hände sind am G1 montiert?“); g1pilot/start_gui/core.py:53-62 @b58d319
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \begin{minipage}[t]{0.48\textwidth}
     \centering
@@ -604,7 +604,7 @@ Die Bedienschritte zum Anlegen eines Profils stehen in \anh{handprofil}.
 % DB: unitree_mujoco/unitree_robots/g1/tools/gen_hand_profile.py:242-298,319-436 @7fe95c5
 % DB: g1pilot/g1pilot/navigation/loco_sim.py:362-364, g1pilot/g1pilot/manipulation/arm_controller.py:528-534,778-782, g1pilot/g1pilot/utils/ik_solver.py:96, g1pilot/launch/robot_state_launcher.launch.py:25-27 @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/handprofil-ablauf-b}
   \caption[Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern]{Weg vom Hand-Profil zu den erzeugten Modellen und ihren Nutzern. Das Physikmodell nutzt nur die Simulation, das Kinematikmodell nutzen Simulation und realer G1.}
@@ -629,7 +629,7 @@ Ausgenommen ist allein der direkte Zugang über DDS im Low-Level-Modus, der die 
 Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zur Herstellerschnittstelle, der die Aufteilung aus Abschnitt~\ref{sec:bedienwege_konzept} umsetzt.
 % DB: g1pilot/docs/10-T-Demo-GUI.md (Grundsatz), g1pilot/g1pilot/teleoperation/demo_gui.py:1174 (Anbindung des Smartphones an die Bedienoberfläche), g1pilot/g1pilot/manipulation/arm_api.py:3-30 (Brücke ohne Regellogik) @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/bedienwege-signalfluss}
   \caption[Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen]{Signalfluss von den Bedienwegen über gemeinsame Befehls-Topics zu den Zielprogrammen. Alle Bedienprogramme senden auf gemeinsame Befehls-Topics. Die Schutzmechanismen liegen in den Zielprogrammen. Bedienoberfläche und Vermittlungsschicht des Smartphones laufen in einem Prozess (gemeinsamer Rahmen).}
@@ -664,7 +664,7 @@ Die Oberfläche selbst sendet nur Befehle und zeigt Zustände an.
 Sie rechnet höchstens Handziele aus den Tasten, Gelenkwinkel und Bahnen rechnet erst der Armregler.
 % DB: g1pilot/g1pilot/teleoperation/demo_gui.py:1195-1201,1370-1431 @7fe95c5
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   % Bildschirmfoto von Nils (10.12.2026), Simulation, Modus Greifen, Seite Arme.
   \input{Bilder/tikz/bedienoberflaeche-bereiche}
@@ -686,7 +686,7 @@ Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung
 
 % DB: g1pilot/docs/10-A-Demo-GUI.md:215-229@7fe95c5 (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), g1pilot/docs/23-A-Posen-und-Ablaeufe.md:9-14@7fe95c5 (Pose, relative Bewegung, Ablauf)
 % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
   \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts).}

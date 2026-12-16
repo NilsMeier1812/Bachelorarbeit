@@ -212,7 +212,7 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
 % Tabelle 1: Abgrenzung der Eigenleistung (Abschnitt 6.1.3)
 % Gekürzt von 14 auf 10 Zeilen (Langfassung: review/kap6-entwurf/06_Konzept_Langfassung.tex).
 % ----------------------------------------------------------------------
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich]{Abgrenzung von Eigenleistung und übernommener Software je Funktionsbereich.}
@@ -267,7 +267,6 @@ Maßgeblich für die Stufe ist der Funktionsbereich als Ganzes. \emph{Neu} heiß
 % Tabelle „Weitere Fremdbestandteile“; g1pilot/policies/*/ATTRIBUTION.md; unitree_mujoco/scene_editor/README.md (Grundlage mujoco-scene-editor).
 Fremdbestandteile sind außerdem der Simulator unitree\_mujoco auf Basis von unitree\_sdk2 und MuJoCo \cite{UnitreeMujoco}\ev{UnitreeMujoco.01}, weitere Herstellerpakete, ein Szeneneditor \cite{MujocoSceneEditor}\ev{MujocoSceneEditor.01} und die Lauf-Policies aus Unitree RL Mjlab \cite{UnitreeRLMjlab}\ev{UnitreeRLMjlab.01} und NVIDIA WBC-AGILE \cite{Zhao2026}\ev{Zhao2026.01}.
 
-\baOhneSperre % Tabelle 5.1 darf auf die nächste Seite (Nils 16.12., Weißraum)
 \section{Gesamtarchitektur}
 \label{sec:architektur}
 % [A2, F1]
@@ -286,7 +285,7 @@ Abbildung~\ref{fig:architektur} zeigt die Bedienwege, die Funktionsknoten und di
 % DB (Caption, Korrektur 09.12.2026): g1pilot/docs/12-T-Handy.md „Aufbau“ (Smartphone per BLE an den Prozess der Bedienoberfläche), g1pilot/docs/21-T-Arm-API.md „Architektur“ (HTTP an arm_api) @7fe95c5
 Als Controller unterstützt die Umgebung PS4- und Xbox-Controller.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/architektur-gesamt}
   \caption[Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle]{Gesamtarchitektur von G1-CORVIS von den Bedienwegen bis zur Herstellerschnittstelle. Die Bedienwege senden Ziele an die Funktionsknoten, die über die Herstellerschnittstelle Befehle ausgeben. Das Smartphone ist über BLE an die Bedienoberfläche angebunden, externe Programme über HTTP an die Arm-API. Die Hände sind im Realbetrieb über Modbus TCP angebunden, in der Simulation ebenfalls über die Herstellerschnittstelle. Was unterhalb der Schnittstelle liegt, zeigt Abbildung~\ref{fig:sim_real_schalter}.}
@@ -327,7 +326,7 @@ Die Umgebung trainiert nicht, sondern simuliert einen einzelnen Roboter in Echtz
 Den Wechsel trägt ein einziger Schalter, ausgewertet an genau einer Stelle (Abschnitt~\ref{sec:bridge}, Abbildung~\ref{fig:dds_domains}).
 Abbildung~\ref{fig:sim_real_schalter} zeigt, was unterhalb der Herstellerschnittstelle umgeschaltet wird: In der Simulation spricht die Umgebung über eine eigene DDS-Domain auf der Loopback-Schnittstelle mit der Simulation, im Realbetrieb über die Netzwerkkarte mit dem Roboter.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/sim-real-umschaltung}
   \caption[Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle]{Umschaltung zwischen Simulation und Realbetrieb unterhalb der Herstellerschnittstelle. Die Inspire-Hände sind im Realbetrieb über einen eigenen Anschluss angebunden.}
@@ -342,7 +341,7 @@ Tabelle~\ref{tab:sim_real} zeigt die verbleibenden Unterschiede, vor allem in Fo
 % ----------------------------------------------------------------------
 % Tabelle 2: Unterschiede Simulation / Realbetrieb (Abschnitt 6.2.2)
 % ----------------------------------------------------------------------
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering
@@ -448,7 +447,7 @@ Auch er schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, s
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
 Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/betriebszustaende}
   \caption[Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr]{Stopp, Not-Halt und Voll-Notaus im Realbetrieb mit Auslöser, Wirkung und Rückkehr in den Normalbetrieb. In der Simulation wirken die Stufen ebenso, quittiert wird dort über die nächste Modusauswahl.}
@@ -481,7 +480,7 @@ Der Not-Halt allein genügt für \anf{schutz} nicht, weil er erst wirkt, nachdem
 % Gekürzt von 16 auf 12 Zeilen (zusammengefasst: Armtempo+Rampe+Schleppfehler, Kollisionsprüfung+Bahnen,
 % Startbestätigung+zweite Bestätigung, Totmann+Zeitüberwachung); entfallen: Spalte Gefährdung, Trichter 15 cm, Sim-Tempowerte 1,5 rad/s / 0,5 m/s.
 % ----------------------------------------------------------------------
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Schutzmechanismen von G1-CORVIS nach Wirkprinzip]{Schutzmechanismen von G1-CORVIS nach Wirkprinzip. Es sind Softwarefunktionen ohne Sicherheitsbewertung. Die Auslegungswerte stehen in Kapitel~\ref{chap:umsetzung}.}
@@ -600,7 +599,7 @@ Im Realbetrieb regelt der Onboard-Regler die Arme, bis die Umgebung sie über ei
 Die Befehle über arm\_sdk umfassen neben den Armen auch die drei Taillengelenke \cite{UnitreeSDK2PyG1}\ev{UnitreeSDK2PyG1.08}.
 Die Regeln sind nötig, weil jeder Wechsel des Gewichts den Arm in die Pose des anderen Reglers zieht. Abbildung~\ref{fig:armuebergabe} zeigt die ersten beiden schematisch.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/armuebergabe}
   \caption[Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1]{Zeitverlauf der Übernahme und Rückgabe der Arme am realen G1, schematisch. Das Gewicht blendet zwischen dem Onboard-Regler und der eigenen Armregelung über. Die Verläufe sind qualitativ und enthalten keine Messwerte.}
@@ -633,7 +632,7 @@ Einzelne Bedienschritte stehen in \anh{dokumentation}.
 % Tabelle 5: Bedienwege (Abschnitt 6.4.2); ersetzt die Entwurfstabelle in Kapitel/07_Umsetzung.tex
 % Gekürzt: Zeile „Simulation / real“ (überall „beide“) in die Caption verschoben.
 % ----------------------------------------------------------------------
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Bedienwege von G1-CORVIS mit Einsatz und Einschränkungen]{Bedienwege von G1-CORVIS mit Einsatz und Einschränkungen. Alle Bedienwege senden nur Ziele, die Logik liegt in den Funktionsknoten, und alle stehen in Simulation und Realbetrieb zur Verfügung.}
@@ -728,7 +727,7 @@ G1-CORVIS beschreibt eine Aufgabe als Daten aus festen Bausteinen, damit sie sic
 Abbildung~\ref{fig:posen_ablaeufe} zeigt die Bausteine Pose, relative Bewegung und Ablauf.
 Eine Pose wird eingelernt, indem Arme und Hände über einen Bedienweg in Stellung gefahren und gespeichert werden.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/posen-ablaeufe}
   \caption[Datenmodell für Posen, relative Bewegungen und Abläufe]{Datenmodell für Posen, relative Bewegungen und Abläufe. Posen und relative Bewegungen sind die Bausteine eines Ablaufs. Jeder Schritt der Ausführung durchläuft wie ein einzelnes Ziel die Planung und die Kollisionsprüfung der Armregelung.}
@@ -765,7 +764,7 @@ Abbildung~\ref{fig:andockpunkte} ordnet sie von oben nach unten nach ihrer Tiefe
 Je tiefer ein Projekt andockt, desto freier ist es und desto weniger Schutz wirkt, wie der Pfeil am linken Rand andeutet.
 
 % Rein konzeptionell, bisher ist kein externes Projekt angebunden (N10).
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/andockpunkte-ebenen}
   \caption[Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen]{Ebenen der Andockpunkte für externe Projekte und Wirkung der Schutzmechanismen. Je tiefer ein Projekt andockt, desto mehr Freiheit hat es und desto weniger Schutzmechanismen von G1-CORVIS wirken. Daten lassen sich unabhängig von der Ebene ergänzen.}

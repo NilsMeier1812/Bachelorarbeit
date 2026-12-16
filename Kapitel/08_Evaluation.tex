@@ -41,7 +41,7 @@ Die Messskripte zeichnen immer auch die Rohdaten auf. Einzelwerte stehen in \anh
 % V7 Daten/kap8/uni-2026-12-07/v7_sim_real (10 + 10 Läufe) und headless-2026-12-03/v6_armplaner (64 Fahrten x 10),
 % V8 Daten/kap8/uni-2026-12-07/v8_real, v8_real_handy (5 + 6 + 5 Auslösungen).
 % ----------------------------------------------------------------------
-\begin{table}[htbp]
+\begin{table}[H]
     \setstretch{1.0}\tabstil\setlength{\tabcolsep}{4pt}\footnotesize
     \centering
     \caption[Versuchsplan der Evaluation mit Nachweisart, Anforderung und Umfang]{Versuchsplan der Evaluation mit Nachweisart, Anforderung, Umfang und Abschnitt der Auswertung.}
@@ -128,7 +128,7 @@ Am Förderband lief der G1 parallel zum Band und drehte den Oberkörper über di
 Abbildung~\ref{fig:videodreh} zeigt den G1 am Tisch, wo er die Kiste gerade anhebt.
 
 % Foto: Bilder/evaluation/videodreh-3-ablegen-kamera.jpg (Nils, 09.12., Auswahl Bild 3, zeigt laut Nils 10.12. das Anheben der Kiste am Tisch, nicht das Ablegen; Original in /mnt/project-files/kap7/videodreh/).
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{Bilder/evaluation/videodreh-3-ablegen-kamera.jpg}
   \caption[Der G1 beim Videodreh am Tisch]{Der G1 beim Videodreh: Am Tisch hebt er die Kiste mit den Haken an, um danach mit ihr loszulaufen.}
@@ -140,7 +140,6 @@ Der Dreh zeigt G1-CORVIS in einem Einsatz außerhalb eines Prüfprotokolls, erse
 Den Weg von der Simulation zum Roboter zeigt er nicht, weil die Posen am Roboter eingelernt wurden.
 
 % ======================================================================
-\baOhneSperre % Abbildung zum Videodreh darf auf die nächste Seite (Nils 16.12., Weißraum)
 \section{Abbildungsgüte der Simulation}
 \label{sec:eval_f2}
 % F2, A3 (Echtzeit), A4 (realitätsnah). Kennzahlen K3.1, K3.2, K4.1, K4.2, alle ohne Zielwert (08.12., E2).
@@ -177,7 +176,7 @@ Die Ursache dieser Aussetzer und des Unterschieds zur Echtzeitmessung ist nicht 
 Abbildung~\ref{fig:v7_ablauf} zeigt den Ablauf des Versuchs.
 Dieselbe Folge gespeicherter Posen läuft in der Simulation und am Roboter, und beide Male werden die Gelenkwinkel der Arme mit Zeitstempel aufgezeichnet.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/v7-ablauf}
   \caption[Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter]{Ablauf des Vergleichs der Armbewegung zwischen Simulation und Roboter (\vers*{simreal}). Bezug sind die Gelenkwinkelgeber des Roboters, kein externes Messsystem.}
@@ -206,7 +205,7 @@ Abgeglichen werden die Läufe am Beginn jeder Fahrt. Für den Verlauf unterwegs 
 Alle 20 Läufe erreichten jede Pose der Folge.
 Tabelle~\ref{tab:v7} nennt je Pose, wie weit die Hand am Ende der Fahrt vom Ziel und von der Hand im jeweils anderen Lauf entfernt ist.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter]{Lage der rechten Hand am Ende jeder Pose in Simulation und am Roboter (\vers*{simreal}), Median und in Klammern kleinster und größter Wert über 100 Paare aus je zehn Läufen.}
@@ -236,7 +235,7 @@ Zwischen Simulation und Roboter liegen im Median 7 bis 27\,mm, am meisten bei de
 %   101 Phasenpunkte je Fahrt, 100 Paare. Ohne Normierung (vergleiche/*/gelenke.csv): im Mittel 1,5–6,0°, max. 42,2° (Ellbogen).
 Die Fahrten dauern in der Simulation und am Roboter unterschiedlich lange, zur Pose vorne in Brusthöhe zum Beispiel 4,7\,s gegenüber 3,4\,s (Abbildung~\ref{fig:v7_verlauf}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/v7-verlauf}
   \caption[Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter]{Gelenkwinkel des rechten Arms auf der Fahrt zur Pose vorne in Brusthöhe in Simulation und am Roboter (\vers*{simreal}), je zehn Läufe, gemessen mit den Gelenkwinkelgebern.}
@@ -252,7 +251,7 @@ Der größte Abstand der Hand unterwegs beträgt je Fahrt zu den Posen und zurü
 
 Wie genau sich derselbe Ablauf wiederholt, zeigt der Vergleich der Läufe untereinander in Tabelle~\ref{tab:v7_wiederholung}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Präzision der Handlage je Pose in Simulation und am Roboter]{Präzision der Handlage je Pose in Simulation und am Roboter (\vers*{simreal}): Abstand der rechten Hand zwischen zwei Läufen im selben Betrieb (Simulation oder Roboter) am Ende jeder Pose, Median und größter Wert über 45 Paare aus je zehn Läufen.}
@@ -369,7 +368,7 @@ Einzelne Messpunkte darüber verschwinden in diesem Mittel und gehen auf das Rau
 Alle 16 Auslösungen über die drei Bedienwege kamen an, und jedes Mal war der Arm in Bewegung. Das schnellste Gelenk drehte sich vorher mit 0,44 bis 0,53\,rad/s. Jedes Mal wurden alle Armgelenke kraftlos geschaltet.
 Tabelle~\ref{tab:nothalt_real} fasst die Kennwerte je Auslöser zusammen. Die Einzelwerte stehen in \anh{messnothalt}.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Zeiten und Handwege des Not-Halts am realen G1 je Auslöser]{Zeiten und Handwege des Not-Halts am realen G1 je Auslöser während einer geplanten Armfahrt (\vers*{nothalt}), Median und in Klammern kleinster und größter Wert über fünf (Controller), sechs (Bedienoberfläche) und drei (Smartphone) Auslösungen mit Aufzeichnung der Gelenkwinkel. Zeiten ab Eintreffen der Not-Halt-Nachricht, Wege der Hand aus der Vorwärtskinematik.}
@@ -393,7 +392,7 @@ Danach sinken die Arme unter ihrem Gewicht ab, die Hand legt dabei 98 bis 272\,m
 % t_hand_ruhe_ms: 1308-4524 ms in 13 von 14 Läufen, ein Controller-Lauf ohne Ruhe innerhalb der Aufzeichnung.
 Beim Smartphone kommt die Zeit davor hinzu, die Abbildung~\ref{fig:nothalt_zeiten} neben die Reaktionszeiten stellt.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
   \centering
   \input{Bilder/tikz/nothalt-zeiten}
   \caption[Zeitanteile des Not-Halts am realen G1 je Auslöser]{Zeitanteile des Not-Halts am realen G1 je Auslöser (\vers*{nothalt}), Mediane der Teilzeiten. Beim Smartphone beginnt die Zeit mit dem Druck, bei Controller und Bedienoberfläche erst mit dem Eintreffen der Nachricht.}
@@ -486,7 +485,7 @@ Tabelle~\ref{tab:bedienaufwand} nennt die gezählten Schritte und Bedienhandlung
 %     :1783 und :1829@6d519dc (Start), g1pilot/teleoperation/status_line.py:191-210@6d519dc (Walk nur aus Preparation, immer mit Rückfrage)
 % Zählung: Sim Arm = Sichere Pose (1); Sim Gehen = GEHEN, Pfeiltaste halten (2);
 %          Roboter Arm = Start, GREIFEN, Sichere Pose (3); Roboter Gehen = Start, Walk, Walk bestätigen, GEHEN, Pfeiltaste halten (5).
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Bedienaufwand bis zur ersten Bewegung des Roboters]{Bedienaufwand bis zur ersten Bewegung des Roboters (\vers*{bedienaufwand}), gezählt am Code-Stand \texttt{6d519dc}. Schritte der Inbetriebnahme nur für die Simulation gezählt (--: nicht gezählt).}
@@ -582,7 +581,7 @@ Die Diskussion stellt die Ergebnisse dem Ausgangsstand und verwandten Arbeiten g
 % Ausgangsstand je Zeile: Kap. 5 sec:defizite (eigene Analyse G1@6c0f331, gegengeprüft an hucebot/g1pilot efc5e7c), A7: HucebotG1Pilot.05.
 Tabelle~\ref{tab:abgleich} stellt für jede Anforderung den Ausgangsstand dem erreichten Stand gegenüber und bewertet, ob sie erfüllt ist.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \setlength{\tabcolsep}{3pt}
     \centering

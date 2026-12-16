@@ -19,7 +19,7 @@ G1-CORVIS selbst läuft in den Containern. Auf dem PC werden Docker, Git und ein
 Die Anleitung nennt als Voraussetzung Ubuntu 22.04 oder 24.04 bzw. Windows mit WSL2, mindestens 8\,GB Arbeitsspeicher und etwa 10\,GB freien Speicherplatz für die Images.
 Eine Grafikkarte ist nicht nötig, weil die Physik auf dem Prozessor läuft. Sie macht aber die Darstellung flüssiger.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Schritte der Inbetriebnahme bis zur laufenden Simulation]{Schritte der Inbetriebnahme vom frisch eingerichteten Linux-PC bis zur laufenden Simulation, nummeriert wie in der Installationsanleitung.}
@@ -54,7 +54,7 @@ Beide Menüs sammeln nur die Auswahl und starten danach die Container mit den pa
 Die letzte Auswahl merkt sich das Menü, nur die Sicherheitsbestätigung des Realbetriebs nicht.
 Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~\ref{tab:anh_startmenue} die Optionen beider Betriebsarten.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (10.12.2026), Startmenü am Stand BA-Stable
     \includegraphics[width=\textwidth]{Bilder/anhang-startmenue-simulation.png}
@@ -64,7 +64,7 @@ Abbildung~\ref{fig:anh_startmenue} zeigt die Seite für die Simulation, Tabelle~
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 % DB: g1pilot/docs/03-A-Startmenue.md:48-57@7fe95c5 (Optionen beider Betriebsarten), g1pilot/docs/50-A-Echter-Roboter.md:164-181@7fe95c5
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Optionen des Startmenüs je Betriebsart]{Optionen des Startmenüs je Betriebsart.}
@@ -98,7 +98,7 @@ Gespeichert werden nur die Hindernisse und Objekte der Szene. Roboter, Boden und
 Welche Rolle ein Objekt spielt, legt allein der Anfang seines Namens fest, wie Tabelle~\ref{tab:anh_szenen} zeigt.
 
 % DB: unitree_mujoco/scene_editor/build_env_scene.py:47-64,140-176,1004-1035,1052-1057@7fe95c5, unitree_mujoco/scene_editor/README.md:42-98,411-419@7fe95c5
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Namensvorsätze der Szenenobjekte und ihre Wirkung]{Namensvorsätze der Szenenobjekte und was der Generator daraus macht.}
@@ -134,7 +134,7 @@ Im Bearbeitungstool wird die Lage der Hand mit sechs Schiebern für Versatz und 
 Tabelle~\ref{tab:anh_handprofil} nennt die Felder des Profils.
 Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und Montage und Greifpunkt in der Simulation zu prüfen.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Felder eines Hand-Profils]{Felder eines Hand-Profils in der Datei \texttt{hand.yaml}.}
@@ -161,7 +161,7 @@ Vor dem ersten Einsatz am Roboter verlangt die Anleitung, die Hand zu wiegen und
 Die Bedienoberfläche (Abschnitt~\ref{sec:bedienoberflaeche}) zeigt in der Arbeitsfläche nur die Funktionen des gewählten Modus.
 Abbildung~\ref{fig:anh_gehen} zeigt den Modus Gehen in der Simulation.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-gehen.png}
     \caption[Bedienoberfläche im Modus Gehen]{Bedienoberfläche im Modus Gehen in der Simulation mit manuellem Gehen (links) und autonomer Navigation zu Stationen der Szene (rechts).}
@@ -177,7 +177,7 @@ In der Kopfleiste schaltet die bedienende Person außerdem zwischen den Ansichte
 Dabei ändert sich nur die Anzeige, Modus und Schutzmechanismen bleiben gleich.
 Abbildung~\ref{fig:anh_controller_ansicht} zeigt den Modus Greifen in der Ansicht Controller.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-greifen-controller.png}
     \caption[Bedienoberfläche im Modus Greifen, Ansicht Controller]{Bedienoberfläche im Modus Greifen in der Ansicht Controller mit Zustand des Controllers, Posen und Belegung (links) sowie Pose-Schnellwahl und Abläufen (rechts).}
@@ -194,7 +194,7 @@ Die Pose-Schnellwahl zeigt die 16 Plätze mit den zugeordneten Posen. Die Zeile 
 Im Modus Greifen schaltet ein Umschalter in der Ansicht Touch zwischen den Seiten für Arme und Hände um.
 Die Seite Hände ist nur mit den Inspire-Händen bedienbar (Abbildung~\ref{fig:anh_haende}).
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-haende.png}
     \caption[Seite Hände der Bedienoberfläche]{Arbeitsfläche der Bedienoberfläche mit der Seite Hände für beide Inspire-Hände, je Finger ein Schieber für die Sollstellung mit Anzeige von Öffnung und Kraft.}
@@ -216,7 +216,7 @@ Der Controller kennt zwei Modi, die wie die Modi der Bedienoberfläche heißen (
 Im Modus Greifen steuert er Arme und Hände, im Modus Gehen sperrt er die Arme und bewegt den Roboter, solange die Totmanntaste L2 gehalten wird.
 Abbildung~\ref{fig:anh_controller} zeigt die Belegung am PS4-Controller.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \input{Bilder/tikz/controller-belegung}
     \caption[Belegung des PS4-Controllers in den Modi Greifen und Gehen]{Belegung des PS4-Controllers in den Modi Greifen und Gehen, Xbox-Bezeichnung in Klammern. Grün hinterlegt ist die Taste, die den Modus wählt, grau die Tasten ohne Wirkung im Modus Gehen.}
@@ -238,7 +238,7 @@ Der Xbox-Controller wird automatisch erkannt. Er hat keine farbige Leuchte, soda
 Ist ein Controller angeschlossen, zeigt die Bedienoberfläche die Belegung auch in einem eigenen Fenster (Abbildung~\ref{fig:anh_belegung_fenster}).
 
 % DB: g1pilot/docs/10-A-Demo-GUI.md:106-107@7fe95c5 (Knopf zeigt die Tastenbelegung, solange ein Controller aktiv ist)
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
     \includegraphics[width=\textwidth]{Bilder/kap7/gui-belegung.png}
@@ -265,7 +265,7 @@ Gekoppelt wird einmalig in vier Schritten:
 Abbildung~\ref{fig:anh_handy_zugang} zeigt das Fenster der Bedienoberfläche für diese Schritte.
 
 % DB: g1pilot/docs/12-A-Handy.md:29-55@7fe95c5 (Einrichten und Koppeln)
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
     \includegraphics[width=0.5\textwidth]{Bilder/kap7/gui-handy-zugang.png}
@@ -279,7 +279,7 @@ Darunter folgen der QR-Code für Schritt 1 und die beiden Arten der Kopplung fü
 Unten stehen die gekoppelten Smartphones, die sich dort auch wieder entfernen lassen.
 Abbildung~\ref{fig:anh_smartphone} zeigt die Seite auf dem Smartphone.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     % Bildschirmfoto von Nils (14.12.2026) vom Smartphone, Stand BA-Stable, verbunden mit der Simulation
     \includegraphics[width=0.38\textwidth]{Bilder/kap7/handy-seite.jpg}
@@ -302,7 +302,7 @@ Wird der Bildschirm ausgeschaltet oder die Seite verlassen, gibt das Smartphone 
 Der Not-Halt (Abschnitt~\ref{sec:bedienoberflaeche}) lässt sich über drei Bedienwege auslösen, der Voll-Notaus über Bedienoberfläche und Controller. Quittiert wird nur an Bedienoberfläche und Smartphone.
 Tabelle~\ref{tab:anh_nothalt} fasst Auslösen und Quittieren zusammen.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Auslösen und Quittieren von Not-Halt und Voll-Notaus]{Auslösen und Quittieren von Not-Halt und Voll-Notaus je Bedienweg.}
@@ -332,7 +332,7 @@ Die Arm-API (Abschnitt~\ref{sec:entwickler_api}) nimmt Befehle als HTTP-Anfrage 
 Bewegungsbefehle nimmt sie nur an, wenn die Arme übernommen sind. Für sie gelten dieselben Prüfungen wie für die Bedienoberfläche.
 Tabelle~\ref{tab:anh_armapi} nennt die Endpunkte.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \tabstil
     \centering
     \caption[Endpunkte der Arm-API]{Endpunkte der Arm-API.}

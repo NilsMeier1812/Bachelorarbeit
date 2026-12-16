@@ -172,4 +172,6 @@
 % vorbei auf die nächste Seite rutschen (placeins [section] erzwingt sonst die Ausgabe vorher, Weißraum). Nils 16.12.2026.
 \makeatletter
 \newcommand{\baOhneSperre}{\global\let\ba@fbsave\@fb@secFB\gdef\@fb@secFB{\global\let\@fb@secFB\ba@fbsave}}
+% 16.12. (Nils): alle Abbildungen und Tabellen stehen mit [H] genau dort, wo sie im Code stehen. LaTeX verschiebt nichts selbst, Platzierung wird bewusst im Text gewählt.
+\usepackage{float}
 \makeatother
