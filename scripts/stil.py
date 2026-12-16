@@ -10,7 +10,7 @@ Regeln (Richtlinien-BA.md §4.3, §12, CLAUDE.md):
   gedankenstrich   ---, —, gespaltener Halbgeviertstrich ( -- / – ) als Einschub; Bis-Strich 3--5 bleibt
   ich-wir          ich, wir, uns, unser…, mein…
   begriff          Begriffsliste scripts/stil-begriffe.txt (z. B. Demo, Gamepad)
-  gleitobjekt      figure/table ohne [htbp]
+  gleitobjekt      figure/table ohne [H] (seit 16.12.)
   floatbarrier     figure/table ohne \\FloatBarrier direkt nach \\end{…} (Nils, 01.12.2026)
   textbezug        Abbildung/Tabelle ohne \\ref davor im Text
   et-al            „Name et al.“ im Satz (nur Hinweis: an einzelnen Stellen erlaubt, §12)
@@ -150,7 +150,7 @@ def check_file(f, begriffe):
         env, opt = m.group(1), m.group(2)
         if env in ("figure", "table"):
             o = (opt or "")[1:-1]
-            if sorted(o.replace("!", "")) != sorted("htbp"):
+            if o != "H" and sorted(o.replace("!", "")) != sorted("htbp"):  # 16.12. Nils: [H] ist Standard
                 add(m.start(), "gleitobjekt", f"\\begin{{{env}}}{opt or ''} statt [htbp]")
         end = nc.find(f"\\end{{{env}", m.end())
         if env in ("figure", "table") and end > 0:
