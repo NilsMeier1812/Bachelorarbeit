@@ -482,7 +482,7 @@ Nach den eingestellten Haltezeiten löst er damit mehr als drei Sekunden früher
 Am Roboter ist der Antrieb rund 0,1\,s nach dem Eintreffen der Nachricht kraftlos.
 Der Armregler sendet den kraftlosen Befehl direkt bei der Verarbeitung der Nachricht und meldet im selben Schritt den Abbruch der Fahrt. Diese Meldung kommt beim Controller schon 6 bis 18\,ms nach dem Not-Halt.
 Auch der Roboter stempelt seine Zustandsmeldungen mit einer eigenen Uhr. Nach ihr bricht das Haltemoment der Arme erst 73 bis 121\,ms nach dem Not-Halt ein.
-Die Wartezeit liegt also zwischen Armregler und Roboter. Ihre Ursache ist nicht weiter untersucht.
+Die Wartezeit liegt also zwischen Armregler und Roboter.
 Die Aufzeichnung empfängt den kraftlosen Befehl im Median 22\,ms nach dieser Reaktion, sodass die Werte in Tabelle~\ref{tab:nothalt_real} eher zu hoch liegen.
 
 Beim Smartphone entfällt der größte Teil auf die Zeit vor dem Senden.
