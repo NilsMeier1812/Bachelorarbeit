@@ -1,7 +1,8 @@
 % Zeitanteile des Not-Halts am realen G1 je Auslöser, Versuch V8 (Kap. 7, Abschnitt sec:eval_sicherheit).
 % Eigene Darstellung (Eigenleistung). Mediane der Teilzeiten, 07.12.2026.
 % Daten: Daten/kap8/nothalt_zeiten.csv aus Daten/kap8/uni-2026-12-07/
-%   reaktion = t_antrieb_aus_ms (v8_real/nothalt_real.csv bzw. v8_real_handy/nothalt_real.csv, Median)
+%   reaktion = t_antrieb_aus_ms (v8_real/nothalt_real.csv bzw. v8_real_handy/nothalt_real.csv, Median) = kraftloser Befehl in der
+%   Aufzeichnung. Nach der Roboteruhr reagiert der Roboter im Median 22 ms früher (v8_roboteruhr.csv, 17.12.2026).
 %   warten = handy_warten_ms, bluetooth = ble_hin_ms, pc = pc_warten_ms + pc_senden_ms
 %   (v8_handy_auswertung/druecke.csv, Median; Handy-Seite v13)
 % Stil: ba-grafik.tex (ba plot). Nicht skalieren.
@@ -20,6 +21,6 @@
     \addplot[fill=baHellblau, draw=none] table[x=bluetooth, y=idx] {\nothalttab};
     \addplot[fill=baBlau, draw=none] table[x=pc, y=idx] {\nothalttab};
     \addplot[fill=baGruen, draw=none] table[x=reaktion, y=idx] {\nothalttab};
-    \legend{im Smartphone, Bluetooth, PC, Nachricht bis Antrieb kraftlos}
+    \legend{im Smartphone, Bluetooth, PC, Nachricht bis kraftloser Befehl}
   \end{axis}
 \end{tikzpicture}

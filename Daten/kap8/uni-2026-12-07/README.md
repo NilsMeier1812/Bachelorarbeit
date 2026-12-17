@@ -33,3 +33,25 @@ davon Warten am Handy 104 ms (78–124), Bluetooth hin 33 ms (27–61, Unsicherh
 PC bis Nachricht 43 ms (24–94).
 3 der 5 Drücke mit V7-Aufzeichnung (14-34-10, 14-34-29, 14-34-56, Abbruchgrund DISABLE), Auswertung `v8_real_handy/`:
 kp = 0 nach 135 ms Median (84–151), Nachlauf 11,2 mm (9,2–12,6), Weg danach 213 mm (165–241).
+
+## Nachtrag 17.12.2026: Reaktion nach der Roboteruhr (`v8_roboteruhr.py`, `v8_roboteruhr.csv`)
+
+Finaler Check, Punkt 7 (Nils: übernehmen). Das Skript liest die 13 Läufe aus Tab. 7.4 direkt aus `v7_gelenkwinkel.zip`
+(Controller 11-28-20 bis 11-31-41, Bedienoberfläche 11-32-01 bis 11-33-32, Smartphone 14-34-10, 14-34-29, 14-34-56)
+und schreibt je Lauf die Zeiten ab Eintreffen der Not-Halt-Nachricht (Uhr der Aufzeichnung):
+
+| Auslöser | Abbruch gemeldet | Haltemoment bricht ein (Roboteruhr) | Ellbogen kehren um | kp = 0 in der Aufzeichnung | Aufzeichnung minus Roboter |
+|---|---|---|---|---|---|
+| Controller | 13 ms (6–18) | 83 ms (73–96) | 86 ms (79–96) | 103 ms (80–128) | 17 ms (7–45) |
+| Bedienoberfläche | 15 ms (10–18) | 87 ms (83–112) | 97 ms (89–112) | 121 ms (111–138) | 37 ms (7–51) |
+| Smartphone | 8 ms (4–15) | 107 ms (84–121) | 107 ms (91–121) | 135 ms (84–151) | 14 ms (0–44) |
+| alle 13 | 13 ms (4–18) | 86 ms (73–121) | 95 ms (79–121) | 119 ms (80–151) | 22 ms (0–51) |
+
+- Abbruch gemeldet: erste Statusmeldung `cancelled` des Armreglers. Er sendet sie in `_on_emergency_stop` direkt vor dem
+  kraftlosen Befehl (`arm_controller.py:1957-2010@35bc59c`). Bei Bedienoberfläche und Smartphone kann sie schon vom vorher
+  gesendeten Abschalten der Arme stammen, im Text steht deshalb nur der Controller.
+- Roboteruhr: `tick_ms` der Zustandsmeldungen, lokal angeglichen (Versatz = kleinster Wert von Empfangszeit minus tick
+  im Fenster ±1 s um den Not-Halt). Kriterium: Summe |tau| von Schulter-Pitch und Ellbogen beider Arme fällt im
+  15-ms-Fenster unter 50 % des Mittels der 150 ms davor. Bis dahin folgen die Arme weiter der geplanten Bahn.
+- Folgerung im Text (7.4.1, Diskussion): Die Wartezeit liegt zwischen Armregler und Roboter, die Aufzeichnung empfängt den
+  kraftlosen Befehl im Median 22 ms nach der Reaktion des Roboters, die Werte in Tab. 7.4 liegen also eher zu hoch.

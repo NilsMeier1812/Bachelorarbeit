@@ -65,9 +65,9 @@ Energieentzug führt beim balancierenden Humanoiden zu einem unkontrollierten St
 Gestaffelte Schutzmechanismen prüfen jedes Ziel, bevor die Umgebung es ausführt, und weil alle Bedienwege nur Ziele senden, gelten diese Mechanismen für jeden Bedienweg gleich (Abschnitte~\ref{sec:schutzmechanismen} und~\ref{sec:bedienwege_konzept}).
 Aufgaben entstehen ohne Programmcode als Daten aus Posen und Abläufen (Abschnitt~\ref{sec:posen_ablaeufe}).
 % Basis: Kap. 7 sec:eval_sicherheit (tab:nothalt_real, Bahnplaner), sec:eval_bedienaufwand (tab:bedienaufwand).
-Am Roboter schaltet der Not-Halt die Arme über alle drei Bedienwege kraftlos, im Median 103 bis 135\,ms nach dem Eintreffen der Nachricht und beim Smartphone rund 0,3\,s nach dem Druck (Abschnitt~\ref{sec:eval_sicherheit}).
+Am Roboter schaltet der Not-Halt die Arme über alle drei Bedienwege kraftlos, rund 0,1\,s nach dem Eintreffen der Nachricht und beim Smartphone rund 0,3\,s nach dem Druck (Abschnitt~\ref{sec:eval_sicherheit}).
 Der G1 blieb dabei jedes Mal aufrecht stehen, auch bei einer Auslösung während des Gehens.
-Der Bahnplaner fand für jedes vorgegebene Ziel eine Bahn, die Tisch und Hindernisse unterwegs nicht berührt.
+Der Bahnplaner fand für jedes vorgegebene Ziel eine Bahn, die Tisch und Hindernisse der simulierten Szene unterwegs nicht berührt.
 Bis zur ersten Arm- oder Gehbewegung braucht es ein bis fünf Bedienhandlungen. Nur die einmalige Einrichtung des PCs verlangt sieben Schritte in einem Terminal (Abschnitt~\ref{sec:eval_bedienaufwand}).
 % Daten: Daten/kap8/sicherheitstests_2026-12-10.txt
 Gegen die Attrappe des Roboters bestanden alle 621 Testfälle der Testgruppe „sicherheit“ für den Realbetrieb (Abschnitt~\ref{sec:eval_sicherheit}).
@@ -80,10 +80,10 @@ Externe Projekte docken auf drei Ebenen an, von der Arm-API über die ROS-2-Topi
 Die Umgebung selbst läuft in Containern, die sich zu zwei Profilen zusammenstellen lassen (Abschnitt~\ref{sec:container_profile}).
 Ein externes Projekt ist im Rahmen der Arbeit nicht angebunden, sodass die Antwort auf \frage*{modularitaet} für Folgeprojekte konzeptionell bleibt.
 
-% Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 15.12.: 3 erfüllt, 4 teilweise, 0 verfehlt; A7 teilweise nach Nils/Prüfbericht, A5 erfüllt nach Nils: Not-Halt im Gehen geprüft).
-Von den sieben Anforderungen erfüllt G1-CORVIS drei vollständig, nämlich \anf*{programmstand}, \anf*{schutz} und \anf*{aufgaben}, und vier teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
-Bei der Echtzeit liegt das an den Lücken im Sollwertstrom des Armreglers, bei der Übertragbarkeit daran, dass die Toleranz keinen Zahlenwert hat und Greifposen am Roboter nachgelernt werden.
-Für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten. Bei der Kapselung fehlt die Anbindung eines externen Projekts.
+% Abgleich: Kap. 7 sec:abgleich (tab:abgleich, Stand 17.12.: 4 erfüllt, 3 teilweise, 0 verfehlt; A7 erfüllt nach Nils 17.12. (finaler Check, Punkt 2), A5 erfüllt nach Nils: Not-Halt im Gehen geprüft).
+Von den sieben Anforderungen erfüllt G1-CORVIS vier vollständig, nämlich \anf*{programmstand}, \anf*{schutz}, \anf*{aufgaben} und \anf*{kapselung}, und drei teilweise (Abschnitt~\ref{sec:abgleich}). Verfehlt ist keine.
+Bei der Echtzeit liegt das an den Lücken im Sollwertstrom des Armreglers, bei der Übertragbarkeit daran, dass Greifposen am Roboter nachgelernt werden.
+Für die Laienbedienung verlangt die Einrichtung ein Terminal mit Administratorrechten. Die Kapselung ist wie vorgesehen am Aufbau geprüft, die Anbindung eines externen Projekts greift der Ausblick auf (Abschnitt~\ref{sec:ausblick}).
 
 % Beiträge: aus Kap. 6.1.3 (tab:eigenleistung, Stufen „erweitert“ und „neu“). Richtlinien §3: Beiträge ausdrücklich benennen.
 \section{Beiträge der Arbeit} % Titel ohne „Grenzen“ (Nils 16.12.)
