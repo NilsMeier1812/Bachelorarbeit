@@ -632,8 +632,7 @@ Ist eine andere als die Inspire-Hand gewählt, schaltet die Umgebung real die An
 \section{Bedienwege}
 \label{sec:bedienwege}
 % 14.12. nach Nils' Vorschlag.
-Über die Bedienwege wird der Roboter gesteuert.
-Sie führen selbst keine Bewegung aus, sondern senden nur Befehle an die Funktionsknoten.
+Über die Bedienwege wird der Roboter gesteuert, sie selbst führen aber keine Bewegung aus und senden nur Befehle an die Funktionsknoten.
 So liegen Bewegungslogik und Schutzmechanismen allein in den Funktionsknoten und lassen sich über die Bedienwege nicht umgehen.
 Ausgenommen ist allein der direkte Zugang über DDS im Low-Level-Modus, der die Funktionsknoten bewusst umgeht (Abschnitt~\ref{sec:entwickler_api}).
 Abbildung~\ref{fig:bedienwege_signal} zeigt den Signalweg von der Eingabe bis zur Herstellerschnittstelle, der die Aufteilung aus Abschnitt~\ref{sec:bedienwege_konzept} umsetzt.
