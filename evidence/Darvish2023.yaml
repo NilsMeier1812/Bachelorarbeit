@@ -6,28 +6,23 @@ belege:
   zitat: Teleoperation of humanoid robots enables the integration of the cognitive skills and domain expertise of humans with the physical capabilities of humanoid robots.
   kernaussage: Teleoperation verbindet kognitive Fähigkeiten und Fachwissen des Menschen mit den physischen Fähigkeiten des Humanoiden.
   quelle: exzerpt
-  kommentar: Kap. 4.3.1. arXiv-Fassung
 - id: Darvish2023.02
   seite: '1'
   zitat: However, the complexity of humanoid robots imposes challenges for teleoperation, particularly in unstructured dynamic environments with limited communication.
   kernaussage: Die Komplexität von Humanoiden erschwert die Teleoperation, besonders in unstrukturierten Umgebungen mit eingeschränkter Kommunikation.
   quelle: exzerpt
-  kommentar: Kap. 4.3.1
 - id: Darvish2023.03
   seite: '1'
   zitat: fully autonomous solutions are still far from producing socially and physically competent robot behaviors; that is why teleoperating robots (Fig. 1) acting as physical avatars of human workers at the site is the most reasonable solution.
   kernaussage: Vollautonome Lösungen sind von kompetentem Verhalten noch weit entfernt; daher ist Teleoperation laut Autoren die naheliegendste Lösung.
   quelle: exzerpt
-  kommentar: Kap. 4.3.1
 - id: Darvish2023.04
   seite: '2'
   zitat: In a teleoperation setup, the user is the person who teleoperates the humanoid robot and identifies the teleoperation goal, i.e. intended outcome, through interfaces. The interfaces are the means of the interaction between the user and the robot.
   kernaussage: Der Nutzer teleoperiert den Humanoiden und gibt das Ziel über Schnittstellen vor; Schnittstellen sind das Mittel der Interaktion zwischen Nutzer und Roboter.
   quelle: exzerpt
-  kommentar: Kap. 4.3.1; Vorlage fig:teleop ist Fig. 2 (S. 2)
 - id: Darvish2023.05
   seite: "3"
   zitat: "hence the human can be considered as master or leader, and the robot as slave or follower."
   kernaussage: "In der Teleoperation gilt der Mensch als Leader (Master), der Roboter als Follower (Slave)."
   quelle: exzerpt
-  kommentar: "Kap. 4.3.1 Leader-Follower erklären (Nils 11.12.)"

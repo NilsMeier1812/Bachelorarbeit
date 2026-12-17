@@ -6,16 +6,13 @@ belege:
   zitat: The approximationsare hierarchies of spheres, and they allow the time-critical algorithm to progressively refine the accuracy of its detection, stopping as needed to maintain the real-time performanceessential for interactive applications.
   kernaussage: Die Approximationen sind Kugelhierarchien; mit ihnen verfeinert der zeitkritische Algorithmus die Genauigkeit schrittweise und bricht ab, wenn es für Echtzeit nötig ist.
   quelle: exzerpt
-  kommentar: Kap. 4.2.2 – Kugelmodell. Wortverschmelzungen wie im PDF-Text.
 - id: Hubbard1996.02
   seite: '179'
   zitat: The key to this approach is a preprocessthat automaticallybuilds tightly fitting hierarchies for rigid and articulatedobjects.
   kernaussage: Kern ist eine Vorverarbeitung, die automatisch eng anliegende Kugelhierarchien für starre und gelenkige Objekte erzeugt.
   quelle: exzerpt
-  kommentar: Kap. 4.2.2
 - id: Hubbard1996.03
   seite: '189'
   zitat: This algorithm is efficient because testing two spheres for intersection is a very fast operation, and the hierarchy prunes the numbers of spheres to test.
   kernaussage: Der Algorithmus ist effizient, weil der Schnitttest zweier Kugeln sehr schnell ist und die Hierarchie die Zahl der zu prüfenden Kugeln verringert.
   quelle: exzerpt
-  kommentar: Kap. 7.4.2 – Begründung Kugelmodell (P39)

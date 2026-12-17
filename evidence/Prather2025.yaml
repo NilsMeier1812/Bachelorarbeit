@@ -1,103 +1,86 @@
 citekey: Prather2025
 zotero_key: B2Z5Q8QA
-# Technischer Bericht der IEEE Humanoid Study Group (September 2025), graue Literatur, nicht begutachtet. ACHTUNG: Seitenlabel in den Belegen = PDF-Index; die gedruckte Berichtsseite ("n of 95") ist Label minus 1 und steht im Kommentar.
 belege:
 - id: Prather2025.01
   seite: '4'
   zitat: The current standards framework is not designed for them. Most existing robot standards assume fixed or statically stable systems and do not consider the dynamic, inherently unstable nature of a humanoid’s locomotion.
   kernaussage: Laut Bericht ist das aktuelle Normenwerk nicht für Humanoide ausgelegt; die meisten bestehenden Robotiknormen setzen feste oder statisch stabile Systeme voraus und berücksichtigen die dynamische, inhärent instabile Fortbewegung eines Humanoiden nicht.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18, L20); Einleitung des Berichts (Autor: Studiengruppenleiter) (gedruckte Berichtsseite: 3)'
 - id: Prather2025.02
   seite: '36'
   zitat: Risk assessment for machines is guided by ISO 12100, with other standards covering individual classes of risks, such as those derived from electrical hazards (IEC 60204-1). The fundamental hazards for machinery in ISO 12100 are extended in product-specific safety standards like industrial robots (ISO 10218-1 and -2, recently revised), personal care robots (ISO 13482), and others.
   kernaussage: Laut Bericht orientiert sich die Risikobeurteilung für Maschinen an ISO 12100; die dort behandelten Grundgefährdungen werden in produktspezifischen Sicherheitsnormen, etwa für Industrieroboter (ISO 10218-1 und -2, kürzlich überarbeitet) und Personal-Care-Roboter (ISO 13482), erweitert.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18); Überblick der Normenstruktur (gedruckte Berichtsseite: 35)'
 - id: Prather2025.03
   seite: '37'
   zitat: of these specialized safety standards apply to humanoids. For humanoids, even with all the joints braked and powered off, which is a very conventional safe state for fixed manipulators, the robot is not necessarily in a safe state.
   kernaussage: Laut Bericht gelten die spezialisierten Sicherheitsnormen nicht für Humanoide; selbst mit gebremsten und abgeschalteten Gelenken, einem für feste Manipulatoren üblichen sicheren Zustand, befindet sich ein Humanoide nicht notwendig in einem sicheren Zustand.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18, L20); Satz beginnt auf der Vorseite ("Due to this, none"); Aussage des Berichts, nicht normativ (gedruckte Berichtsseite: 36)'
 - id: Prather2025.04
   seite: '37'
   zitat: stating, for instance, that robots should ensure “that loss of power does not lead to loss of load, unexpected motion, or other hazards”. This might be straightforward for fixed-base manipulator robot arms or whenever the reaction energy is completely absorbed or balanced by a stable base, but humanoids do not follow this rule, as losing power at any time could result in falling over.
   kernaussage: Laut Bericht fordert ISO/TR 20218-1, dass ein Energieverlust nicht zu Lastverlust, unerwarteter Bewegung oder anderen Gefährdungen führt; für Humanoide gelte diese Regel nicht, da ein Energieverlust jederzeit zum Sturz führen könne.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L19, L20); Sekundäraussage über ISO/TR 20218-1 (Zitat im Zitat); Satz beginnt mit "stating" (gedruckte Berichtsseite: 36)'
 - id: Prather2025.05
   seite: '52'
   zitat: The main clear mismatch for humanoids is that the scope of the standard is limited to robots fixed on the ground, or mounted on constrained tracks, or part of an integration onto statically stable bases.
   kernaussage: Laut Bericht besteht die wesentliche Unstimmigkeit von ISO/TS 15066 für Humanoide darin, dass der Anwendungsbereich auf am Boden fixierte Roboter, Roboter auf begrenzten Schienen oder Integrationen auf statisch stabilen Basen beschränkt ist.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18, L19); Aussage zu ISO/TS 15066:2016 (gedruckte Berichtsseite: 51)'
 - id: Prather2025.06
   seite: '41'
   zitat: Those standards cannot be applied directly to humanoids, where the problem of stability affects all safety-critical functions and the degree of successful resolution to safe states.
   kernaussage: Laut Bericht lassen sich die bestehenden Normen nicht direkt auf Humanoide anwenden, weil das Stabilitätsproblem alle sicherheitskritischen Funktionen und die erfolgreiche Überführung in sichere Zustände betrifft.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18); Fazit des Normenüberblicks im Bericht (gedruckte Berichtsseite: 40)'
 - id: Prather2025.07
   seite: '41'
   zitat: Currently, it is part of the mission for the newly created working group in the ISO Technical Committee 299 tasked to develop a safety standard (ISO/AWI 25785-1) for industrial mobile robots with actively controlled stability, notably including humanoids.
   kernaussage: Laut Bericht entwickelt eine neu gegründete Arbeitsgruppe im ISO-Technischen Komitee 299 eine Sicherheitsnorm (ISO/AWI 25785-1) für industrielle mobile Roboter mit aktiv geregelter Stabilität, ausdrücklich einschließlich Humanoiden.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L18); Normprojekt im Arbeitsstand (AWI), Stand der Berichtsveröffentlichung 2025 (gedruckte Berichtsseite: 40)'
 - id: Prather2025.08
   seite: '56'
   zitat: a bipedal robot may fall over as well. This means that standards for fault handling, fall response, and handling of all other errors must also be presented.
   kernaussage: Laut Bericht kann auch ein zweibeiniger Roboter stürzen; daher müssten Normen auch Fehlerbehandlung, Sturzreaktion und den Umgang mit allen sonstigen Fehlern enthalten.
   quelle: exzerpt
-  kommentar: 'Kap. 3.4 (L20); Satz beginnt auf der Vorseite („Just as humans sometimes will fall over …“) (gedruckte Berichtsseite: 55)'
 - id: Prather2025.09
   seite: '5'
   zitat: Investment in humanoids is accelerating globally, with manufacturers already piloting systems in factories, logistics centers, and healthcare facilities.
   kernaussage: Laut Bericht wachsen die Investitionen in Humanoide weltweit, und Hersteller erproben Systeme bereits in Pilotprojekten in Fabriken, Logistikzentren und Gesundheitseinrichtungen.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 Einsatzszenarien (gedruckte Berichtsseite: 4)'
 - id: Prather2025.10
   seite: '7'
   zitat: The ROI for humanoid robots remains unclear. Humanoid robots will be able to perform a variety of tasks, with each task having a different value to the robot operator.
   kernaussage: Laut Bericht bleibt der Return on Investment von Humanoiden unklar, weil sie viele Aufgaben mit jeweils unterschiedlichem Wert für den Betreiber ausführen sollen.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 Hemmnisse (Nutzen unklar), Kap. 1.1 Motivation (gedruckte Berichtsseite: 6)'
 - id: Prather2025.11
   seite: '7'
   zitat: One core measure that has made industrial robots so successful is that there is a clear return on investment (ROI) and a measurable payback period for this autonomous equipment.
   kernaussage: Laut Bericht beruht der Erfolg von Industrierobotern wesentlich auf einem klaren Return on Investment und einer messbaren Amortisationszeit.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 (gedruckte Berichtsseite: 6)'
 - id: Prather2025.12
   seite: '10'
   zitat: For a widespread shift to occur, the performance-tocost ratio of humanoids must surpass that of purpose-built machines, a potential outcome driven by the scalability of their general-purpose nature.
   kernaussage: Laut Bericht muss das Leistungs-Kosten-Verhältnis von Humanoiden das zweckgebundener Maschinen übertreffen, damit es zu einem breiten Umstieg kommt.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 Hemmnisse (Kosten). Silbentrennung "performance-tocost" so im PDF-Text (gedruckte Berichtsseite: 9)'
 - id: Prather2025.13
   seite: '10'
   zitat: 'Humanoids have similar characteristics to collaborative robots, with a key difference: they can tip over and potentially harm a person nearby, even if not in direct contact.'
   kernaussage: Laut Bericht ähneln Humanoide kollaborierenden Robotern, können aber umkippen und dabei auch eine Person in der Nähe ohne direkten Kontakt verletzen.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 Hemmnisse (Sicherheit), Verweis auf 3.4 (gedruckte Berichtsseite: 9)'
 - id: Prather2025.14
   seite: '16'
   zitat: Assembly lines and machine-tending roles require humanoids to work closely with humans, where precision and timing are crucial. Physical safety, reliability, and ergonomic limitations are significant barriers, compounded by the psychosocial impacts of robots supplementing skilled labor. Fine motor control remains a major limit.
   kernaussage: Laut Bericht verlangen Montage und Maschinenbeschickung enge Zusammenarbeit mit Menschen; physische Sicherheit, Zuverlässigkeit und ergonomische Grenzen sind wesentliche Hürden, die Feinmotorik bleibt eine große Einschränkung.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 Einsatz in der Produktion (Use Case Manufacturing Support) (gedruckte Berichtsseite: 15)'
 - id: Prather2025.15
   seite: '92'
   zitat: Until these elements are developed in tandem, humanoids will remain limited to controlled environments and pilot programs.
   kernaussage: Laut Bericht bleiben Humanoide auf kontrollierte Umgebungen und Pilotprojekte beschränkt, bis Klassifikation, Stabilitäts- und HRI-Normen gemeinsam entwickelt sind.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1.2 (gedruckte Berichtsseite: 91). "these elements" = Klassifikation, Stabilität, Mensch-Roboter-Interaktion (Satz davor).'
 - id: Prather2025.16
   seite: '12'
   zitat: By mirroring our form and movement, they can utilize our tools, navigate our spaces, and undertake tasks that once required human hands.
   kernaussage: Laut Bericht können Humanoide durch ihre menschenähnliche Form und Bewegung menschliche Werkzeuge nutzen, sich in menschlichen Räumen bewegen und Aufgaben übernehmen, die bisher menschliche Hände erforderten.
   quelle: exzerpt
-  kommentar: 'Kap. 2.1 Begriff / 2.1.2 (gedruckte Berichtsseite: 11)'
 - id: Prather2025.17
   seite: "92"
   zitat: "Classification clarifies what type of humanoid is being evaluated, stability standards prove that it can function safely, and HRI standards ensure it does so in ways that humans find acceptable and trustworthy. Until these elements are developed in tandem, humanoids will remain limited to controlled environments and pilot programs."
@@ -113,16 +96,13 @@ belege:
   zitat: "Compare this to an industrial robot deployed into a specific task like spray painting a car body or assembling a circuit board for an 8-hour shift - this work is measurable and quantifiable."
   kernaussage: "Bei einem Industrieroboter mit einer festen Aufgabe (z. B. Karosserie lackieren über eine 8-h-Schicht) ist die Arbeit messbar und quantifizierbar."
   quelle: exzerpt
-  kommentar: "Kap. 2.1.2 ROI-Argument (Nils 11.12.) (gedruckte Berichtsseite: 6)"
 - id: Prather2025.20
   seite: "8"
   zitat: "The difficulty in determining the value of a humanoid robot comes when you realize that a dynamically balancing humanoid robot is an order of magnitude more complex than the state-of-the-art industrial systems or wheeled autonomous mobile robots (AMRs) in production today."
   kernaussage: "Den Wert eines Humanoiden zu bestimmen ist schwierig, weil ein dynamisch balancierender Humanoider um eine Größenordnung komplexer ist als heutige Industriesysteme oder fahrende mobile Roboter."
   quelle: exzerpt
-  kommentar: "Kap. 2.1.2 ROI-Argument (Nils 11.12.) (gedruckte Berichtsseite: 7)"
 - id: Prather2025.21
   seite: "36"
   zitat: "Beyond these general safety standards, ISO and other SDOs have produced several safety standards that address more subcategories of robots. However, these standards make an unwritten assumption that the base of the robots being considered is either fixed or has a statically stable base."
   kernaussage: "Die Sicherheitsnormen für Unterklassen von Robotern setzen stillschweigend eine feste oder statisch stabile Basis voraus."
   quelle: exzerpt
-  kommentar: "Kap. 3.4.1 Normentabelle, ISO 13482 (Nils 11.12.: Normen gründlich prüfen); Fortsetzung Prather2025.03 (gedruckte Berichtsseite: 35)"

@@ -6,4 +6,3 @@ belege:
   zitat: We achieve this by first constructing a heterogeneous skill training environment, then dynamically combining Imitation Learning (IL) and Reinforcement Learning (RL) to train a CVAE-based student policy
   kernaussage: R2S2 trainiert eine CVAE-basierte Schülerpolicy, indem Imitationslernen und Reinforcement Learning dynamisch kombiniert werden.
   quelle: exzerpt
-  kommentar: Kap. 4 tab:policies (Training OpenWBT). PDF ist arXiv v2 (Preprint der RA-L-Fassung).

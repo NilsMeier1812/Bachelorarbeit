@@ -6,16 +6,13 @@ belege:
   zitat: It hosts model checkpoints and scripts for training, evaluating, and deploying advanced whole-body controllers for humanoid robots.
   kernaussage: Das Repository enthält Checkpoints und Skripte zu Training, Bewertung und Einsatz von Ganzkörperreglern für Humanoide.
   quelle: exzerpt
-  kommentar: Kap. 4.1 Policy-Tabelle. README, Commit 1e1ec4f
 - id: NvidiaGR00TWBC.02
   seite: '1'
   zitat: 'Decoupled WBC: the decoupled controller (RL for lower body, and IK for upper body) used in NVIDIA GR00T N1.5 and N1.6 models;'
   kernaussage: 'Decoupled WBC: RL für den Unterkörper, IK für den Oberkörper.'
   quelle: exzerpt
-  kommentar: Kap. 4.1
 - id: NvidiaGR00TWBC.03
   seite: '3'
   zitat: All three models use the SONIC universal-token controller, produce 64-dimensional latent motion tokens, run the controller at 50 Hz, and support SMPL pose, G1 motion reference, and teleoperation inputs.
   kernaussage: Die drei SONIC-Modelle für den G1 laufen mit 50 Hz und nehmen SMPL-Posen, Bewegungsreferenzen des G1 und Teleoperation als Eingabe.
   quelle: exzerpt
-  kommentar: Kap. 4.1 Policy-Tabelle, Spalte Ansteuerung (10.12.2026)
