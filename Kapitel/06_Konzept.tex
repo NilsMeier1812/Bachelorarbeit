@@ -450,8 +450,8 @@ Abbildung~\ref{fig:betriebszustaende} zeigt die Halt-Stufen.
 Die Funktionen „Stopp“ und „Gehen stoppen“ beenden nur die laufende Bewegung und brauchen keine Quittierung.
 Der Not-Halt ist an Bedienoberfläche, Controller und Smartphone auslösbar und verriegelt alle Bewegungsbefehle bis zur Quittierung.
 % Basis: G1@6a40e47 corvis/docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „ganzer G1 in Damp, auch Beine und Taille: er sackt zusammen“); Rückmeldung Nils 23.11.2026, P13
-Der Voll-Notaus stoppt dagegen jede Bewegung und kommt damit dem klassischen Schutzhalt am nächsten, der die Energie abschaltet \cite{Ding2026}\ev{Ding2026.02}.
-Auch er schaltet die Energie nicht vollständig ab, dämpft aber alle Gelenke, sodass der Roboter zusammensackt.
+Der Voll-Notaus dagegen dämpft alle Gelenke, sodass der Roboter zusammensackt.
+Er schaltet die Energie zwar nicht vollständig ab, kommt damit aber dem klassischen Schutzhalt am nächsten, bei dem die Maschine ohne Energie bis zum Stillstand ausläuft oder abgebremst wird \cite{Ding2026}\ev{Ding2026.02}.
 % Basis: G1@6a40e47 docs/51-A-Notaus.md, Tabelle „Stufen“ (Voll-Notaus: „Demo-GUI VOLL-NOTAUS 1,5 s halten, Controller R1 + L1 + PS 2 s halten“); docs/51-T-Notaus.md (demo_ui.HoldButton, FULL_ESTOP_HOLD_S)
 Ausgelöst wird er an der Bedienoberfläche oder am Controller.
 
