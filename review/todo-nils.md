@@ -18,7 +18,7 @@ nicht umgesetzt. Die Abschnitte bleiben als Verlauf stehen.
 - [x] **Gegenlesen:** P6 (5.1), P8 (6.6), P9 (Abb. 6.11 und 6.14), Absatz zu den Halt-Stufen in 5.4.1 (zentrales Doc). Nils 17.12.: passt, letzte Änderungen in f169726/cb60801.
 - [x] **Weißraum (W3–W5):** erledigt (Nils 17.12.: passt). mehr als 25 % frei auf S. 18, 43, 47, 70, 77, zwei Objekte auf S. 80 und 84
   (`python3 scripts/schluss.py floats` und `abstaende` nach `build.py`). Anhang zählt nicht.
-- [ ] **Ganz am Ende:** dein OK für `python3 scripts/schluss.py quellen --bereinigen` (löscht interne Kommentare in `evidence/`).
+- [x] **Ganz am Ende:** erledigt 17.12. (Nils), dein OK für `python3 scripts/schluss.py quellen --bereinigen` (löscht interne Kommentare in `evidence/`).
 - [ ] **Formales:** Eigenständigkeitserklärung unterschreiben, Druck, Abgabe (Titelseite 17.12.2026).
 - [x] Verweismarkierung aus (`\baverweisefalse`), 0 offene `\qf`/`\pruefen`, Abrufdaten in `zotero.bib`, GitLab-Stand 35bc59c, 0 Overfull (16.12.).
 
