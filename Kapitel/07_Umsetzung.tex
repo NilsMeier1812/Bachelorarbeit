@@ -695,6 +695,15 @@ Posen und Abläufe legt die bedienende Person auf der Bedienoberfläche an und s
 Das Smartphone fährt gespeicherte Posen an, und der Controller ruft Posen über eine Schnellwahl ab und schaltet Abläufe weiter.
 Zum Zusammenstellen öffnet die Bedienoberfläche ein eigenes Fenster (Abbildung~\ref{fig:posen_editor}).
 
+% DB: corvis/docs/10-A-Demo-GUI.md:215-229@35bc59c (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), corvis/docs/23-A-Posen-und-Ablaeufe.md:9-14@35bc59c (Pose, relative Bewegung, Ablauf)
+% Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
+  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts). Jeder Schritt eines Ablaufs verweist nur auf eine Pose oder eine relative Bewegung.}
+  \label{fig:posen_editor}
+\end{figure}
+
 % FloatBarrier nach dem Gleitobjekt entfernt (Nils 16.12.: Weißraum vermeiden, Verweisregel per abbildungen.py --reihenfolge)
 
 Links in Abbildung~\ref{fig:posen_editor} stehen die gespeicherten Abläufe, in der Mitte die Schritte des gewählten Ablaufs in ihrer Reihenfolge.
@@ -708,15 +717,6 @@ Die Ablaufsteuerung ist ein Zustandsautomat, der nur entscheidet, wann der näch
 Voreingestellt wartet ein Ablauf vor jedem Schritt auf ein Weiter von Bedienoberfläche, Smartphone oder Controller.
 Not-Halt, Stopp, Moduswechsel, Handbewegung während der Fahrt, ein abgelehnter, fehlgeschlagener oder abgebrochener Schritt und fehlende Antwort des Armreglers beenden den Ablauf.
 % DB: corvis/corvis/manipulation/pose_store.py:13-17,59-77,105-109,274-287; corvis/corvis/manipulation/arm_controller.py:2802-2813; corvis/corvis/teleoperation/sequence_runner.py:4-58,123-243; corvis/corvis/teleoperation/demo_gui.py:179-201,2175-2229 @7fe95c5
-
-% DB: corvis/docs/10-A-Demo-GUI.md:215-229@35bc59c (Fenster Posen & Abläufe: links Abläufe, Mitte Schritte, rechts Posen, relative Bewegungen oben), corvis/docs/23-A-Posen-und-Ablaeufe.md:9-14@35bc59c (Pose, relative Bewegung, Ablauf)
-% Bildschirmfoto von Nils (14.12.2026), Stand BA-Stable, Titelleiste abgeschnitten
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\textwidth]{Bilder/kap7/gui-posen-ablaeufe.png}
-  \caption[Fenster zum Zusammenstellen von Posen und Abläufen]{Fenster zum Zusammenstellen von Posen und Abläufen mit den gespeicherten Abläufen (links), den Schritten des gewählten Ablaufs (Mitte) sowie den Posen und relativen Bewegungen (rechts). Jeder Schritt eines Ablaufs verweist nur auf eine Pose oder eine relative Bewegung.}
-  \label{fig:posen_editor}
-\end{figure}
 
 % Nils 14.12.: Gehen wird nicht weich geschaltet, Auto-Start gestrichen. DB: corvis/teleoperation/demo_gui.py:2673-2695@7fe95c5, docs/51-A-Notaus.md:13,35-37
 Der Not-Halt-Knopf schaltet die Arme weich, hält den Roboter stehend an und bricht laufende Abläufe und die Navigation ab.
